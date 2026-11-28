@@ -7896,6 +7896,23 @@ pub struct ModelParams {
     /// shipped `1 / 30`. Its screening value is set from data, not here. In
     /// [0, 1].
     pub quote_spread_vix_slope: f64,
+    /// The maker's depth VIX slope, `s_d`: each level the maker displays is
+    /// `base / (1 + max(0, (VIX - 15) x s_d))` shares, floored, at least one
+    /// (`microstructure::depth_vix_size`). 0.0, on every shipped preset, is a
+    /// branch: every size is exactly as it was, and a value of 0.0 is left
+    /// out of the model's digest.
+    ///
+    /// Real displayed depth thins in a crisis, by a third to a half (NBBO
+    /// depth 38.5 to 24.2 thousand dollars over 2020's crash windows, Chung
+    /// and Chuwonganant 2023; about 2,300 to 1,300 shares in late 2008,
+    /// Angel, Harris and Spatt 2010), where the maker's ladder has no VIX
+    /// term at all (v23 round 1: level-1 depth 1.05x crisis over calm). Off
+    /// zero it thins the stock ladder wherever it is built: the tick's
+    /// settlement (and the depth its flow is counted to reach), the agent
+    /// book and the displayed book. The maker's inventory limit stays on the
+    /// unthinned size. No draw. Its screening value is set from data, not
+    /// here. In [0, 1].
+    pub maker_depth_vix_slope: f64,
 
     // ── The agent-facing book (agent_book.rs, engine.rs) ─────────────────
     //
@@ -9468,6 +9485,7 @@ impl ModelParams {
             maker_ladder_tick_spacing: 0.0,
             market_ladder_tick_spacing: 0.0,
             quote_spread_vix_slope: 0.0,
+            maker_depth_vix_slope: 0.0,
             volume_idio_persistence: 0.0,
             volume_idio_sigma: 0.0,
             garch_cascade_components: 0.0,
@@ -12451,6 +12469,7 @@ impl ModelParams {
             "maker_ladder_tick_spacing" => self.maker_ladder_tick_spacing,
             "market_ladder_tick_spacing" => self.market_ladder_tick_spacing,
             "quote_spread_vix_slope" => self.quote_spread_vix_slope,
+            "maker_depth_vix_slope" => self.maker_depth_vix_slope,
             "volume_idio_persistence" => self.volume_idio_persistence,
             "volume_idio_sigma" => self.volume_idio_sigma,
             "garch_cascade_components" => self.garch_cascade_components,
@@ -12949,6 +12968,7 @@ impl ModelParams {
             "maker_ladder_tick_spacing" => out.maker_ladder_tick_spacing = value,
             "market_ladder_tick_spacing" => out.market_ladder_tick_spacing = value,
             "quote_spread_vix_slope" => out.quote_spread_vix_slope = value,
+            "maker_depth_vix_slope" => out.maker_depth_vix_slope = value,
             "volume_idio_persistence" => out.volume_idio_persistence = value,
             "volume_idio_sigma" => out.volume_idio_sigma = value,
             "garch_cascade_components" => out.garch_cascade_components = value,
@@ -15377,6 +15397,13 @@ impl ModelParams {
                  off zero the spread's VIX term is 1 + max(0, (VIX - 15) x this).",
                 self.quote_spread_vix_slope));
         }
+        if !(self.maker_depth_vix_slope.is_finite()
+            && (0.0..=1.0).contains(&self.maker_depth_vix_slope)) {
+            return Err(format!(
+                "maker_depth_vix_slope is {}. It is the maker's depth VIX slope in [0, 1]: 0 leaves the ladder's sizes \
+                 as they are, and off zero each level is base / (1 + max(0, (VIX - 15) x this)).",
+                self.maker_depth_vix_slope));
+        }
         if !(self.maker_ladder_tick_spacing == 0.0 || self.maker_ladder_tick_spacing == 1.0) {
             return Err(format!(
                 "maker_ladder_tick_spacing is {}. It is a switch: 0 (the ladder's levels half a spread apart) or \
@@ -15999,6 +16026,7 @@ pub const DIGEST_SILENT_AT_ZERO: &[&str] = &[
     "maker_ladder_tick_spacing",
     "market_ladder_tick_spacing",
     "quote_spread_vix_slope",
+    "maker_depth_vix_slope",
     "volume_idio_scale_on_vol",
     "book_arrival_shuffle",
     "book_cross_at_limit",
@@ -16728,6 +16756,7 @@ pub fn settable_names() -> Vec<&'static str> {
         "maker_ladder_tick_spacing",
         "market_ladder_tick_spacing",
         "quote_spread_vix_slope",
+        "maker_depth_vix_slope",
         "volume_innovation_sigma",
         "volume_move_cap",
         "volume_move_floor",
@@ -16808,7 +16837,8 @@ mod tests {
     /// ranges.
     #[test]
     fn the_settlement_ladder_and_the_spread_slope_are_silent_at_zero() {
-        for (name, on, refused) in [("market_ladder_tick_spacing", 1.0, 0.5), ("quote_spread_vix_slope", 0.05, 1.5)] {
+        for (name, on, refused) in [("market_ladder_tick_spacing", 1.0, 0.5), ("quote_spread_vix_slope", 0.05, 1.5),
+                                    ("maker_depth_vix_slope", 0.042, 1.5)] {
             assert!(settable_names().contains(&name), "{name} is settable");
             assert!(DIGEST_SILENT_AT_ZERO.contains(&name), "{name} is left out of the digest at 0");
             for preset in ["pt-v20", "pt-v21", "pt-v22"] {

@@ -986,6 +986,9 @@ pub fn maker_ladder(company: &TickCompany, vix: f64, params: &ModelParams) -> Or
             // levels half a spread apart.
             ladder_tick_spacing: params.maker_ladder_tick_spacing != 0.0,
             vix_slope: params.quote_spread_vix_slope,
+            // Thinned depth reaches the agents' book too: the published fact
+            // is the displayed book, which is what an agent trades against.
+            depth_vix_slope: params.maker_depth_vix_slope,
             ..Default::default()
         },
     )
