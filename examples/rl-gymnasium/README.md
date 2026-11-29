@@ -20,7 +20,7 @@ steps and vector environments on the machine it runs on.
 
 | | |
 |---|---|
-| environment | `Tradefloor/Portfolio-v0`: 8 names, pt-v22, 20 days of 6 steps, long-only allocation with cash, `log_return` reward |
+| environment | `Tradefloor/Portfolio-v0`: 8 names, pt-v22, 20 days of 6 steps, long-only allocation with cash, `log_return` reward, interest on borrowed cash |
 | training markets | seeds 0 to 31, a pool, each episode's seed drawn by the env's generator from seed 0 |
 | held-out markets | the first 10 of `tradefloor.gym.HELD_OUT_SEEDS`, all at or above 2**32 |
 | training | PPO, `MlpPolicy`, `n_steps=1024`, `batch_size=128`, policy seed 0, one torch thread, 12,288 steps |
@@ -31,16 +31,17 @@ steps and vector environments on the machine it runs on.
 Measured on 2026-11-29 with tradefloor 0.11.0 built from `dev`,
 stable-baselines3 2.9.2, torch 2.15.0, gymnasium 1.4.0 and Python 3.13 on
 macOS arm64, on a machine running other work (load average 15 to 30 on 10
-CPUs). Training took 179 s and the whole script 280 s. Each row is the same
+CPUs). Training took 193 s. Borrowed cash pays the policy rate, as the
+registered environments charge it. Each row is the same
 10 held-out markets.
 
 | policy | median % | mean % | stdev % | worst % | worst drawdown % | turnover | vs cash |
 |---|---|---|---|---|---|---|---|
 | cash | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.00 | |
-| equal weight | 0.046 | -0.468 | 2.172 | -4.827 | 8.416 | 1.33 | 5-5 |
+| equal weight | 0.045 | -0.468 | 2.172 | -4.827 | 8.416 | 1.33 | 5-5 |
 | random | -8.052 | -7.726 | 2.574 | -11.222 | 12.509 | 70.72 | 0-10 |
 | PPO before training | -17.857 | -17.768 | 1.477 | -19.719 | 20.193 | 118.35 | 0-10 |
-| PPO after training | -0.069 | 0.251 | 2.393 | -4.735 | 5.496 | 1.45 | 5-5 |
+| PPO after training | -0.070 | 0.245 | 2.382 | -4.712 | 5.499 | 1.45 | 5-5 |
 
 Turnover is dollars traded over net worth, summed over the episode's 120
 steps. "vs cash" is seeds won and lost on total return.
@@ -48,7 +49,7 @@ steps. "vs cash" is seeds won and lost on total return.
 The untrained network emits a different allocation every step, trades 118
 times its net worth over the episode and loses 17.8% to trading costs. In
 12,288 steps PPO learned to stop doing that. Its turnover fell to 1.45 and
-its mean return rose to 0.25%. It did not learn anything that beats holding
+its mean return rose to 0.245%. It did not learn anything that beats holding
 cash or equal weight: it won 5 of the 10 seeds against each, which an exact
 sign test reads as no difference (p = 1.0). Ten seeds and one training seed
 cannot separate small differences, and a longer run is the next question.
