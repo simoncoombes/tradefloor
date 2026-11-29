@@ -401,7 +401,8 @@ OUT_OF_SCOPE = {
         "while the policy rate is at or under `ZLB_RATE`, the lift-off branch "
         "waits for unemployment at or under target plus the dial; above the "
         "bound nothing changes. Read only with `fed_liftoff_rule` set. At 0.0 "
-        "it is also left out of the model's digest",
+        "it is also left out of the model's digest. Because 0.0 is off, a gap "
+        "of exactly 0.0 can't be set (use +/-0.01)",
     "quote_spread_vix_slope":
         "inert at 0.0: `vix_spread_multiplier_with` returns the shipped "
         "`1 + max(0, (vix - 15) / 30)` itself (a branch), so every stock quote "

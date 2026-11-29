@@ -6016,6 +6016,10 @@ pub struct ModelParams {
     /// bound unemployment stood at 5.0 against CBO's natural rate of 4.68
     /// (December 2015) and 3.7 against 4.44 (March 2022). Its screening
     /// value is set from that record, not here. In [-3, 3].
+    ///
+    /// **The encoding:** 0.0 means off, the shipped +1.0, as every
+    /// digest-silent dial's zero does. So a gap of exactly 0.0 points (lift-off
+    /// at target unemployment) can't be set; use 0.01 or -0.01 for it.
     pub fed_liftoff_gap: f64,
 
     /// Switch that includes buybacks in the earnings behind `market_pe`.

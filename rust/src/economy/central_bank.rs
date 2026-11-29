@@ -365,7 +365,8 @@ pub fn update_central_bank(
 /// the policy rate is at the zero bound (`ZLB_RATE`), where the dial's value
 /// replaces it: lift-off from the bound waits for that labour market. Above
 /// the bound, and at 0.0 everywhere, it is 1.0, so the branch is the one
-/// that stood.
+/// that stood. Because 0.0 is off, a gap of exactly 0.0 can't be set (use
+/// +/-0.01).
 pub fn liftoff_unemployment_gap(options: &PolicyOptions, current_rate: f64) -> f64 {
     if options.liftoff_gap != 0.0 && current_rate <= super::daily::ZLB_RATE {
         options.liftoff_gap
