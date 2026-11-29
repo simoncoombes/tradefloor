@@ -333,7 +333,8 @@ jobs:
           # nbclient is missing or the flag is unset. A skip here is a
           # notebook that did not run, so it fails the job.
           python tools/ci/no_skips.py examples.xml
-      # examples/rl-ppo trains a network, and Stable-Baselines3 brings torch.
+      # examples/rl-ppo and examples/rl-gymnasium train a network, and
+      # Stable-Baselines3 brings torch. tests/test_rl.py's SB3 tests run here.
       # Both steps run on the nightly and on a manual run only, so a pull
       # request never downloads torch. On a pull request the script still
       # gets the syntax check in tests/test_examples.py.
@@ -351,7 +352,7 @@ jobs:
         env:
           TRADEFLOOR_SLOW_TESTS: "1"
         run: |
-          python -m pytest -q -rs tests/test_rl_ppo_study.py --junitxml=rl-ppo.xml
+          python -m pytest -q -rs tests/test_rl_ppo_study.py tests/test_rl.py --junitxml=rl-ppo.xml
           python tools/ci/no_skips.py rl-ppo.xml
 
   install:

@@ -1,0 +1,491 @@
+"""Score a trained policy on markets it has not seen.
+
+The other half of :mod:`tradefloor.gym`. A policy trained anywhere, by
+Stable-Baselines3, by a hand-written PyTorch loop or by nobody at all, comes
+back here and is run on held-out seeds of the same environment, and the
+account's own figures are reported beside the reward it was trained on.
+
+```python
+import gymnasium as gym
+import tradefloor.gym
+from tradefloor import rl
+
+env = gym.make("Tradefloor/Trading-v0")
+scores = rl.compare(
+    {"cash": rl.cash(env), "equal weight": rl.equal_weight(env),
+     "ppo": rl.from_sb3(model)},
+    env, seeds=tradefloor.gym.HELD_OUT_SEEDS[:20])
+print(scores.table())
+```
+
+## A policy is anything with ``act``
+
+:class:`Policy` asks for one method, ``act(observation) -> action``, and an
+optional ``reset()`` called at the start of every episode, where a recurrent
+policy clears its state. A plain function of the observation is wrapped as
+one. Nothing here imports an RL framework: :func:`from_sb3` touches only the
+``predict`` method of the model it is handed.
+
+## Loading a model is the caller's act
+
+An SB3 ``.zip`` holds pickled Python, and unpickling a file runs whatever
+code it carries. This module never opens a path. Load the model yourself,
+from a file you trust, and hand the object to :func:`from_sb3`.
+
+## What a score is
+
+Each episode is scored from the account, not from the summed reward: the
+return is net worth at the end over net worth at the start, less one. A
+reward with turnover or drawdown shaping sums to something else, and the
+reward a policy was trained on is not its result. Sharpe and Sortino are
+per-step figures scaled by the square root of the steps in 252 trading
+days; over a 120-step episode they are noisy, and they describe a simulated
+market, not any real one.
+"""
+
+from __future__ import annotations
+
+import math
+import statistics
+from dataclasses import dataclass, field
+from typing import Any, Callable, Iterable, Mapping, Protocol, runtime_checkable
+
+from ._arith import ordered_sum
+from ._core import ValidationError
+
+__all__ = [
+    "Policy", "EpisodeScore", "Evaluation", "Comparison",
+    "as_policy", "from_sb3", "cash", "equal_weight", "random_actions",
+    "evaluate_policy", "compare",
+]
+
+
+@runtime_checkable
+class Policy(Protocol):
+    """What :func:`evaluate_policy` runs: ``act``, and optionally ``reset``."""
+
+    def act(self, observation: Any) -> Any: ...
+
+
+class _FunctionPolicy:
+    def __init__(self, fn: Callable[[Any], Any], name: str | None = None):
+        self._fn = fn
+        self.name = name or getattr(fn, "__name__", "policy")
+
+    def act(self, observation):
+        return self._fn(observation)
+
+    def __repr__(self) -> str:
+        return f"<policy {self.name}>"
+
+
+def as_policy(policy: Any) -> Any:
+    """``policy`` itself if it has ``act``, a wrapper if it is a function."""
+    if hasattr(policy, "act") and callable(policy.act):
+        return policy
+    if callable(policy):
+        return _FunctionPolicy(policy)
+    raise ValidationError(
+        f"a policy needs an act(observation) method or must be callable, "
+        f"got {type(policy).__name__}")
+
+
+class _SB3Policy:
+    """A Stable-Baselines3 model's ``predict``, with recurrent state kept."""
+
+    def __init__(self, model: Any, deterministic: bool,
+                 normalize: Callable[[Any], Any] | None):
+        if not hasattr(model, "predict"):
+            raise ValidationError(
+                f"from_sb3 needs a loaded model with a predict method, got "
+                f"{type(model).__name__}. Load it yourself, for example "
+                f"PPO.load(path), from a file you trust.")
+        self.model = model
+        self.deterministic = bool(deterministic)
+        self.normalize = normalize
+        self.name = type(model).__name__
+        self.reset()
+
+    def reset(self) -> None:
+        self._state = None
+        self._start = True
+
+    def act(self, observation):
+        import numpy as np
+
+        obs = observation if self.normalize is None else self.normalize(observation)
+        action, self._state = self.model.predict(
+            obs, state=self._state,
+            episode_start=np.array([self._start]),
+            deterministic=self.deterministic)
+        self._start = False
+        return action
+
+
+def from_sb3(model: Any, *, deterministic: bool = True,
+             normalize: Any = None) -> Any:
+    """A loaded Stable-Baselines3 model as a :class:`Policy`.
+
+    ``deterministic=True`` takes the mode of the policy's distribution, the
+    usual choice for evaluation. ``normalize`` is a ``VecNormalize`` the
+    model was trained behind (a copy of its statistics as they stand is
+    applied; the VecNormalize itself is not changed) or any function of
+    the observation. A recurrent model's hidden state is carried across steps
+    and cleared at each episode's start.
+    """
+    if normalize is not None and hasattr(normalize, "obs_rms"):
+        normalize = _frozen_normalizer(normalize)
+    return _SB3Policy(model, deterministic, normalize)
+
+
+def _frozen_normalizer(vec: Any) -> Callable[[Any], Any]:
+    """``vec.normalize_obs`` on a copy of its statistics as they stand.
+
+    The caller's VecNormalize is left alone: setting its ``training`` off
+    would stop its statistics updating for the rest of a run that is
+    scored part way through.
+    """
+    import copy
+
+    import numpy as np
+
+    if not getattr(vec, "norm_obs", True):
+        return lambda obs: obs
+    rms = copy.deepcopy(vec.obs_rms)
+    if isinstance(rms, dict):
+        raise ValidationError(
+            "from_sb3 normalises a Box observation; this VecNormalize holds "
+            "per-key statistics for a Dict observation")
+    clip, eps = float(vec.clip_obs), float(vec.epsilon)
+    return lambda obs: np.clip((obs - rms.mean) / np.sqrt(rms.var + eps),
+                               -clip, clip)
+
+
+def _mode(env: Any) -> tuple[str, int]:
+    inner = getattr(env, "unwrapped", env)
+    mode = getattr(inner, "action_mode", None)
+    n = getattr(inner, "n", None)
+    if mode is None or n is None:
+        raise ValidationError(
+            "this baseline reads the env's action_mode and roster size; "
+            f"{type(inner).__name__} is not a tradefloor TradingEnv")
+    return mode, int(n)
+
+
+class _Constant:
+    def __init__(self, action: Any, name: str):
+        self._action = action
+        self.name = name
+
+    def act(self, observation):
+        return self._action
+
+    def __repr__(self) -> str:
+        return f"<policy {self.name}>"
+
+
+def cash(env: Any) -> Any:
+    """Hold nothing: every weight 0, all of an allocation in cash, or flat."""
+    import numpy as np
+
+    mode, n = _mode(env)
+    if mode == "weights":
+        return _Constant(np.zeros(n), "cash")
+    if mode == "allocation":
+        return _Constant(np.r_[np.zeros(n), 1.0], "cash")
+    return _Constant(1, "cash")
+
+
+def equal_weight(env: Any) -> Any:
+    """Every name at ``1/n`` of net worth, re-targeted every step; long one
+    name under the discrete mode."""
+    import numpy as np
+
+    mode, n = _mode(env)
+    if mode == "weights":
+        return _Constant(np.full(n, 1.0 / n), "equal weight")
+    if mode == "allocation":
+        return _Constant(np.r_[np.full(n, 1.0 / n), 0.0], "equal weight")
+    return _Constant(2, "equal weight")
+
+
+class _Random:
+    def __init__(self, space: Any, seed: int):
+        self.space = space
+        self.seed = int(seed)
+        self.name = "random"
+        self.space.seed(self.seed)
+
+    def reset(self) -> None:
+        pass
+
+    def act(self, observation):
+        return self.space.sample()
+
+
+def random_actions(env: Any, seed: int = 0) -> Any:
+    """Uniform draws from a copy of the env's action space, seeded once."""
+    import copy
+
+    return _Random(copy.deepcopy(env.action_space), seed)
+
+
+@dataclass
+class EpisodeScore:
+    """One episode, scored from the account."""
+
+    seed: int
+    steps: int
+    start_worth: float
+    end_worth: float
+    total_return: float
+    max_drawdown: float
+    sharpe: float | None
+    sortino: float | None
+    mean_gross: float
+    turnover: float
+    trading_cost: float
+    rejected: int
+    scaled_steps: int
+    insolvent: bool
+    reward_sum: float
+
+    def to_dict(self) -> dict[str, Any]:
+        return dict(self.__dict__)
+
+
+@dataclass
+class Evaluation:
+    """Every episode of one policy, and their summary."""
+
+    policy: str
+    env: dict[str, Any]
+    episodes: list[EpisodeScore] = field(default_factory=list)
+
+    @property
+    def returns(self) -> list[float]:
+        return [e.total_return for e in self.episodes]
+
+    def summary(self) -> dict[str, Any]:
+        r = self.returns
+        if not r:
+            return {"policy": self.policy, "episodes": 0}
+        return {
+            "policy": self.policy,
+            "episodes": len(r),
+            "median_return": statistics.median(r),
+            "mean_return": statistics.fmean(r),
+            "stdev_return": statistics.stdev(r) if len(r) > 1 else 0.0,
+            "worst_return": min(r),
+            "best_return": max(r),
+            "worst_drawdown": max(e.max_drawdown for e in self.episodes),
+            "mean_turnover": statistics.fmean(e.turnover for e in self.episodes),
+            "mean_gross": statistics.fmean(e.mean_gross for e in self.episodes),
+            "insolvent": sum(1 for e in self.episodes if e.insolvent),
+            "rejected": int(ordered_sum(e.rejected for e in self.episodes)),
+        }
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"policy": self.policy, "env": self.env,
+                "summary": self.summary(),
+                "episodes": [e.to_dict() for e in self.episodes]}
+
+
+def _env_record(env: Any) -> dict[str, Any]:
+    inner = getattr(env, "unwrapped", env)
+    spec = getattr(env, "spec", None)
+    record: dict[str, Any] = {"id": getattr(spec, "id", None)}
+    for key in ("action_mode", "reward_mode", "days", "steps_per_day",
+                "ticks_per_step", "starting_cash", "max_leverage",
+                "turnover_penalty", "drawdown_penalty"):
+        if hasattr(inner, key):
+            record[key] = getattr(inner, key)
+    model = getattr(inner, "model", None)
+    record["model"] = model if isinstance(model, (str, type(None))) else getattr(
+        model, "fingerprint", repr(model))
+    from . import __version__
+    record["tradefloor"] = __version__
+    return record
+
+
+def _per_year(steps_per_day: int) -> float:
+    return math.sqrt(252 * steps_per_day)
+
+
+def _run_episode(policy: Any, env: Any, seed: int) -> EpisodeScore:
+    obs, info = env.reset(seed=seed)
+    if hasattr(policy, "reset"):
+        policy.reset()
+    inner = getattr(env, "unwrapped", env)
+    start = float(inner.net_worth)
+    worth, peak, max_dd = start, start, 0.0
+    step_returns: list[float] = []
+    gross: list[float] = []
+    turnover = cost = reward_sum = 0.0
+    rejected = scaled = steps = 0
+    terminated = truncated = False
+    while not (terminated or truncated):
+        obs, reward, terminated, truncated, info = env.step(policy.act(obs))
+        steps += 1
+        reward_sum += float(reward)
+        worth = float(info["net_worth"])
+        step_returns.append(float(info.get("return", 0.0)))
+        gross.append(abs(float(info.get("leverage", 0.0))))
+        turnover += float(info.get("turnover", 0.0))
+        cost += float(info.get("trading_cost", 0.0))
+        rejected += int(info.get("rejected", 0))
+        scaled += bool(info.get("scaled", False))
+        peak = max(peak, worth)
+        if peak > 0:
+            max_dd = max(max_dd, 1.0 - worth / peak)
+    scale = _per_year(int(getattr(inner, "steps_per_day", 1)))
+    sharpe = sortino = None
+    if len(step_returns) > 1:
+        mean = statistics.fmean(step_returns)
+        sd = statistics.stdev(step_returns)
+        sharpe = mean / sd * scale if sd > 0 else None
+        downside = [min(r, 0.0) for r in step_returns]
+        dd = math.sqrt(statistics.fmean(d * d for d in downside))
+        sortino = mean / dd * scale if dd > 0 else None
+    return EpisodeScore(
+        seed=int(seed), steps=steps, start_worth=start, end_worth=worth,
+        total_return=worth / start - 1.0 if start > 0 else 0.0,
+        max_drawdown=max_dd, sharpe=sharpe, sortino=sortino,
+        mean_gross=statistics.fmean(gross) if gross else 0.0,
+        turnover=turnover, trading_cost=cost, rejected=rejected,
+        scaled_steps=scaled, insolvent=bool(terminated and worth <= 0),
+        reward_sum=reward_sum)
+
+
+def evaluate_policy(policy: Any, env: Any, seeds: Iterable[int], *,
+                    name: str | None = None) -> Evaluation:
+    """Run ``policy`` for one episode on each seed and score the account.
+
+    ``env`` is a built environment (``gym.make(...)``, wrappers included, so
+    a policy trained behind a wrapper is scored behind the same one) or a
+    registered id. Each seed is run with ``env.reset(seed=seed)``, so the
+    markets are the same for every policy scored on the same seeds.
+    """
+    built = isinstance(env, str)
+    if built:
+        import gymnasium as gym
+        from . import gym as _registers  # noqa: F401  registers the ids
+
+        env = gym.make(env)
+    try:
+        _check_scoring_env(env)
+        policy = as_policy(policy)
+        seeds = [int(s) for s in seeds]
+        if not seeds:
+            raise ValidationError("seeds must hold at least one seed")
+        result = Evaluation(policy=name or getattr(policy, "name", repr(policy)),
+                            env=_env_record(env))
+        with _generator_kept(env):
+            for seed in seeds:
+                result.episodes.append(_run_episode(policy, env, seed))
+        return result
+    finally:
+        if built:
+            env.close()
+
+
+def _check_scoring_env(env: Any) -> None:
+    """Refuse an env with a training pool: a seed outside the pool would
+    run a pool market, not the market asked for."""
+    inner = getattr(env, "unwrapped", env)
+    if getattr(inner, "seeds", None) is not None:
+        raise ValidationError(
+            "score on an env built without a seeds pool: with one, a seed "
+            "outside the pool draws a pool market instead of the market "
+            "asked for")
+
+
+class _generator_kept:
+    """Put the env's draw generator back after scoring.
+
+    Scoring resets with each seed, which reseeds the generator that draws a
+    training env's next markets. Scoring belongs on an env of its own; on
+    a shared one, this keeps the training sequence where it was (the
+    episode in progress is still replaced).
+    """
+
+    def __init__(self, env: Any):
+        self.inner = getattr(env, "unwrapped", env)
+
+    def __enter__(self):
+        import copy
+
+        self.saved = {k: copy.deepcopy(getattr(self.inner, k, None))
+                      for k in ("_np_random", "_fallback_rng", "_seeded")}
+        return self
+
+    def __exit__(self, *exc):
+        for key, value in self.saved.items():
+            if hasattr(self.inner, key):
+                setattr(self.inner, key, value)
+        return False
+
+
+@dataclass
+class Comparison:
+    """Several policies on the same seeds, each paired against a reference."""
+
+    reference: str
+    seeds: list[int]
+    results: dict[str, Evaluation]
+
+    def paired(self) -> dict[str, dict[str, Any]]:
+        """Per policy: seeds won, lost and tied against the reference on
+        total return, and the exact two-sided sign test over the untied."""
+        from .facts import binomial_two_sided
+
+        base = self.results[self.reference].returns
+        out: dict[str, dict[str, Any]] = {}
+        for label, res in self.results.items():
+            if label == self.reference:
+                continue
+            wins = sum(1 for a, b in zip(res.returns, base) if a > b)
+            losses = sum(1 for a, b in zip(res.returns, base) if a < b)
+            n = wins + losses
+            out[label] = {"wins": wins, "losses": losses,
+                          "ties": len(base) - n,
+                          "sign_test_p": binomial_two_sided(n, wins) if n else None}
+        return out
+
+    def table(self) -> str:
+        """A plain-text table: one row per policy."""
+        paired = self.paired()
+        head = (f"{'policy':<22}{'median %':>10}{'mean %':>10}{'worst %':>10}"
+                f"{'max dd %':>10}{'turnover':>10}  vs {self.reference}")
+        lines = [head, "-" * len(head)]
+        for label, res in self.results.items():
+            s = res.summary()
+            vs = paired.get(label)
+            versus = ("reference" if vs is None else
+                      f"{vs['wins']}-{vs['losses']}"
+                      + (f" p={vs['sign_test_p']:.3f}" if vs["sign_test_p"] is not None else ""))
+            lines.append(
+                f"{label:<22}{100 * s['median_return']:>10.3f}"
+                f"{100 * s['mean_return']:>10.3f}{100 * s['worst_return']:>10.3f}"
+                f"{100 * s['worst_drawdown']:>10.3f}{s['mean_turnover']:>10.2f}  {versus}")
+        return "\n".join(lines)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"reference": self.reference, "seeds": self.seeds,
+                "paired": self.paired(),
+                "results": {k: v.to_dict() for k, v in self.results.items()}}
+
+
+def compare(policies: Mapping[str, Any], env: Any, seeds: Iterable[int], *,
+            reference: str | None = None) -> Comparison:
+    """Score every policy on the same seeds and pair each with ``reference``
+    (the first policy when not named)."""
+    seeds = [int(s) for s in seeds]
+    if not policies:
+        raise ValidationError("compare needs at least one policy")
+    reference = reference or next(iter(policies))
+    if reference not in policies:
+        raise ValidationError(f"reference {reference!r} is not one of the policies")
+    results = {label: evaluate_policy(p, env, seeds, name=label)
+               for label, p in policies.items()}
+    return Comparison(reference=reference, seeds=seeds, results=results)

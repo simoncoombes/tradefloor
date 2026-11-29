@@ -1,0 +1,253 @@
+"""`tradefloor.rl`: scoring a policy on held-out markets.
+
+The SB3 tests at the bottom skip without stable-baselines3, which no extra
+installs; the nightly suite installs it (see suite.yml's rl job).
+"""
+
+import math
+import os
+
+import pytest
+
+np = pytest.importorskip("numpy")
+gym = pytest.importorskip("gymnasium")
+
+import tradefloor.gym as tgym  # noqa: E402
+from tradefloor import ValidationError, rl  # noqa: E402
+
+SEEDS = list(tgym.HELD_OUT_SEEDS[:3])
+
+
+def make(env_id="Tradefloor/Trading-v0", **kwargs):
+    names = {} if env_id == "Tradefloor/SingleName-v0" else {"names": 3}
+    return gym.make(env_id, **{"model": "pt-v20", "days": 1, **names, **kwargs})
+
+
+def test_cash_scores_exactly_zero_on_every_env():
+    for env_id in tgym.REGISTERED:
+        env = make(env_id)
+        result = rl.evaluate_policy(rl.cash(env), env, SEEDS)
+        assert result.returns == [0.0] * len(SEEDS)
+        assert result.summary()["worst_drawdown"] == 0.0
+
+
+def test_the_score_is_the_account_not_the_shaped_reward():
+    env = make(reward="return", turnover_penalty=1.0)
+    plain = make(reward="return")
+    shaped = rl.evaluate_policy(rl.equal_weight(env), env, SEEDS)
+    base = rl.evaluate_policy(rl.equal_weight(plain), plain, SEEDS)
+    assert shaped.returns == base.returns
+    assert all(s.reward_sum < b.reward_sum
+               for s, b in zip(shaped.episodes, base.episodes))
+
+
+def test_an_episode_score_matches_a_hand_run_loop():
+    env = make()
+    policy = rl.equal_weight(env)
+    result = rl.evaluate_policy(policy, env, [SEEDS[0]]).episodes[0]
+    obs, _ = env.reset(seed=SEEDS[0])
+    start = env.unwrapped.net_worth
+    done = False
+    steps = 0
+    while not done:
+        obs, _, te, tr, info = env.step(policy.act(obs))
+        done = te or tr
+        steps += 1
+    assert result.steps == steps == 6
+    assert result.total_return == pytest.approx(info["net_worth"] / start - 1)
+
+
+def test_the_same_seeds_give_the_same_scores():
+    env = make()
+    a = rl.evaluate_policy(rl.random_actions(env, 4), env, SEEDS)
+    b = rl.evaluate_policy(rl.random_actions(env, 4), env, SEEDS)
+    assert a.returns == b.returns
+
+
+def test_a_plain_function_is_a_policy():
+    env = make()
+    result = rl.evaluate_policy(lambda obs: np.zeros(3), env, SEEDS[:1])
+    assert result.returns == [0.0]
+
+
+def test_an_object_without_act_is_refused():
+    with pytest.raises(ValidationError):
+        rl.as_policy(42)
+
+
+def test_a_registered_id_can_be_passed_by_name():
+    result = rl.evaluate_policy(lambda obs: 1, "Tradefloor/SingleName-v0", [1])
+    assert result.env["id"] == "Tradefloor/SingleName-v0"
+    assert result.env["model"] == tgym.REGISTERED_MODEL
+
+
+def test_compare_pairs_every_policy_with_the_reference():
+    env = make()
+    comparison = rl.compare(
+        {"cash": rl.cash(env), "equal weight": rl.equal_weight(env),
+         "random": rl.random_actions(env, 1)}, env, SEEDS)
+    paired = comparison.paired()
+    assert set(paired) == {"equal weight", "random"}
+    for row in paired.values():
+        assert row["wins"] + row["losses"] + row["ties"] == len(SEEDS)
+    table = comparison.table()
+    assert "reference" in table and "equal weight" in table
+    assert comparison.to_dict()["reference"] == "cash"
+
+
+class FakeRecurrentModel:
+    """Stands in for an SB3 model: records what predict was handed."""
+
+    def __init__(self):
+        self.calls = []
+
+    def predict(self, obs, state=None, episode_start=None, deterministic=False):
+        self.calls.append((state, bool(episode_start[0]), deterministic))
+        return np.zeros(3), (0 if state is None else state + 1)
+
+
+def test_from_sb3_carries_recurrent_state_and_clears_it_each_episode():
+    model = FakeRecurrentModel()
+    env = make()
+    rl.evaluate_policy(rl.from_sb3(model), env, SEEDS[:2])
+    assert len(model.calls) == 12
+    first, second = model.calls[:6], model.calls[6:]
+    for episode in (first, second):
+        assert episode[0] == (None, True, True)
+        assert [c[0] for c in episode[1:]] == [0, 1, 2, 3, 4]
+        assert not any(c[1] for c in episode[1:])
+
+
+def test_from_sb3_applies_a_copy_of_the_normalisers_statistics():
+    class Stats:
+        mean = np.array([1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+        var = np.full(7, 4.0)
+
+    class Norm:
+        training = True
+        norm_obs = True
+        clip_obs = 10.0
+        epsilon = 0.0
+        obs_rms = Stats()
+
+    seen = []
+
+    class Model:
+        def predict(self, obs, **_):
+            seen.append(obs)
+            return np.zeros(3), None
+
+    norm = Norm()
+    env = make()
+    policy = rl.from_sb3(Model(), normalize=norm)
+    norm.obs_rms.mean = np.zeros(7)            # later updates do not leak in
+    rl.evaluate_policy(policy, env, SEEDS[:1])
+    assert norm.training is True                 # the caller's object untouched
+    obs, _ = env.reset(seed=SEEDS[0])
+    assert np.allclose(seen[0], (obs - Stats.mean) / 2.0)
+
+
+def test_scoring_refuses_an_env_with_a_training_pool():
+    with pytest.raises(ValidationError, match="pool"):
+        rl.evaluate_policy(lambda obs: np.zeros(3), make(seeds=[1]), SEEDS[:1])
+
+
+def test_scoring_leaves_the_envs_draws_where_they_were():
+    scored, untouched = make(), make()
+    scored.reset(seed=5)
+    untouched.reset(seed=5)
+    rl.evaluate_policy(lambda obs: np.zeros(3), scored, SEEDS[:2])
+    assert scored.reset()[1]["seed"] == untouched.reset()[1]["seed"]
+
+
+def test_from_sb3_refuses_a_path():
+    with pytest.raises(ValidationError, match="Load it yourself"):
+        rl.from_sb3("model.zip")
+
+
+def test_the_throughput_script_measures_every_row():
+    """examples/rl-gymnasium/throughput.py on pt-v20, two names, a few steps."""
+    import importlib.util
+    import pathlib
+
+    path = (pathlib.Path(__file__).resolve().parent.parent
+            / "examples" / "rl-gymnasium" / "throughput.py")
+    spec = importlib.util.spec_from_file_location("rl_throughput", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    result = module.measure(resets=2, steps=8, envs=(1, 2), names=2,
+                            model="pt-v20", days=1)
+    assert len(result["vector"]) == 4
+    assert all(row["steps_per_s"] > 0 for row in result["vector"])
+    assert "reset, pooled" in module.render(result)
+
+
+# -- Stable-Baselines3, when installed ----------------------------------------
+
+def _sb3():
+    return pytest.importorskip("stable_baselines3")
+
+
+@pytest.mark.parametrize("env_id,algo", [("Tradefloor/Trading-v0", "PPO"),
+                                         ("Tradefloor/Portfolio-v0", "SAC"),
+                                         ("Tradefloor/SingleName-v0", "DQN"),
+                                         ("Tradefloor/Trading-v0", "A2C")])
+def test_sb3_trains_saves_loads_and_is_scored(env_id, algo, tmp_path):
+    sb3 = _sb3()
+    import torch
+
+    torch.set_num_threads(1)
+    cls = getattr(sb3, algo)
+    extra = {"PPO": {"n_steps": 32, "batch_size": 16},
+             "A2C": {"n_steps": 8},
+             "SAC": {"learning_starts": 8, "batch_size": 8},
+             "DQN": {"learning_starts": 8, "batch_size": 8}}[algo]
+    env = make(env_id, seeds=[1, 2])
+    model = cls("MlpPolicy", env, seed=0, verbose=0, device="cpu", **extra)
+    model.learn(total_timesteps=32)
+    path = tmp_path / "policy.zip"
+    model.save(path)
+    loaded = cls.load(path, device="cpu")
+    result = rl.evaluate_policy(rl.from_sb3(loaded), make(env_id), SEEDS[:2])
+    assert len(result.episodes) == 2
+    assert all(math.isfinite(r) for r in result.returns)
+
+
+def test_sb3_env_checker_and_its_own_vector_env():
+    _sb3()
+    from stable_baselines3.common.env_checker import check_env
+    from stable_baselines3.common.env_util import make_vec_env
+
+    check_env(make().unwrapped, warn=True)
+    vec = make_vec_env("Tradefloor/Trading-v0", n_envs=2, seed=0,
+                       env_kwargs={"names": 3, "model": "pt-v20", "days": 1})
+    obs = vec.reset()
+    assert obs.shape == (2, 7)
+    obs, reward, done, info = vec.step(np.zeros((2, 3)))
+    assert reward.shape == (2,)
+    vec.close()
+
+
+@pytest.mark.skipif(
+    not (os.environ.get("TRADEFLOOR_SLOW_TESTS")
+         or os.environ.get("PRETIUM_SLOW_TESTS")),
+    reason="builds pt-v22 markets and trains a network; set TRADEFLOOR_SLOW_TESTS=1")
+def test_the_quickstart_trains_and_scores_on_held_out_seeds():
+    """examples/rl-gymnasium/quickstart.py, on a budget of two rollouts."""
+    _sb3()
+    import importlib.util
+    import pathlib
+
+    path = (pathlib.Path(__file__).resolve().parent.parent
+            / "examples" / "rl-gymnasium" / "quickstart.py")
+    spec = importlib.util.spec_from_file_location("rl_quickstart", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    record = module.main(timesteps=64, eval_count=2, n_steps=32, days=1,
+                         write=False)
+    assert record["timesteps_run"] == 64
+    results = record["comparison"]["results"]
+    assert set(results) == {"cash", "equal weight", "random",
+                            "PPO after training", "PPO before training"}
+    assert results["cash"]["summary"]["median_return"] == 0.0
+    assert not set(record["train_seeds"]) & set(record["eval_seeds"])
