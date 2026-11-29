@@ -425,6 +425,9 @@ PERTURBATIONS = [
     # rule as without it, so no valuation reads a different rate and no
     # economy draw moves. Was (0.0, True).
     ("fed_liftoff_rule", 0.0, False),
+    # Moves the inflation anchor the month-start step closes to; this short
+    # probe has no month start inside its window.
+    ("cpi_pce_wedge", 0.43, False),
     # LIVE on this probe since the fifth composition, and the reason it read
     # inert is the reason it moves now. The US table changes phase durations
     # only, and under the old default the burn-in restored the opening

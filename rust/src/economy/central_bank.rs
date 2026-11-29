@@ -142,6 +142,11 @@ pub struct PolicyOptions {
     /// `fed_liftoff_rule`: 0.0 is the shipped ladder. See
     /// [`crate::params::ModelParams::fed_liftoff_rule`].
     pub liftoff: f64,
+    /// `cpi_pce_wedge`: the bank's 2.0 is PCE's target while the model's
+    /// inflation is CPI, so the meeting reads its target as 2.0 + the wedge
+    /// in CPI terms. 0.0 is the target that stood. See
+    /// [`crate::params::ModelParams::cpi_pce_wedge`].
+    pub cpi_pce_wedge: f64,
     /// The corporate spread's cycle multiplier the meeting re-anchors with;
     /// `None` is the true phase's, the table that stood. `Some` only while
     /// `cycle_nowcast_accuracy` or `corporate_spread_cycle` is set, and then
@@ -278,6 +283,7 @@ impl PolicyOptions {
         PolicyOptions {
             calendar: MacroCalendar::shipped(),
             liftoff: 0.0,
+            cpi_pce_wedge: 0.0,
             spread_multiplier: None,
             growth_cut: 0.0,
             stress_cut: 0.0,
@@ -363,6 +369,19 @@ pub fn update_central_bank_with(
     rng: &mut impl Rng,
     options: &PolicyOptions,
 ) -> MeetingOutcome {
+    // THE CPI-PCE WEDGE (`cpi_pce_wedge`): the bank's target is PCE's 2.0,
+    // and every inflation it reads is CPI, so the meeting runs with its
+    // target at 2.0 + the wedge in CPI terms, every branch below included,
+    // and the target it was given is put back on what it returns: PCE's
+    // target never moves. A branch: at 0.0 the meeting is the one that stood.
+    if options.cpi_pce_wedge != 0.0 {
+        let mut in_cpi = *central_bank;
+        in_cpi.target_inflation = central_bank.target_inflation + options.cpi_pce_wedge;
+        let inner = PolicyOptions { cpi_pce_wedge: 0.0, ..*options };
+        let mut outcome = update_central_bank_with(&in_cpi, economy, current_timestamp, rng, &inner);
+        outcome.central_bank.target_inflation = central_bank.target_inflation;
+        return outcome;
+    }
     // THE BANK'S INFLATION (`fed_core_inflation`): the meeting runs on the
     // economy with core in headline's place, every read below included, and
     // headline is put back on what it returns (the meeting writes no
@@ -1105,6 +1124,57 @@ mod tests {
         assert_eq!(meeting(2.5, 2.0, 2.0, &zero), Some(Decision::Hold));
         assert_eq!(meeting(2.5, 2.0, 2.0, &moved), Some(Decision::Hike));
         assert_eq!(meeting(2.5, 4.0, 2.0, &moved), Some(Decision::Hold));
+    }
+
+    /// `cpi_pce_wedge` moves the target in CPI terms and not PCE's: with the
+    /// lift-off branch on, a calm meeting at a rate of 2.0 and CPI of 3.0
+    /// hikes on the shipped bank (its rule sits 75bp over the rate) and holds
+    /// with a wedge of 1.0 (the rule is then at the rate); with the wedge it
+    /// is the shipped meeting at CPI 2.0; and the target the bank carries
+    /// stays 2.0.
+    #[test]
+    fn the_wedge_moves_the_target_in_cpi_terms_and_not_pces() {
+        let shipped = PolicyOptions { liftoff: 1.0, ..PolicyOptions::shipped() };
+        let wedge = PolicyOptions { cpi_pce_wedge: 1.0, ..shipped };
+        let run = |infl: f64, o: &PolicyOptions| {
+            let bank = create_initial_central_bank_state(0);
+            let mut economy = create_initial_economy_state(&InitialEconomyOptions::default());
+            economy.cycle_phase = CyclePhase::Expansion;
+            economy.gdp_growth = 2.5;
+            economy.federal_funds_rate = 2.0;
+            economy.inflation_rate = infl;
+            economy.unemployment_rate = bank.target_unemployment;
+            update_central_bank_with(&bank, &economy, bank.next_meeting_date, &mut GameRng::new(1, 1), o)
+        };
+        assert_eq!(run(3.0, &shipped).decision, Some(Decision::Hike));
+        assert_eq!(run(3.0, &wedge).decision, Some(Decision::Hold));
+        assert_eq!(run(3.0, &wedge).decision, run(2.0, &shipped).decision);
+        assert_eq!(run(3.0, &wedge).economy.federal_funds_rate, run(2.0, &shipped).economy.federal_funds_rate);
+        assert_eq!(run(3.0, &wedge).central_bank.target_inflation, 2.0);
+    }
+
+    /// Off, the wedge is the meeting that stood, over a grid of rates,
+    /// unemployment and inflation.
+    #[test]
+    fn the_wedge_off_is_the_shipped_meeting() {
+        let shipped = PolicyOptions { liftoff: 1.0, ..PolicyOptions::shipped() };
+        let off = PolicyOptions { cpi_pce_wedge: 0.0, ..shipped };
+        for &rate in &[0.0, 0.25, 1.0, 3.0] {
+            for &du in &[-1.0, 0.0, 1.5] {
+                for &infl in &[0.5, 2.0, 2.43, 4.5] {
+                    let bank = create_initial_central_bank_state(0);
+                    let mut economy = create_initial_economy_state(&InitialEconomyOptions::default());
+                    economy.cycle_phase = CyclePhase::Expansion;
+                    economy.gdp_growth = 2.5;
+                    economy.federal_funds_rate = rate;
+                    economy.inflation_rate = infl;
+                    economy.unemployment_rate = bank.target_unemployment + du;
+                    let a = update_central_bank_with(&bank, &economy, bank.next_meeting_date, &mut GameRng::new(1, 1), &shipped);
+                    let b = update_central_bank_with(&bank, &economy, bank.next_meeting_date, &mut GameRng::new(1, 1), &off);
+                    assert_eq!(format!("{a:?}"), format!("{b:?}"), "rate {rate}, du {du}, inflation {infl}");
+                }
+            }
+        }
     }
 
     /// `fed_growth_cut`: off, the calm meeting holds whatever growth does;

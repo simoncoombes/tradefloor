@@ -381,6 +381,11 @@ pub struct DailyInputs<'a> {
     /// `2.0 + core_trend` instead of 2.0. 0.0, with the dial off, is the
     /// target that stood.
     pub core_trend: f64,
+    /// The CPI-PCE wedge (`ModelParams::cpi_pce_wedge`), points: the
+    /// month-start step closes headline's gap to `2.0 + core_trend + wedge`,
+    /// since the bank's 2.0 is PCE's target and the model's inflation is read
+    /// as CPI. 0.0 is the anchor that stood.
+    pub cpi_pce_wedge: f64,
     /// The oil price's bounds, dollars; 0.0 is the standing 35 and 150. See
     /// `ModelParams::oil_price_floor`.
     pub oil_price_floor: f64,
@@ -566,6 +571,19 @@ pub const TWO_YEAR_TERM_PREMIUM_BETA: f64 = 0.452;
 /// `treasury_zlb_haven_gain`: the QE condition's 0.25.
 pub const ZLB_RATE: f64 = 0.25;
 
+/// The level the month-start step closes headline inflation's gap to:
+/// `INFLATION_TARGET`, plus core's slow trend (`core_trend_sd`), plus the
+/// CPI-PCE wedge (`cpi_pce_wedge`). Each is a branch at 0.0, in the order
+/// the anchor was built, so with both off the anchor is the 2.0 that stood.
+pub fn inflation_anchor(inputs: &DailyInputs) -> f64 {
+    let anchor = if inputs.core_trend != 0.0 {
+        INFLATION_TARGET + inputs.core_trend
+    } else {
+        INFLATION_TARGET
+    };
+    if inputs.cpi_pce_wedge != 0.0 { anchor + inputs.cpi_pce_wedge } else { anchor }
+}
+
 pub fn haven_term_cut(gain: f64, vix: f64) -> f64 {
     gain * mathx::max(0.0, vix - TREASURY_HAVEN_VIX)
 }
@@ -638,6 +656,7 @@ impl<'a> Default for DailyInputs<'a> {
             usd_safe_haven_gain: 0.0,
             oil_inflation_tracked: false,
             core_trend: 0.0,
+            cpi_pce_wedge: 0.0,
             oil_price_floor: 0.0,
             oil_price_ceiling: 0.0,
             oil_inflation_passthrough: 0.0,
@@ -2313,11 +2332,7 @@ pub fn update_economy_daily(
         // CORE INFLATION'S TREND (`core_trend_sd`): headline closes its gap
         // to the target plus the slow trend, the level a tape-fitted AR(1)
         // carries core's persistence at. A branch: at 0.0 the target stood.
-        let inflation_target = if inputs.core_trend != 0.0 {
-            INFLATION_TARGET + inputs.core_trend
-        } else {
-            INFLATION_TARGET
-        };
+        let inflation_target = inflation_anchor(inputs);
         let inflation_mean_rev_coeff = inputs.inflation_reversion;
 
         // Positive real rates are contractionary.
@@ -5450,4 +5465,24 @@ mod phase_entry_gate {
             }
         }
     }
+
+/// `cpi_pce_wedge`: the anchor headline closes to.
+#[cfg(test)]
+mod cpi_pce_wedge_anchor {
+    use super::*;
+
+    #[test]
+    fn off_the_anchor_is_the_two_that_stood_and_on_it_moves_by_the_wedge() {
+        let off = DailyInputs::default();
+        assert_eq!(inflation_anchor(&off), INFLATION_TARGET);
+        assert_eq!(inflation_anchor(&off), 2.0);
+        let trend = DailyInputs { core_trend: 0.3, ..Default::default() };
+        assert_eq!(inflation_anchor(&trend), INFLATION_TARGET + 0.3);
+        let on = DailyInputs { cpi_pce_wedge: 0.43, ..Default::default() };
+        assert_eq!(inflation_anchor(&on), INFLATION_TARGET + 0.43);
+        let both = DailyInputs { core_trend: 0.3, cpi_pce_wedge: 0.43, ..Default::default() };
+        assert_eq!(inflation_anchor(&both), (INFLATION_TARGET + 0.3) + 0.43);
+    }
+}
+
 }

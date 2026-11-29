@@ -395,6 +395,12 @@ OUT_OF_SCOPE = {
         "switch), and the agent book never reads it. On, the levels behind the "
         "touch sit one tick apart in the market's own settlement only. At 0.0 "
         "it is also left out of the model's digest",
+    "cpi_pce_wedge":
+        "inert at 0.0: `inflation_anchor` returns the anchor that stood and "
+        "the meeting skips its wedge branch, so every economy step and every "
+        "meeting is bit-identical. Off zero, CPI's anchor and the bank's "
+        "CPI-terms target are 2.0 + the wedge; PCE's 2.0 itself never moves. "
+        "At 0.0 it is also left out of the model's digest",
     "quote_spread_vix_slope":
         "inert at 0.0: `vix_spread_multiplier_with` returns the shipped "
         "`1 + max(0, (vix - 15) / 30)` itself (a branch), so every stock quote "
