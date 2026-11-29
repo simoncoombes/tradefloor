@@ -50,6 +50,7 @@ import statistics
 from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable, Mapping, Protocol, runtime_checkable
 
+from ._arith import ordered_sum
 from ._core import ValidationError
 
 __all__ = [
@@ -259,8 +260,8 @@ class Evaluation:
             "worst_drawdown": max(e.max_drawdown for e in self.episodes),
             "mean_turnover": statistics.fmean(e.turnover for e in self.episodes),
             "mean_gross": statistics.fmean(e.mean_gross for e in self.episodes),
-            "insolvent": sum(e.insolvent for e in self.episodes),
-            "rejected": sum(e.rejected for e in self.episodes),
+            "insolvent": sum(1 for e in self.episodes if e.insolvent),
+            "rejected": int(ordered_sum(e.rejected for e in self.episodes)),
         }
 
     def to_dict(self) -> dict[str, Any]:
@@ -378,8 +379,8 @@ class Comparison:
         for label, res in self.results.items():
             if label == self.reference:
                 continue
-            wins = sum(a > b for a, b in zip(res.returns, base))
-            losses = sum(a < b for a, b in zip(res.returns, base))
+            wins = sum(1 for a, b in zip(res.returns, base) if a > b)
+            losses = sum(1 for a, b in zip(res.returns, base) if a < b)
             n = wins + losses
             out[label] = {"wins": wins, "losses": losses,
                           "ties": len(base) - n,
