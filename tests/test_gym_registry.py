@@ -377,3 +377,86 @@ def test_cash_alone_earns_nothing_either_way():
         for _ in range(12):
             *_, info = env.step(np.zeros(3))
         assert info["net_worth"] == 1_000_000.0
+# -- forks and scenarios ------------------------------------------------------
+
+def crisis():
+    return tf.Scenario.load("liquidity_crisis").starting_at(0)
+
+
+def stepped(env, actions):
+    return [env.step(a)[:4] for a in actions]
+
+
+def test_a_fork_replays_its_parent_and_shares_nothing_with_it():
+    env = make(days=3).unwrapped
+    env.reset(seed=5)
+    a = np.array([0.3, -0.2, 0.1])
+    for _ in range(7):
+        env.step(a)
+    one, two = env.fork(2)
+    rest = [a] * 11
+    mine = [(o.tobytes(), r, te, tr) for o, r, te, tr in stepped(env, rest)]
+    # `two` is stepped with other actions first; `one` must not notice.
+    stepped(two, [np.array([-1.0, 1.0, 0.0])] * 5)
+    theirs = [(o.tobytes(), r, te, tr) for o, r, te, tr in stepped(one, rest)]
+    assert mine == theirs
+
+
+def test_a_fork_with_a_scenario_diverges_from_the_next_open_only():
+    env = make(days=4).unwrapped
+    env.reset(seed=5)
+    a = np.array([0.3, -0.2, 0.1])
+    for _ in range(7):                           # day 2, one step in
+        env.step(a)
+    shocked = env.fork(1, scenario=crisis())[0]
+    assert shocked.scenario_label == "liquidity_crisis"
+    plain = [r for _, r, *_ in stepped(env, [a] * 10)]
+    hit = [r for _, r, *_ in stepped(shocked, [a] * 10)]
+    # Steps 8 to 11 finish day 2; step 12 closes it and opens day 3.
+    assert plain[:4] == hit[:4]
+    assert plain[4:] != hit[4:]
+
+
+def test_fork_needs_a_reset_and_a_count():
+    env = make().unwrapped
+    with pytest.raises(ValidationError):
+        env.fork()
+    env.reset(seed=1)
+    with pytest.raises(ValidationError):
+        env.fork(0)
+
+
+def test_an_episode_scenario_changes_the_market_and_replays():
+    actions = [np.array([0.3, 0.3, 0.3])] * 12
+    plain = make()
+    stressed = make(scenarios=[crisis()])
+    first = rollout(stressed, 3, actions)
+    assert first == rollout(stressed, 3, actions)
+    assert first != rollout(plain, 3, actions)
+    assert stressed.unwrapped.scenario_label == "liquidity_crisis"
+
+
+def test_the_scenario_label_stays_out_of_info_and_the_observation():
+    env = make(scenarios=["rate_shock"])
+    obs, info = env.reset(seed=3)
+    assert "scenario" not in info and obs.shape == (7,)
+    _, *_, info = env.step(np.zeros(3))
+    assert not any("scenario" in key for key in info)
+
+
+def test_options_choose_the_scenario_and_a_pool_draws_repeatably():
+    env = make(scenarios=[None, "rate_shock", "recession"], seed=1)
+    labels = [env.reset()[1] and env.unwrapped.scenario_label for _ in range(9)]
+    again = make(scenarios=[None, "rate_shock", "recession"], seed=1)
+    assert labels == [again.reset()[1] and again.unwrapped.scenario_label
+                      for _ in range(9)]
+    assert {None, "rate_shock", "recession"} >= set(labels) and len(set(labels)) > 1
+    env.reset(seed=2, options={"scenario": None})
+    assert env.unwrapped.scenario_label is None
+
+
+def test_a_bad_scenario_is_refused_when_the_env_is_built():
+    with pytest.raises(ValidationError):
+        make(scenarios=[42])
+    with pytest.raises(ValidationError):
+        make(scenarios=[])
