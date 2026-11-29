@@ -294,6 +294,10 @@ RUN_BY: dict[str, str] = {
     "rl-ppo/ppo.py":
         "test_rl_ppo_study.py::"
         "test_the_ppo_study_trains_and_scores_on_held_out_seeds",
+    "rl-gymnasium/quickstart.py":
+        "test_rl.py::test_the_quickstart_trains_and_scores_on_held_out_seeds",
+    "rl-gymnasium/throughput.py":
+        "test_rl.py::test_the_throughput_script_measures_every_row",
 }
 
 #: Scripts nothing executes on purpose, with the reason.
