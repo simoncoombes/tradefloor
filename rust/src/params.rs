@@ -6001,6 +6001,23 @@ pub struct ModelParams {
     /// `economy::central_bank`.
     pub fed_liftoff_rule: f64,
 
+    /// The points over target unemployment that lift-off FROM THE ZERO BOUND
+    /// allows (`economy::central_bank::liftoff_unemployment_gap`). 0.0, on
+    /// every shipped preset, is a branch: the lift-off branch keeps its
+    /// shipped "not more than 1.0 point over target" at every rate, and a
+    /// value of 0.0 is left out of the model's digest. Off zero, while the
+    /// policy rate is at or under `ZLB_RATE`, the branch waits for
+    /// unemployment at or under target plus this value; above the bound
+    /// nothing changes. Read only with `fed_liftoff_rule` set.
+    ///
+    /// The model's rate sits at the bound 12% of months against the tape's
+    /// 25.3% (1990-2025): its lift-off fires a point short of the labour
+    /// market real lift-offs waited for. At the two US lift-offs from the
+    /// bound unemployment stood at 5.0 against CBO's natural rate of 4.68
+    /// (December 2015) and 3.7 against 4.44 (March 2022). Its screening
+    /// value is set from that record, not here. In [-3, 3].
+    pub fed_liftoff_gap: f64,
+
     /// Switch that includes buybacks in the earnings behind `market_pe`.
     /// 0.0, which pt-v1 through pt-v18 carry, leaves them out; pt-v19 and
     /// pt-v20 ship 1.0.
@@ -9420,6 +9437,7 @@ impl ModelParams {
             macro_calendar_days_per_year: 365.0,
             cycle_us_calibration: 0.0,
             fed_liftoff_rule: 0.0,
+            fed_liftoff_gap: 0.0,
             market_pe_buybacks: 0.0,
             vix_anchor_centre: 0.0,
             vix_anchor_weight_level: 0.0,
@@ -12405,6 +12423,7 @@ impl ModelParams {
             "macro_calendar_days_per_year" => self.macro_calendar_days_per_year,
             "cycle_us_calibration" => self.cycle_us_calibration,
             "fed_liftoff_rule" => self.fed_liftoff_rule,
+            "fed_liftoff_gap" => self.fed_liftoff_gap,
             "market_pe_buybacks" => self.market_pe_buybacks,
             "vix_anchor_centre" => self.vix_anchor_centre,
             "vix_anchor_weight_level" => self.vix_anchor_weight_level,
@@ -12903,6 +12922,7 @@ impl ModelParams {
             "macro_calendar_days_per_year" => out.macro_calendar_days_per_year = value,
             "cycle_us_calibration" => out.cycle_us_calibration = value,
             "fed_liftoff_rule" => out.fed_liftoff_rule = value,
+            "fed_liftoff_gap" => out.fed_liftoff_gap = value,
             "market_pe_buybacks" => out.market_pe_buybacks = value,
             "vix_anchor_centre" => out.vix_anchor_centre = value,
             "vix_anchor_weight_level" => out.vix_anchor_weight_level = value,
@@ -15370,6 +15390,12 @@ impl ModelParams {
                  apart) or 1 (one tick apart after the touch, in the market's settlement only).",
                 self.market_ladder_tick_spacing));
         }
+        if !(self.fed_liftoff_gap.is_finite() && (-3.0..=3.0).contains(&self.fed_liftoff_gap)) {
+            return Err(format!(
+                "fed_liftoff_gap is {}. It is the points over target unemployment lift-off from the zero bound allows, \
+                 in [-3, 3]: 0 keeps the shipped 1.0 at every rate.",
+                self.fed_liftoff_gap));
+        }
         if !(self.quote_spread_vix_slope.is_finite()
             && (0.0..=1.0).contains(&self.quote_spread_vix_slope)) {
             return Err(format!(
@@ -15996,6 +16022,7 @@ fn shipped_digests() -> &'static [(&'static str, String)] {
 /// recorded state hash of a custom model moves. Only a switch whose zero is
 /// a branch belongs here; a dial whose zero is arithmetic does not.
 pub const DIGEST_SILENT_AT_ZERO: &[&str] = &[
+    "fed_liftoff_gap",
     "maker_ladder_tick_spacing",
     "market_ladder_tick_spacing",
     "quote_spread_vix_slope",
@@ -16355,6 +16382,7 @@ pub fn settable_names() -> Vec<&'static str> {
         "macro_calendar_days_per_year",
         "cycle_us_calibration",
         "fed_liftoff_rule",
+        "fed_liftoff_gap",
         "market_pe_buybacks",
         "vix_anchor_centre",
         "vix_anchor_weight_level",
@@ -16808,7 +16836,8 @@ mod tests {
     /// ranges.
     #[test]
     fn the_settlement_ladder_and_the_spread_slope_are_silent_at_zero() {
-        for (name, on, refused) in [("market_ladder_tick_spacing", 1.0, 0.5), ("quote_spread_vix_slope", 0.05, 1.5)] {
+        for (name, on, refused) in [("market_ladder_tick_spacing", 1.0, 0.5), ("quote_spread_vix_slope", 0.05, 1.5),
+                                    ("fed_liftoff_gap", -0.35, 5.0)] {
             assert!(settable_names().contains(&name), "{name} is settable");
             assert!(DIGEST_SILENT_AT_ZERO.contains(&name), "{name} is left out of the digest at 0");
             for preset in ["pt-v20", "pt-v21", "pt-v22"] {

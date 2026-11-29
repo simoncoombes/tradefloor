@@ -142,6 +142,10 @@ pub struct PolicyOptions {
     /// `fed_liftoff_rule`: 0.0 is the shipped ladder. See
     /// [`crate::params::ModelParams::fed_liftoff_rule`].
     pub liftoff: f64,
+    /// `fed_liftoff_gap`: 0.0 is the shipped lift-off (unemployment not more
+    /// than 1.0 point over target). See
+    /// [`crate::params::ModelParams::fed_liftoff_gap`].
+    pub liftoff_gap: f64,
     /// The corporate spread's cycle multiplier the meeting re-anchors with;
     /// `None` is the true phase's, the table that stood. `Some` only while
     /// `cycle_nowcast_accuracy` or `corporate_spread_cycle` is set, and then
@@ -278,6 +282,7 @@ impl PolicyOptions {
         PolicyOptions {
             calendar: MacroCalendar::shipped(),
             liftoff: 0.0,
+            liftoff_gap: 0.0,
             spread_multiplier: None,
             growth_cut: 0.0,
             stress_cut: 0.0,
@@ -353,6 +358,20 @@ pub fn update_central_bank(
     rng: &mut impl Rng,
 ) -> MeetingOutcome {
     update_central_bank_with(central_bank, economy, current_timestamp, rng, &PolicyOptions::shipped())
+}
+
+/// The points over target unemployment the lift-off branch allows
+/// (`fed_liftoff_gap`). 1.0, the shipped branch, unless the dial is set and
+/// the policy rate is at the zero bound (`ZLB_RATE`), where the dial's value
+/// replaces it: lift-off from the bound waits for that labour market. Above
+/// the bound, and at 0.0 everywhere, it is 1.0, so the branch is the one
+/// that stood.
+pub fn liftoff_unemployment_gap(options: &PolicyOptions, current_rate: f64) -> f64 {
+    if options.liftoff_gap != 0.0 && current_rate <= super::daily::ZLB_RATE {
+        options.liftoff_gap
+    } else {
+        1.0
+    }
 }
 
 /// [`update_central_bank`] under the engine's dials.
@@ -547,7 +566,8 @@ pub fn update_central_bank_with(
         new_cb.hawkish_dovish_score = clamp(central_bank.hawkish_dovish_score - 0.2, -1.0, 1.0);
     } else if options.liftoff != 0.0
         && rate_diff > 0.5
-        && economy.unemployment_rate <= central_bank.target_unemployment + 1.0
+        && economy.unemployment_rate
+            <= central_bank.target_unemployment + liftoff_unemployment_gap(options, current_rate)
         && economy.cycle_phase != CyclePhase::Contraction
         && economy.cycle_phase != CyclePhase::Trough
     {
@@ -1105,6 +1125,69 @@ mod tests {
         assert_eq!(meeting(2.5, 2.0, 2.0, &zero), Some(Decision::Hold));
         assert_eq!(meeting(2.5, 2.0, 2.0, &moved), Some(Decision::Hike));
         assert_eq!(meeting(2.5, 4.0, 2.0, &moved), Some(Decision::Hold));
+    }
+
+    /// A meeting with the unemployment rate given as an offset from target.
+    fn meeting_u(rate: f64, u_over_target: f64, options: &PolicyOptions) -> Option<Decision> {
+        let bank = create_initial_central_bank_state(0);
+        let mut economy = create_initial_economy_state(&InitialEconomyOptions::default());
+        economy.cycle_phase = CyclePhase::Expansion;
+        economy.gdp_growth = 2.5;
+        economy.federal_funds_rate = rate;
+        economy.inflation_rate = 2.0;
+        economy.unemployment_rate = bank.target_unemployment + u_over_target;
+        let mut rng = GameRng::new(1, 1);
+        update_central_bank_with(&bank, &economy, bank.next_meeting_date, &mut rng, options).decision
+    }
+
+    /// `fed_liftoff_gap` moves lift-off from the bound: at the bound with
+    /// unemployment half a point over target the shipped branch hikes, and at
+    /// -0.21 it holds until unemployment is at or under target - 0.21; above the
+    /// bound the dial changes nothing.
+    #[test]
+    fn the_liftoff_gap_moves_lift_off_from_the_bound_only() {
+        let shipped = PolicyOptions { liftoff: 1.0, ..PolicyOptions::shipped() };
+        let gap = PolicyOptions { liftoff_gap: -0.21, ..shipped };
+        // At the bound: the rule is about 1.75, 150bp over the 0.25 rate.
+        assert_eq!(meeting_u(0.25, 0.5, &shipped), Some(Decision::Hike));
+        assert_eq!(meeting_u(0.25, 0.5, &gap), Some(Decision::Hold));
+        assert_eq!(meeting_u(0.25, -0.1, &gap), Some(Decision::Hold));
+        assert_eq!(meeting_u(0.25, -0.3, &gap), Some(Decision::Hike));
+        // Above the bound the shipped threshold applies, dial or not.
+        assert_eq!(meeting_u(1.0, 0.5, &shipped), Some(Decision::Hike));
+        assert_eq!(meeting_u(1.0, 0.5, &gap), Some(Decision::Hike));
+        // The threshold itself.
+        assert_eq!(liftoff_unemployment_gap(&gap, 0.25), -0.21);
+        assert_eq!(liftoff_unemployment_gap(&gap, 0.26), 1.0);
+    }
+
+    /// Off, the dial is the branch that stood: the threshold is 1.0 at every
+    /// rate, and over a grid of rates, unemployment and inflation every
+    /// meeting's whole outcome equals the shipped bank's.
+    #[test]
+    fn the_liftoff_gap_off_is_the_shipped_ladder() {
+        let shipped = PolicyOptions { liftoff: 1.0, ..PolicyOptions::shipped() };
+        let off = PolicyOptions { liftoff_gap: 0.0, ..shipped };
+        for &rate in &[0.0, 0.1, 0.25, 0.5, 1.0, 3.0] {
+            assert_eq!(liftoff_unemployment_gap(&off, rate), 1.0);
+            assert_eq!(liftoff_unemployment_gap(&PolicyOptions::shipped(), rate), 1.0);
+            for &du in &[-1.5, -0.21, 0.0, 0.5, 1.0, 1.01, 2.0] {
+                for &infl in &[0.5, 2.0, 3.5] {
+                    let bank = create_initial_central_bank_state(0);
+                    let mut economy = create_initial_economy_state(&InitialEconomyOptions::default());
+                    economy.cycle_phase = CyclePhase::Expansion;
+                    economy.gdp_growth = 2.5;
+                    economy.federal_funds_rate = rate;
+                    economy.inflation_rate = infl;
+                    economy.unemployment_rate = bank.target_unemployment + du;
+                    let a = update_central_bank_with(&bank, &economy, bank.next_meeting_date,
+                                                     &mut GameRng::new(1, 1), &shipped);
+                    let b = update_central_bank_with(&bank, &economy, bank.next_meeting_date,
+                                                     &mut GameRng::new(1, 1), &off);
+                    assert_eq!(format!("{a:?}"), format!("{b:?}"), "rate {rate}, du {du}, inflation {infl}");
+                }
+            }
+        }
     }
 
     /// `fed_growth_cut`: off, the calm meeting holds whatever growth does;
