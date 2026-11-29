@@ -1162,6 +1162,33 @@ mod tests {
         assert_eq!(liftoff_unemployment_gap(&gap, 0.26), 1.0);
     }
 
+    /// On, the dial changes nothing above the bound: at every rate over
+    /// `ZLB_RATE`, over a grid of unemployment and inflation, every meeting's
+    /// whole outcome equals the shipped bank's.
+    #[test]
+    fn the_liftoff_gap_on_changes_nothing_above_the_bound() {
+        let shipped = PolicyOptions { liftoff: 1.0, ..PolicyOptions::shipped() };
+        let on = PolicyOptions { liftoff_gap: -0.21, ..shipped };
+        for &rate in &[0.26, 0.5, 1.0, 2.0, 3.0, 5.5] {
+            for &du in &[-1.5, -0.21, 0.0, 0.5, 1.0, 1.01, 2.0] {
+                for &infl in &[0.5, 2.0, 3.5] {
+                    let bank = create_initial_central_bank_state(0);
+                    let mut economy = create_initial_economy_state(&InitialEconomyOptions::default());
+                    economy.cycle_phase = CyclePhase::Expansion;
+                    economy.gdp_growth = 2.5;
+                    economy.federal_funds_rate = rate;
+                    economy.inflation_rate = infl;
+                    economy.unemployment_rate = bank.target_unemployment + du;
+                    let a = update_central_bank_with(&bank, &economy, bank.next_meeting_date,
+                                                     &mut GameRng::new(1, 1), &shipped);
+                    let b = update_central_bank_with(&bank, &economy, bank.next_meeting_date,
+                                                     &mut GameRng::new(1, 1), &on);
+                    assert_eq!(format!("{a:?}"), format!("{b:?}"), "rate {rate}, du {du}, inflation {infl}");
+                }
+            }
+        }
+    }
+
     /// Off, the dial is the branch that stood: the threshold is 1.0 at every
     /// rate, and over a grid of rates, unemployment and inflation every
     /// meeting's whole outcome equals the shipped bank's.
