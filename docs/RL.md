@@ -303,6 +303,26 @@ scalar = LinearReward(env, weight=np.array([1.0, 0.01, 0.5]))
 `LinearReward` gives a single-objective learner one weighting, and a
 multi-objective method can read the vector itself.
 
+## Offline datasets
+
+`rl.collect_dataset` runs a policy on chosen seeds and writes the episodes
+as a Minari dataset (`pip install "minari[create,hdf5]" pillow`) in
+Minari's local folder, and uploads nothing.
+
+```python
+env = gym.make("Tradefloor/Portfolio-v0")
+rl.collect_dataset(rl.equal_weight(env), env, seeds=range(100),
+                   dataset_id="tradefloor/portfolio/equal-weight-v0")
+```
+
+The dataset's description names the env id, the preset, the tradefloor
+version, the seeds and the policy, so every episode can be rebuilt with
+`env.reset(seed=s)`, and `dataset.recover_environment()` rebuilds the env.
+`record_infos=True` stores each step's account figures. Seeds from
+`HELD_OUT_SEEDS` are refused unless `allow_held_out=True`, so a training
+set cannot quietly hold the evaluation markets. No author is recorded
+unless one is passed.
+
 ## Several agents in one market
 
 `tradefloor.marl.MarketEnv` is a PettingZoo `ParallelEnv` (`pip install

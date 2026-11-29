@@ -57,6 +57,7 @@ __all__ = [
     "Policy", "EpisodeScore", "Evaluation", "Comparison",
     "as_policy", "from_sb3", "cash", "equal_weight", "random_actions",
     "evaluate_policy", "compare", "stress_test", "StressTest",
+    "collect_dataset",
 ]
 
 
@@ -699,3 +700,84 @@ def _stress_one(policy: Any, inner: Any, seed: int, at_step: int,
             "insolvent": end <= 0.0,
         })
         twin.close()
+
+
+def collect_dataset(policy: Any, env: Any, seeds: Iterable[int], dataset_id: str, *,
+                    algorithm_name: str | None = None, description: str | None = None,
+                    author: str | None = None, record_infos: bool = False,
+                    allow_held_out: bool = False) -> Any:
+    """Run ``policy`` on each seed and write the episodes as a Minari dataset.
+
+    Needs ``minari`` (``pip install minari``). The dataset is written where
+    Minari keeps local datasets (``MINARI_DATASETS_PATH``, by default
+    ``~/.minari/datasets``) and nothing is uploaded. ``dataset_id`` follows
+    Minari's ``namespace/name-vN`` form, for example
+    ``"tradefloor/portfolio/equal-weight-v0"``.
+
+    The description records the env id, the preset, the tradefloor version,
+    the seeds and the policy, so a reader can rebuild every episode.
+    ``author`` is left out unless given. ``record_infos`` stores each step's
+    ``info``: the account's own figures, nothing about the market ahead.
+
+    Seeds from :data:`tradefloor.gym.HELD_OUT_SEEDS` are refused unless
+    ``allow_held_out=True``: a dataset trained on is a training set, and a
+    held-out market in it would no longer be held out.
+    """
+    try:
+        import minari
+    except ImportError as exc:  # pragma: no cover - the install path
+        raise ImportError("collect_dataset needs minari: pip install minari") from exc
+    from . import __version__
+    from .gym import HELD_OUT_SEEDS
+
+    if isinstance(env, str):
+        import gymnasium as gym
+        from . import gym as _registers  # noqa: F401  registers the ids
+
+        env = gym.make(env)
+    seeds = [int(s) for s in seeds]
+    if not seeds:
+        raise ValidationError("seeds must hold at least one seed")
+    held = [s for s in seeds if s in HELD_OUT_SEEDS]
+    if held and not allow_held_out:
+        raise ValidationError(
+            f"{len(held)} of these seeds are held-out evaluation seeds (from "
+            f"{held[0]}); a dataset is training data. Pass allow_held_out=True "
+            f"for an evaluation dataset.")
+    policy = as_policy(policy)
+    record = _env_record(env)
+    if record_infos:
+        from .gym import AccountInfo
+
+        env = AccountInfo(env)
+    collector = minari.DataCollector(env, record_infos=record_infos)
+    for seed in seeds:
+        obs, _ = collector.reset(seed=seed)
+        if hasattr(policy, "reset"):
+            policy.reset()
+        done = False
+        while not done:
+            obs, _, terminated, truncated, _ = collector.step(policy.act(obs))
+            done = terminated or truncated
+    seed_text = (f"seeds {seeds[0]} to {seeds[-1]}" if seeds == list(range(seeds[0], seeds[-1] + 1))
+                 else f"seeds {seeds}")
+    text = (f"Episodes of {record.get('id') or 'a tradefloor TradingEnv'} "
+            f"(preset {record.get('model')}, tradefloor {__version__}), "
+            f"one per market, {seed_text}, acted by "
+            f"{getattr(policy, 'name', repr(policy))}. The markets are "
+            f"simulated. Rebuild any episode with env.reset(seed=s).")
+    if description:
+        text = f"{text} {description}"
+    kwargs: dict[str, Any] = {
+        "algorithm_name": algorithm_name or getattr(policy, "name", "policy"),
+        "code_permalink": "https://github.com/simoncoombes/tradefloor",
+        "description": text,
+        "requirements": [f"tradefloor=={__version__}"],
+    }
+    if author:
+        kwargs["author"] = author
+    if record.get("id"):
+        kwargs["eval_env"] = record["id"]
+    dataset = collector.create_dataset(dataset_id, **kwargs)
+    collector.close()
+    return dataset
