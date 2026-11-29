@@ -237,6 +237,10 @@ class TradingEnv(_Base):
                     f"{label} must be a finite number, 0 or more, got {value!r}")
             penalties.append(number)
         turnover_penalty, drawdown_penalty = penalties
+        if reward == "vector" and (turnover_penalty or drawdown_penalty):
+            raise ValidationError(
+                "reward='vector' reports turnover and drawdown as objectives "
+                "of their own; weigh them there rather than with a penalty.")
         if reward == "pnl" and (turnover_penalty or drawdown_penalty):
             # A penalty is a fraction of net worth and P&L is dollars; adding
             # them would make the penalty's weight depend on starting cash.
@@ -330,6 +334,12 @@ class TradingEnv(_Base):
             else:
                 # 0 short, 1 flat, 2 long: target weight -1, 0 or +1.
                 self.action_space = spaces.Discrete(3)
+            if reward == "vector":
+                # MO-Gymnasium's convention: the vector's space, on the env.
+                self.reward_space = spaces.Box(
+                    low=_np.array([-_np.inf, -_np.inf, -1.0]),
+                    high=_np.array([_np.inf, 0.0, 0.0]), dtype=_np.float64)
+                self.reward_dim = len(OBJECTIVES)
             # returns (n) + holdings (n) + cash fraction (1)
             #
             # Unbounded, and gymnasium's env_checker warns about it. The
@@ -537,7 +547,9 @@ class TradingEnv(_Base):
             # How far net worth stands below the episode's peak, a fraction.
             "drawdown": drawdown,
         }
-        return self._observe(), float(reward), bool(terminated), bool(truncated), info
+        if self.reward_mode != "vector":
+            reward = float(reward)
+        return self._observe(), reward, bool(terminated), bool(truncated), info
 
     def render(self):
         """One line of text under ``render_mode="ansi"``; None otherwise."""
@@ -643,11 +655,22 @@ class TradingEnv(_Base):
         net worth, so the reward pays them once. ``turnover_penalty`` times
         the step's turnover, and ``drawdown_penalty`` times how much the
         drawdown below the episode's peak grew this step, are subtracted.
+
+        ``vector`` returns three objectives (:data:`OBJECTIVES`) for
+        MO-Gymnasium: the log return as above; minus the turnover, which
+        measures how much the policy trades and not what trading cost
+        (already inside the log return, so no cost is counted twice); and
+        minus the growth of the drawdown, from -1 to 0. Its space is
+        ``reward_space``.
         """
         prev = self._prev_worth
         if self.reward_mode == "pnl":
             return worth - prev
         ratio = worth / prev if prev > 0 else 1.0
+        if self.reward_mode == "vector":
+            return _np.array([float(_np.log(max(ratio, _LOG_FLOOR))),
+                              -turnover, -max(drawdown_increase, 0.0)],
+                             dtype=_np.float64)
         if self.reward_mode == "return":
             base = ratio - 1.0
         else:
@@ -975,7 +998,7 @@ def _account_observation(engine: Engine, portfolio: Portfolio, prices, returns):
 #: What an action means. See `TradingEnv._targets`.
 _ACTION_MODES = ("weights", "allocation", "discrete")
 #: What a step pays. See `TradingEnv._reward`.
-_REWARDS = ("pnl", "return", "log_return")
+_REWARDS = ("pnl", "return", "log_return", "vector")
 #: The least growth ratio a log reward reads, for an insolvent step.
 _LOG_FLOOR = 1e-12
 
@@ -1016,6 +1039,14 @@ REGISTERED: dict[str, dict[str, Any]] = {
 }
 
 
+#: The objectives ``reward="vector"`` returns, in order. See `TradingEnv._reward`.
+OBJECTIVES = ("log_return", "neg_turnover", "neg_drawdown_increase")
+
+
+#: The multi-objective id: ``Portfolio-v0`` with ``reward="vector"``.
+MO_ID = "Tradefloor/PortfolioMO-v0"
+
+
 def register_envs() -> list[str]:
     """Register the environments in :data:`REGISTERED` with Gymnasium.
 
@@ -1033,6 +1064,14 @@ def register_envs() -> list[str]:
         gym.register(id=env_id, entry_point="tradefloor.gym:TradingEnv",
                      kwargs=dict(kwargs))
         added.append(env_id)
+    if MO_ID not in gym.registry:
+        # Gymnasium's checker requires a scalar reward, so it is off for
+        # this id, as mo_gymnasium.make turns it off for its own.
+        gym.register(id=MO_ID, entry_point="tradefloor.gym:TradingEnv",
+                     kwargs={**REGISTERED["Tradefloor/Portfolio-v0"],
+                             "reward": "vector"},
+                     disable_env_checker=True)
+        added.append(MO_ID)
     return added
 
 
