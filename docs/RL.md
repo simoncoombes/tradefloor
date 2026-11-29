@@ -204,6 +204,22 @@ with an exact two-sided sign test.
 pool of 32 markets and scores it this way, and `examples/rl-ppo/` is a
 study of PPO on `TradingEnv` with its results.
 
+### Checking a policy while it trains
+
+`rl.validation_callback(env, seeds, every=2048)` is a Stable-Baselines3
+callback. Every `every` steps it scores the policy being trained on its own
+env and records the median and worst return, the worst drawdown and the
+mean turnover in SB3's logger under `tradefloor/`; `history=[]` collects
+them as a learning curve. `rl.VALIDATION_SEEDS` (from `2**33`) are apart
+from training draws and from `HELD_OUT_SEEDS`, and the callback refuses
+held-out seeds, so a run is tuned on one set and reported on another.
+
+```python
+curve = []
+model.learn(100_000, callback=rl.validation_callback(
+    gym.make("Tradefloor/Trading-v0"), rl.VALIDATION_SEEDS[:5], history=curve))
+```
+
 ## Counterfactual tools
 
 These are research tools. They sit beside the Gymnasium interface and do

@@ -339,3 +339,30 @@ def test_a_policy_without_fork_gets_its_own_memory_per_branch():
                    scenarios={"a": None, "b": None})
     # The branches ran on deep copies: the original saw only the run to the fork.
     assert len(policy.seen) == 2
+
+
+def test_validation_seeds_are_apart_from_training_and_held_out():
+    assert min(rl.VALIDATION_SEEDS) >= 2**32 + len(tgym.HELD_OUT_SEEDS)
+    assert not set(rl.VALIDATION_SEEDS) & set(tgym.HELD_OUT_SEEDS)
+
+
+def test_the_validation_callback_scores_during_training():
+    sb3 = _sb3()
+    import torch
+
+    torch.set_num_threads(1)
+    history = []
+    eval_env = make()
+    callback = rl.validation_callback(eval_env, rl.VALIDATION_SEEDS[:2],
+                                      every=16, history=history)
+    model = sb3.PPO("MlpPolicy", make(seeds=[1]), n_steps=16, batch_size=8,
+                    seed=0, device="cpu", verbose=0)
+    model.learn(total_timesteps=32, callback=callback)
+    assert [h["timesteps"] for h in history] == [16, 32]
+    assert all(h["episodes"] == 2 for h in history)
+
+
+def test_the_validation_callback_refuses_held_out_seeds():
+    _sb3()
+    with pytest.raises(ValidationError, match="HELD_OUT"):
+        rl.validation_callback(make(), tgym.HELD_OUT_SEEDS[:2])

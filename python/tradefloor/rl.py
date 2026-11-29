@@ -57,7 +57,7 @@ __all__ = [
     "Policy", "EpisodeScore", "Evaluation", "Comparison",
     "as_policy", "from_sb3", "cash", "equal_weight", "random_actions",
     "evaluate_policy", "compare", "stress_test", "StressTest",
-    "collect_dataset",
+    "collect_dataset", "validation_callback", "VALIDATION_SEEDS",
 ]
 
 
@@ -814,3 +814,60 @@ def collect_dataset(policy: Any, env: Any, seeds: Iterable[int], dataset_id: str
         elif built:
             env.close()
     return dataset
+
+
+#: Seeds for checking a policy during training, apart from both the seeds a
+#: reset draws (below 2**32) and :data:`tradefloor.gym.HELD_OUT_SEEDS`
+#: (2**32 onward, 10,000 of them): tune against these, report on those.
+VALIDATION_SEEDS = range(2**33, 2**33 + 1_000)
+
+
+def validation_callback(env: Any, seeds: Iterable[int] = VALIDATION_SEEDS[:5], *,
+                        every: int = 2_048, deterministic: bool = True,
+                        history: list | None = None) -> Any:
+    """A Stable-Baselines3 callback that scores the policy while it trains.
+
+    Every ``every`` environment steps it runs the policy being trained on
+    ``seeds`` through :func:`evaluate_policy`, on its own ``env`` (not the
+    training env), and records the account's figures in SB3's logger under
+    ``tradefloor/``: median and worst return, worst drawdown and mean
+    turnover. ``history``, when given, receives each summary with the
+    step count, for a learning curve without a tracking service.
+
+    Use :data:`VALIDATION_SEEDS` here and keep
+    :data:`tradefloor.gym.HELD_OUT_SEEDS` for the final score, so the
+    numbers a run is tuned against are not the numbers it reports.
+    """
+    try:
+        from stable_baselines3.common.callbacks import BaseCallback
+    except ImportError as exc:  # pragma: no cover - the install path
+        raise ImportError("validation_callback needs stable-baselines3") from exc
+    from .gym import HELD_OUT_SEEDS
+
+    seeds = [int(s) for s in seeds]
+    if any(s in HELD_OUT_SEEDS for s in seeds):
+        raise ValidationError(
+            "validation seeds must not be HELD_OUT_SEEDS, which are for the "
+            "final score; use rl.VALIDATION_SEEDS")
+    if every < 1:
+        raise ValidationError(f"every must be 1 or more, got {every}")
+
+    class _Validation(BaseCallback):
+        def __init__(self):
+            super().__init__()
+            self._next = every
+
+        def _on_step(self) -> bool:
+            if self.num_timesteps < self._next:
+                return True
+            self._next += every
+            policy = from_sb3(self.model, deterministic=deterministic)
+            summary = evaluate_policy(policy, env, seeds).summary()
+            for key in ("median_return", "worst_return", "worst_drawdown",
+                        "mean_turnover"):
+                self.logger.record(f"tradefloor/{key}", summary[key])
+            if history is not None:
+                history.append({"timesteps": int(self.num_timesteps), **summary})
+            return True
+
+    return _Validation()
