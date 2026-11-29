@@ -257,7 +257,8 @@ jobs:
             tests/test_mcp_integration.py \
             tests/test_gym.py \
             tests/test_gym_registry.py \
-            tests/test_rl.py
+            tests/test_rl.py \
+            tests/test_marl.py
 
       - uses: actions/upload-artifact@v7
         with:

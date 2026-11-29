@@ -271,6 +271,44 @@ what one policy did under named paths, apart from benchmark scores. A policy tha
 would have seen the market ahead; `engine.copy_count` counts every fork,
 and the sandbox's tamper check reads it.
 
+## Several agents in one market
+
+`tradefloor.marl.MarketEnv` is a PettingZoo `ParallelEnv` (`pip install
+pettingzoo`) with several trading accounts on one engine. It passes
+PettingZoo's `parallel_api_test` and `parallel_seed_test`.
+
+```python
+from tradefloor.marl import MarketEnv
+
+env = MarketEnv(agents=3)
+observations, infos = env.reset(seed=42)
+while env.agents:
+    actions = {a: env.action_space(a).sample() for a in env.agents}
+    observations, rewards, terminations, truncations, infos = env.step(actions)
+```
+
+| | |
+|---|---|
+| agents | `trader_0` to `trader_{k-1}`, each with its own $1,000,000 account, 2x cap and borrowing charge |
+| market | the `Trading-v0` defaults: 8 names, pt-v22, 20 days of 6 steps |
+| observation | per agent, `Trading-v0`'s: the shared returns, the agent's own holdings and cash over its own net worth |
+| action | per agent, a target weight per name in `[-1, 1]` |
+| reward | per agent, the log of its own net worth over the step |
+| termination | an agent whose net worth reaches zero leaves `env.agents`; the rest trade on |
+| truncation | every remaining agent, after the last step |
+
+Every agent sees the same prices and all of them choose before any
+executes. Their trades fill against the same books, so the agent that
+executes second meets the levels the first left; the step's combined flow
+then reaches the session as one footprint. On pt-v22 the execution order is
+the engine's own seeded shuffle, fresh each step (`infos[agent]["arrival"]`
+says where an agent came); on a preset without it the env shuffles with a
+generator seeded from the episode, so no agent goes first by its name. The
+simulator's market makers and background flow keep trading throughout, so
+the agents trade inside a market rather than being the whole of it. No
+agent sees another's account, orders or info. With one agent the env runs
+`Trading-v0`'s episode bit for bit.
+
 ## Limits
 
 - The markets are simulated. A policy that profits here has learned this
