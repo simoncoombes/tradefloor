@@ -143,7 +143,8 @@ is scored on markets it never met.
 ### Training pools
 
 pt-v22 plays 504 sessions of market history when it builds an engine, which
-costs about a second for 8 names. Over 120-step episodes that is most of
+takes seconds over 8 names on a busy machine
+(`examples/rl-gymnasium/throughput.py` times it on yours). Over 120-step episodes that is most of
 the training time. A pool of training markets pays that cost once per market:
 
 ```python

@@ -83,7 +83,10 @@ def measure(*, env_id: str = ENV_ID, resets: int = 5, steps: int = 300,
         for n in envs:
             vec = gym.make_vec(env_id, num_envs=n, vectorization_mode=mode,
                                seeds=[0], **kwargs)
-            vec.reset(seed=list(range(n)))
+            # Seeds the draws; every worker then draws its pool's one market
+            # and builds it here, before the clock starts, so an autoreset
+            # inside the timing forks rather than builds.
+            vec.reset(seed=0)
             vec.step(vec.action_space.sample())  # every worker warm
             t = time.perf_counter()
             per_env = max(1, steps // n)
