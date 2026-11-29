@@ -551,8 +551,8 @@ class StressTest:
             if label == self.reference:
                 continue
             mine = self.after_fork(label)
-            up = sum(a > b for a, b in zip(mine, base))
-            down = sum(a < b for a, b in zip(mine, base))
+            up = sum(1 for a, b in zip(mine, base) if a > b)
+            down = sum(1 for a, b in zip(mine, base) if a < b)
             n = up + down
             out[label] = {"above": up, "below": down, "level": len(base) - n,
                           "sign_test_p": binomial_two_sided(n, up) if n else None}
