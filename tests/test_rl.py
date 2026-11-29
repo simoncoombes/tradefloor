@@ -284,9 +284,10 @@ def test_a_stress_test_forks_the_policy_with_its_memory():
     assert states[3:6] == [2, 3, 4] and states[6:9] == [2, 3, 4]
 
 
-@pytest.mark.parametrize("bad", [{"at_step": -1}, {"at_step": 6}, {"scenarios": {}}])
+@pytest.mark.parametrize("bad", [{"at_step": -1}, {"at_step": 6}, {"scenarios": {}},
+                                 {"seeds": [1]}])
 def test_a_stress_test_refuses_a_bad_setup(bad):
-    env = make(days=1)
+    env = make(days=1, seeds=bad.pop("seeds")) if "seeds" in bad else make(days=1)
     kwargs = {"at_step": 2, "scenarios": {"control": None}, **bad}
     with pytest.raises(ValidationError):
         rl.stress_test(rl.cash(env), env, SEEDS[:1], **kwargs)

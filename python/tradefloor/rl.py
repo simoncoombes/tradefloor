@@ -604,6 +604,7 @@ def stress_test(policy: Any, env: Any, seeds: Iterable[int], *, at_step: int,
     if not 0 <= at_step < inner.max_steps:
         raise ValidationError(
             f"at_step must be from 0 to {inner.max_steps - 1}, got {at_step}")
+    _check_scoring_env(env)
     policy = as_policy(policy)
     seeds = [int(s) for s in seeds]
     if not seeds:
