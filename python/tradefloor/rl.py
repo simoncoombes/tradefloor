@@ -128,16 +128,37 @@ def from_sb3(model: Any, *, deterministic: bool = True,
 
     ``deterministic=True`` takes the mode of the policy's distribution, the
     usual choice for evaluation. ``normalize`` is a ``VecNormalize`` the
-    model was trained behind (its ``normalize_obs`` is applied, with its
-    statistics frozen as they were saved) or any function of the
-    observation. A recurrent model's hidden state is carried across steps
+    model was trained behind (a copy of its statistics as they stand is
+    applied; the VecNormalize itself is not changed) or any function of
+    the observation. A recurrent model's hidden state is carried across steps
     and cleared at each episode's start.
     """
-    if normalize is not None and hasattr(normalize, "normalize_obs"):
-        vec = normalize
-        vec.training = False
-        normalize = vec.normalize_obs
+    if normalize is not None and hasattr(normalize, "obs_rms"):
+        normalize = _frozen_normalizer(normalize)
     return _SB3Policy(model, deterministic, normalize)
+
+
+def _frozen_normalizer(vec: Any) -> Callable[[Any], Any]:
+    """``vec.normalize_obs`` on a copy of its statistics as they stand.
+
+    The caller's VecNormalize is left alone: setting its ``training`` off
+    would stop its statistics updating for the rest of a run that is
+    scored part way through.
+    """
+    import copy
+
+    import numpy as np
+
+    if not getattr(vec, "norm_obs", True):
+        return lambda obs: obs
+    rms = copy.deepcopy(vec.obs_rms)
+    if isinstance(rms, dict):
+        raise ValidationError(
+            "from_sb3 normalises a Box observation; this VecNormalize holds "
+            "per-key statistics for a Dict observation")
+    clip, eps = float(vec.clip_obs), float(vec.epsilon)
+    return lambda obs: np.clip((obs - rms.mean) / np.sqrt(rms.var + eps),
+                               -clip, clip)
 
 
 def _mode(env: Any) -> tuple[str, int]:
@@ -345,20 +366,64 @@ def evaluate_policy(policy: Any, env: Any, seeds: Iterable[int], *,
     registered id. Each seed is run with ``env.reset(seed=seed)``, so the
     markets are the same for every policy scored on the same seeds.
     """
-    if isinstance(env, str):
+    built = isinstance(env, str)
+    if built:
         import gymnasium as gym
         from . import gym as _registers  # noqa: F401  registers the ids
 
         env = gym.make(env)
-    policy = as_policy(policy)
-    seeds = [int(s) for s in seeds]
-    if not seeds:
-        raise ValidationError("seeds must hold at least one seed")
-    result = Evaluation(policy=name or getattr(policy, "name", repr(policy)),
-                        env=_env_record(env))
-    for seed in seeds:
-        result.episodes.append(_run_episode(policy, env, seed))
-    return result
+    try:
+        _check_scoring_env(env)
+        policy = as_policy(policy)
+        seeds = [int(s) for s in seeds]
+        if not seeds:
+            raise ValidationError("seeds must hold at least one seed")
+        result = Evaluation(policy=name or getattr(policy, "name", repr(policy)),
+                            env=_env_record(env))
+        with _generator_kept(env):
+            for seed in seeds:
+                result.episodes.append(_run_episode(policy, env, seed))
+        return result
+    finally:
+        if built:
+            env.close()
+
+
+def _check_scoring_env(env: Any) -> None:
+    """Refuse an env with a training pool: a seed outside the pool would
+    run a pool market, not the market asked for."""
+    inner = getattr(env, "unwrapped", env)
+    if getattr(inner, "seeds", None) is not None:
+        raise ValidationError(
+            "score on an env built without a seeds pool: with one, a seed "
+            "outside the pool draws a pool market instead of the market "
+            "asked for")
+
+
+class _generator_kept:
+    """Put the env's draw generator back after scoring.
+
+    Scoring resets with each seed, which reseeds the generator that draws a
+    training env's next markets. Scoring belongs on an env of its own; on
+    a shared one, this keeps the training sequence where it was (the
+    episode in progress is still replaced).
+    """
+
+    def __init__(self, env: Any):
+        self.inner = getattr(env, "unwrapped", env)
+
+    def __enter__(self):
+        import copy
+
+        self.saved = {k: copy.deepcopy(getattr(self.inner, k, None))
+                      for k in ("_np_random", "_fallback_rng", "_seeded")}
+        return self
+
+    def __exit__(self, *exc):
+        for key, value in self.saved.items():
+            if hasattr(self.inner, key):
+                setattr(self.inner, key, value)
+        return False
 
 
 @dataclass

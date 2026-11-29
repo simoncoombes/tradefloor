@@ -133,8 +133,9 @@ wrapper is added: the env truncates itself, so `gym.make(id, days=60)` runs
 ## Seeds
 
 `reset(seed=n)` runs market `n`: any integer from 0 to `2**64 - 1`. The
-first `reset()` runs the constructor's `seed`; each later `reset()` without
-one draws a market below `2**32` from the env's generator, so a run meets
+first `reset()` runs the constructor's `seed` (with a training pool, it
+draws from the pool); each later `reset()` without one draws a market below
+`2**32` from the env's generator, so a run meets
 the same sequence of markets every time, and `info["seed"]` names each one.
 
 `tradefloor.gym.HELD_OUT_SEEDS` is 10,000 seeds at and above `2**32`.
@@ -154,7 +155,10 @@ env = gym.make("Tradefloor/Trading-v0", seeds=range(64))
 
 Each pooled market is built once and forked at every reset that draws it.
 A fork is a copy of the engine, so the episode is the one a new build runs,
-bit for bit; the tests check this. A pool trains on fewer markets, which is
+bit for bit; the tests check this. With a pool, `reset(seed=n)` runs market
+`n` only when `n` is in the pool; any other `n` seeds the draw, so the
+per-worker seeds that `gym.make_vec` and SB3's `make_vec_env` hand out
+stay inside it. `info["seed"]` names the market each episode ran. A pool trains on fewer markets, which is
 the trade a pool makes, and holds about 42 KB per market over 8 names.
 
 ## Vector environments
@@ -184,9 +188,12 @@ scores = rl.compare(
 print(scores.table())
 ```
 
-A policy is any object with `act(observation)` and an optional `reset()`,
-or a plain function. `rl.from_sb3` keeps a recurrent model's state across
-an episode and applies a saved `VecNormalize` with its statistics frozen.
+Score on an env of its own, built without a `seeds` pool; `rl` refuses a
+pooled one, where a held-out seed would run a pool market. A policy is any
+object with `act(observation)` and an optional `reset()`, or a plain
+function. `rl.from_sb3` keeps a recurrent model's state across
+an episode and applies a copy of a `VecNormalize`'s statistics, leaving
+the `VecNormalize` itself as it was.
 Each episode reports total return, maximum drawdown, Sharpe and Sortino
 (per-step, scaled to 252 days, noisy over one episode), mean gross
 exposure, turnover, trading cost, refused trades and insolvency.

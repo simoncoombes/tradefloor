@@ -164,9 +164,16 @@ def test_penalties_on_a_dollar_reward_are_refused():
         make(reward="pnl", turnover_penalty=0.1)
 
 
+def test_a_penalty_given_as_text_is_read_as_its_number():
+    assert make(reward="return", turnover_penalty="0.1").unwrapped.turnover_penalty == 0.1
+    make(reward="pnl", turnover_penalty="0")       # zero is no penalty
+
+
 @pytest.mark.parametrize("bad", [{"reward": "sharpe"}, {"action_mode": "shares"},
                                  {"turnover_penalty": -1.0},
                                  {"drawdown_penalty": float("nan")},
+                                 {"turnover_penalty": "lots"},
+                                 {"turnover_penalty": True},
                                  {"seeds": []}])
 def test_unknown_settings_are_refused(bad):
     with pytest.raises(ValidationError):
@@ -221,7 +228,8 @@ def test_a_discrete_action_is_short_flat_or_long(action, sign):
     assert held_fractions(obs, 1)[0] == pytest.approx(sign, abs=0.03)
 
 
-@pytest.mark.parametrize("action", [3, -1, "long", None])
+@pytest.mark.parametrize("action", [3, -1, "long", None, 1.9, -0.5, True,
+                                    np.float64(0.5)])
 def test_a_discrete_action_outside_the_three_is_refused(action):
     env = make("Tradefloor/SingleName-v0")
     env.reset(seed=6)
@@ -265,9 +273,21 @@ def test_a_pool_draws_only_its_own_seeds_in_a_repeatable_order():
     assert first == draws()
 
 
-def test_an_explicit_seed_outside_the_pool_still_runs():
-    env = make(seeds=[3])
-    assert env.reset(seed=99)[1]["seed"] == 99
+def test_a_pool_market_runs_when_named_and_any_other_seed_seeds_the_draw():
+    env = make(seeds=[3, 4])
+    assert env.reset(seed=4)[1]["seed"] == 4
+    drawn = env.reset(seed=99)[1]["seed"]
+    assert drawn in (3, 4)
+    assert make(seeds=[3, 4]).reset(seed=99)[1]["seed"] == drawn
+
+
+def test_vector_workers_seeded_apart_stay_inside_the_pool():
+    envs = gym.make_vec("Tradefloor/Trading-v0", num_envs=3,
+                        vectorization_mode="sync", seeds=[7, 8], **FAST,
+                        names=3)
+    _, info = envs.reset(seed=1000)                 # workers get 1000..1002
+    assert set(info["seed"]) <= {7, 8}
+    envs.close()
 
 
 def test_held_out_seeds_cannot_be_drawn_for_training():

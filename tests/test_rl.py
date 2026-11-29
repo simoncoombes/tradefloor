@@ -118,12 +118,17 @@ def test_from_sb3_carries_recurrent_state_and_clears_it_each_episode():
         assert not any(c[1] for c in episode[1:])
 
 
-def test_from_sb3_applies_a_frozen_normaliser():
+def test_from_sb3_applies_a_copy_of_the_normalisers_statistics():
+    class Stats:
+        mean = np.array([1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+        var = np.full(7, 4.0)
+
     class Norm:
         training = True
-
-        def normalize_obs(self, obs):
-            return obs * 0 + 7
+        norm_obs = True
+        clip_obs = 10.0
+        epsilon = 0.0
+        obs_rms = Stats()
 
     seen = []
 
@@ -133,9 +138,26 @@ def test_from_sb3_applies_a_frozen_normaliser():
             return np.zeros(3), None
 
     norm = Norm()
-    rl.evaluate_policy(rl.from_sb3(Model(), normalize=norm), make(), SEEDS[:1])
-    assert norm.training is False
-    assert all((o == 7).all() for o in seen)
+    env = make()
+    policy = rl.from_sb3(Model(), normalize=norm)
+    norm.obs_rms.mean = np.zeros(7)            # later updates do not leak in
+    rl.evaluate_policy(policy, env, SEEDS[:1])
+    assert norm.training is True                 # the caller's object untouched
+    obs, _ = env.reset(seed=SEEDS[0])
+    assert np.allclose(seen[0], (obs - Stats.mean) / 2.0)
+
+
+def test_scoring_refuses_an_env_with_a_training_pool():
+    with pytest.raises(ValidationError, match="pool"):
+        rl.evaluate_policy(lambda obs: np.zeros(3), make(seeds=[1]), SEEDS[:1])
+
+
+def test_scoring_leaves_the_envs_draws_where_they_were():
+    scored, untouched = make(), make()
+    scored.reset(seed=5)
+    untouched.reset(seed=5)
+    rl.evaluate_policy(lambda obs: np.zeros(3), scored, SEEDS[:2])
+    assert scored.reset()[1]["seed"] == untouched.reset()[1]["seed"]
 
 
 def test_from_sb3_refuses_a_path():

@@ -93,6 +93,7 @@ seed always replayed the constructor's market, even straight after
 
 from __future__ import annotations
 
+import math
 from typing import Any, Sequence
 
 from ._core import check_seed
@@ -219,11 +220,18 @@ class TradingEnv(_Base):
         if reward not in _REWARDS:
             raise ValidationError(
                 f"reward must be one of {', '.join(_REWARDS)}, got {reward!r}")
+        penalties = []
         for label, value in (("turnover_penalty", turnover_penalty),
                              ("drawdown_penalty", drawdown_penalty)):
-            if not (_np.isfinite(value) and value >= 0):
+            try:
+                number = float(value)
+            except (TypeError, ValueError):
+                number = float("nan")
+            if isinstance(value, bool) or not (math.isfinite(number) and number >= 0):
                 raise ValidationError(
-                    f"{label} must be finite and 0 or more, got {value}")
+                    f"{label} must be a finite number, 0 or more, got {value!r}")
+            penalties.append(number)
+        turnover_penalty, drawdown_penalty = penalties
         if reward == "pnl" and (turnover_penalty or drawdown_penalty):
             # A penalty is a fraction of net worth and P&L is dollars; adding
             # them would make the penalty's weight depend on starting cash.
@@ -386,12 +394,20 @@ class TradingEnv(_Base):
 
         With a pool of ``seeds``, every reset given no seed draws one of
         them, the first included: the constructor's ``seed`` (or the latest
-        ``reset(seed=n)``) seeds the draw. ``reset(seed=n)`` still runs
-        market ``n``, in the pool or not.
+        ``reset(seed=n)``) seeds the draw. ``reset(seed=n)`` runs market
+        ``n`` when ``n`` is in the pool; outside it, ``n`` seeds the draw,
+        so a vector env's per-worker seeds stay inside the pool.
+        ``info["seed"]`` always names the market run.
         """
         if seed is not None:
-            episode_seed = check_seed(seed)
-            self._seed_generator(episode_seed)
+            seed = check_seed(seed)
+            self._seed_generator(seed)
+            # With a pool, a seed outside it seeds the draw rather than
+            # naming a market: SB3's vector envs and `make_vec` hand each
+            # worker a seed of its own, and running those markets would
+            # train outside the pool and build an engine for each.
+            episode_seed = (seed if self.seeds is None or seed in self.seeds
+                            else self._draw_seed())
         elif not self._seeded:
             self._seed_generator(self.base_seed)
             episode_seed = (self.base_seed if self.seeds is None
@@ -556,12 +572,18 @@ class TradingEnv(_Base):
         """The action as one target weight per name, clipped to its range."""
         if self.action_mode == "discrete":
             try:
-                index = int(_np.asarray(action).reshape(-1)[0]) if _np.ndim(action) else int(action)
+                value = _np.asarray(action).reshape(-1)[0] if _np.ndim(action) else action
+                if isinstance(value, (bool, _np.bool_)):
+                    raise TypeError
+                number = float(value)
             except (TypeError, ValueError, IndexError):
                 raise ValidationError(
                     f"a discrete action is 0, 1 or 2, got {action!r}") from None
-            if index not in (0, 1, 2):
-                raise ValidationError(f"a discrete action is 0, 1 or 2, got {index}")
+            # Refused rather than truncated: int(1.9) is 1, flat, and a
+            # policy that meant "nearly long" would trade the wrong side.
+            if number not in (0.0, 1.0, 2.0):
+                raise ValidationError(f"a discrete action is 0, 1 or 2, got {action!r}")
+            index = int(number)
             return _np.array([index - 1.0], dtype=_np.float64)
 
         width = self.n + 1 if self.action_mode == "allocation" else self.n

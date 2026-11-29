@@ -51,7 +51,8 @@ def main(*, timesteps: int = TIMESTEPS, eval_count: int = EVAL_COUNT,
     torch.set_num_threads(1)
     overrides = {} if days is None else {"days": days}
     eval_seeds = list(tgym.HELD_OUT_SEEDS[:eval_count])
-    assert not set(TRAIN_SEEDS) & set(eval_seeds)
+    if set(TRAIN_SEEDS) & set(eval_seeds):
+        raise SystemExit("a training seed is also a held-out seed")
 
     train_env = gym.make(ENV_ID, seeds=TRAIN_SEEDS, seed=POLICY_SEED, **overrides)
     eval_env = gym.make(ENV_ID, **overrides)
