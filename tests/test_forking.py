@@ -1046,6 +1046,14 @@ def _nothing_dormant():
                    # The macro-cycle switches are 0.0 or 1.0.
                    cycle_us_calibration=1.0,
                    fed_liftoff_rule=1.0,
+                   # The CPI-PCE wedge carries no snapshot field, and at a
+                   # blanket 0.05 it moves the bank's CPI-terms target, which
+                   # takes this scenario's stress cut off its inflation gate,
+                   # so the guard below could no longer see
+                   # `fed_stress_vix_max`. Held at its shipped 0.0 here; its
+                   # own tests are in economy::central_bank and
+                   # economy::daily.
+                   cpi_pce_wedge=0.0,
                    market_pe_buybacks=1.0,
                    # ... and so is its knee's fixed-level switch.
                    vix_anchor_weight_level_knee_fixed=1.0,
