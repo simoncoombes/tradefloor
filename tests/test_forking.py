@@ -318,6 +318,25 @@ def test_a_checkpoint_of_a_custom_model_resumes_under_that_model():
     assert differences(state(restored), state(engine)) == []
 
 
+def test_a_fork_with_the_cpi_pce_wedge_on_continues_bit_for_bit():
+    """The wedge on, through a fork and 25 days of meetings.
+
+    `_nothing_dormant` holds `cpi_pce_wedge` at 0.0 (see its note), so this
+    is the fork check that runs it on: a mid-day parent at the tape's 0.43
+    and its fork, continued past several meetings, stay identical; and the
+    same parent with the wedge off ends elsewhere, so the wedge acted.
+    """
+    on = tf.ModelParams.from_preset("pt-v22", cpi_pce_wedge=0.43)
+    parent = _mid_day_parent(on, CRISIS)
+    fork, = tf.branch(parent, 1)
+    assert differences(state(fork), state(parent)) == []
+    _continue(parent)
+    _continue(fork)
+    assert differences(state(fork), state(parent)) == []
+    off = _continue(_mid_day_parent(tf.ModelParams.from_preset("pt-v22"), CRISIS))
+    assert differences(state(off), state(parent)) != []
+
+
 # --------------------------------------------------------------------------
 # 3. A fork starts where its source stood
 # --------------------------------------------------------------------------
