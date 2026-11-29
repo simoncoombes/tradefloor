@@ -744,6 +744,7 @@ def collect_dataset(policy: Any, env: Any, seeds: Iterable[int], dataset_id: str
             f"{len(held)} of these seeds are held-out evaluation seeds (from "
             f"{held[0]}); a dataset is training data. Pass allow_held_out=True "
             f"for an evaluation dataset.")
+    _check_scoring_env(env)
     policy = as_policy(policy)
     record = _env_record(env)
     if record_infos:
