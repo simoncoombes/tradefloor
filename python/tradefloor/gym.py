@@ -168,6 +168,9 @@ class TradingEnv(_Base):
     - ``seeds``: a pool of training markets. Each is built once and forked
       at every reset that draws it. See :meth:`reset`.
     - ``render_mode="ansi"``: :meth:`render` returns one line of text.
+    - ``margin_interest=True`` charges borrowed cash a day's interest at
+      the policy rate before each close, as :func:`tradefloor.evaluate`
+      does. Off by default here, which never charged it.
 
     ``info`` carries the account's own figures whatever the reward:
     ``pnl``, ``return``, ``turnover``, ``trading_cost`` and ``drawdown``.
@@ -199,6 +202,7 @@ class TradingEnv(_Base):
         drawdown_penalty: float = 0.0,
         seeds: Sequence[int] | None = None,
         render_mode: str | None = None,
+        margin_interest: bool = False,
     ) -> None:
         _require(_np, "numpy")
 
@@ -235,6 +239,12 @@ class TradingEnv(_Base):
         self.turnover_penalty = float(turnover_penalty)
         self.drawdown_penalty = float(drawdown_penalty)
         self.render_mode = render_mode
+        #: Charge a day's interest on borrowed cash before each close, at the
+        #: policy rate, as `tradefloor.evaluate` and `World` do
+        #: (`Portfolio.accrue`). Off on a bare TradingEnv, which never
+        #: charged it, so its episodes stay as they were; on for every
+        #: registered id.
+        self.margin_interest = bool(margin_interest)
         #: The training markets, or None for a new market every episode.
         self.seeds = (None if seeds is None
                       else tuple(check_seed(int(s)) for s in seeds))
@@ -439,6 +449,10 @@ class TradingEnv(_Base):
 
         self._step += 1
         if self._step % self.steps_per_day == 0:
+            if self.margin_interest:
+                # Before the close, as the harness books it: the day's
+                # interest at the rate the day traded under.
+                portfolio.accrue(engine)
             engine.close_market()
             # Variation margin and a margin call at the close; nothing without futures.
             portfolio.settle_close(engine)
@@ -769,6 +783,7 @@ _COMMON = {
     "cash": 1_000_000.0,
     "model": REGISTERED_MODEL,
     "reward": "log_return",
+    "margin_interest": True,
 }
 
 #: Each registered id and the constructor arguments it fixes. Any of them

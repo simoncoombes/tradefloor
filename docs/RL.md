@@ -50,6 +50,7 @@ Shared settings:
 | one step | 65 engine ticks, a sixth of a 390-minute session |
 | reward | `log_return`: the log of net worth after the step over net worth before it |
 | leverage cap | 2x gross |
+| borrowing | a negative cash balance pays a day's interest at the policy rate before each close (`margin_interest=True`), as `tf.evaluate` charges it; cash earns nothing |
 | render modes | `ansi` (one line of text a step) |
 
 ### Observation

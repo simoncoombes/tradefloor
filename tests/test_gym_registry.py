@@ -334,3 +334,26 @@ def test_info_names_the_account_and_nothing_about_the_market_ahead():
     assert set(info) == {"net_worth", "cash", "leverage", "rejected", "scaled",
                          "step", "pnl", "return", "turnover", "trading_cost",
                          "drawdown"}
+
+
+def test_registered_ids_charge_interest_on_borrowed_cash():
+    assert all(gym.spec(i).kwargs["margin_interest"] for i in IDS)
+    lever = np.array([0.9, 0.9, 0.0])           # 1.8x: cash goes negative
+    free, charged = make(days=3, margin_interest=False), make(days=3)
+    free.reset(seed=4)
+    charged.reset(seed=4)
+    for _ in range(18):
+        _, _, _, _, a = free.step(lever)
+        _, _, _, _, b = charged.step(lever)
+    assert b["cash"] < 0
+    assert b["net_worth"] < a["net_worth"]
+    assert charged.unwrapped._portfolio.interest < 0
+
+
+def test_cash_alone_earns_nothing_either_way():
+    for flag in (False, True):
+        env = make(days=2, margin_interest=flag)
+        env.reset(seed=4)
+        for _ in range(12):
+            *_, info = env.step(np.zeros(3))
+        assert info["net_worth"] == 1_000_000.0
