@@ -188,11 +188,13 @@ scores = rl.compare(
 print(scores.table())
 ```
 
-Score on an env of its own. `rl` refuses an env whose `seeds` pool leaves
-out a scored seed, since that seed would run a pool market. A pool of
-exactly the scored seeds is accepted: each runs its own market, bit for bit
-as a fresh build, and scoring several policies builds each market once
-(`gym.make(..., seeds=HELD_OUT_SEEDS[:100])`). A policy is any
+Score on an env of its own. `rl` refuses an env with a `seeds` pool unless
+the pool is exactly the scored seeds: a seed outside the pool would run a
+pool market, and a larger pool is most likely the training pool. A pool of
+exactly the scored seeds runs each seed's own market, bit for bit as a
+fresh build, and scoring several policies builds each market once
+(`gym.make(..., seeds=HELD_OUT_SEEDS[:100])`). The env keeps every market
+it built until it is closed, about 42 KB per market over 8 names. A policy is any
 object with `act(observation)` and an optional `reset()`, or a plain
 function. `rl.from_sb3` keeps a recurrent model's state across
 an episode and applies a copy of a `VecNormalize`'s statistics, leaving

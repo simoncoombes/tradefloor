@@ -4,7 +4,8 @@ The quickstart trains once, briefly, and scores on ten markets, which can't
 tell a small edge from noise or one lucky seed from a method. This study
 fixes its design before it runs:
 
-- five PPO runs that differ only in the policy seed, each 200,000 steps on
+- five PPO runs that differ only in the policy seed, each 200,000 steps
+  requested (200,704 run: PPO trains in whole 2,048-step rollouts) on
   `Tradefloor/Portfolio-v0` over a pool of 256 training markets, behind
   `VecNormalize`;
 - every run scored on the same 100 markets from
@@ -75,7 +76,6 @@ def train(seed: int, *, timesteps: int = TIMESTEPS, train_seeds=TRAIN_SEEDS,
     _needs()
     import gymnasium as gym
     import torch
-    from safetensors.torch import save_file
     from stable_baselines3 import PPO
     from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
@@ -88,11 +88,22 @@ def train(seed: int, *, timesteps: int = TIMESTEPS, train_seeds=TRAIN_SEEDS,
     kwargs = dict(env_kwargs or {})
     env = VecNormalize(DummyVecEnv([lambda: gym.make(
         ENV_ID, seeds=tuple(train_seeds), seed=seed, **kwargs)]), **NORMALIZE)
-    model = PPO("MlpPolicy", env, seed=seed, device="cpu", verbose=0,
-                **{**PPO_KWARGS, **(ppo_kwargs or {})})
-    started = time.perf_counter()
-    model.learn(total_timesteps=timesteps)
-    seconds = time.perf_counter() - started
+    try:
+        model = PPO("MlpPolicy", env, seed=seed, device="cpu", verbose=0,
+                    **{**PPO_KWARGS, **(ppo_kwargs or {})})
+        started = time.perf_counter()
+        model.learn(total_timesteps=timesteps)
+        seconds = time.perf_counter() - started
+        return _save(model, env, seed, timesteps, train_seeds, kwargs, ppo_kwargs,
+                     seconds, out)
+    finally:
+        env.close()
+
+
+def _save(model, env, seed, timesteps, train_seeds, kwargs, ppo_kwargs, seconds,
+          out: pathlib.Path) -> pathlib.Path:
+    """Write one run's weights, statistics and record; nothing pickled."""
+    from safetensors.torch import save_file
 
     run = out / f"ppo-seed{seed}"
     run.mkdir(parents=True, exist_ok=True)
@@ -110,7 +121,6 @@ def train(seed: int, *, timesteps: int = TIMESTEPS, train_seeds=TRAIN_SEEDS,
         "net_arch": "SB3 MlpPolicy default", "train_seconds": round(seconds, 1),
         "versions": _versions(),
         "machine": f"{platform.system()} {platform.machine()}"}, indent=1))
-    env.close()
     return run
 
 
@@ -154,34 +164,40 @@ def score(*, eval_count: int = EVAL_COUNT, out: pathlib.Path = OUT,
     import tradefloor.gym as tgym
     from tradefloor import rl
 
-    runs = sorted(p for p in out.glob("ppo-seed*") if (p / "train.json").exists())
+    runs = sorted((p for p in out.glob("ppo-seed*") if (p / "train.json").exists()),
+                  key=lambda p: int(p.name.removeprefix("ppo-seed")))
     if not runs:
         raise SystemExit(f"no runs under {out}; run `study.py train --seed k` first")
+    if not 1 <= eval_count <= len(tgym.HELD_OUT_SEEDS):
+        raise SystemExit(f"--eval-count must be 1 to {len(tgym.HELD_OUT_SEEDS)}, "
+                         f"got {eval_count}")
     seeds = [int(s) for s in tgym.HELD_OUT_SEEDS[:eval_count]]
     # A pool of exactly the scored seeds: each market is built once and
     # forked for every policy, bit for bit as a fresh build.
     env = gym.make(ENV_ID, seeds=tuple(seeds), **(env_kwargs or {}))
-    policies = {"cash": rl.cash(env), "equal weight": rl.equal_weight(env),
-                "random": rl.random_actions(env, seed=0)}
-    records = {}
-    for run in runs:
-        policy, record = load(run, env)
-        if set(record["train_seeds"]) & set(seeds):
-            raise SystemExit(f"{run.name} trained on a held-out seed")
-        policies[policy.name] = policy
-        records[policy.name] = record
-    started = time.perf_counter()
-    against_cash = rl.compare(policies, env, seeds, reference="cash")
-    # The same scores, paired against equal weight instead of cash.
-    against_ew = dataclasses.replace(against_cash, reference="equal weight").paired()
-    seconds = time.perf_counter() - started
-    result = {"env_id": ENV_ID, "eval_seeds": seeds, "runs": records,
-              "score_seconds": round(seconds, 1), "versions": _versions(),
-              "machine": f"{platform.system()} {platform.machine()}",
-              "comparison": against_cash.to_dict(),
-              "vs_equal_weight": against_ew}
-    print(against_cash.table())
-    env.close()
+    try:
+        policies = {"cash": rl.cash(env), "equal weight": rl.equal_weight(env),
+                    "random": rl.random_actions(env, seed=0)}
+        records = {}
+        for run in runs:
+            policy, record = load(run, env)
+            if set(record["train_seeds"]) & set(seeds):
+                raise SystemExit(f"{run.name} trained on a held-out seed")
+            policies[policy.name] = policy
+            records[policy.name] = record
+        started = time.perf_counter()
+        against_cash = rl.compare(policies, env, seeds, reference="cash")
+        # The same scores, paired against equal weight instead of cash.
+        against_ew = dataclasses.replace(against_cash, reference="equal weight").paired()
+        seconds = time.perf_counter() - started
+        result = {"env_id": ENV_ID, "eval_seeds": seeds, "runs": records,
+                  "score_seconds": round(seconds, 1), "versions": _versions(),
+                  "machine": f"{platform.system()} {platform.machine()}",
+                  "comparison": against_cash.to_dict(),
+                  "vs_equal_weight": against_ew}
+        print(against_cash.table())
+    finally:
+        env.close()
     if write:
         out.mkdir(parents=True, exist_ok=True)
         (out / "results.json").write_text(json.dumps(result, indent=1, default=str))

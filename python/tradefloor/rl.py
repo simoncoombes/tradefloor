@@ -414,24 +414,30 @@ def evaluate_policy(policy: Any, env: Any, seeds: Iterable[int], *,
 
 
 def _check_scoring_env(env: Any, seeds: list[int]) -> None:
-    """Refuse an env whose seeds pool leaves out a seed to be scored.
+    """Refuse an env with a seeds pool other than exactly the scored seeds.
 
     A seed outside the pool would run a pool market, not the market asked
-    for. A pool holding every scored seed runs each one's own market, bit
-    for bit as a fresh build, and builds each opening once however many
+    for, and a pool holding more than the scored seeds is most likely the
+    training pool, which would report in-sample markets as an evaluation.
+    A pool of exactly the scored seeds runs each one's own market, bit for
+    bit as a fresh build, and builds each opening once however many
     policies are scored on it.
     """
     inner = getattr(env, "unwrapped", env)
     pool = getattr(inner, "seeds", None)
     if pool is None:
         return
-    missing = [s for s in seeds if s not in set(pool)]
-    if missing:
+    pool_set, wanted = set(pool), set(seeds)
+    if pool_set != wanted:
+        outside = sorted(wanted - pool_set)
+        detail = (f"{len(outside)} scored seeds are outside it (from {outside[0]}), "
+                  f"and those would run pool markets" if outside else
+                  f"it holds {len(pool_set - wanted)} seeds beyond the scored "
+                  f"ones, as a training pool does")
         raise ValidationError(
-            f"{len(missing)} of these seeds are outside the env's seeds pool "
-            f"(from {missing[0]}), and a seed outside the pool draws a pool "
-            f"market instead of the market asked for. Score on an env built "
-            f"without a pool, or with a pool of exactly the scored seeds.")
+            f"the env's seeds pool is not the scored seeds: {detail}. Score on "
+            f"an env built without a pool, or with a pool of exactly the "
+            f"scored seeds.")
 
 
 class _generator_kept:
