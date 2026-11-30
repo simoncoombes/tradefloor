@@ -1582,7 +1582,34 @@ growth's expectation over the cycle's phases, in place of the believed phase
 held for the whole horizon: each phase's mass leaves on the law's own
 transitions, read on that phase's own economy (its central bank's meetings
 and the market's gap over its spread included), from the phase's stationary
-age under the full law. `usd_mean_reversion` and
+age under the full law. `oil_forecast_path_law` has oil's forecast read
+growth's mean over the law's own paths instead: once a week the forecast
+simulates paths from the close's public state (a phase from the belief, an age
+from that phase's stationary law under the full law, growth spread about the
+published figure as the law spreads it at that phase and age), each taking the
+law's close at every session with draws of its own (the nowcast's report, the
+index on its fair value on the path's own economy plus a return at the
+forecast's index variance, its P/E, the economy's step, the cycle's transition
+on the path's own state, the earnings cycle, the volatility feedback, the
+meeting, the anticipation), so every threshold the ladder reads, the market's
+fall and its P/E among them, is read over the economy's spread. The paths are
+held for the four closes after the one that simulates them and are in the
+snapshot (`oil_path_hold`), so an engine restored between simulations reads
+the same paths. The start's law each simulation draws on is worked out once
+per process from the state it first forecasts on, as the cycle's age law is,
+so an engine restored in another process can leave the original's oil
+forecast at its next simulation by that law's sampling. The start law's long
+run plays a copy of the engine taken at the first forecast close, whose
+companies keep that close's day return, so every close of the long run reads
+that one market return; `oil_path_law_zero_return` (0.0 on every shipped
+preset, refused without the path law) stands them at their close, so the
+long run reads a return of zero. `oil_path_law_belief_start` (0.0 on every
+shipped preset, refused without the path law) draws each path's start, its
+true phase, age and growth less the published figure, jointly from the long
+run's closes whose believed phase is the close's own, in place of a phase
+from the belief with the age and growth of that phase's law. On step 4c's
+desk seeds it moved trough's error at 126 sessions the wrong way, by -0.69
+(0.36) $. `usd_mean_reversion` and
 `usd_noise_sd` set the dollar index's law (0.0 the standing 0.02 and 0.3): FRED's
 trade-weighted dollar (DTWEXM, 1987 to 2019) has an AR(1) half-life of 729
 sessions and a daily log change of 0.0043, so the dollar the oil curve carries
@@ -1627,6 +1654,7 @@ centre of 81 is 16.4 and 279.
 | `policy_guidance_signal_sd` | 0 (the next meeting priced at the discounted blend of the shadows plus the reversion step, the eve's too); off zero, the Fed's own reading seen through a keyed signal of this sd, bp, one draw a meeting, priced at its posterior mean over the 25 bp grid around the published shadow under the model's prior, and the eve's meeting at that whole | same | 6.476 | not set | the prior is the model's own: on 64 histories of 21 years (10,040 eves) the decision is the published shadow at 93.2% of eves, a step off at 4.9%; the signal sd, 6.48 bp, is set so the decision less the eve's posterior mean has the sd of the Kuttner-scaled ZQ=F surprise on scheduled FOMC days net of an ordinary session, 2015 and 2021-2026: 2.55 bp (se 0.69, 33 meetings; 5.65 and 7.42 bp at one se either side) |
 | `fed_eve_decision` | 0 (the meeting re-reads the day); 1 (a scheduled meeting delivers the eve's own-reading decision) | same | 1 | not set | scheduled-FOMC surprise sd 4.8 bp off the zero bound 1994-2019 (Bauer and Swanson 2022); the model's eve shadow matches the delivered decision at 80-87% of meetings, the rest stressed-day reversals (surprise 9-12 bp), about 5 bp with the switch |
 | `pinned_vix_sets_variance` | 0 (a pin reaches the variance one GARCH step a close); 1 (every pin sets it, as `vix_sets_variance` does) | same | 1 | not set | S&P 500 realized volatility by VIX level over 2020-21: 13% at a VIX of 20-25, 23% at 25-30, 29% at 30-40, 74% at 40-60, 80% at 60-100; replaying the real VIX the model read 29, 39, 47, 62 and 49 stepped and 18, 24, 35, 67 and 75 set |
+| `pinned_vix_variance_map` $\rho_{20}$, `pinned_vix_variance_map_exponent` $b$ | 0 (off: a forced close sets the law's fixed point); 2.327 | same | same | not set | ^GSPC and the Cboe VIX close, 1990-2025, 9,062 days: the next session's squared return less the VIX move's part, as a share of (VIX/100)^2/252, is 0.263 (se 0.015) at a VIX of 20 with a power law of 2.327 (se 0.190) in the VIX; the whole squared return reads 0.617 (0.026) and 2.687 (0.100). On, a forced close sets the market variance at which the index identity's total is $\rho_{20} (V/20)^{b-2} (V/100)^2 / 252$, held to the factor's floor and ceiling |
 | `pinned_vix_return` | 0 (a pinned session draws the market at a zero mean); up to 0.05 a VIX point (the session's mean move is `-b` times the pin's change, less what the discount priced) | same | 0.005375 | not set | S&P 500 1990-2025: the day's log return on the VIX's change in points, -0.5375% a point (se 0.0249, years resampled); -0.517, -0.559, -0.523 and -0.539 under a VIX of 20, 20-30, 30-40 and above 40 (R^2 0.52 to 0.70). The 2008 and 2020 replays read a slope of -0.047 and -0.050 on the log change without it, against -0.217 and -0.146 |
 | `treasury_term_premium_sd`, `treasury_term_premium_half_life` | 0 (no state: the 10-year's anchor is the policy path, the inflation premium and the havens); sd up to 0.5 points a session, half-life up to 2520 sessions | same | 0.03, 49 | not set | FRED DGS10, 1990-2025: the variance of the 21-session change over 21 times the daily's is 0.974, of the 63-session 0.950 (model without it about 0.70 and 0.55, daily sd matched at 5.8 bp); solved with `treasury_10y_noise` re-solved to keep the daily sd, sd 0.060 and half-life 49 sessions (stationary sd 0.36 points) |
 | `corporate_spread_noise_sd`, `corporate_spread_noise_half_life` | 0 (no state: the spread moves with the VIX, the cycle and the leverage gap); sd up to 0.5 points a session, half-life up to 2520 sessions | same | 0.0209, 16 | not set | the IG closing-price spread (LQD's return less 0.913 IEF's at duration 8.5, on SPY, 2015-2025, off the zero bound): the part of its change the index does not explain has sd 2.54 bp a session, 11.5 over 21 and 16.7 over 63 (model 1.36, 6.4, 11.6); the 21- and 63-session pair gives a half-life of 16 sessions and a stationary sd of 8.8 bp |
@@ -1658,6 +1686,7 @@ centre of 81 is 16.4 and 279.
 | `oil_forecast_clamp` | 0 (unclamped); 1 | same | 1 | not set | none: the clamps are in the law |
 | `oil_forecast_opec_spread` | 0 (the short factor's spread, normal); 1 (the price's whole spread, lognormal) | same | 1 | not set | none: OPEC's rule is in the law |
 | `oil_forecast_cycle_growth` | 0 (growth in the believed phase held); 1 (growth's expectation over the phases) | same | same | not set | none: the cycle and its shocks are in the law |
+| `oil_forecast_path_law` | 0 (as `oil_forecast_cycle_growth` sets); 1 (growth's mean over the law's own paths) | same | same | not set | none: the paths are the law's |
 | `oil_dollar_elasticity` $\varepsilon$ | 0 (the daily drag); up to 5 | same | 0.69 | not set | EIA RCLC1 and RCLC4 on FRED DTWEXM, 1987 to 2019: 0.69 on daily changes, 1.2 over 21 sessions; DTWEXBGS 2006 on: 2.3 |
 | `oil_noise_log_sd` $s$ | 0 (dollar noise); up to 0.1 | same | 0.006 | not set | EIA's contracts 1 and 4 at a reversion of 0.006: the short factor's daily sd, 0.017 (median of seven windows); Schwartz and Smith (2000) 0.018 |
 | `oil_target_drift_reversion` $r$ | 0 (no pull); up to 1 | same | same | not set | none: a stated guard against the clamps |

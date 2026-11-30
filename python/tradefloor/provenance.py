@@ -368,6 +368,17 @@ RETURNED_TO_BASELINE = {
 #: where it sits. Move the partner and this entry becomes false -- which is
 #: why each one names the partner rather than saying "inert".
 OUT_OF_SCOPE = {
+    # v23 step 3's switch (2026-11-28), inert on every shipped preset.
+    "pinned_vix_variance_map":
+        "inert at 0.0: a forced close on a pinned VIX takes the branch in "
+        "`Engine::close_day` that calls `MarketVarianceState::close_day_forced`, "
+        "as it stood, and `pinned_vix_mapped_variance` is not called; a free "
+        "close never reads it. No state is added, snapshotted or hashed. At 0.0 "
+        "it is also left out of the model's digest",
+    "pinned_vix_variance_map_exponent":
+        "unread while `pinned_vix_variance_map` is 0.0: only "
+        "`Engine::pinned_vix_mapped_variance` reads it, behind the map's branch. "
+        "At its default, 2.327, it is left out of the model's digest",
     # C4a round 2's two switches (2026-11-04), inert on every shipped preset.
     "maker_ladder_tick_spacing":
         "inert at 0.0: `fill_live_book` passes the legacy `level_step` 0.5 "
@@ -598,6 +609,25 @@ OUT_OF_SCOPE = {
         "to oil's block); it reads the forecast only, so the law moves no "
         "price at any value, and at 0.0 it is also left out of the model's "
         "digest",
+    "oil_forecast_path_law":
+        "inert at 0.0: oil's forecast reads growth as "
+        "`oil_forecast_cycle_growth` sets (a branch on `== 0.0`, and no path "
+        "is simulated); the paths draw from a generator of their own and "
+        "the switch reads the forecast only, so the law moves no price at any "
+        "value, and at 0.0 it is also left out of the model's digest",
+    "oil_path_law_zero_return":
+        "inert at 0.0: the start law's long-run copy keeps its companies as "
+        "taken (a branch on `!= 0.0`); refused without "
+        "`oil_forecast_path_law`, it changes only the start law the forecast's "
+        "paths draw on, so it moves no price at any value, and at 0.0 it is "
+        "also left out of the model's digest",
+    "oil_path_law_belief_start":
+        "inert at 0.0: the path law's start takes its phase from the belief "
+        "and its age and growth from that phase's law (a branch on "
+        "`!= 0.0`, and no belief law is worked out); refused without "
+        "`oil_forecast_path_law`, it changes only how the forecast's paths "
+        "start, so it moves no price at any value, and at 0.0 it is also left "
+        "out of the model's digest",
     "oil_target_drift_reversion":
         "inert at 0.0: no pull on the oil target's long factor (a branch on "
         "the dial), the arithmetic that stood. Read only with "
