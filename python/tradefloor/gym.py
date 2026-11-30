@@ -138,6 +138,10 @@ def _require(module, name: str, extra: str = ""):
     return module
 
 
+#: `TradingEnv.fork`'s default: keep the episode's scenario.
+_KEEP = object()
+
+
 class TradingEnv(_Base):
     """A market as a reinforcement-learning environment.
 
@@ -204,6 +208,7 @@ class TradingEnv(_Base):
         seeds: Sequence[int] | None = None,
         render_mode: str | None = None,
         margin_interest: bool = False,
+        scenarios: Any = None,
     ) -> None:
         _require(_np, "numpy")
 
@@ -263,6 +268,18 @@ class TradingEnv(_Base):
         # and skips the market prehistory a preset such as pt-v22 plays at
         # construction. About 42 KB a market over 8 names.
         self._openings: dict[int, Engine] = {}
+        #: The scenarios an episode draws from: None for none, or a tuple
+        #: whose entries are a Scenario, a packaged scenario's name, or None
+        #: for an episode without one. See `_episode_scenario`.
+        self.scenarios = _scenario_pool(scenarios)
+        self._scenario: Any = None
+        self._scenario_label: str | None = None
+        # The episode day the scenario's own day 0 falls on: 0 from a reset,
+        # the next open's day after a fork that attached one.
+        self._scenario_day0 = 0
+        # Levels a replaced scenario's open windows owe the engine, written
+        # back at the next open (see `fork`).
+        self._released: dict[str, Any] = {}
 
         self.universe = as_universe(universe)
         self.base_seed = check_seed(seed)
@@ -416,6 +433,7 @@ class TradingEnv(_Base):
             episode_seed = self._draw_seed()
         self._seeded = True
         self._episode_seed = episode_seed
+        self._episode_scenario(options)
 
         engine = self._build(episode_seed)
         portfolio = Portfolio(cash=self.starting_cash,
@@ -425,6 +443,7 @@ class TradingEnv(_Base):
         # episode and a new one after the next reset, as it always was.
         self._shown = (MarketView(engine), PortfolioView(portfolio, engine))
         self._step = 0
+        self._drive(engine, 0)
         open_day(engine)
         # The cash dividends the open made payable (none at an episode's
         # first open, and none on a model without dividends).
@@ -473,6 +492,7 @@ class TradingEnv(_Base):
             # Variation margin and a margin call at the close; nothing without futures.
             portfolio.settle_close(engine)
             if self._step < self.max_steps:
+                self._drive(engine, self._step // self.steps_per_day)
                 open_day(engine)
                 # Collected at the open, before the reward is marked, so the
                 # ex-date drop and what the holder is paid net in one step.
@@ -752,6 +772,105 @@ class TradingEnv(_Base):
         raise AttributeError(
             f"{type(self).__name__!r} object has no attribute {name!r}")
 
+    # -- research interface: forks and scenarios ---------------------------
+
+    @property
+    def scenario_label(self) -> str | None:
+        """The label of the scenario this episode runs, or None.
+
+        On the env rather than in ``info`` or the observation, so a policy
+        is not told which stress path its market is on.
+        """
+        return self._scenario_label
+
+    def fork(self, count: int = 1, *, scenario: Any = _KEEP) -> list["TradingEnv"]:
+        """``count`` independent copies of this env, mid-episode, as it stands.
+
+        Each copy holds a copy of the engine (exact: every column, the
+        generator position and the day's news), a copy of the account, and
+        the episode's counters, so stepping a copy with the actions the
+        original takes gives the original's observations and rewards, bit
+        for bit. The copies share no state with the original or each other.
+
+        ``scenario`` replaces the episode's scenario in the copies from the
+        next open on (the scenario's day 0 is that open), keeping the
+        current one when not passed: a Scenario, a packaged scenario's
+        name, or None for no scenario from the next open. The rest of the
+        current day runs as it would have. A replaced scenario's holds and
+        ramps still open end at that open, with the level each found put back.
+
+        This is a research tool, outside the Gymnasium interface. A policy
+        that steps a copy before acting has seen the market ahead, so a
+        benchmark policy must never be handed one. The copy's engine counts
+        the fork (``engine.copy_count``), which is what the sandbox's tamper
+        check reads.
+        """
+        if self._engine is None or self._portfolio is None:
+            raise ValidationError("call reset() before fork()")
+        if count < 1:
+            raise ValidationError(f"count must be at least 1, got {count}")
+        import copy
+
+        engines = self._engine.fork(count)
+        out = []
+        for engine in engines:
+            twin = copy.copy(self)
+            twin._engine = engine
+            twin._portfolio = copy.deepcopy(self._portfolio)
+            twin._shown = (MarketView(engine), PortfolioView(twin._portfolio, engine))
+            twin._prev_prices = None if self._prev_prices is None else self._prev_prices.copy()
+            twin._openings = dict(self._openings)
+            twin._fallback_rng = copy.deepcopy(self._fallback_rng)
+            # The spaces carry generators of their own (``sample()``).
+            twin.action_space = copy.deepcopy(self.action_space)
+            twin.observation_space = copy.deepcopy(self.observation_space)
+            if _gym is not None and getattr(self, "_np_random", None) is not None:
+                twin._np_random = copy.deepcopy(self._np_random)
+            if scenario is _KEEP:
+                twin._scenario = copy.deepcopy(self._scenario)
+                twin._released = dict(self._released)
+            else:
+                twin._scenario, twin._scenario_label = _fresh_scenario(scenario)
+                # The replaced scenario's open holds and ramps end at the
+                # next open. On a field nothing else moves (quoted depth,
+                # tariffs) its own release would have put the level back
+                # when the window closed, and it no longer runs to do so.
+                twin._released = _open_windows(
+                    self._scenario, self._step // self.steps_per_day
+                    - self._scenario_day0, self._released)
+                # The day already open is `step // steps_per_day` (a reset
+                # opens day 0, and the step that closes a day opens the
+                # next), so the next open is the one after it.
+                twin._scenario_day0 = self._step // self.steps_per_day + 1
+            out.append(twin)
+        return out
+
+    def _episode_scenario(self, options: dict | None) -> None:
+        """Pick this episode's scenario: the options' choice, or a draw."""
+        chosen: Any = None
+        if options and "scenario" in options:
+            chosen = options["scenario"]
+        elif self.scenarios is not None:
+            if len(self.scenarios) == 1:
+                chosen = self.scenarios[0]
+            else:
+                rng = self.np_random if _gym is not None else self._fallback_rng
+                chosen = self.scenarios[int(rng.integers(len(self.scenarios)))]
+        self._scenario, self._scenario_label = _fresh_scenario(chosen)
+        self._scenario_day0 = 0
+        self._released = {}
+
+    def _drive(self, engine: Engine, day: int) -> None:
+        """Apply the scenario's interventions for episode ``day``, before its open."""
+        if self._released and day >= self._scenario_day0:
+            from .interventions import TARGETS
+
+            for target, level in self._released.items():
+                TARGETS[target].write(engine, level)
+            self._released = {}
+        if self._scenario is not None and day >= self._scenario_day0:
+            self._scenario.apply(engine, day - self._scenario_day0)
+
     def close(self):
         self._engine = None
         self._portfolio = None
@@ -777,6 +896,60 @@ class _ZeroPosition:
 
 
 _Zero = _ZeroPosition()
+
+def _fresh_scenario(item: Any) -> tuple[Any, str | None]:
+    """A scenario ready for one run, and its label: a copy, never shared,
+    because a scenario keeps the trail of what it fired."""
+    if item is None:
+        return None, None
+    import copy
+
+    from .scenario import Scenario
+
+    if isinstance(item, str):
+        scenario = Scenario.load(item)
+    elif isinstance(item, Scenario):
+        scenario = copy.deepcopy(item)
+    else:
+        raise ValidationError(
+            f"a scenario is a tradefloor.Scenario, a packaged scenario's "
+            f"name or None, got {type(item).__name__}")
+    return scenario, (scenario.name or (item if isinstance(item, str) else None))
+
+
+def _open_windows(scenario: Any, day: int, pending: dict[str, Any]) -> dict[str, Any]:
+    """The levels to put back when ``scenario`` stops at the next open.
+
+    A scenario keeps, per field nothing else moves, the level before its
+    first hold or ramp on it (``_baselines``), and drops it at the release.
+    What is left on scenario ``day`` is a window still open, unless a
+    permanent shock on the same field has begun, which is meant to stay.
+    ``pending`` is a release this env already owes, and its levels come
+    from earlier, so they win.
+    """
+    out = dict(pending)
+    if scenario is None or day < 0:
+        return out
+    stays = {item.target for item in scenario.interventions
+             if item.shape == "permanent" and item.at <= day}
+    for target, level in scenario._baselines.items():
+        if target not in stays:
+            out.setdefault(target, level)
+    return out
+
+
+def _scenario_pool(scenarios: Any) -> tuple | None:
+    if scenarios is None:
+        return None
+    if isinstance(scenarios, str) or not hasattr(scenarios, "__iter__"):
+        scenarios = (scenarios,)
+    pool = tuple(scenarios)
+    if not pool:
+        raise ValidationError("scenarios must hold at least one entry, or be None")
+    for item in pool:
+        _fresh_scenario(item)           # refuses a bad entry now, not mid-run
+    return pool
+
 
 #: What an action means. See `TradingEnv._targets`.
 _ACTION_MODES = ("weights", "allocation", "discrete")

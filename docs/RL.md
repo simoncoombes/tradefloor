@@ -204,14 +204,72 @@ with an exact two-sided sign test.
 pool of 32 markets and scores it this way, and `examples/rl-ppo/` is a
 study of PPO on `TradingEnv` with its results.
 
-## Forks and counterfactuals
+## Counterfactual tools
 
-The env's market is a `tradefloor` engine, and the fork tools work on it
-with `trusted_agents=True`: `env.unwrapped.engine.fork(n)` copies the
-market in constant time, and `tf.World.fork` with a `tf.Scenario` runs one
-state into several futures. These are research tools, outside the Gymnasium
-interface: a policy that looks at a forked future before acting has seen the
-market ahead.
+These are research tools. They sit beside the Gymnasium interface and do
+not change what `reset` and `step` mean.
+
+**Scenarios in training.** `scenarios=` gives every episode a stress path:
+a `tf.Scenario`, a packaged scenario's name, or None for an episode
+without one. With several, each reset draws one from the env's generator,
+so a run meets the same sequence every time, and
+`reset(options={"scenario": ...})` picks one. A packaged file counts its
+days from the episode's first open, and most fire on day 50, after a
+20-day episode has ended; move them with `.starting_at(day)`:
+
+```python
+import tradefloor as tf
+
+paths = [None, tf.Scenario.load("liquidity_crisis").starting_at(5),
+         tf.Scenario.load("rate_shock").starting_at(5)]
+env = gym.make("Tradefloor/Trading-v0", seeds=range(64), scenarios=paths)
+```
+
+The episode's scenario is `env.unwrapped.scenario_label`. It is kept out of
+`info` and the observation, so a policy is not told which path its market
+is on.
+
+**Forks.** `env.unwrapped.fork(count, scenario=...)` copies the env
+mid-episode: the engine (every column, the generator position, the day's
+news), the account and the counters. A copy stepped with the original's
+actions gives the original's observations and rewards, bit for bit, and
+copies share no state. `scenario=` replaces the path from the next open
+on; the rest of the current day runs as it would have, and the replaced
+path's holds and ramps still open end at that open. Two copies with the
+same scenario and the same actions run the same future: the engine's
+draws are copied with it, so differences between branches come from the
+scenario or the actions.
+
+**Stress tests.** `rl.stress_test` runs a policy to a step, forks, and
+finishes the episode in each branch with a copy of the policy, recurrent
+memory included:
+
+```python
+import tradefloor.gym
+from tradefloor import rl
+
+scoring = gym.make("Tradefloor/Trading-v0")      # no seeds pool for scoring
+test = rl.stress_test(
+    policy, scoring, seeds=tradefloor.gym.HELD_OUT_SEEDS[:20], at_step=30,
+    scenarios={"control": None,
+               "liquidity crisis": tf.Scenario.load("liquidity_crisis").starting_at(0),
+               "rate shock": tf.Scenario.load("rate_shock").starting_at(0)})
+print(test.table())
+```
+
+`None` runs the market as it was going, the episode's own scenario
+included. The env is the one `gym.make` returns: a branch runs on a fork of
+the bare env, so `stress_test` refuses a wrapper that changes observations
+or actions, and a normalisation belongs in the policy
+(`rl.from_sb3(model, normalize=vec_normalize)`).
+
+It reports each branch's return and drawdown from the fork on, and pairs
+each branch with the first by seed. The branches of one seed share its
+history, so the seed is the unit of the sign test, not the branch. A
+policy never sees a branch before acting in it. Report a stress test as
+what one policy did under named paths, apart from benchmark scores. A policy that stepped a fork before choosing its action
+would have seen the market ahead; `engine.copy_count` counts every fork,
+and the sandbox's tamper check reads it.
 
 ## Limits
 

@@ -251,3 +251,91 @@ def test_the_quickstart_trains_and_scores_on_held_out_seeds():
                             "PPO after training", "PPO before training"}
     assert results["cash"]["summary"]["median_return"] == 0.0
     assert not set(record["train_seeds"]) & set(record["eval_seeds"])
+
+
+# -- stress tests -------------------------------------------------------------
+
+def crisis():
+    import tradefloor as tf
+
+    return tf.Scenario.load("liquidity_crisis").starting_at(0)
+
+
+def test_the_control_branch_is_the_straight_run():
+    env = make(days=3)
+    policy = rl.equal_weight(env)
+    straight = rl.evaluate_policy(policy, env, SEEDS[:2]).returns
+    test = rl.stress_test(policy, env, SEEDS[:2], at_step=7,
+                          scenarios={"control": None, "crisis": crisis()})
+    assert [row["total_return"] for row in test.branches["control"]] == straight
+    paired = test.paired()["crisis"]
+    assert paired["above"] + paired["below"] + paired["level"] == 2
+    assert "crisis" in test.table()
+
+
+def test_a_stress_test_forks_the_policy_with_its_memory():
+    model = FakeRecurrentModel()
+    env = make(days=1)
+    rl.stress_test(rl.from_sb3(model), env, SEEDS[:1], at_step=3,
+                   scenarios={"a": None, "b": None})
+    states = [c[0] for c in model.calls]
+    # Three steps before the fork, then each branch continues from state 2.
+    assert states[:3] == [None, 0, 1]
+    assert states[3:6] == [2, 3, 4] and states[6:9] == [2, 3, 4]
+
+
+@pytest.mark.parametrize("bad", [{"at_step": -1}, {"at_step": 6}, {"scenarios": {}},
+                                 {"seeds": [1]}])
+def test_a_stress_test_refuses_a_bad_setup(bad):
+    bad = dict(bad)
+    env = make(days=1, seeds=bad.pop("seeds")) if "seeds" in bad else make(days=1)
+    kwargs = {"at_step": 2, "scenarios": {"control": None}, **bad}
+    with pytest.raises(ValidationError):
+        rl.stress_test(rl.cash(env), env, SEEDS[:1], **kwargs)
+
+
+def test_a_stress_test_keeps_the_episodes_own_scenario_on_a_none_branch():
+    env = make(days=3, scenarios=[crisis()])
+    policy = rl.equal_weight(env)
+    straight = rl.evaluate_policy(policy, env, SEEDS[:2]).returns
+    test = rl.stress_test(policy, env, SEEDS[:2], at_step=7,
+                          scenarios={"control": None})
+    assert [row["total_return"] for row in test.branches["control"]] == straight
+    assert {row["scenario"] for row in test.branches["control"]} == {"liquidity_crisis"}
+
+
+def test_a_stress_test_refuses_a_wrapper_that_changes_observations():
+    env = gym.wrappers.NormalizeObservation(make(days=1))
+    with pytest.raises(ValidationError, match="NormalizeObservation"):
+        rl.stress_test(rl.cash(env), env, SEEDS[:1], at_step=1,
+                       scenarios={"control": None})
+
+
+def test_a_stress_test_keeps_the_training_draws():
+    env = make(days=1)
+    env.reset(seed=11)
+    before = env.unwrapped.np_random.bit_generator.state
+    rl.stress_test(rl.cash(env), env, SEEDS[:1], at_step=1,
+                   scenarios={"control": None})
+    assert env.unwrapped.np_random.bit_generator.state == before
+
+
+class _Remembers:
+    def __init__(self, n):
+        self.n, self.seen = n, []
+
+    def reset(self):
+        self.seen = []
+
+    def act(self, obs):
+        self.seen.append(float(obs[0]))
+        return np.zeros(self.n, dtype=np.float32)
+
+
+def test_a_policy_without_fork_gets_its_own_memory_per_branch():
+    env = make(days=1)
+    policy = _Remembers(env.action_space.shape[0])
+    rl.stress_test(policy, env, SEEDS[:1], at_step=2,
+                   scenarios={"a": None, "b": None})
+    # The branches ran on deep copies: the original saw only the run to the fork.
+    assert len(policy.seen) == 2
