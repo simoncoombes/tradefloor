@@ -413,8 +413,10 @@ OUT_OF_SCOPE = {
         "`ZLB_RATE`, the VIX above 20, curve inflation under 4). At 0.0 it is "
         "also left out of the model's digest",
     "treasury_zlb_taper_end":
-        "read only with `treasury_zlb_taper_start` set, and then under it; at "
-        "0.0 it is left out of the model's digest",
+        "inert at 0.0 with `treasury_zlb_taper_start` at 0.0 (a branch: the "
+        "end is read only with the start set, and then under it), so the close "
+        "and the meeting are bit-identical; at 0.0 it is also left out of the "
+        "model's digest",
     "quote_spread_vix_slope":
         "inert at 0.0: `vix_spread_multiplier_with` returns the shipped "
         "`1 + max(0, (vix - 15) / 30)` itself (a branch), so every stock quote "

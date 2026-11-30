@@ -15444,14 +15444,14 @@ impl ModelParams {
         }
         if self.treasury_zlb_taper_start == 0.0 && self.treasury_zlb_taper_end != 0.0 {
             return Err(format!(
-                "treasury_zlb_taper_end is {} with treasury_zlb_taper_start at 0. The end is read only with the start \
+                "treasury_zlb_taper_end is {} but treasury_zlb_taper_start is 0. The end is read only with the start \
                  set: set treasury_zlb_taper_start too, or leave the end at 0.",
                 self.treasury_zlb_taper_end));
         }
         if self.treasury_zlb_taper_start != 0.0 && self.treasury_zlb_taper_end >= self.treasury_zlb_taper_start {
             return Err(format!(
-                "treasury_zlb_taper_end is {} and treasury_zlb_taper_start {}. The end must be under the start: the \
-                 compression is whole at and above the start and none at and below the end.",
+                "treasury_zlb_taper_end is {} but treasury_zlb_taper_start is {}. The end must be under the start: \
+                 the compression is whole at and above the start and none at and below the end.",
                 self.treasury_zlb_taper_end, self.treasury_zlb_taper_start));
         }
         if !(self.quote_spread_vix_slope.is_finite()
