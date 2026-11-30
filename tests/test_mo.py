@@ -63,3 +63,26 @@ def test_linear_reward_weighs_the_vector_back_to_one_number():
     _, scalar, *_ = weighed.step(a)
     assert scalar == pytest.approx(float(weight @ vector))
     check_env(LinearReward(mo.make(tgym.MO_ID, **FAST), weight=weight))
+
+
+def test_a_policy_is_scored_on_the_vector_env():
+    from tradefloor import rl
+
+    env = make(days=1)
+    result = rl.evaluate_policy(rl.equal_weight(env), env, tgym.HELD_OUT_SEEDS[:2])
+    for episode in result.episodes:
+        assert len(episode.reward_sum) == 3
+        assert episode.reward_sum[0] == pytest.approx(math.log(1 + episode.total_return))
+
+
+def test_a_fork_has_its_own_reward_space():
+    env = make().unwrapped
+    env.reset(seed=1)
+    twin = env.fork(1)[0]
+    assert twin.reward_space is not env.reward_space
+    assert twin.reward_space == env.reward_space
+
+
+def test_a_leveraged_account_can_fall_below_the_whole_peak():
+    env = tgym.TradingEnv(reward="vector", **FAST)
+    assert env.reward_space.low[2] == -np.inf

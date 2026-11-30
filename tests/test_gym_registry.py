@@ -23,6 +23,9 @@ from tradefloor.gym import HELD_OUT_SEEDS, REGISTERED, TradingEnv  # noqa: E402
 
 FAST = {"model": "pt-v20", "days": 2}
 IDS = list(REGISTERED)
+#: The registered ids including the multi-objective one, which Gymnasium's
+#: scalar-reward checker cannot run.
+ALL_IDS = IDS + [tgym.MO_ID]
 
 
 def make(env_id="Tradefloor/Trading-v0", **kwargs):
@@ -44,19 +47,19 @@ def rollout(env, seed, actions):
 # -- registration -------------------------------------------------------------
 
 def test_every_id_is_registered_on_import():
-    for env_id in IDS:
+    for env_id in ALL_IDS:
         assert env_id in gym.registry
         assert gym.spec(env_id).entry_point == "tradefloor.gym:TradingEnv"
 
 
 def test_each_id_pins_a_preset_the_library_ships():
-    for env_id in IDS:
+    for env_id in ALL_IDS:
         assert gym.spec(env_id).kwargs["model"] == tgym.REGISTERED_MODEL
     assert tgym.REGISTERED_MODEL in tf.preset_names()
 
 
 def test_the_specs_are_plain_json():
-    for env_id in IDS:
+    for env_id in ALL_IDS:
         gym.spec(env_id).to_json()
 
 
@@ -357,7 +360,7 @@ def test_info_names_the_account_and_nothing_about_the_market_ahead():
 
 
 def test_registered_ids_charge_interest_on_borrowed_cash():
-    assert all(gym.spec(i).kwargs["margin_interest"] for i in IDS)
+    assert all(gym.spec(i).kwargs["margin_interest"] for i in ALL_IDS)
     lever = np.array([0.9, 0.9, 0.0])           # 1.8x: cash goes negative
     free, charged = make(days=3, margin_interest=False), make(days=3)
     free.reset(seed=4)

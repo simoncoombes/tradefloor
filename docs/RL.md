@@ -281,7 +281,7 @@ MO-Gymnasium expects:
 |---|---|---|
 | 0 | `log_return`: the log of net worth after the step over before it, costs and borrowing inside | below 0 to above 0 |
 | 1 | `neg_turnover`: minus dollars traded over net worth before trading | 0 or less |
-| 2 | `neg_drawdown_increase`: minus the growth of the drawdown below the episode's peak | -1 to 0 |
+| 2 | `neg_drawdown_increase`: minus the growth of the drawdown below the episode's peak | 0 or less; -1 is the whole peak lost, and only a leveraged account goes below |
 
 Objective 1 measures how much a policy trades, not what trading cost,
 which is already inside objective 0; a weight on it is a preference for

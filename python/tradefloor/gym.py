@@ -336,8 +336,11 @@ class TradingEnv(_Base):
                 self.action_space = spaces.Discrete(3)
             if reward == "vector":
                 # MO-Gymnasium's convention: the vector's space, on the env.
+                # The drawdown objective is -1 at a total loss from the
+                # peak and lower once a leveraged account owes more than
+                # it holds, so its floor is open too.
                 self.reward_space = spaces.Box(
-                    low=_np.array([-_np.inf, -_np.inf, -1.0]),
+                    low=_np.array([-_np.inf, -_np.inf, -_np.inf]),
                     high=_np.array([_np.inf, 0.0, 0.0]), dtype=_np.float64)
                 self.reward_dim = len(OBJECTIVES)
             # returns (n) + holdings (n) + cash fraction (1)
@@ -642,7 +645,7 @@ class TradingEnv(_Base):
         return action[:self.n] / total
 
     def _reward(self, worth: float, turnover: float,
-                drawdown_increase: float) -> float:
+                drawdown_increase: float) -> "float | _np.ndarray":
         """The step's reward under the configured profile.
 
         ``pnl``: the change in net worth, dollars. ``return``: that change
@@ -660,7 +663,8 @@ class TradingEnv(_Base):
         MO-Gymnasium: the log return as above; minus the turnover, which
         measures how much the policy trades and not what trading cost
         (already inside the log return, so no cost is counted twice); and
-        minus the growth of the drawdown, from -1 to 0. Its space is
+        minus the growth of the drawdown, 0 or less (-1 is the whole peak
+        lost, and a leveraged account can go below). Its space is
         ``reward_space``.
         """
         prev = self._prev_worth
@@ -776,6 +780,8 @@ class TradingEnv(_Base):
             # The spaces carry generators of their own (``sample()``).
             twin.action_space = copy.deepcopy(self.action_space)
             twin.observation_space = copy.deepcopy(self.observation_space)
+            if hasattr(self, "reward_space"):
+                twin.reward_space = copy.deepcopy(self.reward_space)
             if _gym is not None and getattr(self, "_np_random", None) is not None:
                 twin._np_random = copy.deepcopy(self._np_random)
             if scenario is _KEEP:

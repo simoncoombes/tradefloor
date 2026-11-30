@@ -252,6 +252,8 @@ jobs:
           # install would otherwise leave the tests reporting green by
           # absence, which is the exact failure this job exists to close.
           python -c "import mcp, numpy, gymnasium, pettingzoo; print('optional surfaces present')"
+          # mo-gymnasium is not installed here: tests/test_mo.py's one
+          # LinearReward test skips, and suite.yml installs it and runs it.
           python -m pytest -q \
             tests/test_mcp.py \
             tests/test_mcp_integration.py \
