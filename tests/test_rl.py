@@ -147,9 +147,25 @@ def test_from_sb3_applies_a_copy_of_the_normalisers_statistics():
     assert np.allclose(seen[0], (obs - Stats.mean) / 2.0)
 
 
-def test_scoring_refuses_an_env_with_a_training_pool():
-    with pytest.raises(ValidationError, match="pool"):
+def test_scoring_refuses_a_pool_that_leaves_out_a_scored_seed():
+    with pytest.raises(ValidationError, match="outside the env's seeds pool"):
         rl.evaluate_policy(lambda obs: np.zeros(3), make(seeds=[1]), SEEDS[:1])
+    with pytest.raises(ValidationError, match="outside"):
+        rl.evaluate_policy(lambda obs: np.zeros(3), make(seeds=SEEDS[:1]), SEEDS[:2])
+
+
+@pytest.mark.parametrize("model", ["pt-v20", "pt-v22"])
+def test_a_pool_of_exactly_the_scored_seeds_scores_as_fresh_builds(model):
+    pooled = make(seeds=SEEDS, model=model)
+    fresh = make(model=model)
+    policies = {"equal weight": rl.equal_weight(fresh),
+                "random": rl.random_actions(fresh, seed=3)}
+    a = rl.compare(policies, pooled, SEEDS).to_dict()
+    policies = {"equal weight": rl.equal_weight(fresh),
+                "random": rl.random_actions(fresh, seed=3)}
+    b = rl.compare(policies, fresh, SEEDS).to_dict()
+    for name in ("equal weight", "random"):
+        assert a["results"][name]["episodes"] == b["results"][name]["episodes"]
 
 
 def test_scoring_leaves_the_envs_draws_where_they_were():
