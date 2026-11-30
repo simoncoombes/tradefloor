@@ -1297,7 +1297,15 @@ def _nothing_dormant():
                    # restores are tests/test_cycle_hazard_compound.py's and
                    # tests/test_phase_entry_shock_once.py's.
                    cycle_hazard_compound=0.0,
-                   phase_entry_shock_once=0.0)
+                   phase_entry_shock_once=0.0,
+                   # The bound's compression under the taper: the end must
+                   # sit under the start, so a blanket 0.05 on both is
+                   # refused. It carries no state of its own for a restore to
+                   # lose (a weight read from unemployment and the phase each
+                   # close), and is held off so the scenario keeps the path
+                   # the drift guard below is measured on.
+                   treasury_zlb_taper_start=0.0,
+                   treasury_zlb_taper_end=0.0)
     return tf.ModelParams.from_preset("pt-v21", **dormant)
 
 

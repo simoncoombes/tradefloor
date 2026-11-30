@@ -1244,6 +1244,30 @@ pub struct ModelParams {
     /// 0.13) in the 2008-2015 falls of 10% that began at the zero bound. In
     /// [0, 1].
     pub treasury_zlb_haven_gain: f64,
+    /// THE BOUND'S COMPRESSION TAPERS AS LIFT-OFF NEARS: the points of
+    /// unemployment over target at and above which `treasury_zlb_haven_gain`
+    /// is read whole. 0.0, on every shipped preset, is a branch: the gain is
+    /// passed as it stood, and a value of 0.0 is left out of the model's
+    /// digest. Off zero the gain is scaled by a weight linear in unemployment
+    /// less the central bank's target, 1 at and above this value and 0 at and
+    /// below `treasury_zlb_taper_end`, and whole in a published contraction or
+    /// trough whatever unemployment is.
+    ///
+    /// The compression stands for the haven bid and the asset purchases when
+    /// the bank cannot cut. Purchases were tied to the labour market: the
+    /// taper began in December 2013 with unemployment 6.7 against CBO's
+    /// natural rate of 4.85 (a gap of +1.85) and purchases ended in October
+    /// 2014 at 5.7 against 4.77 (+0.93), fourteen months before lift-off.
+    /// With `fed_liftoff_gap` holding the rate at the bound into the late,
+    /// calm part of a recovery, the crisis-sized compression would otherwise
+    /// run through months in which purchases had ended. Its screening values
+    /// are set from that record, not here. In [0, 3].
+    pub treasury_zlb_taper_start: f64,
+    /// The points of unemployment over target at and below which the bound's
+    /// compression is none (`treasury_zlb_taper_start`). Read only with
+    /// `treasury_zlb_taper_start` set, and then under it; 0.0, on every
+    /// shipped preset, is left out of the model's digest. In [-3, 3].
+    pub treasury_zlb_taper_end: f64,
     /// Points added to the neutral rate of the central bank's Taylor rule.
     /// 0.0, on every shipped preset, is the neutral that stood, and a value
     /// of 0.0 is left out of the model's digest.
@@ -6001,6 +6025,27 @@ pub struct ModelParams {
     /// `economy::central_bank`.
     pub fed_liftoff_rule: f64,
 
+    /// The points over target unemployment that lift-off FROM THE ZERO BOUND
+    /// allows (`economy::central_bank::liftoff_unemployment_gap`). 0.0, on
+    /// every shipped preset, is a branch: the lift-off branch keeps its
+    /// shipped "not more than 1.0 point over target" at every rate, and a
+    /// value of 0.0 is left out of the model's digest. Off zero, while the
+    /// policy rate is at or under `ZLB_RATE`, the branch waits for
+    /// unemployment at or under target plus this value; above the bound
+    /// nothing changes. Read only with `fed_liftoff_rule` set.
+    ///
+    /// The model's rate sits at the bound 12% of months against the tape's
+    /// 25.3% (1990-2025): its lift-off fires a point short of the labour
+    /// market real lift-offs waited for. At the two US lift-offs from the
+    /// bound unemployment stood at 5.0 against CBO's natural rate of 4.68
+    /// (December 2015) and 3.7 against 4.44 (March 2022). Its screening
+    /// value is set from that record, not here. In [-3, 3].
+    ///
+    /// **The encoding:** 0.0 means off, the shipped +1.0, as every
+    /// digest-silent dial's zero does. So a gap of exactly 0.0 points (lift-off
+    /// at target unemployment) can't be set; use 0.01 or -0.01 for it.
+    pub fed_liftoff_gap: f64,
+
     /// Switch that includes buybacks in the earnings behind `market_pe`.
     /// 0.0, which pt-v1 through pt-v18 carry, leaves them out; pt-v19 and
     /// pt-v20 ship 1.0.
@@ -9420,6 +9465,7 @@ impl ModelParams {
             macro_calendar_days_per_year: 365.0,
             cycle_us_calibration: 0.0,
             fed_liftoff_rule: 0.0,
+            fed_liftoff_gap: 0.0,
             market_pe_buybacks: 0.0,
             vix_anchor_centre: 0.0,
             vix_anchor_weight_level: 0.0,
@@ -9602,6 +9648,8 @@ impl ModelParams {
             treasury_core_inflation: 0.0,
             treasury_zlb_path: 0.0,
             treasury_zlb_haven_gain: 0.0,
+            treasury_zlb_taper_start: 0.0,
+            treasury_zlb_taper_end: 0.0,
             fed_neutral_real_rate: 0.0,
             core_trend_sd: 0.0,
             core_trend_persistence: 0.0,
@@ -12405,6 +12453,9 @@ impl ModelParams {
             "macro_calendar_days_per_year" => self.macro_calendar_days_per_year,
             "cycle_us_calibration" => self.cycle_us_calibration,
             "fed_liftoff_rule" => self.fed_liftoff_rule,
+            "fed_liftoff_gap" => self.fed_liftoff_gap,
+            "treasury_zlb_taper_start" => self.treasury_zlb_taper_start,
+            "treasury_zlb_taper_end" => self.treasury_zlb_taper_end,
             "market_pe_buybacks" => self.market_pe_buybacks,
             "vix_anchor_centre" => self.vix_anchor_centre,
             "vix_anchor_weight_level" => self.vix_anchor_weight_level,
@@ -12903,6 +12954,9 @@ impl ModelParams {
             "macro_calendar_days_per_year" => out.macro_calendar_days_per_year = value,
             "cycle_us_calibration" => out.cycle_us_calibration = value,
             "fed_liftoff_rule" => out.fed_liftoff_rule = value,
+            "fed_liftoff_gap" => out.fed_liftoff_gap = value,
+            "treasury_zlb_taper_start" => out.treasury_zlb_taper_start = value,
+            "treasury_zlb_taper_end" => out.treasury_zlb_taper_end = value,
             "market_pe_buybacks" => out.market_pe_buybacks = value,
             "vix_anchor_centre" => out.vix_anchor_centre = value,
             "vix_anchor_weight_level" => out.vix_anchor_weight_level = value,
@@ -15370,6 +15424,36 @@ impl ModelParams {
                  apart) or 1 (one tick apart after the touch, in the market's settlement only).",
                 self.market_ladder_tick_spacing));
         }
+        if !(self.fed_liftoff_gap.is_finite() && (-3.0..=3.0).contains(&self.fed_liftoff_gap)) {
+            return Err(format!(
+                "fed_liftoff_gap is {}. It is the points over target unemployment lift-off from the zero bound allows, \
+                 in [-3, 3]: 0 keeps the shipped 1.0 at every rate.",
+                self.fed_liftoff_gap));
+        }
+        if !(self.treasury_zlb_taper_start.is_finite() && (0.0..=3.0).contains(&self.treasury_zlb_taper_start)) {
+            return Err(format!(
+                "treasury_zlb_taper_start is {}. It is the points of unemployment over target at and above which the \
+                 bound's compression is whole, in [0, 3]: 0 keeps the compression as it stood.",
+                self.treasury_zlb_taper_start));
+        }
+        if !(self.treasury_zlb_taper_end.is_finite() && (-3.0..=3.0).contains(&self.treasury_zlb_taper_end)) {
+            return Err(format!(
+                "treasury_zlb_taper_end is {}. It is the points of unemployment over target at and below which the \
+                 bound's compression is none, in [-3, 3].",
+                self.treasury_zlb_taper_end));
+        }
+        if self.treasury_zlb_taper_start == 0.0 && self.treasury_zlb_taper_end != 0.0 {
+            return Err(format!(
+                "treasury_zlb_taper_end is {} but treasury_zlb_taper_start is 0. The end is read only with the start \
+                 set: set treasury_zlb_taper_start too, or leave the end at 0.",
+                self.treasury_zlb_taper_end));
+        }
+        if self.treasury_zlb_taper_start != 0.0 && self.treasury_zlb_taper_end >= self.treasury_zlb_taper_start {
+            return Err(format!(
+                "treasury_zlb_taper_end is {} but treasury_zlb_taper_start is {}. The end must be under the start: \
+                 the compression is whole at and above the start and none at and below the end.",
+                self.treasury_zlb_taper_end, self.treasury_zlb_taper_start));
+        }
         if !(self.quote_spread_vix_slope.is_finite()
             && (0.0..=1.0).contains(&self.quote_spread_vix_slope)) {
             return Err(format!(
@@ -15996,6 +16080,9 @@ fn shipped_digests() -> &'static [(&'static str, String)] {
 /// recorded state hash of a custom model moves. Only a switch whose zero is
 /// a branch belongs here; a dial whose zero is arithmetic does not.
 pub const DIGEST_SILENT_AT_ZERO: &[&str] = &[
+    "fed_liftoff_gap",
+    "treasury_zlb_taper_start",
+    "treasury_zlb_taper_end",
     "maker_ladder_tick_spacing",
     "market_ladder_tick_spacing",
     "quote_spread_vix_slope",
@@ -16355,6 +16442,9 @@ pub fn settable_names() -> Vec<&'static str> {
         "macro_calendar_days_per_year",
         "cycle_us_calibration",
         "fed_liftoff_rule",
+        "fed_liftoff_gap",
+        "treasury_zlb_taper_start",
+        "treasury_zlb_taper_end",
         "market_pe_buybacks",
         "vix_anchor_centre",
         "vix_anchor_weight_level",
@@ -16808,7 +16898,8 @@ mod tests {
     /// ranges.
     #[test]
     fn the_settlement_ladder_and_the_spread_slope_are_silent_at_zero() {
-        for (name, on, refused) in [("market_ladder_tick_spacing", 1.0, 0.5), ("quote_spread_vix_slope", 0.05, 1.5)] {
+        for (name, on, refused) in [("market_ladder_tick_spacing", 1.0, 0.5), ("quote_spread_vix_slope", 0.05, 1.5),
+                                    ("fed_liftoff_gap", -0.35, 5.0), ("treasury_zlb_taper_start", 1.851, 5.0)] {
             assert!(settable_names().contains(&name), "{name} is settable");
             assert!(DIGEST_SILENT_AT_ZERO.contains(&name), "{name} is left out of the digest at 0");
             for preset in ["pt-v20", "pt-v21", "pt-v22"] {

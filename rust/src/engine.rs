@@ -10467,6 +10467,7 @@ impl Engine {
         crate::economy::PolicyOptions {
             calendar: self.macro_calendar(),
             liftoff: self.params.fed_liftoff_rule,
+            liftoff_gap: self.params.fed_liftoff_gap,
             // The meeting reads the phase after tonight's transition, as it
             // did; under the nowcast that is the belief, which the transition
             // does not move.
@@ -10523,7 +10524,7 @@ impl Engine {
                 None
             },
             zlb_path: self.priced_zlb_path(),
-            zlb_haven_gain: self.params.treasury_zlb_haven_gain,
+            zlb_haven_gain: self.zlb_haven_gain_now(),
             neutral_real_rate: self.params.fed_neutral_real_rate,
             two_year_carry: self.params.treasury_2y_meeting_carry,
             path_carry: self.anticipated_path_carry(),
@@ -10546,6 +10547,30 @@ impl Engine {
         let asked = crate::economy::central_bank::fed_put_ask(
             p.fed_put_gain, p.fed_put_threshold, self.economy.intermeeting_return);
         crate::mathx::max(0.0, asked - crate::mathx::max(0.0, self.economy.federal_funds_rate))
+    }
+
+    /// `treasury_zlb_haven_gain` as tonight's curve and meeting read it, under
+    /// the taper (`treasury_zlb_taper_start`): the gain bit for bit with the
+    /// dial off, and otherwise scaled by unemployment's distance over the
+    /// central bank's target, whole in a published contraction or trough
+    /// (`economy::daily::zlb_taper_gain`). It reads the state at the session's
+    /// start, so a release moves the weight from the next close. No state, no
+    /// draw.
+    fn zlb_haven_gain_now(&self) -> f64 {
+        self.zlb_haven_gain_at(self.economy.unemployment_rate, self.published_cycle_phase())
+    }
+
+    /// [`Self::zlb_haven_gain_now`] for a given unemployment rate and published
+    /// phase: the forecast steps a projected economy and passes its own, so
+    /// the weight moves along the projected path (a2's check of the ZB2 design).
+    fn zlb_haven_gain_at(&self, unemployment_rate: f64, phase: crate::economy::CyclePhase) -> f64 {
+        crate::economy::daily::zlb_taper_gain(
+            self.params.treasury_zlb_haven_gain,
+            self.params.treasury_zlb_taper_start,
+            self.params.treasury_zlb_taper_end,
+            unemployment_rate - self.central_bank.target_unemployment,
+            matches!(phase, crate::economy::CyclePhase::Contraction | crate::economy::CyclePhase::Trough),
+        )
     }
 
     /// The unmet put the curve prices tonight (`treasury_zlb_path`),
@@ -10782,7 +10807,7 @@ impl Engine {
                 haven_gain: self.params.treasury_haven_gain,
                 core_inflation: self.params.treasury_core_inflation,
                 zlb_path: self.priced_zlb_path(),
-                zlb_haven_gain: self.params.treasury_zlb_haven_gain,
+                zlb_haven_gain: self.zlb_haven_gain_now(),
                 // Credit's VIX slope and leverage term
                 // (`corporate_spread_vix_cut`, `corporate_spread_equity_gain`),
                 // 0.0 unless set; the projection reads them as the close does.
@@ -16108,6 +16133,258 @@ mod tests {
             create_initial_central_bank_state(0),
             sectors(),
         )
+    }
+
+    /// The bound's compression under the taper (`treasury_zlb_taper_start`,
+    /// `treasury_zlb_taper_end`; v23 round 4, RULE-ZB2's engine).
+    mod zlb_taper {
+        use super::*;
+        use crate::economy::CyclePhase;
+
+        const G: f64 = 0.0595;
+        const START: f64 = 1.851;
+        const END: f64 = 0.933;
+
+        fn params(start: f64, end: f64, gain: f64, gap: f64) -> crate::params::ModelParams {
+            let mut p = crate::params::ModelParams::preset("pt-v22").unwrap();
+            p.treasury_zlb_haven_gain = gain;
+            p.treasury_zlb_taper_start = start;
+            p.treasury_zlb_taper_end = end;
+            p.fed_liftoff_gap = gap;
+            p.cycle_publication_lag = 0.0;
+            p.cycle_publication_lag_draw = 0.0;
+            assert!(p.invariants().is_ok(), "{:?}", p.invariants());
+            p
+        }
+
+        /// An engine on `p` with the economy set: the funds rate, unemployment
+        /// (target 4.0), inflation, the VIX and the phase.
+        fn at(p: crate::params::ModelParams, rate: f64, unemployment: f64, inflation: f64, vix: f64,
+              phase: CyclePhase) -> Engine {
+            // Every engine is built on the same dial-off model (construction runs a warm-up that marks
+            // the curve, and would read the dial), the economy is set, and only then is the model under
+            // test put in: so two engines start from the same state and the dial acts from the first step.
+            let mut built = p.clone();
+            built.treasury_zlb_haven_gain = G;
+            built.treasury_zlb_taper_start = 0.0;
+            built.treasury_zlb_taper_end = 0.0;
+            built.fed_liftoff_gap = 0.0;
+            let mut e = Engine::with_params(
+                91,
+                vec![company("A", 100.0), company("B", 50.0), company("C", 220.0)],
+                create_initial_economy_state(&InitialEconomyOptions::default()),
+                create_initial_central_bank_state(0),
+                sectors(),
+                built,
+            );
+            let ec = e.economy_mut();
+            ec.federal_funds_rate = rate;
+            ec.unemployment_rate = unemployment;
+            ec.inflation_rate = inflation;
+            ec.vix = vix;
+            ec.cycle_phase = phase;
+            ec.months_in_current_phase = 6.0;
+            e.params = p;
+            assert_eq!(e.central_bank().target_unemployment, 4.0);
+            e
+        }
+
+        fn step(e: &mut Engine, days: i64) {
+            for d in 1..=days {
+                e.advance_day(&DayAdvanceRequest {
+                    volatility: 1.0,
+                    active_shocks: &[],
+                    market_return_pct: 0.0,
+                    game_day: d,
+                    timestamp: d * 24 * 60,
+                });
+            }
+        }
+
+        /// The state the dial could move: the economy, the central bank and every price, bit for bit.
+        /// (`state_hash` carries the model's digest, so two engines on different dials never share it.)
+        fn hash(e: &Engine) -> (crate::economy::EconomyState, CentralBankState, Vec<u64>) {
+            (e.economy().clone(), *e.central_bank(), e.companies().iter().map(|c| c.stock.price.to_bits()).collect())
+        }
+
+        // 6. (the helper) linear between the two points, and monotone in unemployment
+        #[test]
+        fn the_weight_is_linear_between_the_points_and_monotone() {
+            let mid = (START + END) / 2.0;
+            let w = crate::economy::daily::zlb_taper_gain(G, START, END, mid, false);
+            assert!((w - G * 0.5).abs() < 1e-12, "{w}");
+            let mut last = -1.0;
+            for i in 0..=600 {
+                let slack = -3.0 + i as f64 * 0.01;
+                let g = crate::economy::daily::zlb_taper_gain(G, START, END, slack, false);
+                assert!(g >= last, "monotone at {slack}");
+                assert!((0.0..=G).contains(&g));
+                last = g;
+            }
+        }
+
+        // 1. off is shipped, over a grid, for any end
+        #[test]
+        fn off_the_gain_is_passed_bit_for_bit() {
+            for &end in &[-2.0, 0.0, 0.933, 2.5] {
+                for i in 0..=60 {
+                    let slack = -3.0 + i as f64 * 0.1;
+                    for &whole in &[false, true] {
+                        assert_eq!(crate::economy::daily::zlb_taper_gain(G, 0.0, end, slack, whole).to_bits(), G.to_bits());
+                        assert_eq!(crate::economy::daily::zlb_taper_gain(0.0, START, END, slack, whole).to_bits(), 0.0f64.to_bits());
+                    }
+                }
+            }
+        }
+
+        // 4. whole at and over the start, and in a published contraction or trough at any slack
+        #[test]
+        fn whole_at_and_over_the_start_and_in_a_contraction_or_trough() {
+            for &slack in &[START, 2.0, 3.0] {
+                assert_eq!(crate::economy::daily::zlb_taper_gain(G, START, END, slack, false).to_bits(), G.to_bits());
+            }
+            for &phase in &[CyclePhase::Contraction, CyclePhase::Trough] {
+                let e = at(params(START, END, G, 0.0), 0.1, 3.0, 2.0, 30.0, phase);
+                assert_eq!(e.zlb_haven_gain_now().to_bits(), G.to_bits(), "{phase:?}");
+            }
+        }
+
+        // 5. none at and under the end, in expansion and recovery
+        #[test]
+        fn none_at_and_under_the_end_outside_a_contraction() {
+            for &phase in &[CyclePhase::Expansion, CyclePhase::Recovery, CyclePhase::Peak] {
+                for &u in &[4.0 + END, 4.0, 3.0] {
+                    let e = at(params(START, END, G, 0.0), 0.1, u, 2.0, 30.0, phase);
+                    assert_eq!(e.zlb_haven_gain_now(), 0.0, "{phase:?} u {u}");
+                }
+            }
+        }
+
+        // 13. the dial doesn't read the gap: the same weight with fed_liftoff_gap 0.0 and -0.21
+        #[test]
+        fn the_weight_is_the_same_with_and_without_the_gap() {
+            for &u in &[3.5, 4.5, 5.2, 5.6, 6.5] {
+                let a = at(params(START, END, G, 0.0), 0.1, u, 2.0, 30.0, CyclePhase::Recovery).zlb_haven_gain_now();
+                let b = at(params(START, END, G, -0.21), 0.1, u, 2.0, 30.0, CyclePhase::Recovery).zlb_haven_gain_now();
+                assert_eq!(a.to_bits(), b.to_bits(), "u {u}");
+            }
+        }
+
+        // 8 and 12. the daily anchor, the meeting's target and the shadow meetings (`..*options`)
+        // carry the same weighted gain on the same close
+        #[test]
+        fn the_anchor_the_meeting_and_the_shadow_read_the_same_weight() {
+            let e = at(params(START, END, G, -0.21), 0.1, 4.0 + 1.4, 2.0, 30.0, CyclePhase::Recovery);
+            let want = e.zlb_haven_gain_now();
+            assert!(want > 0.0 && want < G, "{want}");
+            assert_eq!(e.policy_options(false).zlb_haven_gain.to_bits(), want.to_bits());
+            assert_eq!(e.policy_options(true).zlb_haven_gain.to_bits(), want.to_bits());
+            let req = DayAdvanceRequest { volatility: 1.0, active_shocks: &[], market_return_pct: 0.0, game_day: 1,
+                                          timestamp: 24 * 60 };
+            let inputs = e.daily_inputs(&req, 0.0, 1.0, e.vix_anchor_slow, 1.0);
+            assert_eq!(inputs.yields.zlb_haven_gain.to_bits(), want.to_bits());
+        }
+
+        // a2's check: the forecast reads the projected economy's unemployment and phase, not today's
+        #[test]
+        fn the_forecasts_weight_moves_along_the_projected_path() {
+            let e = at(params(START, END, G, 0.0), 0.1, 4.0 + 1.851, 2.0, 30.0, CyclePhase::Recovery);
+            assert_eq!(e.zlb_haven_gain_now().to_bits(), G.to_bits(), "today: whole");
+            let along: Vec<f64> = [5.6, 5.3, 5.0, 4.9]
+                .iter()
+                .map(|&u| e.zlb_haven_gain_at(u, CyclePhase::Recovery))
+                .collect();
+            assert!(along.windows(2).all(|w| w[1] < w[0]), "the weight falls as projected slack closes: {along:?}");
+            assert_eq!(along[3], 0.0, "under the end the projection reads none");
+            assert_eq!(e.zlb_haven_gain_at(4.9, CyclePhase::Contraction).to_bits(), G.to_bits(),
+                       "a projected contraction reads the gain whole");
+        }
+
+        // 3 and 9. on, nothing changes off the bound: 252 sessions with the rate above 0.25 give the
+        // dial-off state hash (and so no draw is taken)
+        #[test]
+        fn on_the_dial_changes_nothing_above_the_bound() {
+            let mut on = at(params(START, END, G, 0.0), 3.0, 4.2, 3.0, 30.0, CyclePhase::Expansion);
+            let mut off = at(params(0.0, 0.0, G, 0.0), 3.0, 4.2, 3.0, 30.0, CyclePhase::Expansion);
+            assert_eq!(hash(&on), hash(&off), "10: no new state");
+            let mut low = f64::INFINITY;
+            for d in 1..=252 {
+                for e in [&mut on, &mut off] {
+                    e.advance_day(&DayAdvanceRequest { volatility: 1.0, active_shocks: &[], market_return_pct: 0.0,
+                                                       game_day: d, timestamp: d * 24 * 60 });
+                }
+                low = low.min(off.economy().federal_funds_rate);
+            }
+            assert!(low > 0.25, "the rate stayed above the bound ({low})");
+            assert_eq!(hash(&on), hash(&off));
+        }
+
+        // 5 and 9 at the engine: at the bound with the slack under the end, the dial on gives the run of
+        // an engine with no compression at all, bit for bit (no draw, no state); and the compression
+        // matters there (the test has teeth)
+        #[test]
+        fn at_the_bound_under_the_end_the_run_is_the_no_compression_run() {
+            let mut on = at(params(START, END, G, 0.0), 0.1, 4.0, 2.0, 32.0, CyclePhase::Expansion);
+            let mut none = at(params(0.0, 0.0, 0.0, 0.0), 0.1, 4.0, 2.0, 32.0, CyclePhase::Expansion);
+            let mut whole = at(params(0.0, 0.0, G, 0.0), 0.1, 4.0, 2.0, 32.0, CyclePhase::Expansion);
+            step(&mut on, 10);
+            step(&mut none, 10);
+            step(&mut whole, 10);
+            assert!(on.economy().unemployment_rate - 4.0 <= END, "the slack stayed under the end");
+            assert_eq!(hash(&on), hash(&none));
+            assert_ne!(hash(&whole), hash(&none), "the compression acts at the bound");
+        }
+
+        // 4 at the engine: at the bound with the slack over the start, the dial on gives the dial-off run
+        #[test]
+        fn at_the_bound_over_the_start_the_run_is_the_dial_off_run() {
+            let mut on = at(params(START, END, G, 0.0), 0.1, 7.0, 2.0, 32.0, CyclePhase::Recovery);
+            let mut off = at(params(0.0, 0.0, G, 0.0), 0.1, 7.0, 2.0, 32.0, CyclePhase::Recovery);
+            step(&mut on, 10);
+            step(&mut off, 10);
+            assert_eq!(hash(&on), hash(&off));
+        }
+
+        // 7. the other gates hold: with curve inflation at or over 4 the weight changes nothing
+        #[test]
+        fn the_inflation_gate_still_holds() {
+            let mut on = at(params(START, END, G, 0.0), 0.1, 5.4, 6.0, 32.0, CyclePhase::Recovery);
+            let mut off = at(params(0.0, 0.0, G, 0.0), 0.1, 5.4, 6.0, 32.0, CyclePhase::Recovery);
+            assert!(on.zlb_haven_gain_now() < G);
+            step(&mut on, 5);
+            step(&mut off, 5);
+            assert!(on.economy().inflation_rate >= 4.0);
+            assert_eq!(hash(&on), hash(&off));
+        }
+
+        // 11. validation
+        #[test]
+        fn out_of_range_and_inconsistent_values_are_refused() {
+            let base = crate::params::ModelParams::preset("pt-v22").unwrap();
+            for (s, e) in [(5.0, 0.0), (-0.5, 0.0), (1.0, 1.0), (1.0, 2.0), (0.0, 0.5), (1.0, -4.0)] {
+                let mut p = base.clone();
+                p.treasury_zlb_taper_start = s;
+                p.treasury_zlb_taper_end = e;
+                assert!(p.invariants().is_err(), "start {s} end {e} is refused");
+            }
+            let mut ok = base.clone();
+            ok.treasury_zlb_taper_start = START;
+            ok.treasury_zlb_taper_end = END;
+            assert!(ok.invariants().is_ok());
+        }
+
+        // 2. digest and fingerprint: the end at 0.0 is silent too
+        #[test]
+        fn the_end_at_zero_is_silent_in_the_digest() {
+            assert!(crate::params::DIGEST_SILENT_AT_ZERO.contains(&"treasury_zlb_taper_end"));
+            for preset in ["pt-v20", "pt-v21", "pt-v22"] {
+                let p = crate::params::ModelParams::preset(preset).unwrap();
+                assert_eq!(p.treasury_zlb_taper_end, 0.0);
+                let z = p.with_override("treasury_zlb_taper_end", 0.0).unwrap();
+                assert_eq!(z.digest(), p.digest());
+                assert_eq!(z.fingerprint(), preset);
+            }
+        }
     }
 
     /// [`engine`] under pt-v19: the snapshot-priced flow path, where an

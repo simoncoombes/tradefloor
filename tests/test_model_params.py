@@ -425,6 +425,14 @@ PERTURBATIONS = [
     # rule as without it, so no valuation reads a different rate and no
     # economy draw moves. Was (0.0, True).
     ("fed_liftoff_rule", 0.0, False),
+    # Waits on a meeting at the zero bound with unemployment between target
+    # plus the dial and target plus 1.0, which this short probe doesn't reach.
+    ("fed_liftoff_gap", -0.21, False),
+    # The bound's compression under the taper: read only at the zero bound,
+    # with `treasury_zlb_haven_gain` set and the VIX above 20, which this
+    # short probe doesn't reach.
+    ("treasury_zlb_taper_start", 1.851, False),
+    ("treasury_zlb_taper_end", 0.933, False),
     # LIVE on this probe since the fifth composition, and the reason it read
     # inert is the reason it moves now. The US table changes phase durations
     # only, and under the old default the burn-in restored the opening
@@ -2334,6 +2342,8 @@ COMPANIONS: dict[str, dict[str, float]] = {
     "market_vol_cycle_hold_fade": {"market_vol_cycle_hold_onset": 0.9},
     "market_vol_vix_hold_half_life": {"market_vol_cycle_hold_onset": 0.9},
     "treasury_core_inflation": {"oil_inflation_passthrough": 1.0},
+    # The taper's end is read only with its start set, and refused without it.
+    "treasury_zlb_taper_end": {"treasury_zlb_taper_start": 1.851},
     # The unmet put needs the put and the priced path it decays like.
     "treasury_zlb_path": {"fed_put_gain": 3.0, "fed_put_half_life": 126.0, "treasury_put_pricing": 1.0,
                           "treasury_path_pricing": 1.0, "treasury_path_half_life": 63.0},

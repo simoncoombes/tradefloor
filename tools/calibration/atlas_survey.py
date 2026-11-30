@@ -508,6 +508,14 @@ ZERO_SHIPPED_RANGES: dict[str, tuple[float, float]] = {
     # the shipped 1/30, 1/15 doubles it).
     "market_ladder_tick_spacing": (0.0, 1.0),
     "quote_spread_vix_slope": (0.0, 0.0667),
+    # Lift-off from the zero bound (v23 step 10's leg 3): 0 is the shipped
+    # 1.0 point over target; the two US lift-offs' mean gap is -0.21.
+    "fed_liftoff_gap": (-1.0, 1.0),
+    # The bound's compression tapers as lift-off nears (v23 round 4): 0 is the
+    # compression whole; the 2013-14 taper ran from +1.85 to +0.93 points over
+    # CBO's natural rate. The end is read only with the start set.
+    "treasury_zlb_taper_start": (0.0, 3.0),
+    "treasury_zlb_taper_end": (-1.0, 1.5),
     "volume_idio_scale_on_vol": (0.0, 1.0),
     # The index options, their surface and their dealer (pt-v22 phase 2):
     # two switches, the surface's skew, curvature, term premia and earnings

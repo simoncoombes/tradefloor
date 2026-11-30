@@ -570,6 +570,26 @@ pub fn haven_term_cut(gain: f64, vix: f64) -> f64 {
     gain * mathx::max(0.0, vix - TREASURY_HAVEN_VIX)
 }
 
+/// `treasury_zlb_haven_gain` as the curve reads it under the taper
+/// (`treasury_zlb_taper_start`, `treasury_zlb_taper_end`): `gain` whole, bit
+/// for bit, with `start` at 0.0 (off) or `gain` at 0.0; whole while `whole`
+/// (a published contraction or trough); otherwise `gain` times a weight linear
+/// in `slack` (unemployment less the central bank's target), 1 at and above
+/// `start` and 0 at and below `end`. No state is read and no draw is taken,
+/// so a caller stepping a projected economy passes that economy's slack and
+/// phase.
+pub fn zlb_taper_gain(gain: f64, start: f64, end: f64, slack: f64, whole: bool) -> f64 {
+    if start == 0.0 || gain == 0.0 || whole {
+        return gain;
+    }
+    let w = mathx::clamp((slack - end) / (start - end), 0.0, 1.0);
+    if w >= 1.0 {
+        gain
+    } else {
+        gain * w
+    }
+}
+
 impl Default for YieldDials {
     fn default() -> Self {
         Self {

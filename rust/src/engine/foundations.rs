@@ -1104,6 +1104,12 @@ impl Engine {
                 timestamp: next_day * 24 * 60,
             };
             let mut inputs = self.daily_inputs(&request, 0.0, v_next, slow, scale_bar);
+            // The bound's compression under the taper (`treasury_zlb_taper_start`)
+            // reads the projected economy's unemployment and phase, not
+            // today's. Guarded: off, `daily_inputs` already carries the gain.
+            if p.treasury_zlb_taper_start != 0.0 {
+                inputs.yields.zlb_haven_gain = self.zlb_haven_gain_at(econ.unemployment_rate, econ.cycle_phase);
+            }
             inputs.vix_anchor_level = self.vix_anchor * scale_bar;
             // The slow level's nowcast (`forecast_vix_level_nowcast`): the
             // level's expectation at this close multiplies the anchor, as the
