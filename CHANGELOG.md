@@ -1,10 +1,21 @@
-## Unreleased
+## 0.12.0
 
-Three switches for the next preset: `cycle_hazard_compound`,
-`phase_entry_shock_once` and `book_settle_every_order`, and a fourth for
-the oil forecast, `oil_forecast_path_law`. Each is 0.0 on every
-preset and left out of the model's digest, so no preset or known-answer
-digest moves. Five of MODEL.md's known gaps are re-measured on pt-v22.
+Reinforcement learning. `import tradefloor.gym` registers
+`Tradefloor/Trading-v0`, `Portfolio-v0` and `SingleName-v0`, each pinned to
+pt-v22 and passing Gymnasium's checker; `PortfolioMO-v0` gives
+MO-Gymnasium a vector reward. `tradefloor.marl.MarketEnv` puts several
+learning accounts in one market as a PettingZoo ParallelEnv.
+`tradefloor.rl` scores any policy, a Stable-Baselines3 model included, on
+held-out markets, and adds stress tests over forked scenarios, local
+Minari datasets and a validation callback for training. `docs/RL.md`
+documents every space, reward and ending. All of it is optional:
+`pip install "tradefloor[rl]"`.
+
+Also new: `tradefloor ci compare` for agent checks in CI, a Claude adapter
+on the shared adapter layer, and `Sim.fork()` in the browser build.
+
+Four switches for the next preset are 0.0 on every preset. No preset or
+known-answer digest moves, so a run on 0.11.0 replays here bit for bit.
 
 <!-- release-note-ends -->
 
