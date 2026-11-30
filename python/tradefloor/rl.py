@@ -708,33 +708,36 @@ def collect_dataset(policy: Any, env: Any, seeds: Iterable[int], dataset_id: str
                     allow_held_out: bool = False) -> Any:
     """Run ``policy`` on each seed and write the episodes as a Minari dataset.
 
-    Needs ``minari`` (``pip install minari``). The dataset is written where
-    Minari keeps local datasets (``MINARI_DATASETS_PATH``, by default
-    ``~/.minari/datasets``) and nothing is uploaded. ``dataset_id`` follows
-    Minari's ``namespace/name-vN`` form, for example
-    ``"tradefloor/portfolio/equal-weight-v0"``.
+    Needs ``pip install "minari[create,hdf5]" pillow``. The dataset is
+    written where Minari keeps local datasets (``MINARI_DATASETS_PATH``, by
+    default ``~/.minari/datasets``) and nothing is uploaded. ``dataset_id``
+    follows Minari's ``namespace/name-vN`` form, for example
+    ``"tradefloor/portfolio/equal-weight-v0"``, and an id already in the
+    local store is refused before any episode runs.
 
     The description records the env id, the preset, the tradefloor version,
-    the seeds and the policy, so a reader can rebuild every episode.
-    ``author`` is left out unless given. ``record_infos`` stores each step's
-    ``info``: the account's own figures, nothing about the market ahead.
+    the seeds and the policy, so a reader can rebuild every episode, and an
+    env from ``gym.make`` is stored as the dataset's evaluation env with
+    its settings. ``author`` is left out unless given. ``record_infos``
+    stores each step's ``info``: the account's own figures, nothing about
+    the market ahead.
 
     Seeds from :data:`tradefloor.gym.HELD_OUT_SEEDS` are refused unless
     ``allow_held_out=True``: a dataset trained on is a training set, and a
     held-out market in it would no longer be held out.
+
+    An env passed in is left open and its draw generator where it was; one
+    built here from an id is closed.
     """
     try:
         import minari
     except ImportError as exc:  # pragma: no cover - the install path
-        raise ImportError("collect_dataset needs minari: pip install minari") from exc
+        raise ImportError(
+            'collect_dataset needs minari: pip install "minari[create,hdf5]" pillow'
+        ) from exc
     from . import __version__
     from .gym import HELD_OUT_SEEDS
 
-    if isinstance(env, str):
-        import gymnasium as gym
-        from . import gym as _registers  # noqa: F401  registers the ids
-
-        env = gym.make(env)
     seeds = [int(s) for s in seeds]
     if not seeds:
         raise ValidationError("seeds must hold at least one seed")
@@ -744,41 +747,70 @@ def collect_dataset(policy: Any, env: Any, seeds: Iterable[int], dataset_id: str
             f"{len(held)} of these seeds are held-out evaluation seeds (from "
             f"{held[0]}); a dataset is training data. Pass allow_held_out=True "
             f"for an evaluation dataset.")
-    _check_scoring_env(env)
-    policy = as_policy(policy)
-    record = _env_record(env)
-    if record_infos:
-        from .gym import AccountInfo
+    if dataset_id in minari.list_local_datasets():
+        raise ValidationError(
+            f"a local dataset {dataset_id!r} already exists; pick a new id "
+            f"or version, or delete it with minari.delete_dataset")
+    built = isinstance(env, str)
+    if built:
+        import gymnasium as gym
+        from . import gym as _registers  # noqa: F401  registers the ids
 
-        env = AccountInfo(env)
-    collector = minari.DataCollector(env, record_infos=record_infos)
-    for seed in seeds:
-        obs, _ = collector.reset(seed=seed)
-        if hasattr(policy, "reset"):
-            policy.reset()
-        done = False
-        while not done:
-            obs, _, terminated, truncated, _ = collector.step(policy.act(obs))
-            done = terminated or truncated
-    seed_text = (f"seeds {seeds[0]} to {seeds[-1]}" if seeds == list(range(seeds[0], seeds[-1] + 1))
-                 else f"seeds {seeds}")
-    text = (f"Episodes of {record.get('id') or 'a tradefloor TradingEnv'} "
-            f"(preset {record.get('model')}, tradefloor {__version__}), "
-            f"one per market, {seed_text}, acted by "
-            f"{getattr(policy, 'name', repr(policy))}. The markets are "
-            f"simulated. Rebuild any episode with env.reset(seed=s).")
-    if description:
-        text = f"{text} {description}"
-    kwargs: dict[str, Any] = {
-        "algorithm_name": algorithm_name or getattr(policy, "name", "policy"),
-        "code_permalink": "https://github.com/simoncoombes/tradefloor",
-        "description": text,
-        "requirements": [f"tradefloor=={__version__}"],
-    }
-    if author:
-        kwargs["author"] = author
-    if record.get("id"):
-        kwargs["eval_env"] = record["id"]
-    dataset = collector.create_dataset(dataset_id, **kwargs)
-    collector.close()
+        env = gym.make(env)
+    collector = None
+    try:
+        _check_scoring_env(env)
+        policy = as_policy(policy)
+        record = _env_record(env)
+        spec = getattr(env, "spec", None)
+        wrapped = env
+        if record_infos:
+            from .gym import AccountInfo
+
+            wrapped = AccountInfo(env)
+        collector = minari.DataCollector(wrapped, record_infos=record_infos)
+        with _generator_kept(env):
+            for seed in seeds:
+                obs, _ = collector.reset(seed=seed)
+                if hasattr(policy, "reset"):
+                    policy.reset()
+                done = False
+                while not done:
+                    obs, _, terminated, truncated, _ = collector.step(policy.act(obs))
+                    done = terminated or truncated
+        contiguous = all(b == a + 1 for a, b in zip(seeds, seeds[1:]))
+        seed_text = (f"seeds {seeds[0]} to {seeds[-1]}" if contiguous
+                     else f"seeds {seeds}")
+        text = (f"Episodes of {record.get('id') or 'a tradefloor TradingEnv'} "
+                f"(preset {record.get('model')}, tradefloor {__version__}), "
+                f"one per market, {seed_text}, acted by "
+                f"{getattr(policy, 'name', repr(policy))}. The markets are "
+                f"simulated. Rebuild any episode with env.reset(seed=s).")
+        if description:
+            text = f"{text} {description}"
+        kwargs: dict[str, Any] = {
+            "algorithm_name": algorithm_name or getattr(policy, "name", "policy"),
+            "code_permalink": "https://github.com/simoncoombes/tradefloor",
+            "description": text,
+            "requirements": [f"tradefloor=={__version__}"],
+        }
+        if author:
+            kwargs["author"] = author
+        if spec is not None:
+            # The spec, not the bare id: it carries the settings the
+            # episodes ran under, so the evaluation env matches them.
+            kwargs["eval_env"] = spec
+        dataset = collector.create_dataset(dataset_id, **kwargs)
+    finally:
+        if collector is not None:
+            if built:
+                collector.close()             # closes the env it wraps
+            else:
+                # DataCollector.close also closes the env, which is the
+                # caller's; drop only the collector's own temporary files.
+                tmp = getattr(collector, "_tmp_dir", None)
+                if tmp is not None:
+                    tmp.cleanup()
+        elif built:
+            env.close()
     return dataset

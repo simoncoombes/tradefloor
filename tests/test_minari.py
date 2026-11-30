@@ -51,3 +51,44 @@ def test_held_out_seeds_are_refused_unless_asked_for():
     data = rl.collect_dataset(rl.cash(env), env, [seed], "tradefloor/test/cash-v0",
                               allow_held_out=True)
     assert data.total_episodes == 1
+
+
+def test_the_eval_env_keeps_the_settings_and_the_env_stays_open():
+    env = make()
+    env.reset(seed=11)
+    before = env.unwrapped.np_random.bit_generator.state
+    rl.collect_dataset(rl.cash(env), env, [1, 2], "tradefloor/test/eval-v0")
+    # The caller's env is still usable, and its training draws are where they were.
+    assert env.unwrapped.np_random.bit_generator.state == before
+    env.reset(seed=3)
+    loaded = minari.load_dataset("tradefloor/test/eval-v0")
+    rebuilt = loaded.recover_environment(eval_env=True)
+    assert rebuilt.unwrapped.n == 3 and rebuilt.unwrapped.model == "pt-v20"
+    assert rebuilt.observation_space == env.observation_space
+
+
+def test_an_existing_id_is_refused_before_any_episode_runs():
+    env = make()
+    rl.collect_dataset(rl.cash(env), env, [1], "tradefloor/test/twice-v0")
+
+    class Explodes:
+        def act(self, obs):
+            raise AssertionError("ran an episode")
+
+    with pytest.raises(ValidationError, match="already exists"):
+        rl.collect_dataset(Explodes(), env, [2], "tradefloor/test/twice-v0")
+
+
+def test_far_apart_seeds_are_described_without_building_the_range():
+    env = make()
+    data = rl.collect_dataset(rl.cash(env), env, [1, 10**12],
+                              "tradefloor/test/far-v0")
+    assert "seeds [1, 1000000000000]" in data.storage.metadata["description"]
+
+
+def test_the_reset_info_reads_the_account():
+    env = tgym.AccountInfo(make())
+    _, info = env.reset(seed=2)
+    book = env.unwrapped._portfolio
+    assert info["cash"] == book.cash
+    assert info["leverage"] == book.leverage(env.unwrapped._engine)

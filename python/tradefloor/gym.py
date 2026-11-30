@@ -1057,8 +1057,8 @@ if _gym is not None:
         info names the seed and the model, which Minari's episode metadata
         and :func:`tradefloor.rl.collect_dataset`'s description already
         carry, so under this wrapper a reset reports the account at the
-        start instead: its net worth and cash, and zero for everything a
-        step has not done yet.
+        start instead: its net worth, cash and leverage as the portfolio
+        reads them, and zero for everything a step has not done yet.
         """
 
         def __init__(self, env):
@@ -1067,8 +1067,11 @@ if _gym is not None:
 
         def reset(self, **kwargs):
             obs, _ = self.env.reset(**kwargs)
-            worth = float(self.env.unwrapped.net_worth)
-            return obs, {"net_worth": worth, "cash": worth, "leverage": 0.0,
+            inner = self.env.unwrapped
+            book, engine = inner._portfolio, inner._engine
+            worth = float(book.net_worth(engine))
+            return obs, {"net_worth": worth, "cash": float(book.cash),
+                         "leverage": float(book.leverage(engine)),
                          "rejected": 0, "scaled": False, "step": 0,
                          "pnl": 0.0, "return": 0.0, "turnover": 0.0,
                          "trading_cost": 0.0, "drawdown": 0.0}
