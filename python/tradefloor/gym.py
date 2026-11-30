@@ -277,6 +277,9 @@ class TradingEnv(_Base):
         # The episode day the scenario's own day 0 falls on: 0 from a reset,
         # the next open's day after a fork that attached one.
         self._scenario_day0 = 0
+        # Levels a replaced scenario's open windows owe the engine, written
+        # back at the next open (see `fork`).
+        self._released: dict[str, Any] = {}
 
         self.universe = as_universe(universe)
         self.base_seed = check_seed(seed)
@@ -793,7 +796,8 @@ class TradingEnv(_Base):
         next open on (the scenario's day 0 is that open), keeping the
         current one when not passed: a Scenario, a packaged scenario's
         name, or None for no scenario from the next open. The rest of the
-        current day runs as it would have.
+        current day runs as it would have. A replaced scenario's holds and
+        ramps still open end at that open, with the level each found put back.
 
         This is a research tool, outside the Gymnasium interface. A policy
         that steps a copy before acting has seen the market ahead, so a
@@ -817,12 +821,23 @@ class TradingEnv(_Base):
             twin._prev_prices = None if self._prev_prices is None else self._prev_prices.copy()
             twin._openings = dict(self._openings)
             twin._fallback_rng = copy.deepcopy(self._fallback_rng)
+            # The spaces carry generators of their own (``sample()``).
+            twin.action_space = copy.deepcopy(self.action_space)
+            twin.observation_space = copy.deepcopy(self.observation_space)
             if _gym is not None and getattr(self, "_np_random", None) is not None:
                 twin._np_random = copy.deepcopy(self._np_random)
             if scenario is _KEEP:
                 twin._scenario = copy.deepcopy(self._scenario)
+                twin._released = dict(self._released)
             else:
                 twin._scenario, twin._scenario_label = _fresh_scenario(scenario)
+                # The replaced scenario's open holds and ramps end at the
+                # next open. On a field nothing else moves (quoted depth,
+                # tariffs) its own release would have put the level back
+                # when the window closed, and it no longer runs to do so.
+                twin._released = _open_windows(
+                    self._scenario, self._step // self.steps_per_day
+                    - self._scenario_day0, self._released)
                 # The day already open is `step // steps_per_day` (a reset
                 # opens day 0, and the step that closes a day opens the
                 # next), so the next open is the one after it.
@@ -843,9 +858,16 @@ class TradingEnv(_Base):
                 chosen = self.scenarios[int(rng.integers(len(self.scenarios)))]
         self._scenario, self._scenario_label = _fresh_scenario(chosen)
         self._scenario_day0 = 0
+        self._released = {}
 
     def _drive(self, engine: Engine, day: int) -> None:
         """Apply the scenario's interventions for episode ``day``, before its open."""
+        if self._released and day >= self._scenario_day0:
+            from .interventions import TARGETS
+
+            for target, level in self._released.items():
+                TARGETS[target].write(engine, level)
+            self._released = {}
         if self._scenario is not None and day >= self._scenario_day0:
             self._scenario.apply(engine, day - self._scenario_day0)
 
@@ -893,6 +915,27 @@ def _fresh_scenario(item: Any) -> tuple[Any, str | None]:
             f"a scenario is a tradefloor.Scenario, a packaged scenario's "
             f"name or None, got {type(item).__name__}")
     return scenario, (scenario.name or (item if isinstance(item, str) else None))
+
+
+def _open_windows(scenario: Any, day: int, pending: dict[str, Any]) -> dict[str, Any]:
+    """The levels to put back when ``scenario`` stops at the next open.
+
+    A scenario keeps, per field nothing else moves, the level before its
+    first hold or ramp on it (``_baselines``), and drops it at the release.
+    What is left on scenario ``day`` is a window still open, unless a
+    permanent shock on the same field has begun, which is meant to stay.
+    ``pending`` is a release this env already owes, and its levels come
+    from earlier, so they win.
+    """
+    out = dict(pending)
+    if scenario is None or day < 0:
+        return out
+    stays = {item.target for item in scenario.interventions
+             if item.shape == "permanent" and item.at <= day}
+    for target, level in scenario._baselines.items():
+        if target not in stays:
+            out.setdefault(target, level)
+    return out
 
 
 def _scenario_pool(scenarios: Any) -> tuple | None:

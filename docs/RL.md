@@ -234,7 +234,8 @@ mid-episode: the engine (every column, the generator position, the day's
 news), the account and the counters. A copy stepped with the original's
 actions gives the original's observations and rewards, bit for bit, and
 copies share no state. `scenario=` replaces the path from the next open
-on; the rest of the current day runs as it would have. Two copies with the
+on; the rest of the current day runs as it would have, and the replaced
+path's holds and ramps still open end at that open. Two copies with the
 same scenario and the same actions run the same future: the engine's
 draws are copied with it, so differences between branches come from the
 scenario or the actions.
@@ -244,13 +245,23 @@ finishes the episode in each branch with a copy of the policy, recurrent
 memory included:
 
 ```python
+import tradefloor.gym
+from tradefloor import rl
+
+scoring = gym.make("Tradefloor/Trading-v0")      # no seeds pool for scoring
 test = rl.stress_test(
-    policy, env, seeds=tradefloor.gym.HELD_OUT_SEEDS[:20], at_step=30,
+    policy, scoring, seeds=tradefloor.gym.HELD_OUT_SEEDS[:20], at_step=30,
     scenarios={"control": None,
                "liquidity crisis": tf.Scenario.load("liquidity_crisis").starting_at(0),
                "rate shock": tf.Scenario.load("rate_shock").starting_at(0)})
 print(test.table())
 ```
+
+`None` runs the market as it was going, the episode's own scenario
+included. The env is the one `gym.make` returns: a branch runs on a fork of
+the bare env, so `stress_test` refuses a wrapper that changes observations
+or actions, and a normalisation belongs in the policy
+(`rl.from_sb3(model, normalize=vec_normalize)`).
 
 It reports each branch's return and drawdown from the fork on, and pairs
 each branch with the first by seed. The branches of one seed share its

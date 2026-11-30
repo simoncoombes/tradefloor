@@ -417,6 +417,41 @@ def test_a_fork_with_a_scenario_diverges_from_the_next_open_only():
     assert plain[4:] != hit[4:]
 
 
+def test_a_fork_has_spaces_of_its_own():
+    env = make(days=1).unwrapped
+    env.reset(seed=5)
+    twin = env.fork(1)[0]
+    assert twin.action_space is not env.action_space
+    assert twin.observation_space is not env.observation_space
+    fresh = make(days=1).action_space
+    for space in (env.action_space, twin.action_space, fresh):
+        space.seed(3)
+    twin.action_space.sample()
+    # Sampling the twin's space leaves the original's draws where they were.
+    assert env.action_space.sample().tobytes() == fresh.sample().tobytes()
+
+
+def test_replacing_a_scenario_mid_hold_puts_the_depth_back_at_the_next_open():
+    from tradefloor.interventions import TARGETS
+
+    depth = TARGETS["market.liquidity"]
+    env = make(days=4, scenarios=[crisis()]).unwrapped
+    env.reset(seed=5)
+    a = np.array([0.3, -0.2, 0.1])
+    for _ in range(7):                           # day 1, one step in
+        env.step(a)
+    before = env._scenario._baselines["market.liquidity"]
+    shocked = np.asarray(depth.read(env._engine))
+    assert not np.allclose(shocked, before)
+    calm = env.fork(1, scenario=None)[0]
+    stepped(calm, [a] * 4)                       # still day 1
+    assert np.array_equal(np.asarray(depth.read(calm._engine)), shocked)
+    stepped(calm, [a] * 1)                       # closes day 1, opens day 2
+    stepped(env, [a] * 5)
+    assert np.allclose(np.asarray(depth.read(calm._engine)), before)
+    assert np.array_equal(np.asarray(depth.read(env._engine)), shocked)
+
+
 def test_fork_needs_a_reset_and_a_count():
     env = make().unwrapped
     with pytest.raises(ValidationError):

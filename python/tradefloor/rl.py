@@ -506,7 +506,7 @@ def compare(policies: Mapping[str, Any], env: Any, seeds: Iterable[int], *,
 
 
 def _fork_policy(policy: Any) -> Any:
-    """A policy for one branch: its own ``fork()``, else a shallow copy.
+    """A policy for one branch: its own ``fork()``, else a deep copy.
 
     A recurrent policy's memory is part of the state a counterfactual
     starts from, so each branch continues from the memory the policy had
@@ -516,7 +516,35 @@ def _fork_policy(policy: Any) -> Any:
         return policy.fork()
     import copy
 
-    return copy.copy(policy)
+    try:
+        return copy.deepcopy(policy)
+    except Exception as exc:
+        raise ValidationError(
+            f"stress_test runs one copy of the policy per branch, and "
+            f"{type(policy).__name__} cannot be deep-copied ({exc}); give it "
+            f"a fork() that returns a copy with its own memory") from exc
+
+
+#: The wrappers `gym.make` adds that leave observations, actions and
+#: rewards as the env made them.
+_PLAIN_WRAPPERS = ("OrderEnforcing", "PassiveEnvChecker")
+
+
+def _plain_env(env: Any) -> Any:
+    """The TradingEnv under ``env``, refusing a wrapper that changes what
+    the policy sees or does: a branch runs on a fork of the bare env, so
+    the policy would meet raw observations there and nothing else."""
+    layer = env
+    while hasattr(layer, "env") and layer is not getattr(layer, "unwrapped", layer):
+        if type(layer).__name__ not in _PLAIN_WRAPPERS:
+            raise ValidationError(
+                f"stress_test takes the env as gym.make returns it, and "
+                f"{type(layer).__name__} wraps this one. A branch runs on a "
+                f"fork of the bare env, which no wrapper sees. Put the "
+                f"transform in the policy instead (from_sb3(normalize=...) "
+                f"for a VecNormalize).")
+        layer = layer.env
+    return layer
 
 
 @dataclass
@@ -587,8 +615,9 @@ def stress_test(policy: Any, env: Any, seeds: Iterable[int], *, at_step: int,
 
     ``scenarios`` maps a branch label to what the branch runs from the next
     open after the fork: a :class:`tradefloor.Scenario`, a packaged
-    scenario's name, or None for the market as it was going. The first
-    label is the reference. A packaged scenario counts its days from the
+    scenario's name, or None for the market as it was going (the episode's
+    own scenario, if the env drew one, carries on). The first label is the
+    reference. A packaged scenario counts its days from the
     fork, so ``Scenario.load("rate_shock").starting_at(0)`` fires at the
     first open; the file's own day 50 would fall after a 20-day episode.
 
@@ -596,7 +625,7 @@ def stress_test(policy: Any, env: Any, seeds: Iterable[int], *, at_step: int,
     branch before acting in it, but a stress test is not a benchmark score:
     report it as what one policy did under named stress paths.
     """
-    inner = getattr(env, "unwrapped", env)
+    inner = _plain_env(env)
     if not hasattr(inner, "fork"):
         raise ValidationError("stress_test needs a tradefloor TradingEnv")
     if not scenarios:
@@ -611,43 +640,53 @@ def stress_test(policy: Any, env: Any, seeds: Iterable[int], *, at_step: int,
         raise ValidationError("seeds must hold at least one seed")
     labels = list(scenarios)
     branches: dict[str, list[dict[str, Any]]] = {label: [] for label in labels}
-    for seed in seeds:
-        obs, _ = inner.reset(seed=seed)
-        if hasattr(policy, "reset"):
-            policy.reset()
-        start = inner.net_worth
-        path = [start]
-        done = False
-        for _ in range(at_step):
-            obs, _, te, tr, info = inner.step(policy.act(obs))
-            path.append(float(info["net_worth"]))
-            if te or tr:
-                done = True
-                break
-        at_fork = inner.net_worth
-        for label in labels:
-            twin = inner.fork(1, scenario=scenarios[label])[0]
-            actor = _fork_policy(policy)
-            branch_obs, worths, finished = obs, list(path), done
-            while not finished:
-                branch_obs, _, te, tr, info = twin.step(actor.act(branch_obs))
-                worths.append(float(info["net_worth"]))
-                finished = te or tr
-            end = worths[-1]
-            peak, dd = at_fork, 0.0
-            for w in worths[len(path):]:
-                peak = max(peak, w)
-                if peak > 0:
-                    dd = max(dd, 1.0 - w / peak)
-            branches[label].append({
-                "seed": seed,
-                "scenario": twin.scenario_label,
-                "return_after_fork": end / at_fork - 1.0 if at_fork > 0 else 0.0,
-                "total_return": end / start - 1.0 if start > 0 else 0.0,
-                "max_drawdown_after_fork": dd,
-                "insolvent": end <= 0.0,
-            })
-            twin.close()
+    with _generator_kept(inner):
+        for seed in seeds:
+            _stress_one(policy, inner, seed, at_step, scenarios, labels, branches)
     return StressTest(policy=name or getattr(policy, "name", repr(policy)),
                       at_step=at_step, reference=labels[0], seeds=seeds,
                       branches=branches)
+
+
+def _stress_one(policy: Any, inner: Any, seed: int, at_step: int,
+                scenarios: Mapping[str, Any], labels: list[str],
+                branches: dict[str, list[dict[str, Any]]]) -> None:
+    """One seed of `stress_test`: run to the fork, then each branch."""
+    obs, _ = inner.reset(seed=seed)
+    if hasattr(policy, "reset"):
+        policy.reset()
+    start = inner.net_worth
+    path = [start]
+    done = False
+    for _ in range(at_step):
+        obs, _, te, tr, info = inner.step(policy.act(obs))
+        path.append(float(info["net_worth"]))
+        if te or tr:
+            done = True
+            break
+    at_fork = inner.net_worth
+    for label in labels:
+        chosen = scenarios[label]
+        twin = (inner.fork(1)[0] if chosen is None
+                else inner.fork(1, scenario=chosen)[0])
+        actor = _fork_policy(policy)
+        branch_obs, worths, finished = obs, list(path), done
+        while not finished:
+            branch_obs, _, te, tr, info = twin.step(actor.act(branch_obs))
+            worths.append(float(info["net_worth"]))
+            finished = te or tr
+        end = worths[-1]
+        peak, dd = at_fork, 0.0
+        for w in worths[len(path):]:
+            peak = max(peak, w)
+            if peak > 0:
+                dd = max(dd, 1.0 - w / peak)
+        branches[label].append({
+            "seed": seed,
+            "scenario": twin.scenario_label,
+            "return_after_fork": end / at_fork - 1.0 if at_fork > 0 else 0.0,
+            "total_return": end / start - 1.0 if start > 0 else 0.0,
+            "max_drawdown_after_fork": dd,
+            "insolvent": end <= 0.0,
+        })
+        twin.close()
