@@ -1399,6 +1399,7 @@ pub fn simulate_market_tick(
         qe_pe_boost: Some(economy.qe_pe_boost),
         qe_assets_ratio: Some(economy.qe_assets_ratio),
         anticipated_policy_change: None,
+        expected_inflation: None,
     };
 
     let mut new_prices = vec![0.0; active_count];
@@ -2195,6 +2196,7 @@ pub fn published_fair_value(
         qe_pe_boost: Some(economy.qe_pe_boost),
         qe_assets_ratio: Some(economy.qe_assets_ratio),
         anticipated_policy_change: None,
+        expected_inflation: None,
     };
     let fv = crate::fair_value::compute_fair_value_at(
         &valuation, &econ_view, p.fair_value_book_floor,
@@ -2240,6 +2242,7 @@ pub fn tick_fair_value(
         qe_pe_boost: Some(economy.qe_pe_boost),
         qe_assets_ratio: Some(economy.qe_assets_ratio),
         anticipated_policy_change: None,
+        expected_inflation: None,
     };
     let fv = crate::fair_value::compute_fair_value_at(
         &valuation, &econ_view, p.fair_value_book_floor,

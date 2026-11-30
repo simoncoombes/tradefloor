@@ -538,6 +538,7 @@ mod tests {
             qe_pe_boost: Some(0.0),
             qe_assets_ratio: None,
             anticipated_policy_change: None,
+            expected_inflation: None,
         };
         let mut total = 0.0;
         let mut above = 0usize;

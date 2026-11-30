@@ -18,6 +18,11 @@
 > 2026-11-30 for the Fed fix (inertial Taylor rule, rate moves only by
 > decision; `fed-rule` in `accepted-drift.txt`), same runtime.
 >
+> Seventeen files were regenerated again on 2026-11-30 for the equity rate
+> channel (`rate-sensitivity` in `accepted-drift.txt`), same runtime:
+> `fairvalue.json`, three economy trajectories and the thirteen roster
+> files' opening (GOLDENS.md section 0 lists them).
+>
 > tradefloor's copy (`rust/goldens/`, synced with `rust/sync-goldens.py`)
 > gates what the crate ports faithfully, as its `sync-goldens.py` header
 > lists. The economy vectors are held against the crate's transcription of

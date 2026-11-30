@@ -592,6 +592,9 @@ pub fn update_economy_daily_reference(
 
     new_state.cpi = economy.cpi * (1.0 + new_state.inflation_rate / 100.0 / 365.0);
 
+    // The Treasury move the stock-bond step made today, which the corporate
+    // yield leaves out at the end of the step.
+    let mut stock_bond_shift = 0.0;
     if is_trading_day {
         // ── Oil (41163f4, f27) ────────────────────────────────────────────
         let oil_balanced_inventory = 50.0;
@@ -746,7 +749,9 @@ pub fn update_economy_daily_reference(
             } else {
                 0.0
             };
-            new_state.treasury_yield_10y = clamp(new_state.treasury_yield_10y + bond_stock_yield_shift, 0.5, 12.0);
+            let ten_year_before_stock_bond = new_state.treasury_yield_10y;
+            new_state.treasury_yield_10y = clamp(ten_year_before_stock_bond + bond_stock_yield_shift, 0.5, 12.0);
+            stock_bond_shift = new_state.treasury_yield_10y - ten_year_before_stock_bond;
             new_state.treasury_yield_2y = new_state.federal_funds_rate * 0.85 + new_state.treasury_yield_10y * 0.15;
         }
 
@@ -807,6 +812,14 @@ pub fn update_economy_daily_reference(
         new_state.treasury_yield_10y,
         compute_mortgage_rate_30y(&CreditYieldInputs::of(&new_state)),
     );
+    // The stock-bond step is the Treasury market answering yesterday's equity
+    // move; the corporate yield keeps its level and its spread takes it (the
+    // reference's change with its equity rate channel, so the index does not
+    // answer its own move through fair value's discount rate). The mortgage
+    // rate is left as it was.
+    if stock_bond_shift != 0.0 {
+        new_state.corporate_bond_yield -= stock_bond_shift;
+    }
 
     new_state
 }

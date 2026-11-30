@@ -110,6 +110,11 @@ pub struct EconomyValuationInputs {
     /// and only its surprise moves it on the day. `None`, which every caller
     /// in this crate passes, adds nothing. See [`anticipated_policy_change`].
     pub anticipated_policy_change: Option<f64>,
+    /// Expected inflation, percent: the reference's 10-year breakeven
+    /// (`derived.breakeven10Y`). Read only by the growth-fade multiple, where
+    /// it is offset in nominal growth (Fisher, [`equity_spread_over_growth`]);
+    /// `None` reads as [`INFLATION_TARGET`].
+    pub expected_inflation: Option<f64>,
 }
 
 impl EconomyValuationInputs {
@@ -121,6 +126,7 @@ impl EconomyValuationInputs {
             qe_pe_boost: None,
             qe_assets_ratio: None,
             anticipated_policy_change: None,
+            expected_inflation: None,
         }
     }
 }
@@ -218,15 +224,73 @@ pub const NEUTRAL_EQUITY_SPREAD_OVER_GROWTH: f64 = 0.045;
 pub const SECTOR_GROWTH_FADE_HALF_LIFE: f64 = 7.0;
 /// Half-life, years, of a company's trend over its sector's.
 pub const COMPANY_GROWTH_FADE_HALF_LIFE: f64 = 1.0;
-/// Share of a discount-rate move that reaches `k - g_L`: a company with no
-/// excess growth keeps [`RATE_PE_SENSITIVITY`].
-pub const RATE_PASS_THROUGH: f64 = RATE_PE_SENSITIVITY * NEUTRAL_EQUITY_SPREAD_OVER_GROWTH;
 /// Floor on `k - g_L`.
 pub const MIN_EQUITY_SPREAD_OVER_GROWTH: f64 = 0.01;
 const COMPANY_EXCESS_GROWTH_MIN: f64 = -0.3;
 const COMPANY_EXCESS_GROWTH_MAX: f64 = 0.4;
 /// `Math.LN2` (`3fe62e42fefa39ef`).
 const LN2: f64 = core::f64::consts::LN_2;
+
+// ── The rate channel (the reference's equitySpreadOverGrowth) ──────────
+
+/// Bernanke and Kuttner (2005): index percent per percentage point of
+/// funds-target surprise (about 1% per unexpected 25bp).
+pub const EQUITY_RESPONSE_PER_FUNDS_SURPRISE: f64 = 4.0;
+/// Kuttner (2001): 10-year percentage points per point of funds surprise.
+pub const TEN_YEAR_RESPONSE_PER_FUNDS_SURPRISE: f64 = 0.32;
+/// The index's response to the real discount rate, percent per point: 12.5
+/// (0.125% per basis point of the 10-year on a monetary surprise).
+pub const TARGET_INDEX_RATE_DURATION: f64 =
+    EQUITY_RESPONSE_PER_FUNDS_SURPRISE / TEN_YEAR_RESPONSE_PER_FUNDS_SURPRISE;
+/// Share of a real discount-rate move that reaches `k - g_L`:
+/// [`TARGET_INDEX_RATE_DURATION`] over the growth-fade multiple's own
+/// duration averaged over the reference's twelve sectors at the neutral
+/// spread (22.55; [`growth_fade_duration`]), the rest absorbed by the equity
+/// premium. The sector table is the host's, so the value is carried here;
+/// `fair_value_parity.rs` re-derives it from the vectors' sector growth and
+/// checks these bits against the reference's.
+pub const RATE_PASS_THROUGH: f64 = 0.5543087096733431;
+/// The reference's inflation target, percent.
+pub const INFLATION_TARGET: f64 = 2.0;
+
+/// `k - g_L` (the reference's `equitySpreadOverGrowth`): expected inflation
+/// is offset in nominal growth (Fisher), and the real discount yield (the
+/// corporate yield plus the priced policy change, less expected inflation)
+/// moves the neutral spread by [`RATE_PASS_THROUGH`] of its distance from
+/// `neutral_rate` less the inflation target. Floored at
+/// [`MIN_EQUITY_SPREAD_OVER_GROWTH`].
+pub fn equity_spread_over_growth(economy: &EconomyValuationInputs, neutral_rate: f64) -> f64 {
+    let discount_yield = economy
+        .corporate_bond_yield
+        .unwrap_or(economy.federal_funds_rate);
+    let expected_inflation = economy.expected_inflation.unwrap_or(INFLATION_TARGET);
+    // The reference adds `anticipatedPolicyChange`, which is 0 with nothing
+    // priced: `+ 0.0` is that addition, bit for bit.
+    let anticipated = economy.anticipated_policy_change.unwrap_or(0.0);
+    let real_discount_rate = (discount_yield + anticipated - expected_inflation) / 100.0;
+    let neutral_real_discount_rate = neutral_rate - INFLATION_TARGET / 100.0;
+    mathx::max(
+        MIN_EQUITY_SPREAD_OVER_GROWTH,
+        NEUTRAL_EQUITY_SPREAD_OVER_GROWTH
+            + (real_discount_rate - neutral_real_discount_rate) * RATE_PASS_THROUGH,
+    )
+}
+
+/// `-d ln(multiple) / dx` of the growth-fade multiple at `x` (the
+/// reference's `growthFadeDuration`): the duration a full pass-through of the
+/// discount rate would give. `1 / x` where the multiple's 0.1 floor binds.
+pub fn growth_fade_duration(x: f64, sector_excess: f64, company_excess: f64) -> f64 {
+    let sector_fade_x = LN2 / SECTOR_GROWTH_FADE_HALF_LIFE + x;
+    let company_fade_x = LN2 / COMPANY_GROWTH_FADE_HALF_LIFE + x;
+    let bracket = 1.0 + sector_excess / sector_fade_x + company_excess / company_fade_x;
+    if bracket <= 0.1 {
+        return 1.0 / x;
+    }
+    1.0 / x
+        + (sector_excess / (sector_fade_x * sector_fade_x)
+            + company_excess / (company_fade_x * company_fade_x))
+            / bracket
+}
 
 /// The growth-fade value per unit of earnings at spread `x`:
 /// `max(0.1, 1 + sector / (fade_s + x) + company / (fade_c + x)) / x`.
@@ -253,7 +317,9 @@ fn growth_fade_multiple(x: f64, sector_excess: f64, company_excess: f64) -> f64 
 /// `target = anchor x growth x rate x QE`. The company's trend is
 /// `trend_growth`, else `revenue_growth`, else the sector's; a non-finite
 /// one counts as no excess. `rate_pe_sensitivity` is not read: the rate
-/// response is the formula's own.
+/// response is the formula's own, with `k - g_L` from
+/// [`equity_spread_over_growth`] (expected inflation offset in growth, the
+/// real discount yield at [`RATE_PASS_THROUGH`]).
 pub fn compute_target_pe_growth_fade(
     company: &CompanyValuationInputs,
     economy: &EconomyValuationInputs,
@@ -262,7 +328,6 @@ pub fn compute_target_pe_growth_fade(
     neutral_rate: f64,
 ) -> TargetPe {
     let sector_anchor_pe = sector_anchor_pe(company.sector_avg_pe);
-    let discount = discount_rate(economy);
 
     let sector_growth = company.sector_avg_growth.unwrap_or(TERMINAL_GROWTH);
     let company_trend = company.trend_growth.or(company.revenue_growth).unwrap_or(sector_growth);
@@ -275,10 +340,7 @@ pub fn compute_target_pe_growth_fade(
     };
 
     let neutral_x = NEUTRAL_EQUITY_SPREAD_OVER_GROWTH;
-    let x = mathx::max(
-        MIN_EQUITY_SPREAD_OVER_GROWTH,
-        neutral_x + (discount - neutral_rate) * RATE_PASS_THROUGH,
-    );
+    let x = equity_spread_over_growth(economy, neutral_rate);
     let sector_at_neutral = growth_fade_multiple(neutral_x, sector_excess, 0.0);
     let company_at_neutral = growth_fade_multiple(neutral_x, sector_excess, company_excess);
     let company_now = growth_fade_multiple(x, sector_excess, company_excess);
@@ -524,6 +586,7 @@ mod tests {
             qe_pe_boost: qe,
             qe_assets_ratio: None,
             anticipated_policy_change: None,
+            expected_inflation: None,
         }
     }
     fn co(

@@ -634,6 +634,7 @@ fn fair_value(
         // so absent and 1.0 both contribute nothing.
         qe_assets_ratio,
         anticipated_policy_change: None,
+        expected_inflation: None,
     };
     let company = crate::fair_value::CompanyValuationInputs {
         sector_avg_pe: Some(s.avg_pe),

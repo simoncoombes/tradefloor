@@ -25,8 +25,9 @@ use std::fs;
 use std::path::PathBuf;
 
 use tradefloor::fair_value::{
-    compute_fair_value_growth_fade, compute_target_pe_growth_fade, CompanyValuationInputs,
-    EconomyValuationInputs,
+    compute_fair_value_growth_fade, compute_target_pe_growth_fade, growth_fade_duration,
+    CompanyValuationInputs, EconomyValuationInputs, NEUTRAL_EQUITY_SPREAD_OVER_GROWTH,
+    RATE_PASS_THROUGH, TARGET_INDEX_RATE_DURATION, TERMINAL_GROWTH,
 };
 use serde::Deserialize;
 
@@ -42,6 +43,10 @@ struct Meta {
     sector_anchors: HashMap<String, f64>,
     #[serde(rename = "sectorGrowth")]
     sector_growth: HashMap<String, f64>,
+    #[serde(rename = "ratePassThrough")]
+    rate_pass_through: String,
+    #[serde(rename = "indexModelRateDuration")]
+    index_model_rate_duration: String,
 }
 
 #[derive(Deserialize)]
@@ -69,6 +74,10 @@ struct Inputs {
     federal_funds_rate: String,
     #[serde(rename = "qePeBoost")]
     qe_pe_boost: Option<String>,
+    #[serde(rename = "breakeven10Y", default)]
+    breakeven_10y: Option<String>,
+    #[serde(rename = "anticipatedPolicyChange", default)]
+    anticipated_policy_change: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -174,6 +183,11 @@ fn matches_the_reference_bit_for_bit() {
             // None is the reference's own default, and it makes the QE stock
             // term zero, so these goldens hold unchanged.
             economy_valuation_inputs.qe_assets_ratio = None;
+            // The rate channel's inputs: expected inflation (offset in
+            // growth) and the priced policy change.
+            economy_valuation_inputs.expected_inflation = opt(&case.inputs.breakeven_10y);
+            economy_valuation_inputs.anticipated_policy_change =
+                opt(&case.inputs.anticipated_policy_change);
             economy_valuation_inputs
         };
 
@@ -278,4 +292,31 @@ fn matches_the_reference_bit_for_bit() {
         failures.len(),
         failures.join("\n\n  ")
     );
+}
+
+/// The rate channel's pass-through the crate carries is the reference's, bit
+/// for bit, and it is the one its derivation gives: the evidence duration
+/// over the growth-fade multiple's own duration averaged over the sectors in
+/// the vectors. (The reference sums the sectors in its table's order and a
+/// HashMap does not keep it, so the re-derivation is held to 1e-14 relative;
+/// the carried constant is held to the bits.)
+#[test]
+fn the_rate_pass_through_is_the_references() {
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("goldens/fairvalue.json");
+    let raw = fs::read_to_string(&path).expect("fairvalue.json");
+    let vectors: Vectors = serde_json::from_str(&raw).expect("malformed fairvalue.json");
+    let meta = &vectors.meta;
+    assert_eq!(RATE_PASS_THROUGH.to_bits(), f(&meta.rate_pass_through).to_bits());
+
+    let n = meta.sector_growth.len() as f64;
+    let index_duration: f64 = meta
+        .sector_growth
+        .values()
+        .map(|g| growth_fade_duration(NEUTRAL_EQUITY_SPREAD_OVER_GROWTH, g - TERMINAL_GROWTH, 0.0))
+        .sum::<f64>()
+        / n;
+    let want = f(&meta.index_model_rate_duration);
+    assert!(((index_duration - want) / want).abs() < 1e-14, "{index_duration} vs {want}");
+    let derived = TARGET_INDEX_RATE_DURATION / index_duration;
+    assert!(((derived - RATE_PASS_THROUGH) / RATE_PASS_THROUGH).abs() < 1e-14);
 }

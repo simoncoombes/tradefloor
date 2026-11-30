@@ -7716,6 +7716,7 @@ impl Engine {
             qe_pe_boost: Some(self.economy.qe_pe_boost),
             qe_assets_ratio: Some(self.economy.qe_assets_ratio),
             anticipated_policy_change: None,
+            expected_inflation: None,
         };
         let nominal =
             crate::market::tick::nominal_scale(p, &self.economy, self.nominal_output_base);
