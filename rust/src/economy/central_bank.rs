@@ -273,6 +273,13 @@ pub struct PolicyOptions {
     /// formula that stood. See
     /// [`crate::params::ModelParams::credit_spread_meeting_carry`].
     pub credit_carry: f64,
+    /// The reference implementation's decision rule since its 2026-11-30
+    /// Fed fix: the inertial Taylor rule in quarter points in place of the
+    /// ladder, with the recession cuts kept ([`reference_decision`]). `false`,
+    /// on every preset, is the ladder that stood. Off the parity tests
+    /// nothing sets it: making it the engine's rule is the cutover's
+    /// decision, as for `DailyInputs::reference_step`.
+    pub reference_rule: bool,
 }
 
 /// [`PolicyOptions::shipped`].
@@ -320,8 +327,134 @@ impl PolicyOptions {
             eve_change: None,
             path_owed_excluded: false,
             credit_carry: 0.0,
+            reference_rule: false,
         }
     }
+}
+
+// ── The reference implementation's decision rule ──────────────────────────
+//
+// margin-call's `prescribePolicy` since the 2026-11-30 Fed fix. Two faults
+// in the ladder above: it hiked only with inflation a point over target and
+// cut only with unemployment a point over target, so in between the bank
+// held whatever the gap to its own rule (a rate 1.5 points over the rule
+// held for three years with inflation under target); and its sizes were off
+// the quarter-point grid (the recession cuts' uniform draw, the urgency
+// multiple). The reference replaced it with the inertial Taylor rule:
+//
+//   i* = r* + pi + 0.5 (pi - pi*) + 1.0 (u* - u)     (Taylor 1993, Okun 2)
+//   move = a quarter of (max(0, i*) - i), rounded half away from zero to a
+//          quarter point, at most 75bp; under 12.5bp it is a hold
+//
+// with the three recession cuts kept in front (they front-load, which the
+// smoothed rule does not) on the quarter-point grid, and two guards on
+// hikes: none in a contraction or trough unless inflation is more than two
+// points over target, none while QE purchases continue. The rate a decision
+// sets is on the grid inside [0, 8]; a hold leaves it exactly where it was.
+
+/// r*, the real neutral rate: at target the rule's rate is 2.5.
+pub const REFERENCE_NEUTRAL_REAL_RATE: f64 = 0.5;
+/// Taylor's 0.5 on the inflation gap.
+pub const REFERENCE_INFLATION_GAP_WEIGHT: f64 = 0.5;
+/// Taylor's 0.5 on the output gap through Okun's law (2 points of output per
+/// point of unemployment).
+pub const REFERENCE_UNEMPLOYMENT_GAP_WEIGHT: f64 = 1.0;
+/// The share of the gap to the rule's rate one meeting closes.
+pub const REFERENCE_PARTIAL_ADJUSTMENT: f64 = 0.25;
+/// The quarter point.
+pub const REFERENCE_RATE_STEP: f64 = 0.25;
+/// The largest move the smoothed rule makes at one meeting.
+pub const REFERENCE_MAX_RULE_MOVE: f64 = 0.75;
+
+/// The rate the reference's rule aims at, not floored.
+pub fn reference_rule_rate(central_bank: &CentralBankState, economy: &EconomyState) -> f64 {
+    REFERENCE_NEUTRAL_REAL_RATE
+        + economy.inflation_rate
+        + REFERENCE_INFLATION_GAP_WEIGHT * (economy.inflation_rate - central_bank.target_inflation)
+        + REFERENCE_UNEMPLOYMENT_GAP_WEIGHT
+            * (central_bank.target_unemployment - economy.unemployment_rate)
+}
+
+/// `x` on the quarter-point grid, halves up: the reference's
+/// `Math.floor(x / 0.25 + 0.5) * 0.25`.
+pub fn reference_round_to_step(x: f64) -> f64 {
+    (x / REFERENCE_RATE_STEP + 0.5).floor() * REFERENCE_RATE_STEP
+}
+
+/// The policy rate after a decision of `change` from `current`.
+pub fn reference_policy_rate_after(current: f64, change: f64) -> f64 {
+    if change == 0.0 {
+        return current;
+    }
+    clamp(reference_round_to_step(current + change), 0.0, 8.0)
+}
+
+/// The reference's decision: the rate change (before the [0, 8] grid), the
+/// decision, and the hawkish/dovish score it leaves. DRAW SITE: one uniform,
+/// on the two recession cuts only, choosing 0, 25 or 50bp more, at the point
+/// the ladder's own recession draws were taken.
+pub fn reference_decision(
+    central_bank: &CentralBankState,
+    economy: &EconomyState,
+    rng: &mut impl Rng,
+) -> (f64, Decision, f64) {
+    let current_rate = economy.federal_funds_rate;
+    let contracting = economy.cycle_phase == CyclePhase::Contraction
+        || economy.cycle_phase == CyclePhase::Trough;
+    let score = central_bank.hawkish_dovish_score;
+    // The draw subtracts floor(u * (width / step + 1)) quarter points, width
+    // 0.5: 0, 25 or 50bp with equal odds.
+    let drawn = |u: f64| (u * (0.5 / REFERENCE_RATE_STEP + 1.0)).floor() * REFERENCE_RATE_STEP;
+
+    if current_rate > 0.0 {
+        if economy.gdp_growth < -2.0 && economy.unemployment_rate > 10.0 {
+            let change = -1.0 - drawn(rng.next_f64());
+            return (change, Decision::EmergencyCut, clamp(score - 0.5, -1.0, 1.0));
+        }
+        if economy.gdp_growth < 0.0 && economy.unemployment_rate > 8.0 {
+            let change = -0.5 - drawn(rng.next_f64());
+            return (change, Decision::EmergencyCut, clamp(score - 0.4, -1.0, 1.0));
+        }
+        if economy.unemployment_rate > 8.0 && economy.inflation_rate < 3.0 {
+            return (-0.75, Decision::LaborEmergencyCut, clamp(score - 0.4, -1.0, 1.0));
+        }
+    }
+
+    let target = mathx::max(0.0, reference_rule_rate(central_bank, economy));
+    let desired = REFERENCE_PARTIAL_ADJUSTMENT * (target - current_rate);
+    // Math.sign(desired) * Math.round(Math.abs(desired) / step) * step.
+    let sign = if desired > 0.0 {
+        1.0
+    } else if desired < 0.0 {
+        -1.0
+    } else {
+        desired
+    };
+    let mut rate_change = sign * (desired.abs() / REFERENCE_RATE_STEP).round() * REFERENCE_RATE_STEP;
+    rate_change = clamp(rate_change, -REFERENCE_MAX_RULE_MOVE, REFERENCE_MAX_RULE_MOVE);
+
+    if rate_change > 0.0 {
+        if contracting && economy.inflation_rate <= central_bank.target_inflation + 2.0 {
+            rate_change = 0.0;
+        }
+        if central_bank.qe_active && central_bank.qe_monthly_purchases > 0.0 {
+            rate_change = 0.0;
+        }
+    }
+    if current_rate + rate_change < 0.0 {
+        rate_change = -current_rate;
+    }
+
+    if rate_change == 0.0 {
+        return (0.0, Decision::Hold, score * 0.5);
+    }
+    let new_score = clamp(score + 0.8 * rate_change, -1.0, 1.0);
+    let decision = if rate_change > 0.0 {
+        if rate_change >= 0.5 { Decision::AggressiveHike } else { Decision::Hike }
+    } else {
+        Decision::Cut
+    };
+    (rate_change, decision, new_score)
 }
 
 /// The spread's cycle multiplier of one phase, the table the meeting and the
@@ -457,7 +590,14 @@ pub fn update_central_bank_with(
     // The ladder is ordered, and the order is the policy. Recession cuts are
     // tested FIRST so that a collapsing economy overrides inflation
     // targeting — the dual mandate putting employment first.
-    if economy.gdp_growth < -2.0 && economy.unemployment_rate > 10.0 {
+    // `reference_rule` replaces the whole ladder (and the urgency multiple
+    // below) with the reference's inertial rule.
+    if options.reference_rule {
+        let (change, d, score) = reference_decision(central_bank, economy, rng);
+        rate_change = change;
+        decision = d;
+        new_cb.hawkish_dovish_score = score;
+    } else if economy.gdp_growth < -2.0 && economy.unemployment_rate > 10.0 {
         // DRAW SITE. Deep recession: -100 to -150bps.
         rate_change = -1.0 - rng.next_f64() * 0.5;
         decision = Decision::EmergencyCut;
@@ -628,7 +768,7 @@ pub fn update_central_bank_with(
 
     // Urgency amplifies HIKES only. Amplifying cuts by an inflation gap would
     // be backwards: during a recession the Fed cuts on employment.
-    if rate_change > 0.0 {
+    if rate_change > 0.0 && !options.reference_rule {
         rate_change *= urgency;
     }
 
@@ -705,7 +845,11 @@ pub fn update_central_bank_with(
     // ── Apply the rate change ─────────────────────────────────────────────
     // 8% ceiling: fed funds peaked at 5.5% (2023) and 6.5% (2006); only
     // Volcker went past 20%.
-    new_economy.federal_funds_rate = clamp(current_rate + rate_change, 0.0, 8.0);
+    new_economy.federal_funds_rate = if options.reference_rule {
+        reference_policy_rate_after(current_rate, rate_change)
+    } else {
+        clamp(current_rate + rate_change, 0.0, 8.0)
+    };
     new_economy.prime_rate = new_economy.federal_funds_rate + 3.0;
     // The put's books: a quarter given back pays the debt down; otherwise
     // whatever the overlay took off the ladder's path (a cut deepened, a
@@ -738,6 +882,13 @@ pub fn update_central_bank_with(
             0.0
         };
     }
+    // Under the reference's rule the 10-year hears the change the rate made
+    // (a cut the zero bound truncates is heard at its real size).
+    let rate_change = if options.reference_rule {
+        new_economy.federal_funds_rate - current_rate
+    } else {
+        rate_change
+    };
     // What the 10-year hears on the day: the rate change, less the share of
     // the put the curve had priced (`treasury_put_pricing`), so a priced cut
     // is not news. The rate change itself with the put off.
@@ -1232,6 +1383,85 @@ mod tests {
         assert_eq!(meeting(1.0, 1.4, 2.0, &liftoff), Some(Decision::Hike));
         assert_eq!(meeting(1.0, 1.4, 2.0, &both), Some(Decision::Cut));
         assert_eq!(meeting(3.0, 1.4, 2.0, &both), Some(Decision::Hike));
+    }
+}
+
+#[cfg(test)]
+mod reference_rule {
+    //! The reference implementation's inertial rule (`reference_rule`).
+    //! Bit parity with the reference is `economy_parity.rs`; these hold the
+    //! properties the rule exists for.
+    use super::*;
+    use crate::rng::GameRng;
+
+    fn on() -> PolicyOptions {
+        PolicyOptions { reference_rule: true, ..PolicyOptions::shipped() }
+    }
+
+    fn economy(inflation: f64, unemployment: f64, rate: f64) -> EconomyState {
+        let mut e = create_initial_economy_state(&InitialEconomyOptions::default());
+        e.cycle_phase = CyclePhase::Expansion;
+        e.inflation_rate = inflation;
+        e.unemployment_rate = unemployment;
+        e.federal_funds_rate = rate;
+        e
+    }
+
+    fn on_grid(x: f64) -> bool {
+        (x * 4.0 - (x * 4.0).round()).abs() < 1e-9
+    }
+
+    /// The ladder's dead zone: inflation and unemployment on target held a
+    /// 4% rate for ever. The rule (2.5 here) cuts it over the following
+    /// meetings, in quarter points, and holds once a quarter of the gap
+    /// rounds to nothing.
+    #[test]
+    fn a_rate_above_the_rule_with_inflation_on_target_is_cut_toward_it() {
+        let mut bank = create_initial_central_bank_state(0);
+        let mut e = economy(2.0, 4.0, 4.0);
+        assert!((reference_rule_rate(&bank, &e) - 2.5).abs() < 1e-12);
+        let shipped = update_central_bank_with(
+            &bank, &e, bank.next_meeting_date, &mut GameRng::new(1, 1), &PolicyOptions::shipped());
+        assert_eq!(shipped.economy.federal_funds_rate, 4.0, "the ladder holds here");
+        let mut path = Vec::new();
+        for m in 0..8 {
+            bank.next_meeting_date = m;
+            let out = update_central_bank_with(&bank, &e, m, &mut GameRng::new(1, 1), &on());
+            bank = out.central_bank;
+            e = out.economy;
+            path.push(e.federal_funds_rate);
+        }
+        assert_eq!(path[..5], [3.5, 3.25, 3.0, 2.75, 2.75]);
+        assert!(path.iter().all(|r| on_grid(*r)));
+    }
+
+    #[test]
+    fn every_decision_is_a_quarter_point_multiple() {
+        let bank = create_initial_central_bank_state(0);
+        for i in 0..=40 {
+            for u in [3.0, 4.0, 5.5, 7.5, 9.0, 11.0] {
+                for rate in [0.0, 0.25, 1.0, 2.5, 4.75, 8.0] {
+                    let mut e = economy(-1.0 + 0.2 * i as f64, u, rate);
+                    e.gdp_growth = if u > 8.0 { -2.5 } else { 2.0 };
+                    let out = update_central_bank_with(&bank, &e, 0, &mut GameRng::new(7, i as u32), &on());
+                    let moved = out.economy.federal_funds_rate - rate;
+                    assert!(on_grid(moved), "{rate} -> {}", out.economy.federal_funds_rate);
+                    assert!((0.0..=8.0).contains(&out.economy.federal_funds_rate));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn no_hike_in_a_contraction_unless_inflation_is_far_over_target() {
+        let bank = create_initial_central_bank_state(0);
+        let mut e = economy(3.5, 3.5, 1.0);
+        e.cycle_phase = CyclePhase::Contraction;
+        let (change, decision, _) = reference_decision(&bank, &e, &mut GameRng::new(1, 1));
+        assert_eq!((change, decision), (0.0, Decision::Hold));
+        e.inflation_rate = 4.5;
+        let (change, _, _) = reference_decision(&bank, &e, &mut GameRng::new(1, 1));
+        assert!(change > 0.0);
     }
 }
 

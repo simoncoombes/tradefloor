@@ -3,7 +3,7 @@
   "meta": {
     "generator": "scripts/rust-port/generate-goldens.ts",
     "generatedFrom": "TypeScript (the parity contract — never regenerate from Rust)",
-    "gitCommit": "9060a8f13b43cab822a0e713e385db6290483c18",
+    "gitCommit": "9f3115d14dd80acdeaeda78da91f83270fe86ff2",
     "sourceFiles": [
       {
         "path": "src/lib/engine/prng.ts",
@@ -35,7 +35,7 @@
       "file": "divergence-multiday.json",
       "kind": "divergence.multiday",
       "bytes": 285495,
-      "sha256": "45433a87f4663936e02ed8316d87e0e7f96ab33fb1b1756149840a325d736776",
+      "sha256": "c0b7917508cfe51008f33c0e6c306d46769ba8b0f3c9e6db9a3a55142910d1d8",
       "assertions": null
     },
     {
@@ -48,22 +48,22 @@
     {
       "file": "economy-tier1.json",
       "kind": "economy.tier1",
-      "bytes": 33324394,
-      "sha256": "3be13df876518ad7c3ed9be014afdb3f4d47325a1f6ac159a4fdc2ed0965ee4c",
+      "bytes": 33324354,
+      "sha256": "886a8237a9b6dfe90522b9f4e0ef5bf77bbf5acb7242c2a8c3b7c6cbb49afdc9",
       "assertions": null
     },
     {
       "file": "economy-trajectory-active-shocks.json",
       "kind": "economy.trajectory",
       "bytes": 1230639,
-      "sha256": "c600be3e50f81f013952f4424317a1bcca5a8680401c80cba43a6a24ed5b302f",
+      "sha256": "09dcec46b695d299b7427b9be36028feaf01c869867178d74a9010bdc5863cf1",
       "assertions": null
     },
     {
       "file": "economy-trajectory-calm-expansion.json",
       "kind": "economy.trajectory",
       "bytes": 1206317,
-      "sha256": "77faa8be9e9252833f49b77b5558be6f4eac166151e177544370bd2cb1501f58",
+      "sha256": "39e35a52515599a72be1c5de1718a73c3f09685566ef9bdb59ce570ba0c8dbd9",
       "assertions": null
     },
     {
@@ -77,14 +77,14 @@
       "file": "economy-trajectory-stagflation.json",
       "kind": "economy.trajectory",
       "bytes": 1201624,
-      "sha256": "6f0d35d134809898b64da51ffa21892e87132f4db1c445131d82ed4b49924ef9",
+      "sha256": "c881ed8ec2600d2ce392c6759a56c14ce18f4519b19d383d291cf44f560fca33",
       "assertions": null
     },
     {
       "file": "economy-trajectory-volatile-contraction.json",
       "kind": "economy.trajectory",
-      "bytes": 1200758,
-      "sha256": "3bef1350542645f097cfb7119b540f8b696a7ca7c4615c1cafd32763add63802",
+      "bytes": 1201433,
+      "sha256": "cae28243103528f25cc45ac5d79cc79434920410472d42c3007977c8561c5b2d",
       "assertions": null
     },
     {
@@ -350,7 +350,7 @@
       "file": "thirty-day-eventful.json",
       "kind": "engine.thirtyDay",
       "bytes": 13822971,
-      "sha256": "f63ccbb52b737d315baa6a28af3130c3e2f38145a6a88872559c5c7863168168",
+      "sha256": "531313720647088bde6266f5c2a6a57b288aa56f4a2a5978ccea6a033b4c471a",
       "assertions": null
     }
   ]

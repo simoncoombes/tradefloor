@@ -10477,6 +10477,9 @@ impl Engine {
             eve_change: None,
             path_owed_excluded: self.params.treasury_path_owed_excluded != 0.0,
             credit_carry: self.params.credit_spread_meeting_carry,
+            // The reference implementation's inertial rule is the cutover's
+            // choice and no preset makes it; see `reference_decision`.
+            reference_rule: false,
         }
     }
 

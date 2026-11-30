@@ -4,48 +4,41 @@
 > writes which, and how to regenerate: `docs/rust-port/GOLDENS.md` and
 > `npm run port:goldens`.
 
-> ## RETIRED 2026-08-27
+> ## REGENERATED 2026-11-30
 >
-> **These vectors no longer describe the engine that would ship, and they are
-> not regenerable. They are kept, not deleted, so the evidence they carried
-> stays readable.**
+> All 46 files were regenerated from the TypeScript at 9060a8f1 in one
+> deliberate step (`docs/rust-port/GOLDENS.md` section 6), and from then on
+> `npm run port:gates` fails when a change moves a vector and nobody
+> regenerated it on purpose. Recorded on Node v22.23.5 (V8
+> 12.4.254.21-node.57), Linux x64: `mathx-v8.json` is that runtime's
+> fingerprint, so on another V8 build it and `market-islands.json` may SKIP
+> (GOLDENS.md 3.3).
 >
-> The engine moved past the reference on several axes. pretium retired the
-> matching parity tests on 2026-08-21 under `#[ignore]`, recording what moved
-> in each case:
+> The seven files that run the central bank were regenerated again on
+> 2026-11-30 for the Fed fix (inertial Taylor rule, rate moves only by
+> decision; `fed-rule` in `accepted-drift.txt`), same runtime.
 >
-> - noise sigma recorded at 0.003, model moved to 0.0075
-> - symmetric GARCH (alpha 0.09, beta 0.90) recorded, model moved to GJR
->   (gamma 0.34, alpha 0.02, beta 0.80)
-> - crisis trigger recorded gating gold/USD at VIX 30, model moved to
->   `CRISIS_VIX_THRESHOLD` 25.5
+> tradefloor's copy (`rust/goldens/`, synced with `rust/sync-goldens.py`)
+> gates what the crate ports faithfully, as its `sync-goldens.py` header
+> lists. The economy vectors are held against the crate's transcription of
+> the reference economy (`economy::reference`, the meeting's
+> `credit_spread_meeting_carry`, the cycle's monthly rate), which no preset
+> runs yet; `fairvalue.json` against the growth-fade multiple. The
+> market-tick, thirty-day and divergence vectors stay retired there (the
+> market-factor fork, 2026-08-21): they are regenerated here so they
+> describe today's TypeScript, not because the crate replays them.
 >
-> pretium 0.3.0 then added an eighth `s` component (`circuit_breaker`) and a
-> jump slot, taking an attribution row from 7 values to 9. A vector recorded
-> against a 7-wide row cannot be compared to a 9-wide one at all.
->
-> **This is "response 2" under [The one rule](#the-one-rule) below**, taken
-> deliberately: the divergence is accepted rather than fixed. The rule's other
-> half is an obligation this file cannot discharge on its own, so it is
-> recorded here:
->
-> **`FORMULA_VERSION` must be bumped AT CUTOVER, not now.** It sits at 2 in
-> `src/lib/db/dailyChallenge.ts`. The daily challenge still runs the
-> TypeScript engine, so no player has yet seen a market these vectors fail to
-> describe. Bumping today would segment the leaderboard for a change that has
-> not shipped; not bumping on the day it does would let two different markets
-> share one scoreboard.
->
-> The rule below still holds for anything that replaces these. It is the
-> reason they were never regenerated from the Rust, and the reason they could
-> be retired honestly instead.
+> The August corpus was retired on 2026-08-27 when the engine moved past the
+> reference (noise sigma 0.003 -> 0.0075, symmetric GARCH -> GJR, the crisis
+> trigger at VIX 30 -> 25.5, a 9-wide attribution row). Those forks are
+> unchanged and are still recorded in tradefloor's parity tests.
 
 
 These files record what `src/lib/engine/prng.ts` and `src/lib/engine/mispricing.ts`
 **do**, value by value, at full `f64` precision. They are the reference the Rust
 port must reproduce.
 
-**995,783 assertions across 20 files, 37.4 MB.**
+**995,783 assertions across the 20 PRNG and mispricing files; 46 files in all (`index.json`).**
 
 ---
 

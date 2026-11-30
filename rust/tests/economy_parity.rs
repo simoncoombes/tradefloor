@@ -41,6 +41,9 @@
 //! - `PolicyOptions::credit_carry` at 1.0: the meeting carries both credit
 //!   spreads across its 10-year move (66c44efe, F-24); the engine dial is
 //!   `credit_spread_meeting_carry`;
+//! - `PolicyOptions::reference_rule`: the reference's inertial Taylor rule
+//!   in quarter points in place of the ladder (its 2026-11-30 Fed fix,
+//!   `reference_decision`); no engine dial;
 //! - `DailyInputs::reference_step`: the reference's daily step whole
 //!   (`economy::reference`), the credit roll, the lagged real rate, Okun's
 //!   units, oil's clearing model, the fitted VIX and its calendar among it.
@@ -166,11 +169,14 @@ fn reference_cycle() -> CycleSpec {
     spec
 }
 
-/// The meeting with the credit spreads carried (66c44efe, F-24). The vectors
-/// pass a trading day, so the QE suppression runs as it always does here.
+/// The meeting with the credit spreads carried (66c44efe, F-24) and the
+/// reference's inertial Taylor rule in place of the ladder (the 2026-11-30
+/// Fed fix). The vectors pass a trading day, so the QE suppression runs as it
+/// always does here.
 fn reference_meeting() -> PolicyOptions {
     let mut o = PolicyOptions::shipped();
     o.credit_carry = 1.0;
+    o.reference_rule = true;
     o
 }
 

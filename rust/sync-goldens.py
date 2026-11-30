@@ -33,8 +33,9 @@ Still gated, bit-for-bit (measured on this corpus, 2026-08-21):
     garchVariance assertions retired -- the GJR fork, below)
   - economy-*.json ........... since the 2026-11-30 regeneration, the
     crate's transcription of the reference economy, options no preset
-    sets (economy::reference, credit_spread_meeting_carry, the cycle's
-    monthly rate, the opening's credit formulas): tier-1 islands and all
+    sets (economy::reference, credit_spread_meeting_carry, the
+    meeting's reference_rule, the cycle's monthly rate, the opening's
+    credit formulas): tier-1 islands and all
     five trajectories in full
   - sector anchors ........... the lib-level sectors gate
   - market-tick-closed-weekend.json, plus the draw-schedule arithmetic
