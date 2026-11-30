@@ -349,13 +349,16 @@ jobs:
           # CUDA libraries this job never loads.
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install stable-baselines3
+          # tests/test_minari.py writes a local dataset. Pillow by name: the
+          # hdf5 storage imports it and minari's extra does not install it.
+          python -m pip install "minari[create,hdf5]" pillow
       - name: Train and score the PPO study (nightly)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         shell: bash
         env:
           TRADEFLOOR_SLOW_TESTS: "1"
         run: |
-          python -m pytest -q -rs tests/test_rl_ppo_study.py tests/test_rl.py --junitxml=rl-ppo.xml
+          python -m pytest -q -rs tests/test_rl_ppo_study.py tests/test_rl.py tests/test_minari.py --junitxml=rl-ppo.xml
           python tools/ci/no_skips.py rl-ppo.xml
 
   install:

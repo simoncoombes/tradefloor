@@ -1049,6 +1049,34 @@ REGISTERED: dict[str, dict[str, Any]] = {
 OBJECTIVES = ("log_return", "neg_turnover", "neg_drawdown_increase")
 
 
+if _gym is not None:
+    class AccountInfo(_gym.Wrapper, _gym.utils.RecordConstructorArgs):
+        """A tradefloor env whose reset ``info`` has every step's keys.
+
+        Minari stores infos only when every one has the same keys. A reset's
+        info names the seed and the model, which Minari's episode metadata
+        and :func:`tradefloor.rl.collect_dataset`'s description already
+        carry, so under this wrapper a reset reports the account at the
+        start instead: its net worth, cash and leverage as the portfolio
+        reads them, and zero for everything a step has not done yet.
+        """
+
+        def __init__(self, env):
+            _gym.utils.RecordConstructorArgs.__init__(self)
+            _gym.Wrapper.__init__(self, env)
+
+        def reset(self, **kwargs):
+            obs, _ = self.env.reset(**kwargs)
+            inner = self.env.unwrapped
+            book, engine = inner._portfolio, inner._engine
+            worth = float(book.net_worth(engine))
+            return obs, {"net_worth": worth, "cash": float(book.cash),
+                         "leverage": float(book.leverage(engine)),
+                         "rejected": 0, "scaled": False, "step": 0,
+                         "pnl": 0.0, "return": 0.0, "turnover": 0.0,
+                         "trading_cost": 0.0, "drawdown": 0.0}
+
+
 #: The multi-objective id: ``Portfolio-v0`` with ``reward="vector"``.
 MO_ID = "Tradefloor/PortfolioMO-v0"
 
