@@ -92,6 +92,30 @@ print(tf.compare(control, shock, agreement=same).render())
 `tf.agree` runs nine checks that two branches hold the same state, and
 [docs/API.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/API.md) shows the printed comparison, the scenarios and the rate-shock demo.
 
+## Reinforcement learning
+
+`pip install "tradefloor[rl]"` registers Gymnasium environments, and
+`tradefloor.rl` scores a trained policy on markets it never trained on:
+
+```python
+import gymnasium as gym
+import tradefloor.gym
+from tradefloor import rl
+from stable_baselines3 import PPO
+
+env = gym.make("Tradefloor/Portfolio-v0", seeds=range(32))  # training markets
+model = PPO("MlpPolicy", env).learn(20_000)
+
+test = gym.make("Tradefloor/Portfolio-v0")
+print(rl.compare({"cash": rl.cash(test), "ppo": rl.from_sb3(model)},
+                 test, seeds=tradefloor.gym.HELD_OUT_SEEDS[:20]).table())
+```
+
+`Tradefloor/Trading-v0` trades long and short, `Tradefloor/Portfolio-v0`
+allocates long-only with cash, and `Tradefloor/SingleName-v0` takes a
+discrete action. [docs/RL.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/RL.md) gives each one's spaces, reward and
+termination.
+
 ## Further reading
 
 | | |
@@ -99,6 +123,7 @@ print(tf.compare(control, shock, agreement=same).render())
 | [docs/AGENTS.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/AGENTS.md) | writing, scoring and comparing agents, the framework adapters and the sandbox limits |
 | [examples/README.md](https://github.com/simoncoombes/tradefloor/blob/main/examples/README.md) | the thirteen numbered examples, the studies and the starter projects |
 | [examples/integrations/](https://github.com/simoncoombes/tradefloor/tree/main/examples/integrations) | adapters for a plain callable, the OpenAI Agents SDK, the Anthropic SDK, PydanticAI, LangGraph and FinRobot, each run offline with no API key |
+| [docs/RL.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/RL.md) | the Gymnasium environments, their spaces and rewards, training pools, vector envs and scoring a trained policy |
 | [docs/MCP.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/MCP.md) | the MCP server: `pip install "tradefloor[mcp]"`, then `claude mcp add tradefloor -- tradefloor-mcp`, with entries for Claude Desktop, Cursor and VS Code |
 | [`tradefloor ci compare`](https://github.com/simoncoombes/tradefloor/blob/main/python/tradefloor/ci.py) | a baseline and a candidate agent on the same seeds for a pull request, with a [reusable workflow](https://github.com/simoncoombes/tradefloor/blob/main/.github/workflows/evaluate.yml) |
 | [docs/API.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/API.md) | the package contents, price attribution with `engine.truth()`, forks and scenarios |
@@ -148,13 +173,13 @@ several presets, and results depend on the preset.
 [CITATION.cff](https://github.com/simoncoombes/tradefloor/blob/main/CITATION.cff)
 carries the same details, and GitHub's "Cite this repository" button reads
 it. In the text, say which model you used, for example:
-"tradefloor 0.11.0, preset pt-v22, specified in its docs/MODEL.md".
+"tradefloor 0.12.0, preset pt-v22, specified in its docs/MODEL.md".
 
 ```bibtex
 @software{tradefloor,
   author  = {Coombes, Simon},
   title   = {tradefloor: a deterministic market simulator with a limit order book},
-  version = {0.11.0},
+  version = {0.12.0},
   year    = {2026},
   url     = {https://github.com/simoncoombes/tradefloor},
   note    = {Model preset pt-v22}

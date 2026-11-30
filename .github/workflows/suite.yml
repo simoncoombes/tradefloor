@@ -217,13 +217,16 @@ jobs:
           # when the package is absent. Installing it here would cost minutes
           # and turn a test off.
           python -m pip install pyarrow numpy gymnasium mcp anthropic pydantic \
-                                openai-agents pydantic-ai-slim langgraph pyyaml
+                                openai-agents pydantic-ai-slim langgraph pyyaml \
+                                pettingzoo mo-gymnasium
           # `openai` by name as well: two PydanticAI tests build a real
           # OpenAI model and skip without the SDK, which pydantic-ai-slim
           # does not install. openai-agents brings it.
           # pyyaml for the tests that read the workflows and for
           # test_yaml_subset.py's cross-check, which skips without it.
-          python -c "import pyarrow, numpy, gymnasium, mcp, agents, openai, pydantic_ai, langgraph, yaml; print('optional surfaces present')"
+          # pettingzoo for tests/test_marl.py's official API and seed tests,
+          # mo-gymnasium for tests/test_mo.py's LinearReward test.
+          python -c "import pyarrow, numpy, gymnasium, mcp, agents, openai, pydantic_ai, langgraph, yaml, pettingzoo, mo_gymnasium; print('optional surfaces present')"
       - name: Run
         shell: bash
         run: |
@@ -333,7 +336,8 @@ jobs:
           # nbclient is missing or the flag is unset. A skip here is a
           # notebook that did not run, so it fails the job.
           python tools/ci/no_skips.py examples.xml
-      # examples/rl-ppo trains a network, and Stable-Baselines3 brings torch.
+      # examples/rl-ppo and examples/rl-gymnasium train a network, and
+      # Stable-Baselines3 brings torch. tests/test_rl.py's SB3 tests run here.
       # Both steps run on the nightly and on a manual run only, so a pull
       # request never downloads torch. On a pull request the script still
       # gets the syntax check in tests/test_examples.py.
@@ -345,13 +349,16 @@ jobs:
           # CUDA libraries this job never loads.
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install stable-baselines3
+          # tests/test_minari.py writes a local dataset. Pillow by name: the
+          # hdf5 storage imports it and minari's extra does not install it.
+          python -m pip install "minari[create,hdf5]" pillow
       - name: Train and score the PPO study (nightly)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         shell: bash
         env:
           TRADEFLOOR_SLOW_TESTS: "1"
         run: |
-          python -m pytest -q -rs tests/test_rl_ppo_study.py --junitxml=rl-ppo.xml
+          python -m pytest -q -rs tests/test_rl_ppo_study.py tests/test_rl.py tests/test_minari.py --junitxml=rl-ppo.xml
           python tools/ci/no_skips.py rl-ppo.xml
 
   install:

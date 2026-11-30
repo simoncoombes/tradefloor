@@ -1098,6 +1098,46 @@ pub struct ModelParams {
     /// construction with no free parameter. It reads the forecast only; the
     /// law is unchanged.
     pub oil_forecast_cycle_growth: f64,
+    /// The growth oil's forecast reads, as the law's own expectation: 0.0,
+    /// on every shipped preset, is `oil_forecast_cycle_growth`'s reading,
+    /// and a value of 0.0 is left out of the model's digest. At 1.0 the
+    /// forecast simulates the law forward from the close's public state over
+    /// paths of its own (a phase from the belief, an age from the phase's
+    /// stationary law under the full law, growth at the published figure
+    /// plus the law's own spread about it at that phase and age, the
+    /// market's belief and the close's index), each path taking the law's
+    /// close at every forecast close: the nowcast's report and the belief's
+    /// update, the session's index on the move in its fair value on the
+    /// path's own economy plus a return at the forecast's variance of the
+    /// index, the market's P/E on that index, the economy's step, the
+    /// cycle's roll on the hazard and the ladder from the path's own state,
+    /// the earnings cycle, the volatility feedback, its central bank's
+    /// meeting and the earnings anticipation. Oil's block reads the paths'
+    /// mean growth, oil's target's mean over them. The paths are simulated
+    /// at one close and held for the four after it. It takes the place of
+    /// `oil_forecast_cycle_growth` where both are set. The paths draw from a
+    /// generator of their own, so the law moves nothing. A construction with
+    /// no free parameter; the number of paths and the hold are cost.
+    pub oil_forecast_path_law: f64,
+    /// `oil_forecast_path_law`'s start law: the market day return its long
+    /// run reads. 0.0, on every shipped preset and left out of the model's
+    /// digest, is the copy as it stands, whose companies keep the first
+    /// forecast close's day return, so every close of the long run reads that
+    /// one return. At 1.0 the copy's companies stand at their close, so the
+    /// long run reads a market day return of zero, the economy alone as before
+    /// day zero. A switch; refused without `oil_forecast_path_law`. It moves
+    /// only what the forecast publishes.
+    pub oil_path_law_zero_return: f64,
+    /// `oil_forecast_path_law`'s start drawn by the believed phase. 0.0, on
+    /// every shipped preset and left out of the model's digest, is a phase
+    /// drawn from the belief, an age from that phase's stationary law and
+    /// growth from the law's spread at that phase and age. At 1.0 each path's
+    /// start (its true phase, its age and its growth less the published
+    /// figure) is drawn jointly from the long run's closes whose believed
+    /// phase, the nowcast's largest weight, is the close's own. A switch;
+    /// refused without `oil_forecast_path_law`. It moves only what the
+    /// forecast publishes.
+    pub oil_path_law_belief_start: f64,
     /// The share of the dollar index's gap to its target closed each
     /// session. 0.0, on every shipped preset, is the standing 0.02, and a
     /// value of 0.0 is left out of the model's digest.
@@ -3062,6 +3102,33 @@ pub struct ModelParams {
     /// variance (corr -0.78 / -0.85, slope -0.31 / -0.35 on the log change).
     /// Read only with `pinned_vix_feedback` on. In [0, 1]. pt-v21 ships 0.7.
     pub pinned_vix_variance_share: f64,
+    /// The market-factor variance a FORCED close writes on a pinned VIX,
+    /// as a share of the VIX's own variance at a VIX of 20 (the tape's
+    /// `rho`, `E[r^2] x 252 / (VIX / 100)^2` on the next session's index
+    /// return). 0.0, every preset, is off: a forced close writes the
+    /// variance law's target at that VIX (`market_vol_vix_exponent`,
+    /// `_coupling`), the level the free model is pulled toward rather than
+    /// the variance the VIX implies, and a pinned session's index variance
+    /// then reads 2.2 to 2.9 times the tape's beyond the move the VIX
+    /// carries (2008 and 2020 replays, desk seeds 1-12). Above zero the
+    /// close solves for the factor variance at which the index's own
+    /// conditional variance (`Engine::index_conditional_variance_terms_at`,
+    /// every term as it stands tonight) equals
+    /// `rho(VIX) x (VIX / 100)^2 / 252`, with
+    /// `rho(VIX) = map x (VIX / 20)^(exponent - 2)`, and writes it to both
+    /// components, clamped as the forced close clamps. Free sessions never
+    /// read it. Tape (S&P 500 and the Cboe VIX close, 1990-2025, 9,062
+    /// days, the next session's return on today's VIX): the part of the
+    /// return beyond the VIX's own move reads 0.263 (se 0.015) at 20 with
+    /// exponent 2.327 (se 0.190); the whole return 0.617 (se 0.026) with
+    /// exponent 2.687 (se 0.100). In [0, 4]; 0 is off.
+    pub pinned_vix_variance_map: f64,
+    /// The exponent of `pinned_vix_variance_map`'s power law,
+    /// `E[r^2] ~ VIX^exponent`. Read only with the map set. Its default,
+    /// 2.327, is the tape's fit for the part of the return beyond the
+    /// VIX's own move (se 0.190), and while it holds that default it is
+    /// left out of the model's digest. In [1, 6].
+    pub pinned_vix_variance_map_exponent: f64,
     /// The VIX level from which a PINNED VIX is priced below the knee
     /// (`pinned_vix_calm_share`). 0.0, which every preset through pt-v20
     /// carries, is none: a pin is priced only on its excess over
@@ -9525,6 +9592,9 @@ impl ModelParams {
             oil_forecast_clamp: 0.0,
             oil_forecast_opec_spread: 0.0,
             oil_forecast_cycle_growth: 0.0,
+            oil_forecast_path_law: 0.0,
+            oil_path_law_zero_return: 0.0,
+            oil_path_law_belief_start: 0.0,
             usd_mean_reversion: 0.0,
             usd_noise_sd: 0.0,
             usd_safe_haven_gain: 0.0,
@@ -9660,6 +9730,8 @@ impl ModelParams {
             earnings_lookthrough_discount_half_life: 0.0,
             pinned_vix_feedback: 0.0,
             pinned_vix_variance_share: 0.0,
+            pinned_vix_variance_map: 0.0,
+            pinned_vix_variance_map_exponent: 2.327,
             pinned_vix_calm_knee: 0.0,
             pinned_vix_calm_share: 0.0,
             pinned_vix_priced_cap: 0.0,
@@ -12486,6 +12558,9 @@ impl ModelParams {
             "oil_forecast_clamp" => self.oil_forecast_clamp,
             "oil_forecast_opec_spread" => self.oil_forecast_opec_spread,
             "oil_forecast_cycle_growth" => self.oil_forecast_cycle_growth,
+            "oil_forecast_path_law" => self.oil_forecast_path_law,
+            "oil_path_law_zero_return" => self.oil_path_law_zero_return,
+            "oil_path_law_belief_start" => self.oil_path_law_belief_start,
             "usd_mean_reversion" => self.usd_mean_reversion,
             "usd_noise_sd" => self.usd_noise_sd,
             "usd_safe_haven_gain" => self.usd_safe_haven_gain,
@@ -12621,6 +12696,8 @@ impl ModelParams {
             "earnings_lookthrough_discount_half_life" => self.earnings_lookthrough_discount_half_life,
             "pinned_vix_feedback" => self.pinned_vix_feedback,
             "pinned_vix_variance_share" => self.pinned_vix_variance_share,
+            "pinned_vix_variance_map" => self.pinned_vix_variance_map,
+            "pinned_vix_variance_map_exponent" => self.pinned_vix_variance_map_exponent,
             "pinned_vix_calm_knee" => self.pinned_vix_calm_knee,
             "pinned_vix_calm_share" => self.pinned_vix_calm_share,
             "pinned_vix_priced_cap" => self.pinned_vix_priced_cap,
@@ -12979,6 +13056,9 @@ impl ModelParams {
             "oil_forecast_clamp" => out.oil_forecast_clamp = value,
             "oil_forecast_opec_spread" => out.oil_forecast_opec_spread = value,
             "oil_forecast_cycle_growth" => out.oil_forecast_cycle_growth = value,
+            "oil_forecast_path_law" => out.oil_forecast_path_law = value,
+            "oil_path_law_zero_return" => out.oil_path_law_zero_return = value,
+            "oil_path_law_belief_start" => out.oil_path_law_belief_start = value,
             "usd_mean_reversion" => out.usd_mean_reversion = value,
             "usd_noise_sd" => out.usd_noise_sd = value,
             "usd_safe_haven_gain" => out.usd_safe_haven_gain = value,
@@ -13114,6 +13194,8 @@ impl ModelParams {
             "earnings_lookthrough_discount_half_life" => out.earnings_lookthrough_discount_half_life = value,
             "pinned_vix_feedback" => out.pinned_vix_feedback = value,
             "pinned_vix_variance_share" => out.pinned_vix_variance_share = value,
+            "pinned_vix_variance_map" => out.pinned_vix_variance_map = value,
+            "pinned_vix_variance_map_exponent" => out.pinned_vix_variance_map_exponent = value,
             "pinned_vix_calm_knee" => out.pinned_vix_calm_knee = value,
             "pinned_vix_calm_share" => out.pinned_vix_calm_share = value,
             "pinned_vix_priced_cap" => out.pinned_vix_priced_cap = value,
@@ -13878,6 +13960,16 @@ impl ModelParams {
             return Err(format!(
                 "pinned_vix_variance_share is {}. It is the most of a session's market-factor variance a pinned VIX's priced move may take, in [0, 1].",
                 self.pinned_vix_variance_share));
+        }
+        if !(self.pinned_vix_variance_map >= 0.0 && self.pinned_vix_variance_map <= 4.0) {
+            return Err(format!(
+                "pinned_vix_variance_map is {}. It is the variance a forced close writes on a pinned VIX, as a share of the VIX's own variance at a VIX of 20, in [0, 4]; 0 is off.",
+                self.pinned_vix_variance_map));
+        }
+        if !(self.pinned_vix_variance_map_exponent >= 1.0 && self.pinned_vix_variance_map_exponent <= 6.0) {
+            return Err(format!(
+                "pinned_vix_variance_map_exponent is {}. It is the exponent of the pinned variance map's power law in the VIX, in [1, 6].",
+                self.pinned_vix_variance_map_exponent));
         }
         if !(self.pinned_vix_calm_knee >= 0.0 && self.pinned_vix_calm_knee <= 200.0) {
             return Err(format!(
@@ -14897,6 +14989,37 @@ impl ModelParams {
                 "oil_forecast_cycle_growth is {}. It is a switch: 0 (oil's forecast reads growth \
                  in the believed phase held) or 1 (growth's expectation over the cycle's phases).",
                 self.oil_forecast_cycle_growth));
+        }
+        if !(self.oil_forecast_path_law == 0.0 || self.oil_forecast_path_law == 1.0) {
+            return Err(format!(
+                "oil_forecast_path_law is {}. It is a switch: 0 (oil's forecast reads growth as \
+                 oil_forecast_cycle_growth sets) or 1 (growth's mean over the law's own paths).",
+                self.oil_forecast_path_law));
+        }
+        if !(self.oil_path_law_zero_return == 0.0 || self.oil_path_law_zero_return == 1.0) {
+            return Err(format!(
+                "oil_path_law_zero_return is {}. It is a switch: 0 (the start law's long run reads \
+                 the first forecast close's day return) or 1 (a market day return of zero).",
+                self.oil_path_law_zero_return));
+        }
+        if self.oil_path_law_zero_return != 0.0 && self.oil_forecast_path_law == 0.0 {
+            return Err(
+                "oil_path_law_zero_return is 1 but oil_forecast_path_law is 0. It changes the path \
+                 law's start, so it needs oil_forecast_path_law at 1."
+                    .to_string());
+        }
+        if !(self.oil_path_law_belief_start == 0.0 || self.oil_path_law_belief_start == 1.0) {
+            return Err(format!(
+                "oil_path_law_belief_start is {}. It is a switch: 0 (the start's phase from the \
+                 belief, its age and growth from that phase's law) or 1 (the start drawn jointly \
+                 from the long run's closes of the believed phase).",
+                self.oil_path_law_belief_start));
+        }
+        if self.oil_path_law_belief_start != 0.0 && self.oil_forecast_path_law == 0.0 {
+            return Err(
+                "oil_path_law_belief_start is 1 but oil_forecast_path_law is 0. It changes the path \
+                 law's start, so it needs oil_forecast_path_law at 1."
+                    .to_string());
         }
         if !(0.0..=5.0).contains(&self.oil_inventory_noise_sd) {
             return Err(format!(
@@ -15975,6 +16098,7 @@ pub const DIGEST_SILENT_AT_ZERO: &[&str] = &[
     "pinned_vix_sets_variance",
     "pinned_vix_return",
     "pinned_vix_variance_share",
+    "pinned_vix_variance_map",
     "policy_anticipation",
     "policy_anticipation_cut_share",
     "rate_close_remark",
@@ -16009,6 +16133,9 @@ pub const DIGEST_SILENT_AT_ZERO: &[&str] = &[
     "oil_forecast_clamp",
     "oil_forecast_opec_spread",
     "oil_forecast_cycle_growth",
+    "oil_forecast_path_law",
+    "oil_path_law_zero_return",
+    "oil_path_law_belief_start",
     "usd_mean_reversion",
     "usd_noise_sd",
     "usd_safe_haven_gain",
@@ -16128,8 +16255,9 @@ pub(crate) fn digests_taken() -> u64 {
 /// their defaults, which are not 0.0.
 ///
 /// Each is read only while a switch in [`DIGEST_SILENT_AT_ZERO`] is set
-/// (`fed_stress_cut`, `dividend_payout_share` or
-/// `forecast_policy_reversion`), so at its default with
+/// (`fed_stress_cut`, `dividend_payout_share`,
+/// `forecast_policy_reversion` or `pinned_vix_variance_map`), so at its
+/// default with
 /// that switch off it is the model that existed before it, and with the
 /// switch on the default is the value the switch was built and measured
 /// with. Off its default each enters the digest as every other dial does.
@@ -16140,6 +16268,7 @@ pub const DIGEST_SILENT_AT_DEFAULT: &[(&str, f64)] = &[
     ("dividend_adjustment_speed", 0.4),
     ("dividend_yield_ceiling", 2.0),
     ("forecast_policy_neutral", 2.5),
+    ("pinned_vix_variance_map_exponent", 2.327),
 ];
 
 /// The settable names, sorted. A function rather than the const above so
@@ -16300,6 +16429,9 @@ pub fn settable_names() -> Vec<&'static str> {
         "oil_forecast_clamp",
         "oil_forecast_opec_spread",
         "oil_forecast_cycle_growth",
+        "oil_forecast_path_law",
+        "oil_path_law_zero_return",
+        "oil_path_law_belief_start",
         "usd_mean_reversion",
         "usd_noise_sd",
         "usd_safe_haven_gain",
@@ -16434,6 +16566,8 @@ pub fn settable_names() -> Vec<&'static str> {
         "earnings_lookthrough_discount_half_life",
         "pinned_vix_feedback",
         "pinned_vix_variance_share",
+        "pinned_vix_variance_map",
+        "pinned_vix_variance_map_exponent",
         "pinned_vix_calm_knee",
         "pinned_vix_calm_share",
         "pinned_vix_priced_cap",

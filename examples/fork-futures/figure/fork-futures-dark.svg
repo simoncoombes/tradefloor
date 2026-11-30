@@ -39,6 +39,6 @@
 <text x="738" y="220.4" font-size="13" fill="#f0f6fc">liquidity_crisis<tspan fill="#9198a1" dx="6">85.3</tspan></text>
 <line x1="714" y1="259.9" x2="730" y2="259.9" stroke="#e76624" stroke-width="3" stroke-linecap="round"/>
 <text x="738" y="263.9" font-size="13" fill="#f0f6fc">recession<tspan fill="#9198a1" dx="6">76.9</tspan></text>
-<text x="56" y="410" font-size="12" fill="#9198a1">tradefloor 0.11.0, preset pt-v22, seed 7, 20 companies from Universe.random(20, seed=11).</text>
+<text x="56" y="410" font-size="12" fill="#9198a1">tradefloor 0.12.0, preset pt-v22, seed 7, 20 companies from Universe.random(20, seed=11).</text>
 <text x="56" y="428" font-size="12" fill="#9198a1">Each scenario is a packaged file applied to one branch on the first day after the fork. Simulated prices, example assumptions.</text>
 </svg>

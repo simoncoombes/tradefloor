@@ -761,6 +761,9 @@ ZERO_SHIPPED_RANGES: dict[str, tuple[float, float]] = {
     "oil_forecast_clamp": (0.0, 1.0),
     "oil_forecast_opec_spread": (0.0, 1.0),
     "oil_forecast_cycle_growth": (0.0, 1.0),
+    "oil_forecast_path_law": (0.0, 1.0),
+    "oil_path_law_zero_return": (0.0, 1.0),
+    "oil_path_law_belief_start": (0.0, 1.0),
     # Switches: the bank's and the curve's inflation, headline or core.
     "fed_core_inflation": (0.0, 1.0),
     "treasury_core_inflation": (0.0, 1.0),
@@ -812,6 +815,7 @@ ZERO_SHIPPED_RANGES: dict[str, tuple[float, float]] = {
     "corporate_spread_noise_sd": (0.0, 0.05),
     # Every pin sets the variance: a switch.
     "pinned_vix_sets_variance": (0.0, 1.0),
+    "pinned_vix_variance_map": (0.0, 4.0),
     "pinned_vix_return": (0.0, 0.05),
     "corporate_spread_noise_half_life": (0.0, 252.0),
     # The 10-year's own term premium: off to twice the measured sd; half-life
