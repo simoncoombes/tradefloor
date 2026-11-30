@@ -262,7 +262,8 @@ class EpisodeScore:
     rejected: int
     scaled_steps: int
     insolvent: bool
-    reward_sum: float
+    #: The rewards summed; one total per objective for a vector reward.
+    reward_sum: float | list[float]
 
     def to_dict(self) -> dict[str, Any]:
         return dict(self.__dict__)
@@ -335,13 +336,20 @@ def _run_episode(policy: Any, env: Any, seed: int) -> EpisodeScore:
     worth, peak, max_dd = start, start, 0.0
     step_returns: list[float] = []
     gross: list[float] = []
+    import numpy as np
+
     turnover = cost = reward_sum = 0.0
+    vector_sum = None
     rejected = scaled = steps = 0
     terminated = truncated = False
     while not (terminated or truncated):
         obs, reward, terminated, truncated, info = env.step(policy.act(obs))
         steps += 1
-        reward_sum += float(reward)
+        if np.ndim(reward) == 0:
+            reward_sum += float(reward)
+        else:
+            step = np.asarray(reward, dtype=np.float64)
+            vector_sum = step if vector_sum is None else vector_sum + step
         worth = float(info["net_worth"])
         step_returns.append(float(info.get("return", 0.0)))
         gross.append(abs(float(info.get("leverage", 0.0))))
@@ -368,7 +376,8 @@ def _run_episode(policy: Any, env: Any, seed: int) -> EpisodeScore:
         mean_gross=statistics.fmean(gross) if gross else 0.0,
         turnover=turnover, trading_cost=cost, rejected=rejected,
         scaled_steps=scaled, insolvent=bool(terminated and worth <= 0),
-        reward_sum=reward_sum)
+        reward_sum=reward_sum if vector_sum is None
+        else [float(x) for x in vector_sum])
 
 
 def evaluate_policy(policy: Any, env: Any, seeds: Iterable[int], *,

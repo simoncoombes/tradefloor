@@ -271,6 +271,38 @@ what one policy did under named paths, apart from benchmark scores. A policy tha
 would have seen the market ahead; `engine.copy_count` counts every fork,
 and the sandbox's tamper check reads it.
 
+## Several objectives
+
+`reward="vector"` returns three objectives per step, in
+`tradefloor.gym.OBJECTIVES` order, with their space as `reward_space`, as
+MO-Gymnasium expects:
+
+| | objective | range |
+|---|---|---|
+| 0 | `log_return`: the log of net worth after the step over before it, costs and borrowing inside | below 0 to above 0 |
+| 1 | `neg_turnover`: minus dollars traded over net worth before trading | 0 or less |
+| 2 | `neg_drawdown_increase`: minus the growth of the drawdown below the episode's peak | 0 or less; -1 is the whole peak lost, and only a leveraged account goes below |
+
+Objective 1 measures how much a policy trades, not what trading cost,
+which is already inside objective 0; a weight on it is a preference for
+trading less, and no cost is counted twice. `Tradefloor/PortfolioMO-v0` is
+`Portfolio-v0` with the vector reward. Gymnasium's checker requires a
+scalar reward, so build it with `mo_gymnasium.make`, or `gym.make` with
+`disable_env_checker=True`:
+
+```python
+import mo_gymnasium as mo
+import numpy as np
+import tradefloor.gym
+from mo_gymnasium.wrappers import LinearReward
+
+env = mo.make("Tradefloor/PortfolioMO-v0")
+scalar = LinearReward(env, weight=np.array([1.0, 0.01, 0.5]))
+```
+
+`LinearReward` gives a single-objective learner one weighting, and a
+multi-objective method can read the vector itself.
+
 ## Several agents in one market
 
 `tradefloor.marl.MarketEnv` is a PettingZoo `ParallelEnv` (`pip install
