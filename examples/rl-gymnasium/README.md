@@ -73,3 +73,52 @@ until they are measured on an idle machine.
 The markets are simulated, and a policy that profits here has learned this
 model. One training seed was run. PPO's result depends on its seed, and
 another seed can land elsewhere.
+
+## A five-run study on 100 held-out markets
+
+`study.py` puts more behind the quickstart's question. It tests whether
+PPO trained on `Portfolio-v0` beats equal weight on markets it never met,
+and counts the runs out of five that do. The design was fixed in the script
+before any run.
+
+```
+python examples/rl-gymnasium/study.py train --seed 0    # and 1 to 4
+python examples/rl-gymnasium/study.py score
+```
+
+| | |
+|---|---|
+| training | five PPO runs differing only in the policy seed (0 to 4), 200,704 steps each, `n_steps=2048`, `batch_size=256`, behind `VecNormalize` (observations and rewards), one torch thread |
+| training markets | a pool of seeds 0 to 255 |
+| held-out markets | the first 100 of `HELD_OUT_SEEDS` |
+| saved runs | the policy's weights as safetensors and VecNormalize's statistics as JSON, so loading a run reads no pickle |
+
+Measured on 2026-11-30 with tradefloor 0.12.0, stable-baselines3 2.9.2,
+torch 2.15.0 and gymnasium 1.4.0 on macOS arm64, the five runs in parallel
+on a shared machine, about 40 minutes each. Scoring the eight policies took
+12 minutes, each market built once and forked for every policy.
+
+| policy | median % | mean % | worst % | worst drawdown % | turnover | vs cash | vs equal weight |
+|---|---|---|---|---|---|---|---|
+| cash | 0.000 | 0.000 | 0.000 | 0.000 | 0.00 | | 39-61 |
+| equal weight | 1.079 | 0.861 | -9.155 | 12.579 | 1.35 | 61-39 | |
+| random | -6.233 | -6.501 | -16.869 | 17.667 | 70.45 | 4-96 | 0-100 |
+| PPO seed 0 | -0.807 | -1.230 | -12.060 | 12.623 | 40.56 | 37-63 | 12-88 |
+| PPO seed 1 | -1.219 | -1.254 | -15.509 | 15.562 | 43.58 | 33-67 | 21-79 |
+| PPO seed 2 | -0.637 | -1.013 | -14.703 | 14.703 | 42.54 | 45-55 | 20-80 |
+| PPO seed 3 | -1.425 | -1.799 | -15.232 | 17.633 | 48.37 | 27-73 | 12-88 |
+| PPO seed 4 | -1.635 | -1.765 | -14.327 | 18.916 | 53.52 | 28-72 | 12-88 |
+
+The answer is no, in all five runs. Each trained policy lost to equal
+weight on at least 79 of the 100 markets (exact sign test, p below 1e-8 for
+every run) and to cash on more markets than it beat it. The reason is in
+the turnover column: every run trades 40 to 54 times its net worth over an
+episode, against 1.35 for equal weight, and the fills' costs take more than
+the policy earns. Equal weight beat cash on 61 of 100 (p = 0.035), so these
+held-out markets rewarded holding.
+
+What this does and does not show: PPO with these settings and this budget
+does not learn to trade less here. A turnover penalty, a longer budget or a
+different action design may change that, and each is a separate
+experiment. One configuration was run, and nothing was tuned on the
+held-out markets.

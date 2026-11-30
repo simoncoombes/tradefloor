@@ -397,11 +397,11 @@ def evaluate_policy(policy: Any, env: Any, seeds: Iterable[int], *,
 
         env = gym.make(env)
     try:
-        _check_scoring_env(env)
-        policy = as_policy(policy)
         seeds = [int(s) for s in seeds]
         if not seeds:
             raise ValidationError("seeds must hold at least one seed")
+        _check_scoring_env(env, seeds)
+        policy = as_policy(policy)
         result = Evaluation(policy=name or getattr(policy, "name", repr(policy)),
                             env=_env_record(env))
         with _generator_kept(env):
@@ -413,15 +413,31 @@ def evaluate_policy(policy: Any, env: Any, seeds: Iterable[int], *,
             env.close()
 
 
-def _check_scoring_env(env: Any) -> None:
-    """Refuse an env with a training pool: a seed outside the pool would
-    run a pool market, not the market asked for."""
+def _check_scoring_env(env: Any, seeds: list[int]) -> None:
+    """Refuse an env with a seeds pool other than exactly the scored seeds.
+
+    A seed outside the pool would run a pool market, not the market asked
+    for, and a pool holding more than the scored seeds is most likely the
+    training pool, which would report in-sample markets as an evaluation.
+    A pool of exactly the scored seeds runs each one's own market, bit for
+    bit as a fresh build, and builds each opening once however many
+    policies are scored on it.
+    """
     inner = getattr(env, "unwrapped", env)
-    if getattr(inner, "seeds", None) is not None:
+    pool = getattr(inner, "seeds", None)
+    if pool is None:
+        return
+    pool_set, wanted = set(pool), set(seeds)
+    if pool_set != wanted:
+        outside = sorted(wanted - pool_set)
+        detail = (f"{len(outside)} scored seeds are outside it (from {outside[0]}), "
+                  f"and those would run pool markets" if outside else
+                  f"it holds {len(pool_set - wanted)} seeds beyond the scored "
+                  f"ones, as a training pool does")
         raise ValidationError(
-            "score on an env built without a seeds pool: with one, a seed "
-            "outside the pool draws a pool market instead of the market "
-            "asked for")
+            f"the env's seeds pool is not the scored seeds: {detail}. Score on "
+            f"an env built without a pool, or with a pool of exactly the "
+            f"scored seeds.")
 
 
 class _generator_kept:
@@ -643,11 +659,11 @@ def stress_test(policy: Any, env: Any, seeds: Iterable[int], *, at_step: int,
     if not 0 <= at_step < inner.max_steps:
         raise ValidationError(
             f"at_step must be from 0 to {inner.max_steps - 1}, got {at_step}")
-    _check_scoring_env(env)
-    policy = as_policy(policy)
     seeds = [int(s) for s in seeds]
     if not seeds:
         raise ValidationError("seeds must hold at least one seed")
+    _check_scoring_env(env, seeds)
+    policy = as_policy(policy)
     labels = list(scenarios)
     branches: dict[str, list[dict[str, Any]]] = {label: [] for label in labels}
     with _generator_kept(inner):
@@ -759,7 +775,7 @@ def collect_dataset(policy: Any, env: Any, seeds: Iterable[int], dataset_id: str
         env = gym.make(env)
     collector = None
     try:
-        _check_scoring_env(env)
+        _check_scoring_env(env, seeds)
         policy = as_policy(policy)
         record = _env_record(env)
         spec = getattr(env, "spec", None)
@@ -859,7 +875,7 @@ def validation_callback(env: Any, seeds: Iterable[int] = VALIDATION_SEEDS[:5], *
         raise ValidationError(
             "validation_callback takes a single env of its own (gym.make), "
             "not a vector env")
-    _check_scoring_env(env)
+    _check_scoring_env(env, seeds)
     if any(s in HELD_OUT_SEEDS for s in seeds):
         raise ValidationError(
             "validation seeds must not be HELD_OUT_SEEDS, which are for the "

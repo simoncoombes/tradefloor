@@ -1,3 +1,14 @@
+## Unreleased
+
+`tradefloor.rl` scores on an env whose seeds pool is exactly the scored
+seeds, so several policies share one build of each market. No preset or
+known-answer digest moves.
+
+<!-- release-note-ends -->
+
+- `tradefloor.rl` accepted only an env without a `seeds` pool for scoring, because a seed outside the pool runs a pool market. It now accepts a pool that is exactly the scored seeds, and still refuses any other, a training pool that happens to contain them included. A pool of exactly the scored seeds runs each seed's own market, bit for bit as a fresh build (tested on pt-v20 and pt-v22), and builds each market once however many policies are scored on it: 8 policies on 100 pt-v22 markets took 12 minutes.
+- `examples/rl-gymnasium/study.py` trains PPO from five policy seeds on `Portfolio-v0` (200,704 steps each over a pool of 256 markets, behind `VecNormalize`) and scores every run on the first 100 held-out markets beside cash, equal weight and random actions. Each run is saved as safetensors weights and JSON statistics, so loading one reads no pickle. All five lost to equal weight on 79 to 88 of the 100 markets: each trades 40 to 54 times its net worth an episode, against 1.35 for equal weight. The example README has the table.
+
 ## 0.12.0
 
 Reinforcement learning. `import tradefloor.gym` registers

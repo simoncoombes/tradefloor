@@ -298,6 +298,8 @@ RUN_BY: dict[str, str] = {
         "test_rl.py::test_the_quickstart_trains_and_scores_on_held_out_seeds",
     "rl-gymnasium/throughput.py":
         "test_rl.py::test_the_throughput_script_measures_every_row",
+    "rl-gymnasium/study.py":
+        "test_rl.py::test_the_ppo_study_trains_saves_without_pickle_and_scores",
 }
 
 #: Scripts nothing executes on purpose, with the reason.
