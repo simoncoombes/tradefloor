@@ -508,6 +508,10 @@ ZERO_SHIPPED_RANGES: dict[str, tuple[float, float]] = {
     # the shipped 1/30, 1/15 doubles it).
     "market_ladder_tick_spacing": (0.0, 1.0),
     "quote_spread_vix_slope": (0.0, 0.0667),
+    # The maker's depth VIX slope (v23 crisis depth): 0 is no thinning; 1/13.9
+    # gives level-1 depth 0.5x crisis over calm on the stored VIX, the published
+    # low end (0.5-0.67x).
+    "maker_depth_vix_slope": (0.0, 0.072),
     "volume_idio_scale_on_vol": (0.0, 1.0),
     # The index options, their surface and their dealer (pt-v22 phase 2):
     # two switches, the surface's skew, curvature, term premia and earnings

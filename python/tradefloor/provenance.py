@@ -402,6 +402,13 @@ OUT_OF_SCOPE = {
         "VIX term (settlement, agent book and displayed book); the rate "
         "indices and the option dealer keep 1/30. At 0.0 it is also left out "
         "of the model's digest",
+    "maker_depth_vix_slope":
+        "inert at 0.0: `depth_vix_size` returns the base size itself (a "
+        "branch), so every ladder level, the settlement's level count and the "
+        "inventory limit are bit-identical. Off zero it thins each displayed "
+        "level by 1 / (1 + max(0, (vix - 15) x slope)) in the settlement, the "
+        "agent book and the displayed book; the inventory limit stays on the "
+        "unthinned size. At 0.0 it is also left out of the model's digest",
     "volume_idio_scale_on_vol":
         "unread while `volume_idio_variance_gain` is 0.0, and inert at 0.0 on "
         "every preset that sets the gain: `idio_volume_multiplier` reads the "

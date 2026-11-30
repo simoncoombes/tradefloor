@@ -13682,6 +13682,7 @@ impl Engine {
                 // The quote's VIX slope reaches the displayed book too, so a
                 // reader of the quoted spread sees the one the flow trades.
                 vix_slope: self.params.quote_spread_vix_slope,
+                depth_vix_slope: self.params.maker_depth_vix_slope,
                 ..Default::default()
             },
         ))

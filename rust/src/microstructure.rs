@@ -306,6 +306,19 @@ pub fn vix_spread_multiplier_with(vix: f64, slope: f64) -> f64 {
     }
 }
 
+/// The maker's displayed size per level at this VIX
+/// (`ModelParams::maker_depth_vix_slope`): `base / (1 + max(0, (vix - 15) x
+/// slope))`, floored to whole shares and at least one. At slope 0.0, what
+/// ships, it is `base` itself (a branch), so every book is bit-identical.
+/// The inventory limit is not thinned: it stays on the unthinned size.
+pub fn depth_vix_size(base: f64, vix: f64, slope: f64) -> f64 {
+    if slope == 0.0 {
+        base
+    } else {
+        mathx::max(1.0, (base / (1.0 + mathx::max(0.0, (vix - 15.0) * slope))).floor())
+    }
+}
+
 /// Baseline quote size per level — the legacy display-book size, minus the RNG.
 pub fn base_quote_size(company: &CompanyMicrostructure) -> f64 {
     // A `||` chain: zero and NaN fall through to the next candidate. Note the
@@ -367,6 +380,10 @@ pub struct LiveBookOptions {
     /// 0.0, what ships, is the shipped `1 / 30` through
     /// [`vix_spread_multiplier_with`].
     pub vix_slope: f64,
+    /// The maker's depth VIX slope (`ModelParams::maker_depth_vix_slope`):
+    /// each level's size is thinned by [`depth_vix_size`]. 0.0, what ships,
+    /// leaves every size as it was.
+    pub depth_vix_slope: f64,
 }
 
 impl Default for LiveBookOptions {
@@ -380,6 +397,7 @@ impl Default for LiveBookOptions {
             resting_orders: Vec::new(),
             ladder_tick_spacing: false,
             vix_slope: 0.0,
+            depth_vix_slope: 0.0,
         }
     }
 }
@@ -411,6 +429,7 @@ fn fill_live_book(company: &CompanyMicrostructure, options: &LiveBookOptions, bo
         company, options.vix, options.difficulty,
         options.spread_size_smoothness, options.spread_size_exponent, options.vix_slope);
     let base_size = base_quote_size(company);
+    let level_size = depth_vix_size(base_size, options.vix, options.depth_vix_slope);
     LADDER.with(|cell| {
         // The ladder, quoted into this thread's two reused buffers.
         let (bids, asks) = &mut *cell.borrow_mut();
@@ -419,7 +438,7 @@ fn fill_live_book(company: &CompanyMicrostructure, options: &LiveBookOptions, bo
                 fair_value,
                 // `computeSpreadBps` returns the FULL spread; the maker takes a half.
                 half_spread_bps: spread_bps / 2.0,
-                base_size,
+                base_size: level_size,
                 inventory: MakerInventory {
                     // `?? 0` — a real zero inventory is a zero, not "absent".
                     position: company.maker_inventory.unwrap_or(0.0),
@@ -589,6 +608,10 @@ pub struct SettleOptions {
     /// passed to the settlement's book. 0.0, what ships, is the shipped
     /// `1 / 30`.
     pub vix_slope: f64,
+    /// The maker's depth VIX slope (`ModelParams::maker_depth_vix_slope`),
+    /// passed to the settlement's book and to the depth its flow reaches.
+    /// 0.0, what ships, leaves every size as it was.
+    pub depth_vix_slope: f64,
     /// Keep every agent's resting order in the settlement book
     /// (`ModelParams::book_settle_every_order`).
     ///
@@ -615,6 +638,7 @@ impl Default for SettleOptions {
             depth_multiplier: 1.0,
             ladder_tick_spacing: false,
             vix_slope: 0.0,
+            depth_vix_slope: 0.0,
             keep_every_resting_order: false,
         }
     }
@@ -779,7 +803,9 @@ fn settle_inner(
     // roughly avgVolume/390 while one level quotes avgVolume/100, so ordinary
     // flow never leaves the top level or two — quoting all ten was ~4x the
     // settlement cost for depth nothing touches.
-    let level_size = mathx::max(1.0, base_quote_size(company));
+    // Thinned by the depth VIX slope as the book below is, so the levels a
+    // tick's flow needs are counted on the sizes it will meet.
+    let level_size = depth_vix_size(mathx::max(1.0, base_quote_size(company)), options.vix, options.depth_vix_slope);
     // Stays f64 all the way into the ladder. Narrowing here would be wrong:
     // an infinite `tick_volume` AND an infinite `level_size` make this NaN,
     // which must yield an EMPTY book and an early return costing zero draws.
@@ -823,6 +849,7 @@ fn settle_inner(
             resting_orders: Vec::new(),
             ladder_tick_spacing: options.ladder_tick_spacing,
             vix_slope: options.vix_slope,
+            depth_vix_slope: options.depth_vix_slope,
         },
         book,
     );
@@ -1229,6 +1256,38 @@ mod tests {
             probe.next_f64();
         }
         panic!("generator advanced more than 64 draws");
+    }
+
+    /// `maker_depth_vix_slope`: zero is the shipped ladder to the bit; off
+    /// zero each displayed level thins with the VIX and the inventory limit
+    /// does not; the settlement still takes exactly four draws.
+    #[test]
+    fn the_depth_vix_slope_is_the_shipped_ladder_at_zero_and_thins_off_it() {
+        for vix in [5.0, 15.0, 29.3, 45.0, 82.69] {
+            assert_eq!(depth_vix_size(10_000.0, vix, 0.0).to_bits(), 10_000.0f64.to_bits());
+            let a = build_live_book(&company(), &LiveBookOptions { vix, ..Default::default() });
+            let b = build_live_book(&company(), &LiveBookOptions { vix, depth_vix_slope: 0.0, ..Default::default() });
+            for (x, y) in a.asks.iter().zip(b.asks.iter()).chain(a.bids.iter().zip(b.bids.iter())) {
+                assert_eq!((x.price.to_bits(), x.quantity.to_bits()), (y.price.to_bits(), y.quantity.to_bits()));
+            }
+        }
+        assert_eq!(depth_vix_size(10_000.0, 12.0, 0.05), 10_000.0, "no thinning below VIX 15");
+        assert_eq!(depth_vix_size(10_000.0, 35.0, 0.05), 5_000.0);
+        assert_eq!(depth_vix_size(1.0, 80.0, 1.0), 1.0, "at least one share");
+        // The crisis-depth paper's step: s_d = 1/23.8 on the stored traces' VIX medians (crisis 29.3, calm 15.2)
+        // gives level-1 depth crisis over calm of about 0.63 (Chung and Chuwonganant 2020).
+        let s = 1.0 / 23.8;
+        let crisis = build_live_book(&company(), &LiveBookOptions { vix: 29.3, depth_vix_slope: s, ..Default::default() });
+        let calm = build_live_book(&company(), &LiveBookOptions { vix: 15.2, depth_vix_slope: s, ..Default::default() });
+        let ratio = crisis.asks[0].quantity / calm.asks[0].quantity;
+        assert!((ratio - 0.63).abs() < 0.01, "level-1 crisis/calm {ratio}");
+        // The settlement's draw count does not depend on the depth.
+        let mut rng = GameRng::from_seed(42);
+        let before = rng.clone();
+        let out = settle_price_through_book(&company(), 100.0, 10_000.0,
+            &SettleOptions { vix: 45.0, depth_vix_slope: 0.2, ..SettleOptions::default() }, &mut rng);
+        assert!(out.traded);
+        assert_eq!(draws_consumed(&before, &rng), 4);
     }
 
     #[test]
