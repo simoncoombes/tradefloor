@@ -580,6 +580,16 @@ pub struct EconomyState {
     /// it. See [`crate::params::ModelParams::phase_target_range_draw`].
     pub phase_gdp_target: f64,
     pub recession_probability: f64,
+    /// The market's growth outlook, percentage points of real growth
+    /// relative to the economy's own course (the reference's
+    /// `growthOutlook`). Moved only by the reference step's growth news
+    /// ([`crate::economy::DailyInputs::reference_growth_news`]); 0 otherwise.
+    pub growth_outlook: f64,
+    /// The investment-grade issuers' debt-weighted one-year default
+    /// probability (the reference's `corporateDefaultProbability`), the
+    /// expected-loss part of the reference corporate spread. The host writes
+    /// it from its companies; `None` reads as the long-run 0.1%.
+    pub corporate_default_probability: Option<f64>,
 }
 
 /// The library's default opening economy:
@@ -652,12 +662,22 @@ pub fn create_initial_economy_state(options: &InitialEconomyOptions) -> EconomyS
         treasury_yield_10y + 0.8,
         treasury_yield_10y + corporate_spread,
     );
+    let recession_probability = match cycle_phase {
+        CyclePhase::Contraction => 0.5,
+        CyclePhase::Trough => 0.3,
+        _ => 0.1,
+    };
     let (mortgage_rate_30y, corporate_bond_yield) = if options.reference_credit {
         let inputs = crate::economy::reference::CreditYieldInputs {
             treasury_yield_10y, prime_rate, vix, cycle_phase,
         };
         (crate::economy::reference::compute_mortgage_rate_30y(&inputs),
-         crate::economy::reference::compute_corporate_bond_yield(&inputs))
+         crate::economy::reference::compute_corporate_bond_yield(
+             &crate::economy::reference::CorporateYieldInputs {
+                 treasury_yield_10y,
+                 recession_probability,
+                 corporate_default_probability: None,
+             }, 0.0))
     } else {
         (mortgage_rate_30y, corporate_bond_yield)
     };
@@ -770,11 +790,9 @@ pub fn create_initial_economy_state(options: &InitialEconomyOptions) -> EconomyS
             let r = phase_characteristics(cycle_phase).gdp_growth_range;
             (r.0 + r.1) / 2.0
         },
-        recession_probability: match cycle_phase {
-            CyclePhase::Contraction => 0.5,
-            CyclePhase::Trough => 0.3,
-            _ => 0.1,
-        },
+        recession_probability,
+        growth_outlook: 0.0,
+        corporate_default_probability: None,
     }
 }
 
@@ -860,11 +878,22 @@ pub struct EconomicShock {
     pub kind: ShockKind,
     pub severity: f64,
     pub gdp_impact: f64,
+    /// The credit spread premium (pp) the shock holds on the reference
+    /// corporate spread while it is active (the reference's
+    /// `creditSpreadPremium`). 0 for a shock that carries none; read by the
+    /// reference step only.
+    pub credit_spread_premium: f64,
 }
 
 impl EconomicShock {
     pub fn new(kind: ShockKind, severity: f64, gdp_impact: f64) -> Self {
-        EconomicShock { kind, severity, gdp_impact }
+        EconomicShock { kind, severity, gdp_impact, credit_spread_premium: 0.0 }
+    }
+
+    /// The same shock holding `premium` pp on the reference corporate spread.
+    pub fn with_credit_spread_premium(mut self, premium: f64) -> Self {
+        self.credit_spread_premium = premium;
+        self
     }
 }
 

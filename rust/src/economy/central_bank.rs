@@ -944,9 +944,13 @@ pub fn update_central_bank_with(
         surprise
     };
 
+    // The growth outlook on the anchor, as the reference's meeting and daily
+    // step carry it (0 outside the reference step, where nothing moves it,
+    // and `x + 0.0` is `x`).
     let treasury_target_10y = new_economy.federal_funds_rate
         + 1.0
-        + mathx::max(0.0, (curve_inflation - 2.0) * 0.3);
+        + mathx::max(0.0, (curve_inflation - 2.0) * 0.3)
+        + super::reference::TEN_YEAR_GROWTH_OUTLOOK_LOADING * economy.growth_outlook;
     let treasury_target_10y = if path_on { treasury_target_10y + path_after } else { treasury_target_10y };
     let treasury_target_10y = if damp != 0.0 {
         let owed = if put_on { new_economy.fed_put_owed } else { 0.0 };

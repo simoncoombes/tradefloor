@@ -10792,6 +10792,7 @@ impl Engine {
             reference_step: false,
             reference_index_closes: &[],
             reference_trading_day: true,
+            reference_growth_news: 0.0,
         }
     }
 

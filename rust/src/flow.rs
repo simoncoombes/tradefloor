@@ -946,11 +946,7 @@ mod tests {
 
         let mut shocks = ExternalFlow::new(100);
         shocks.record_session();
-        shocks.record_macro_step(&[EconomicShock {
-            kind: ShockKind::Pandemic,
-            severity: 0.5,
-            gdp_impact: -2.0,
-        }]);
+        shocks.record_macro_step(&[EconomicShock::new(ShockKind::Pandemic, 0.5, -2.0)]);
         let a = shocks.assess(&p);
         assert!(!a.inside);
         assert_eq!(a.macro_shock_share, 1.0);

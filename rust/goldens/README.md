@@ -23,6 +23,12 @@
 > `fairvalue.json`, three economy trajectories and the thirteen roster
 > files' opening (GOLDENS.md section 0 lists them).
 >
+> Nineteen files were regenerated again on 2026-11-30 for the macro and
+> credit change (`macro-credit` in `accepted-drift.txt`), same runtime: the
+> six economy files (the credit spread from fundamentals, the growth outlook
+> and its news, the inflation-scaled 10Y news, no stock-bond step) and the
+> thirteen roster files, whose openings and ratings move with it.
+>
 > tradefloor's copy (`rust/goldens/`, synced with `rust/sync-goldens.py`)
 > gates what the crate ports faithfully, as its `sync-goldens.py` header
 > lists. The economy vectors are held against the crate's transcription of

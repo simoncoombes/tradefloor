@@ -231,6 +231,9 @@ fn check_economy(problems: &mut Vec<String>, note: &str, got: &EconomyState, wan
         checked += 1;
     };
 
+    if want.get("growthOutlook").is_some() {
+        cmp("growthOutlook", got.growth_outlook);
+    }
     cmp("federalFundsRate", got.federal_funds_rate);
     cmp("primeRate", got.prime_rate);
     cmp("corporateBondYield", got.corporate_bond_yield);
@@ -511,6 +514,9 @@ fn check_trajectory(file: &str) {
                     bits(s["severity"].as_str().unwrap()),
                     bits(s["gdpImpact"].as_str().unwrap()),
                 )
+                .with_credit_spread_premium(
+                    s["creditSpreadPremium"].as_str().map(bits).unwrap_or(0.0),
+                )
             })
             .collect();
 
@@ -529,6 +535,10 @@ fn check_trajectory(file: &str) {
                 daily_inputs.market_return_pct = market_return;
                 daily_inputs.game_day = day;
                 daily_inputs.reference_step = true;
+                // The day's growth news: deterministic in the vectors, as the
+                // market return is.
+                daily_inputs.reference_growth_news =
+                    day_doc["growthNews"].as_str().map(bits).unwrap_or(0.0);
                 // `crisis_vix_threshold` and `vix_mean_reversion` became
                 // parameters after these vectors were generated. `Default`
                 // carries the constants the reference implementation used, so the parity

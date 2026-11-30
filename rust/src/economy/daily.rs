@@ -403,6 +403,10 @@ pub struct DailyInputs<'a> {
     /// Whether markets traded today (`isTradingDay`), read by the reference
     /// step only. `true` by default, as the reference defaults it.
     pub reference_trading_day: bool,
+    /// The day's growth news (`growthNews`), a standard normal the host draws
+    /// on its own stream, read by the reference step on trading days only.
+    /// 0 by default: no news.
+    pub reference_growth_news: f64,
 }
 
 /// The yield curve's daily step, as dials. [`YieldDials::default`] is the
@@ -711,6 +715,7 @@ impl<'a> Default for DailyInputs<'a> {
             reference_step: false,
             reference_index_closes: &[],
             reference_trading_day: true,
+            reference_growth_news: 0.0,
         }
     }
 }

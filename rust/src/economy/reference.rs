@@ -45,6 +45,17 @@ const DAYS_PER_QUARTER: i64 = 90;
 const INFLATION_TARGET: f64 = 2.0;
 
 const CORPORATE_SPREAD_FLOOR: f64 = 0.8;
+/// Daily persistence of the growth outlook: `Math.pow(0.5, 1 / 63)`, a
+/// 63-session half-life, as the reference's bits.
+pub const GROWTH_OUTLOOK_PERSISTENCE: f64 = 0.9890579681360733;
+/// The outlook's daily news, percentage points of growth per unit of
+/// economic volatility.
+pub const GROWTH_OUTLOOK_NEWS_SD: f64 = 0.2;
+/// Percentage points of 10-year per point of outlook.
+pub const TEN_YEAR_GROWTH_OUTLOOK_LOADING: f64 = 0.5;
+/// The 10-year's own daily news grows by this share per point of inflation
+/// above target.
+pub const TEN_YEAR_INFLATION_UNCERTAINTY: f64 = 1.0;
 const CORPORATE_SPREAD_CAP: f64 = 6.0;
 const MORTGAGE_SPREAD_FLOOR: f64 = 1.5;
 const MORTGAGE_SPREAD_CAP: f64 = 2.8;
@@ -140,20 +151,72 @@ impl CreditYieldInputs {
     }
 }
 
-/// `computeCorporateBondYield`: the 10-year plus a VIX-driven base spread
-/// times the phase's cycle multiplier, clamped to `[0.8, 6.0]`.
-pub fn compute_corporate_bond_yield(e: &CreditYieldInputs) -> f64 {
-    let base_corporate_spread = 1.0 + (e.vix - 12.0) * 0.02;
-    let cycle_spread_multiplier = match e.cycle_phase {
-        CyclePhase::Contraction => 2.8,
-        CyclePhase::Trough => 3.5,
-        CyclePhase::Recovery => 1.4,
-        CyclePhase::Peak => 1.1,
-        CyclePhase::Expansion => 1.0,
-    };
-    let spread = clamp(base_corporate_spread * cycle_spread_multiplier,
-                       CORPORATE_SPREAD_FLOOR, CORPORATE_SPREAD_CAP);
-    e.treasury_yield_10y + spread
+/// The three fields the reference corporate yield reads
+/// (`CorporateYieldInputs`).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct CorporateYieldInputs {
+    pub treasury_yield_10y: f64,
+    pub recession_probability: f64,
+    /// `None` reads as [`LONG_RUN_INVESTMENT_GRADE_DEFAULT_PROBABILITY`].
+    pub corporate_default_probability: Option<f64>,
+}
+
+impl CorporateYieldInputs {
+    pub fn of(e: &EconomyState) -> Self {
+        CorporateYieldInputs {
+            treasury_yield_10y: e.treasury_yield_10y,
+            recession_probability: e.recession_probability,
+            corporate_default_probability: e.corporate_default_probability,
+        }
+    }
+}
+
+/// The long-run investment-grade default rate, debt-weighted (0.1%).
+pub const LONG_RUN_INVESTMENT_GRADE_DEFAULT_PROBABILITY: f64 = 0.001;
+/// Percentage points of spread per unit of recession probability: the
+/// reference's `(2.2 - 1.05) / (0.70 - 0.10)` (the investment-grade spread in
+/// a non-crisis recession and an expansion, over the two phases' recession
+/// odds), carried as its bits.
+pub const RECESSION_CREDIT_PREMIUM: f64 = 1.916666666666667;
+/// Percentage points per unit of default probability: 100 x 60% loss given
+/// default x the risk-neutral multiple of 2.
+pub const EXPECTED_LOSS_SPREAD_PER_PROBABILITY: f64 = 120.0;
+/// The spread's non-default part, the reference's
+/// `1.05 - premium x 0.10 - 120 x 0.001`, as its bits.
+pub const CORPORATE_NONDEFAULT_SPREAD: f64 = 0.7383333333333334;
+
+/// `corporateSpread`: the non-default part, plus the issuers' expected loss
+/// at risk-neutral odds, plus the recession premium at the economy's
+/// recession probability, plus the active credit shocks' premium
+/// (`crisis_premium`, [`crisis_spread_premium`]), clamped to `[0.8, 6.0]`.
+/// The VIX is no input (the reference's 2026-11-30 credit rebuild).
+pub fn corporate_spread(e: &CorporateYieldInputs, crisis_premium: f64) -> f64 {
+    let default_probability = e
+        .corporate_default_probability
+        .unwrap_or(LONG_RUN_INVESTMENT_GRADE_DEFAULT_PROBABILITY);
+    clamp(
+        CORPORATE_NONDEFAULT_SPREAD
+            + EXPECTED_LOSS_SPREAD_PER_PROBABILITY * default_probability
+            + RECESSION_CREDIT_PREMIUM * e.recession_probability
+            + crisis_premium,
+        CORPORATE_SPREAD_FLOOR,
+        CORPORATE_SPREAD_CAP,
+    )
+}
+
+/// `crisisSpreadPremium`: the sum of the active shocks' credit spread
+/// premia, each floored at 0, in their order.
+pub fn crisis_spread_premium(active_shocks: &[EconomicShock]) -> f64 {
+    let mut premium = 0.0;
+    for shock in active_shocks {
+        premium += mathx::max(0.0, shock.credit_spread_premium);
+    }
+    premium
+}
+
+/// `computeCorporateBondYield`: the 10-year plus [`corporate_spread`].
+pub fn compute_corporate_bond_yield(e: &CorporateYieldInputs, crisis_premium: f64) -> f64 {
+    e.treasury_yield_10y + corporate_spread(e, crisis_premium)
 }
 
 /// `computeMortgageRate30Y`: the 10-year plus a VIX-driven spread, floored
@@ -592,9 +655,6 @@ pub fn update_economy_daily_reference(
 
     new_state.cpi = economy.cpi * (1.0 + new_state.inflation_rate / 100.0 / 365.0);
 
-    // The Treasury move the stock-bond step made today, which the corporate
-    // yield leaves out at the end of the step.
-    let mut stock_bond_shift = 0.0;
     if is_trading_day {
         // ── Oil (41163f4, f27) ────────────────────────────────────────────
         let oil_balanced_inventory = 50.0;
@@ -728,32 +788,29 @@ pub fn update_economy_daily_reference(
         new_state.vix_premium_applied = mathx::max(0.0, new_state.vix - clamp(next_core, 10.0, 80.0));
 
         // ── The 10-year and the 2-year ────────────────────────────────────
+        // The growth outlook (the reference's 2026-11-30 change): today's
+        // news, the 10-year's share of it at once, and its level on the
+        // anchor. The 10-year's own news grows with inflation above target.
+        // No stock-bond step: the outlook replaced it.
         let debt_premium = mathx::max(0.0, (economy.government_debt_to_gdp - 100.0) * 0.002);
-        let term_premium_10y = 1.0 + mathx::max(0.0, (economy.inflation_rate - 2.0) * 0.3) + debt_premium;
+        let outlook_before = economy.growth_outlook;
+        let growth_outlook = outlook_before * GROWTH_OUTLOOK_PERSISTENCE
+            + GROWTH_OUTLOOK_NEWS_SD * volatility * inputs.reference_growth_news;
+        new_state.growth_outlook = growth_outlook;
+        let term_premium_10y = 1.0 + mathx::max(0.0, (economy.inflation_rate - 2.0) * 0.3) + debt_premium
+            + TEN_YEAR_GROWTH_OUTLOOK_LOADING * growth_outlook;
         let fed_rate_for_10y = new_state.federal_funds_rate;
-        let current_10y = new_state.treasury_yield_10y;
+        let current_10y = new_state.treasury_yield_10y
+            + TEN_YEAR_GROWTH_OUTLOOK_LOADING * (growth_outlook - outlook_before);
+        let inflation_uncertainty = 1.0
+            + TEN_YEAR_INFLATION_UNCERTAINTY * mathx::max(0.0, economy.inflation_rate - INFLATION_TARGET);
         new_state.treasury_yield_10y = clamp(
             current_10y + (fed_rate_for_10y + term_premium_10y - current_10y) * 0.05
-                + random_normal(rng, 0.0, 0.03 * volatility),
+                + random_normal(rng, 0.0, 0.03 * volatility * inflation_uncertainty),
             0.5,
             12.0,
         );
         new_state.treasury_yield_2y = fed_rate_for_10y * 0.85 + new_state.treasury_yield_10y * 0.15;
-
-        let prev_mkt_ret = economy.previous_day_market_return;
-        if prev_mkt_ret.abs() > 0.5 {
-            let bond_stock_yield_shift = if economy.inflation_rate > 4.0 {
-                -prev_mkt_ret * 0.02
-            } else if economy.inflation_rate < 3.0 {
-                prev_mkt_ret * 0.02
-            } else {
-                0.0
-            };
-            let ten_year_before_stock_bond = new_state.treasury_yield_10y;
-            new_state.treasury_yield_10y = clamp(ten_year_before_stock_bond + bond_stock_yield_shift, 0.5, 12.0);
-            stock_bond_shift = new_state.treasury_yield_10y - ten_year_before_stock_bond;
-            new_state.treasury_yield_2y = new_state.federal_funds_rate * 0.85 + new_state.treasury_yield_10y * 0.15;
-        }
 
         // ── Fear and greed ────────────────────────────────────────────────
         let fear_greed_phase_bonus = match economy.cycle_phase {
@@ -804,7 +861,7 @@ pub fn update_economy_daily_reference(
         economy.corporate_bond_yield,
         economy.treasury_yield_10y,
         new_state.treasury_yield_10y,
-        compute_corporate_bond_yield(&CreditYieldInputs::of(&new_state)),
+        compute_corporate_bond_yield(&CorporateYieldInputs::of(&new_state), crisis_spread_premium(inputs.active_shocks)),
     );
     new_state.mortgage_rate_30y = roll_credit_yield(
         economy.mortgage_rate_30y,
@@ -812,14 +869,6 @@ pub fn update_economy_daily_reference(
         new_state.treasury_yield_10y,
         compute_mortgage_rate_30y(&CreditYieldInputs::of(&new_state)),
     );
-    // The stock-bond step is the Treasury market answering yesterday's equity
-    // move; the corporate yield keeps its level and its spread takes it (the
-    // reference's change with its equity rate channel, so the index does not
-    // answer its own move through fair value's discount rate). The mortgage
-    // rate is left as it was.
-    if stock_bond_shift != 0.0 {
-        new_state.corporate_bond_yield -= stock_bond_shift;
-    }
 
     new_state
 }
