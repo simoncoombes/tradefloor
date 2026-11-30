@@ -10,6 +10,7 @@ while env.agents:
     observations, rewards, terminations, truncations, infos = env.step(actions)
 ```
 
+It needs ``numpy`` and ``gymnasium`` (``pip install "tradefloor[rl]"``).
 ``pettingzoo`` is optional: ``pip install pettingzoo``. Without it the
 class still runs, and only the API test helpers need the package.
 
@@ -49,9 +50,11 @@ orders reaches it. ``infos[agent]`` carries the agent's own figures only.
 
 Each agent's reward is the log of its own net worth after the step over
 before it. An agent whose net worth reaches zero is terminated and leaves
-``env.agents``; the others trade on and its positions stay where they
-were (it no longer trades). Every remaining agent is truncated together
-after the last step.
+``env.agents``; the others trade on. Its account stays in the market and
+places no more orders: its positions still pay dividends, borrowing still
+charges interest, and a margin call still closes its contracts. Every
+remaining agent is truncated together after the last step, and a step after
+that is refused.
 """
 
 from __future__ import annotations
@@ -88,6 +91,8 @@ class MarketEnv(_Base):
                  start: tuple[int, int, int] = (9, 30, 3),
                  render_mode: str | None = None) -> None:
         _require(_np, "numpy")
+        from .gym import _gym
+        _require(_gym, "gymnasium")
         if int(agents) < 1:
             raise ValidationError(f"agents must be 1 or more, got {agents}")
         if universe is None:
@@ -113,6 +118,8 @@ class MarketEnv(_Base):
         self.start = start
         self.render_mode = render_mode
         self._engine: Engine | None = None
+        self._view = None
+        self._peak: dict[str, float] = {}
         self._books: dict[str, Portfolio] = {}
         self._worth: dict[str, float] = {}
         self._prev_prices = None
@@ -121,17 +128,14 @@ class MarketEnv(_Base):
         self._rng = _np.random.Generator(_np.random.PCG64(self.base_seed))
         self._seeded = False
 
-        try:
-            from gymnasium import spaces
-        except ImportError:  # pragma: no cover
-            spaces = None
-        if spaces is not None:
-            self.observation_spaces = {
-                a: spaces.Box(-_np.inf, _np.inf, (2 * self.n + 1,), _np.float64)
-                for a in self.possible_agents}
-            self.action_spaces = {
-                a: spaces.Box(-1.0, 1.0, (self.n,), _np.float64)
-                for a in self.possible_agents}
+        from gymnasium import spaces
+
+        self.observation_spaces = {
+            a: spaces.Box(-_np.inf, _np.inf, (2 * self.n + 1,), _np.float64)
+            for a in self.possible_agents}
+        self.action_spaces = {
+            a: spaces.Box(-1.0, 1.0, (self.n,), _np.float64)
+            for a in self.possible_agents}
 
     def observation_space(self, agent: str):
         return self.observation_spaces[agent]
@@ -141,9 +145,8 @@ class MarketEnv(_Base):
 
     @property
     def engine(self):
-        """The shared market as a read-only view; None before reset."""
-        from .sandbox import MarketView
-        return None if self._engine is None else MarketView(self._engine)
+        """The shared market as a read-only view, one per episode; None before reset."""
+        return self._view
 
     def reset(self, seed: int | None = None, options: dict | None = None):
         if seed is not None:
@@ -159,6 +162,8 @@ class MarketEnv(_Base):
         self._episode_seed = episode_seed
         engine = Engine(seed=episode_seed, universe=self.universe, model=self.model)
         self._engine = engine
+        from .sandbox import MarketView
+        self._view = MarketView(engine)
         self.agents = list(self.possible_agents)
         self._books = {a: Portfolio(cash=self.starting_cash,
                                     max_leverage=self.max_leverage, owner=a,
@@ -173,9 +178,12 @@ class MarketEnv(_Base):
         self._prev_prices = prices
         zero = _np.zeros(self.n, dtype=_np.float64)
         self._worth = {a: self._books[a].net_worth(engine) for a in self.agents}
+        self._peak = dict(self._worth)
         observations = {a: _account_observation(engine, self._books[a], prices, zero)
                         for a in self.agents}
-        infos = {a: {"seed": episode_seed} for a in self.agents}
+        infos = {a: {"seed": episode_seed,
+                     "model_fingerprint": engine.model_fingerprint}
+                 for a in self.agents}
         return observations, infos
 
     def _order(self, labels: list[str]) -> list[str]:
@@ -191,6 +199,9 @@ class MarketEnv(_Base):
     def step(self, actions: dict[str, Any]):
         if self._engine is None:
             raise ValidationError("call reset() before step()")
+        if not self.agents:
+            raise ValidationError(
+                "the episode is over (no agent is left); call reset()")
         engine = self._engine
         unknown = set(actions) - set(self.agents)
         if unknown:
@@ -222,17 +233,20 @@ class MarketEnv(_Base):
 
         self._step += 1
         if self._step % self.steps_per_day == 0:
+            # Every account, a departed one's too: its positions are still
+            # in the market, and only its orders have stopped.
+            books = [self._books[a] for a in self.possible_agents]
             if self.margin_interest:
-                for a in self.agents:
-                    self._books[a].accrue(engine)
+                for book in books:
+                    book.accrue(engine)
             engine.close_market()
-            for a in self.agents:
-                self._books[a].settle_close(engine)
+            for book in books:
+                book.settle_close(engine)
             if self._step < self.max_steps:
                 open_day(engine)
-                for a in self.agents:
-                    self._books[a].collect_dividends(engine)
-                    self._books[a].settle_open(engine)
+                for book in books:
+                    book.collect_dividends(engine)
+                    book.settle_open(engine)
 
         now = _prices_of(engine, self.n)
         returns = _log_returns(now, self._prev_prices)
@@ -246,6 +260,8 @@ class MarketEnv(_Base):
             ratio = worth / prev if prev > 0 else 1.0
             rewards[a] = float(math.log(max(ratio, _LOG_FLOOR)))
             self._worth[a] = worth
+            self._peak[a] = max(self._peak[a], worth)
+            peak = self._peak[a]
             terminations[a] = worth <= 0.0
             truncations[a] = last and not terminations[a]
             observations[a] = _account_observation(engine, book, now, returns)
@@ -253,7 +269,8 @@ class MarketEnv(_Base):
             infos[a] = {"net_worth": worth, "cash": book.cash,
                         "leverage": book.leverage(engine), "rejected": rejected,
                         "scaled": scaled[a], "step": self._step,
-                        "return": ratio - 1.0,
+                        "pnl": worth - prev, "return": ratio - 1.0,
+                        "drawdown": 1.0 - worth / peak if peak > 0 else 0.0,
                         "turnover": traded / worth_before[a] if worth_before[a] > 0 else 0.0,
                         "trading_cost": cost,
                         "arrival": order.index(a)}
@@ -287,5 +304,6 @@ class MarketEnv(_Base):
 
     def close(self):
         self._engine = None
+        self._view = None
         self._books = {}
         self.agents = []

@@ -294,7 +294,7 @@ while env.agents:
 | observation | per agent, `Trading-v0`'s: the shared returns, the agent's own holdings and cash over its own net worth |
 | action | per agent, a target weight per name in `[-1, 1]` |
 | reward | per agent, the log of its own net worth over the step |
-| termination | an agent whose net worth reaches zero leaves `env.agents`; the rest trade on |
+| termination | an agent whose net worth reaches zero leaves `env.agents` and places no more orders; its account is still settled (interest, dividends, margin), and the rest trade on |
 | truncation | every remaining agent, after the last step |
 
 Every agent sees the same prices and all of them choose before any

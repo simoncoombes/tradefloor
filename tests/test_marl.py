@@ -26,9 +26,10 @@ def test_pettingzoo_seed_test_passes():
     test.parallel_seed_test(lambda: env())
 
 
-def test_one_agent_runs_the_trading_env_episode_bit_for_bit():
-    single = gym.make("Tradefloor/Trading-v0", **FAST)
-    market = env(agents=1)
+@pytest.mark.parametrize("model", ["pt-v20", "pt-v22"])
+def test_one_agent_runs_the_trading_env_episode_bit_for_bit(model):
+    single = gym.make("Tradefloor/Trading-v0", **{**FAST, "model": model})
+    market = env(agents=1, model=model)
     a = np.array([0.6, -0.4, 0.2])
     obs, _ = single.reset(seed=8)
     many, _ = market.reset(seed=8)
@@ -67,8 +68,27 @@ def test_an_agent_sees_only_its_own_account():
     # Both see the same prices.
     assert o["trader_0"][:n].tobytes() == o["trader_1"][:n].tobytes()
     assert set(info["trader_1"]) == {"net_worth", "cash", "leverage", "rejected",
-                                     "scaled", "step", "return", "turnover",
-                                     "trading_cost", "arrival"}
+                                     "scaled", "step", "pnl", "return", "drawdown",
+                                     "turnover", "trading_cost", "arrival"}
+    assert info["trader_1"]["pnl"] == 0.0
+
+
+def test_the_view_and_the_reset_info_match_the_single_agent_env():
+    m = env(agents=2)
+    _, infos = m.reset(seed=4)
+    assert m.engine is m.engine
+    single = gym.make("Tradefloor/Trading-v0", **FAST)
+    _, info = single.reset(seed=4)
+    assert infos["trader_0"]["model_fingerprint"] == info["model_fingerprint"]
+
+
+def test_a_step_after_the_episode_is_refused():
+    m = env(agents=1, days=1)
+    m.reset(seed=1)
+    while m.agents:
+        m.step({a: np.zeros(3) for a in m.agents})
+    with pytest.raises(ValidationError, match="over"):
+        m.step({})
 
 
 def test_arrival_order_is_shuffled_and_replays():
@@ -108,6 +128,22 @@ def test_an_insolvent_agent_leaves_and_the_rest_trade_on(monkeypatch):
     assert terminated == {"trader_0": True, "trader_1": False}
     assert m.agents == ["trader_1"]
     m.step({"trader_1": np.zeros(3)})
+
+
+def test_a_departed_account_is_still_settled(monkeypatch):
+    m = env(agents=2)
+    m.reset(seed=2)
+    m._books["trader_0"].cash = -500_000.0          # borrowed, as if leveraged
+    m.agents = ["trader_1"]                         # departed
+    charged = []
+    real = type(m._books["trader_0"]).accrue
+    monkeypatch.setattr(type(m._books["trader_0"]), "accrue",
+                        lambda self, engine: (charged.append(self.owner),
+                                              real(self, engine))[1])
+    for _ in range(m.steps_per_day):
+        m.step({"trader_1": np.zeros(3)})
+    assert "trader_0" in charged
+    assert m._books["trader_0"].cash < -500_000.0
 
 
 def test_bad_actions_are_refused():
