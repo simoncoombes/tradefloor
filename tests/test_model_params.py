@@ -1024,6 +1024,10 @@ PERTURBATIONS = [
     # a gap to keep: 0.15% against 0.23% after the third close, measured
     # 2026-10-11), but no column this table reads takes the 2-year.
     ("treasury_2y_meeting_carry", 1.0, False),
+    # The credit spreads' carry through a meeting: the corporate yield is
+    # fair value's discount rate, so keeping its spread across the probe's
+    # meetings moves the prices.
+    ("credit_spread_meeting_carry", 1.0, True),
     # The 2-year's expected path. INERT on the probe's market: it moves only
     # the 2-year's target, and no column this table reads takes the 2-year.
     ("treasury_2y_expected_path", 1.0, False),

@@ -119,6 +119,15 @@ pub struct CycleSpec {
     pub inflation_hazard: f64,
     pub rate_hazard: f64,
     pub compound: bool,
+    /// The reference implementation's cycle clock since 18b8dcd6: the
+    /// ladder's hazard is a RATE per month, clamped to `[0, 1]`, the day's
+    /// chance is `1 - exp(-hazard / month_days)`, the scales are its NBER
+    /// table ([`reference_monthly_hazard_params`]), and a day whose chance is
+    /// zero takes no draw. Read in place of `per_month`, `compound`, `us`
+    /// and the cap. Off in [`CycleSpec::shipped`] and on no preset: the
+    /// cutover's choice between this and `cycle_hazard_per_month`; the
+    /// parity suite holds it to the reference's vectors.
+    pub reference_rate: bool,
 }
 
 impl CycleSpec {
@@ -127,8 +136,33 @@ impl CycleSpec {
             per_month, month_days: 30.0, us: false,
             equity_hazard: 0.0, equity_knee: 0.0, equity_opening: 0.0,
             inflation_hazard: 0.0, rate_hazard: 0.0, compound: false,
+            reference_rate: false,
         }
     }
+}
+
+/// The reference implementation's Weibull table under [`CycleSpec::reference_rate`]
+/// (18b8dcd6), (shape, scale in months): expansions with peak and recovery
+/// averaging ~64 months and contractions with troughs ~10, the NBER record
+/// since 1945.
+pub fn reference_monthly_hazard_params(phase: CyclePhase) -> (f64, f64) {
+    match phase {
+        CyclePhase::Expansion => (1.8, 54.0),
+        CyclePhase::Peak => (2.0, 6.0),
+        CyclePhase::Contraction => (0.7, 1.5),
+        CyclePhase::Trough => (1.5, 4.0),
+        CyclePhase::Recovery => (1.3, 12.0),
+    }
+}
+
+/// The day's chance under [`CycleSpec::reference_rate`]:
+/// `1 - exp(-clamp(hazard, 0, 1) / month_days)`, the reference's
+/// `dailyCycleTransitionProbability` after its minimum-months gate.
+fn reference_daily(economy: &EconomyState, spec: &CycleSpec) -> f64 {
+    let (shape, scale) = reference_monthly_hazard_params(economy.cycle_phase);
+    let h = adjust_transition_probability(
+        economy, weibull_hazard(economy.months_in_current_phase, shape, scale), spec);
+    1.0 - mathx::exp(-clamp(h, 0.0, 1.0) / spec.month_days)
 }
 
 /// Phase-specific Weibull parameters.
@@ -180,6 +214,10 @@ pub fn get_cycle_transition_probability_for(
     let months = economy.months_in_current_phase;
     if months < phase.min_months {
         return (0.0, phase.next_phase);
+    }
+
+    if spec.reference_rate {
+        return (reference_daily(economy, spec), phase.next_phase);
     }
 
     let (shape, scale) = cycle_hazard_params_for(economy.cycle_phase, spec.us);
@@ -326,6 +364,19 @@ pub fn check_cycle_transition_for(
     let months = economy.months_in_current_phase;
 
     if months < phase.min_months {
+        return economy.clone();
+    }
+
+    if spec.reference_rate {
+        // The reference rolls only when there is a chance to roll for:
+        // `probability > 0 && random() < probability`.
+        let probability = reference_daily(economy, spec);
+        if probability > 0.0 && rng.next_f64() < probability {
+            let mut next = economy.clone();
+            next.cycle_phase = phase.next_phase;
+            next.months_in_current_phase = 0.0;
+            return next;
+        }
         return economy.clone();
     }
 
@@ -968,7 +1019,8 @@ mod stationary_law {
     fn the_equity_hazard_adds_in_an_expansion_and_at_a_peak_above_the_knee() {
         let base = CycleSpec { per_month: 1.0, month_days: 21.0, us: true,
                                equity_hazard: 0.0, equity_knee: 0.0, equity_opening: 0.0,
-                               inflation_hazard: 0.0, rate_hazard: 0.0, compound: false };
+                               inflation_hazard: 0.0, rate_hazard: 0.0, compound: false,
+                               reference_rate: false };
         let on = CycleSpec { equity_hazard: 4.0, equity_knee: 0.05, ..base };
         for phase in phase_cycle() {
             let mut e = ladder_free_economy();
@@ -1000,7 +1052,8 @@ mod stationary_law {
     fn the_expansion_guard_still_applies_to_the_equity_hazard() {
         let base = CycleSpec { per_month: 1.0, month_days: 21.0, us: true,
                                equity_hazard: 0.0, equity_knee: 0.0, equity_opening: 0.0,
-                               inflation_hazard: 0.0, rate_hazard: 0.0, compound: false };
+                               inflation_hazard: 0.0, rate_hazard: 0.0, compound: false,
+                               reference_rate: false };
         let on = CycleSpec { equity_hazard: 1.0, equity_knee: 0.0, ..base };
         let mut e = ladder_free_economy();
         e.cycle_phase = CyclePhase::Expansion;
@@ -1022,7 +1075,8 @@ mod stationary_law {
     fn the_forecast_reads_the_market_term_over_the_gap_spread() {
         let base = CycleSpec { per_month: 1.0, month_days: 21.0, us: true,
                                equity_hazard: 0.0, equity_knee: 0.0, equity_opening: 0.0,
-                               inflation_hazard: 0.0, rate_hazard: 0.0, compound: false };
+                               inflation_hazard: 0.0, rate_hazard: 0.0, compound: false,
+                               reference_rate: false };
         let on = CycleSpec { equity_hazard: 5.0, equity_knee: 0.1, ..base };
         for phase in phase_cycle() {
             for gap in [-0.06, 0.0, 0.12] {
@@ -1062,7 +1116,8 @@ mod stationary_law {
     fn the_opening_stand_in_adds_to_the_law_and_the_ladder() {
         let base = CycleSpec { per_month: 1.0, month_days: 21.0, us: true,
                                equity_hazard: 0.0, equity_knee: 0.0, equity_opening: 0.0,
-                               inflation_hazard: 0.0, rate_hazard: 0.0, compound: false };
+                               inflation_hazard: 0.0, rate_hazard: 0.0, compound: false,
+                               reference_rate: false };
         let on = CycleSpec { equity_opening: 0.01, ..base };
         for phase in phase_cycle() {
             let mut e = ladder_free_economy();

@@ -582,6 +582,8 @@ pub fn scale_valuation(
         eps: company.eps.map(|v| v * scale),
         book_value_per_share: company.book_value_per_share.map(|v| v * scale),
         revenue_growth: company.revenue_growth,
+        trend_growth: None,
+        sector_avg_growth: None,
     }
 }
 
@@ -594,6 +596,8 @@ impl TickCompany {
             eps: self.eps,
             book_value_per_share: self.book_value_per_share,
             revenue_growth: self.revenue_growth,
+            trend_growth: None,
+            sector_avg_growth: None,
         }
     }
 
@@ -1394,6 +1398,7 @@ pub fn simulate_market_tick(
         federal_funds_rate: economy.federal_funds_rate,
         qe_pe_boost: Some(economy.qe_pe_boost),
         qe_assets_ratio: Some(economy.qe_assets_ratio),
+        anticipated_policy_change: None,
     };
 
     let mut new_prices = vec![0.0; active_count];
@@ -2189,6 +2194,7 @@ pub fn published_fair_value(
         federal_funds_rate: economy.federal_funds_rate,
         qe_pe_boost: Some(economy.qe_pe_boost),
         qe_assets_ratio: Some(economy.qe_assets_ratio),
+        anticipated_policy_change: None,
     };
     let fv = crate::fair_value::compute_fair_value_at(
         &valuation, &econ_view, p.fair_value_book_floor,
@@ -2233,6 +2239,7 @@ pub fn tick_fair_value(
         federal_funds_rate: economy.federal_funds_rate,
         qe_pe_boost: Some(economy.qe_pe_boost),
         qe_assets_ratio: Some(economy.qe_assets_ratio),
+        anticipated_policy_change: None,
     };
     let fv = crate::fair_value::compute_fair_value_at(
         &valuation, &econ_view, p.fair_value_book_floor,
@@ -2592,6 +2599,8 @@ mod tests {
             eps: Some(4.0),
             book_value_per_share: Some(20.0),
             revenue_growth: Some(0.05),
+            trend_growth: None,
+            sector_avg_growth: None,
         };
         let scaled = scale_valuation(company, 1.25);
         assert_eq!(scaled.eps, Some(5.0));
@@ -2605,6 +2614,7 @@ mod tests {
         let empty = scale_valuation(CompanyValuationInputs {
             sector_avg_pe: None, eps: None,
             book_value_per_share: None, revenue_growth: None,
+            trend_growth: None, sector_avg_growth: None,
         }, 1.25);
         assert_eq!(empty.eps, None);
         assert_eq!(empty.book_value_per_share, None);

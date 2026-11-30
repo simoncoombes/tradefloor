@@ -537,6 +537,7 @@ mod tests {
             federal_funds_rate: neutral * 100.0,
             qe_pe_boost: Some(0.0),
             qe_assets_ratio: None,
+            anticipated_policy_change: None,
         };
         let mut total = 0.0;
         let mut above = 0usize;
@@ -549,6 +550,8 @@ mod tests {
                     eps: Some(inst.eps),
                     book_value_per_share: Some(inst.book_value_per_share),
                     revenue_growth: Some(inst.revenue_growth),
+                    trend_growth: None,
+                    sector_avg_growth: None,
                 },
                 &economy,
                 0.0,

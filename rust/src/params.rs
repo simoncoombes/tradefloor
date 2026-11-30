@@ -1497,6 +1497,27 @@ pub struct ModelParams {
     /// the zero bound, 1994-2025: 0.046 (se 0.006) on 0.031 of sessions. In
     /// [0, 1].
     pub treasury_2y_meeting_carry: f64,
+    /// The share of the corporate and mortgage yields' standing spreads a
+    /// central-bank meeting carries across its 10-year move. 0.0, on every
+    /// shipped preset, is the meeting as it stood, and a value of 0.0 is
+    /// left out of the model's digest.
+    ///
+    /// The meeting resets both credit yields to their formula level (the
+    /// VIX spread times the phase's multiplier for the corporate yield, the
+    /// three floors and the cap for the mortgage rate), which throws away
+    /// whatever spread each traded at: the daily step's own carry under
+    /// `corporate_yield_daily`, and the reference implementation's rolled
+    /// excess. Off zero the meeting's yield is `legacy + c (carried -
+    /// legacy)`, with `carried` the yield before the meeting moved by the
+    /// meeting's whole 10-year move (the decision's and QE's), so at 1.0 a
+    /// meeting moves each spread not at all: the reference implementation
+    /// since 66c44efe (`carryCreditSpread`, its audit finding F-24), which
+    /// measured the reset moving the corporate yield 0.26pp on a meeting that
+    /// moved the rate against 0.002pp on an ordinary day. On pt-v21 with the
+    /// game's overrides the engine path's meeting-day jump was already 0.012pp,
+    /// because `corporate_yield_daily` carries the formula's own change day
+    /// by day. In [0, 1].
+    pub credit_spread_meeting_carry: f64,
     /// The share of the 2-year's daily target that is the expected policy
     /// path plus a term premium rather than the legacy blend. 0.0, on every
     /// shipped preset, is the blend as it stood, and a value of 0.0 is left
@@ -9551,6 +9572,7 @@ impl ModelParams {
             corporate_spread_noise_sd: 0.0,
             corporate_spread_noise_half_life: 0.0,
             treasury_2y_meeting_carry: 0.0,
+            credit_spread_meeting_carry: 0.0,
             treasury_2y_expected_path: 0.0,
             policy_anticipation_half_life: 0.0,
             treasury_path_anticipated: 0.0,
@@ -12512,6 +12534,7 @@ impl ModelParams {
             "corporate_spread_noise_sd" => self.corporate_spread_noise_sd,
             "corporate_spread_noise_half_life" => self.corporate_spread_noise_half_life,
             "treasury_2y_meeting_carry" => self.treasury_2y_meeting_carry,
+            "credit_spread_meeting_carry" => self.credit_spread_meeting_carry,
             "treasury_2y_expected_path" => self.treasury_2y_expected_path,
             "policy_anticipation_half_life" => self.policy_anticipation_half_life,
             "treasury_path_anticipated" => self.treasury_path_anticipated,
@@ -13005,6 +13028,7 @@ impl ModelParams {
             "corporate_spread_noise_sd" => out.corporate_spread_noise_sd = value,
             "corporate_spread_noise_half_life" => out.corporate_spread_noise_half_life = value,
             "treasury_2y_meeting_carry" => out.treasury_2y_meeting_carry = value,
+            "credit_spread_meeting_carry" => out.credit_spread_meeting_carry = value,
             "treasury_2y_expected_path" => out.treasury_2y_expected_path = value,
             "policy_anticipation_half_life" => out.policy_anticipation_half_life = value,
             "treasury_path_anticipated" => out.treasury_path_anticipated = value,
@@ -14702,6 +14726,13 @@ impl ModelParams {
                  the meeting's formula a meeting keeps, in [0, 1]; 0 is the reset that stood.",
                 self.treasury_2y_meeting_carry));
         }
+        if !(0.0..=1.0).contains(&self.credit_spread_meeting_carry) {
+            return Err(format!(
+                "credit_spread_meeting_carry is {}. It is the share of the credit yields' standing \
+                 spreads a meeting carries across its 10-year move, in [0, 1]; 0 is the reset \
+                 that stood.",
+                self.credit_spread_meeting_carry));
+        }
         if !(0.0..=1.0).contains(&self.treasury_2y_expected_path) {
             return Err(format!(
                 "treasury_2y_expected_path is {}. It is the share of the 2-year's target that is the \
@@ -16037,6 +16068,7 @@ pub const DIGEST_SILENT_AT_ZERO: &[&str] = &[
     "treasury_term_premium_sd",
     "treasury_term_premium_half_life",
     "treasury_2y_meeting_carry",
+    "credit_spread_meeting_carry",
     "treasury_2y_expected_path",
     "flight_to_quality_reversal_cut",
     "policy_anticipation_half_life",
@@ -16328,6 +16360,7 @@ pub fn settable_names() -> Vec<&'static str> {
         "treasury_term_premium_sd",
         "treasury_term_premium_half_life",
         "treasury_2y_meeting_carry",
+        "credit_spread_meeting_carry",
         "treasury_2y_expected_path",
         "flight_to_quality_reversal_cut",
         "policy_anticipation_half_life",

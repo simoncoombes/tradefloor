@@ -4368,6 +4368,7 @@ impl Engine {
             inflation_hazard: self.params.cycle_inflation_hazard,
             rate_hazard: self.params.cycle_rate_hazard,
             compound: self.params.cycle_hazard_compound != 0.0,
+            reference_rate: false,
         }
     }
 
@@ -7714,6 +7715,7 @@ impl Engine {
             federal_funds_rate: self.economy.federal_funds_rate,
             qe_pe_boost: Some(self.economy.qe_pe_boost),
             qe_assets_ratio: Some(self.economy.qe_assets_ratio),
+            anticipated_policy_change: None,
         };
         let nominal =
             crate::market::tick::nominal_scale(p, &self.economy, self.nominal_output_base);
@@ -10474,6 +10476,7 @@ impl Engine {
             path_carry: self.anticipated_path_carry(),
             eve_change: None,
             path_owed_excluded: self.params.treasury_path_owed_excluded != 0.0,
+            credit_carry: self.params.credit_spread_meeting_carry,
         }
     }
 
@@ -10780,6 +10783,11 @@ impl Engine {
             active_shocks: request.active_shocks,
             market_return_pct: request.market_return_pct,
             game_day: request.game_day,
+            // The reference implementation's step is the cutover's choice and
+            // no preset makes it; see `economy::reference`.
+            reference_step: false,
+            reference_index_closes: &[],
+            reference_trading_day: true,
         }
     }
 

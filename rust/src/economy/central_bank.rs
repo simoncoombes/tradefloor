@@ -264,6 +264,15 @@ pub struct PolicyOptions {
     /// path step leaves out the put's owed step. false, on every preset, is
     /// the step that stood.
     pub path_owed_excluded: bool,
+    /// `credit_spread_meeting_carry`: the share of the corporate and
+    /// mortgage yields' standing spreads the meeting carries across its
+    /// 10-year move, `legacy + c (carried - legacy)` with `carried` the
+    /// yield before the meeting moved by the meeting's whole 10-year move
+    /// (after QE). 1.0 is the reference implementation since 66c44efe
+    /// (`carryCreditSpread`); 0.0, on every preset, is the reset to the
+    /// formula that stood. See
+    /// [`crate::params::ModelParams::credit_spread_meeting_carry`].
+    pub credit_carry: f64,
 }
 
 /// [`PolicyOptions::shipped`].
@@ -310,6 +319,7 @@ impl PolicyOptions {
             path_carry: None,
             eve_change: None,
             path_owed_excluded: false,
+            credit_carry: 0.0,
         }
     }
 }
@@ -943,6 +953,34 @@ pub fn update_central_bank_with(
             mathx::max(0.1, new_economy.treasury_yield_10y - qe_suppression / 252.0);
     }
 
+    // THE CREDIT SPREADS' CARRY (`credit_spread_meeting_carry`). The two
+    // blocks above reset both credit yields to their formula level, which
+    // throws away the spread each traded at: on a meeting day the corporate
+    // yield, fair value's discount rate, moved by the whole gap between the
+    // traded and the formula spread, none of it policy. Off zero the meeting
+    // keeps `c` of that spread: the yield before the meeting moved by the
+    // meeting's FINAL 10-year move, the decision's and QE's alike, which is
+    // why this sits after the suppression. At 1.0 it is the reference's
+    // `previous + (new10Y - previous10Y)`, in that association, so a held
+    // 10-year returns each yield bit for bit; the formula's floors are not
+    // reapplied, as the reference does not reapply them. A branch: at 0.0
+    // both yields are the reset that stood.
+    if options.credit_carry != 0.0 {
+        let move_10y = new_economy.treasury_yield_10y - economy.treasury_yield_10y;
+        let carried_mortgage = economy.mortgage_rate_30y + move_10y;
+        let carried_corporate = economy.corporate_bond_yield + move_10y;
+        if options.credit_carry == 1.0 {
+            new_economy.mortgage_rate_30y = carried_mortgage;
+            new_economy.corporate_bond_yield = carried_corporate;
+        } else {
+            let c = options.credit_carry;
+            let legacy_mortgage = new_economy.mortgage_rate_30y;
+            let legacy_corporate = new_economy.corporate_bond_yield;
+            new_economy.mortgage_rate_30y = legacy_mortgage + c * (carried_mortgage - legacy_mortgage);
+            new_economy.corporate_bond_yield = legacy_corporate + c * (carried_corporate - legacy_corporate);
+        }
+    }
+
     // Cheap money inflates multiples. Stored on the economy so the market
     // module can read it without a central-bank reference.
     if new_cb.qe_active && new_cb.qe_monthly_purchases > 0.0 {
@@ -1058,6 +1096,52 @@ mod tests {
         let off = PolicyOptions { growth_cut: 2.0, ..PolicyOptions::shipped() };
         let c = update_central_bank_with(&bank, &economy, bank.next_meeting_date, &mut GameRng::new(1, 1), &off);
         assert_ne!(c.decision, Some(Decision::Cut));
+    }
+
+    /// `credit_spread_meeting_carry` (F-24): at 0.0 the meeting is the
+    /// meeting that stood, bit for bit; at 1.0 each credit yield moves by
+    /// exactly the meeting's 10-year move, so a spread above the formula
+    /// survives and an unmoved 10-year returns both yields bit for bit; at
+    /// 0.5 each is halfway between the two. The rate and the 10-year do not
+    /// move.
+    #[test]
+    fn the_credit_carry_moves_each_spread_by_the_ten_years_move_alone() {
+        let bank = create_initial_central_bank_state(0);
+        let mut economy = create_initial_economy_state(&InitialEconomyOptions::default());
+        economy.cycle_phase = CyclePhase::Expansion;
+        economy.unemployment_rate = bank.target_unemployment;
+        // Spreads standing well above their formulas, as a shock leaves them.
+        economy.corporate_bond_yield = economy.treasury_yield_10y + 3.1;
+        economy.mortgage_rate_30y = economy.treasury_yield_10y + 3.3;
+        let at = |c: f64, e: &EconomyState| {
+            let o = PolicyOptions { credit_carry: c, ..PolicyOptions::shipped() };
+            update_central_bank_with(&bank, e, bank.next_meeting_date, &mut GameRng::new(7, 7), &o)
+        };
+        let reset = at(0.0, &economy);
+        let plain = update_central_bank(&bank, &economy, bank.next_meeting_date, &mut GameRng::new(7, 7));
+        assert_eq!(reset.economy, plain.economy);
+        let carried = at(1.0, &economy);
+        assert_eq!(carried.economy.treasury_yield_10y.to_bits(), reset.economy.treasury_yield_10y.to_bits());
+        assert_eq!(carried.economy.federal_funds_rate.to_bits(), reset.economy.federal_funds_rate.to_bits());
+        let move_10y = carried.economy.treasury_yield_10y - economy.treasury_yield_10y;
+        assert_eq!(carried.economy.corporate_bond_yield.to_bits(),
+                   (economy.corporate_bond_yield + move_10y).to_bits());
+        assert_eq!(carried.economy.mortgage_rate_30y.to_bits(),
+                   (economy.mortgage_rate_30y + move_10y).to_bits());
+        // The excess over the formula survives the meeting; the reset drops it.
+        assert!(carried.economy.corporate_bond_yield - carried.economy.treasury_yield_10y > 3.0);
+        assert!(reset.economy.corporate_bond_yield - reset.economy.treasury_yield_10y < 1.5);
+        let half = at(0.5, &economy);
+        let mid = (reset.economy.corporate_bond_yield + carried.economy.corporate_bond_yield) / 2.0;
+        assert!((half.economy.corporate_bond_yield - mid).abs() < 1e-12);
+
+        // On a hold with the 10-year at its target (the opening's 3.5 at a
+        // 2.5 rate and 2.0 inflation) the 10-year does not move, and both
+        // yields come back bit for bit.
+        assert_eq!(carried.decision, Some(Decision::Hold));
+        assert_eq!(move_10y, 0.0);
+        assert_eq!(carried.economy.corporate_bond_yield.to_bits(), economy.corporate_bond_yield.to_bits());
+        assert_eq!(carried.economy.mortgage_rate_30y.to_bits(), economy.mortgage_rate_30y.to_bits());
     }
 
     /// `treasury_2y_meeting_carry`: at 0.0 the meeting sets the 2-year from

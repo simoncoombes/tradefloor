@@ -1,46 +1,74 @@
-# Golden vectors
+# Golden vectors — the parity contract
 
-These files record what the reference implementation's PRNG and mispricing
-modules **do**, value by value, at full `f64` precision. They are the reference the Rust
+> Whether these files still come out of today's TypeScript, which generator
+> writes which, and how to regenerate: `docs/rust-port/GOLDENS.md` and
+> `npm run port:goldens`.
+
+> ## RETIRED 2026-08-27
+>
+> **These vectors no longer describe the engine that would ship, and they are
+> not regenerable. They are kept, not deleted, so the evidence they carried
+> stays readable.**
+>
+> The engine moved past the reference on several axes. pretium retired the
+> matching parity tests on 2026-08-21 under `#[ignore]`, recording what moved
+> in each case:
+>
+> - noise sigma recorded at 0.003, model moved to 0.0075
+> - symmetric GARCH (alpha 0.09, beta 0.90) recorded, model moved to GJR
+>   (gamma 0.34, alpha 0.02, beta 0.80)
+> - crisis trigger recorded gating gold/USD at VIX 30, model moved to
+>   `CRISIS_VIX_THRESHOLD` 25.5
+>
+> pretium 0.3.0 then added an eighth `s` component (`circuit_breaker`) and a
+> jump slot, taking an attribution row from 7 values to 9. A vector recorded
+> against a 7-wide row cannot be compared to a 9-wide one at all.
+>
+> **This is "response 2" under [The one rule](#the-one-rule) below**, taken
+> deliberately: the divergence is accepted rather than fixed. The rule's other
+> half is an obligation this file cannot discharge on its own, so it is
+> recorded here:
+>
+> **`FORMULA_VERSION` must be bumped AT CUTOVER, not now.** It sits at 2 in
+> `src/lib/db/dailyChallenge.ts`. The daily challenge still runs the
+> TypeScript engine, so no player has yet seen a market these vectors fail to
+> describe. Bumping today would segment the leaderboard for a change that has
+> not shipped; not bumping on the day it does would let two different markets
+> share one scoreboard.
+>
+> The rule below still holds for anything that replaces these. It is the
+> reason they were never regenerated from the Rust, and the reason they could
+> be retired honestly instead.
+
+
+These files record what `src/lib/engine/prng.ts` and `src/lib/engine/mispricing.ts`
+**do**, value by value, at full `f64` precision. They are the reference the Rust
 port must reproduce.
 
-**995,783 assertions across 20 files, 39.2 MB.**
-
-That is the subset this page documents. The directory itself now holds 46
-vector files and 140 MB, because the same generator was later pointed at the
-economy, market tick and daily loops, the order book, the market maker,
-microstructure, fair value, `mathx` and the thirty-day and divergence runs.
-`index.json` is the manifest for all of them; this page covers the two modules
-the port started from, which are also the two whose failure modes are written
-up below.
+**995,783 assertions across 20 files, 37.4 MB.**
 
 ---
 
 ## The one rule
 
-> **These are generated from the reference implementation. They must never
-> be regenerated from the Rust.**
+> **These are generated from the TypeScript. They must never be regenerated
+> from the Rust.**
 
-The reference implementation is the only other implementation that exists,
-which makes it the only independent oracle. The moment the Rust regenerates
-these files, the Rust becomes its own oracle and any divergence is silently
-legitimised. The parity test then proves nothing except that Rust agrees
-with Rust.
+The TypeScript is the only implementation that exists today, which makes it the
+only independent oracle. The moment the Rust regenerates these files, the Rust
+becomes its own oracle and any divergence is silently legitimised — the parity
+test then proves nothing except that Rust agrees with Rust.
 
 If the Rust disagrees with a vector, exactly two responses are legitimate:
 
 1. Fix the Rust.
-2. Decide the divergence is acceptable, record *why* in `CHANGELOG.md` under
-   the release that carries it, and treat it as an era boundary: a new model
-   preset rather than an edit to an existing one, and a `KAT_VERSION` bump in
-   `tests/known_answer.py` with `tests/known_answer.json` regenerated to
-   match. "Same seed, same market" is a promise to everyone who has published
-   a fingerprint, so a trajectory change has to be announced rather than
-   absorbed. See `CONTRIBUTING.md`, "The one rule everything else follows".
+2. Decide the divergence is acceptable, record *why* in `docs/rust-port/PLAN.md`,
+   and bump `daily_runs.formula_version` — because the daily challenge is the
+   one surface where "same seed, same market" is a promise to users.
 
 Regenerating the vector is not on the list. The only reason to re-run the
-generator is that the **reference implementation itself** changed, which is
-a formula-era change whether or not anyone intended it to be.
+generator is that the **TypeScript itself** changed, and that is a formula-era
+change whether or not anyone intended it to be.
 
 Every file records the SHA-256 of both source files it was generated from, so a
 stale vector set is detectable rather than merely suspected.
@@ -49,24 +77,14 @@ stale vector set is detectable rather than merely suspected.
 
 ## Regenerating and verifying
 
-Two commands, and both of them run in the reference implementation's own
-checkout, which is where the generator lives:
-
+```bash
+npx tsx scripts/rust-port/generate-goldens.ts            # write the vectors
+npx tsx scripts/rust-port/generate-goldens.ts --check    # verify them
 ```
-<generator>            # write the vectors
-<generator> --check    # verify them
-```
-
-Neither runs here. This repository carries the corpus and a checker, not the
-generator, so what runs here is `python rust/sync-goldens.py --verify`, which
-re-hashes every committed vector against the SHA-256 recorded in `index.json`
-and prints `46/46 golden files verified against index.json.` That catches a
-missing, corrupted or edited vector; it cannot catch a vector that was
-generated wrongly. `--check` above is for that.
 
 `--check` re-reads every file from disk, decodes the recorded **inputs** from
-their IEEE-754 bit patterns, re-runs the reference implementation, and compares
-every recorded **output** bit for bit. It also verifies each file against the SHA-256 and byte
+their IEEE-754 bit patterns, re-runs the TypeScript, and compares every recorded
+**output** bit for bit. It also verifies each file against the SHA-256 and byte
 count in `index.json`. It exits non-zero on any mismatch.
 
 Generation is deterministic: no `Date.now()`, no `Math.random()`, ASCII output
@@ -85,7 +103,7 @@ Every file is a single JSON object:
 
 ```jsonc
 {
-  "kind": "mispricing.step",   // dispatch tag: one per generator/checker pair
+  "kind": "mispricing.step",   // dispatch tag — one per generator/checker pair
   "meta": { ... },             // provenance, coverage, and porting notes
   ...                          // payload, shape depends on `kind`
 }
@@ -106,12 +124,11 @@ Two encodings appear:
 
 | Form | Where | Example |
 |---|---|---|
-| `{ "dec": ..., "bits": ... }` | individual cases | `{ "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" }` |
+| `{ "dec": …, "bits": … }` | individual cases | `{ "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" }` |
 | bare bits string | bulk arrays and row tables | `"3FEFA1E827A1B38C"` |
 
-`dec` is the shortest round-trip decimal, **for humans only**. It is exact
-(JS
-`Number.prototype.toString()` round-trips `f64`) but `bits` is what a checker
+`dec` is the shortest round-trip decimal, **for humans only**. It is exact — JS
+`Number.prototype.toString()` round-trips `f64` — but `bits` is what a checker
 should compare, because it also distinguishes `+0` from `-0` and needs no
 correctly-rounded decimal parser. `dec` spells out `"NaN"`, `"Infinity"`,
 `"-Infinity"` and `"-0"`, which JSON numbers cannot express.
@@ -122,11 +139,11 @@ counts and byte sizes.
 
 ### NaN
 
-Every NaN is recorded as `7FF8000000000000`, which is the bit pattern of Rust's
+Every NaN is recorded as `7FF8000000000000` — the bit pattern of Rust's
 `f64::NAN`.
 
-This is a deliberate normalisation. The first run of the verifier caught V8
-emitting *both* `7FF8000000000000` and `FFF8000000000000` for
+This is a deliberate normalisation, and it is there because the first run of the
+verifier caught V8 emitting *both* `7FF8000000000000` and `FFF8000000000000` for
 the same expression depending on whether the result had passed through the heap.
 **The sign and payload of a NaN are not part of the parity contract; NaN-ness
 is.** Compare NaN results with `is_nan()`, not with bits.
@@ -141,8 +158,8 @@ element of such an array is identical, it collapses to:
 ```
 
 A reader must handle both forms. `mispricing-step-cases.json` uses a third form,
-a **row table**: `columns` names the six positions and `rows` is an array of
-six-element bits arrays, purely because one object per case would have put that
+a **row table** — `columns` names the six positions and `rows` is an array of
+six-element bits arrays — purely because one object per case would have put that
 file at 22 MB.
 
 Where a file uses a compact form it also carries a `decimalPreview` repeating the
@@ -162,80 +179,80 @@ vector set.
 
 | File | `kind` | Assertions | Size |
 |---|---|---:|---:|
-| `prng-raw-u32.json` | `prng.rawU32` | 138,432 | 1.77 MB |
-| `prng-floats.json` | `prng.floats` | 60,000 | 1.29 MB |
-| `prng-normals.json` | `prng.normals` | 60,000 | 1.29 MB |
-| `prng-nextint.json` | `prng.nextInt` | 32,256 | 0.69 MB |
+| `prng-raw-u32.json` | `prng.rawU32` | 138,432 | 1.69 MB |
+| `prng-floats.json` | `prng.floats` | 60,000 | 1.23 MB |
+| `prng-normals.json` | `prng.normals` | 60,000 | 1.23 MB |
+| `prng-nextint.json` | `prng.nextInt` | 32,256 | 0.66 MB |
 | `prng-nextbool.json` | `prng.nextBool` | 33,822 | 0.14 MB |
-| `prng-mixed-sequence.json` | `prng.mixed` | 32,008 | 1.06 MB |
+| `prng-mixed-sequence.json` | `prng.mixed` | 32,008 | 1.01 MB |
 | `prng-checkpoints.json` | `prng.checkpoints` | 48 | 0.01 MB |
-| `prng-derived.json` | `prng.derived` | 7,032 | 0.17 MB |
+| `prng-derived.json` | `prng.derived` | 7,032 | 0.16 MB |
 | `mispricing-constants.json` | `mispricing.constants` | 13 | 0.00 MB |
 | `mispricing-create-state.json` | `mispricing.createState` | 52 | 0.01 MB |
-| `mispricing-step-cases.json` | `mispricing.step` | 116,952 | 7.39 MB |
+| `mispricing-step-cases.json` | `mispricing.step` | 116,952 | 7.05 MB |
 | `mispricing-apply.json` | `mispricing.apply` | 375 | 0.09 MB |
 | `mispricing-crowd-lean.json` | `mispricing.crowdLean` | 441 | 0.10 MB |
 | `mispricing-roots.json` | `mispricing.roots` | 589 | 0.08 MB |
-| `mispricing-impulse.json` | `mispricing.impulse` | 13,653 | 0.31 MB |
-| `mispricing-trajectory-calm.json` | `mispricing.trajectory` | 100,022 | 4.14 MB |
-| `mispricing-trajectory-garch-clustered.json` | `mispricing.trajectory` | 100,022 | 4.14 MB |
-| `mispricing-trajectory-news-shocks.json` | `mispricing.trajectory` | 100,022 | 6.19 MB |
-| `mispricing-trajectory-extreme-clamped.json` | `mispricing.trajectory` | 100,022 | 6.19 MB |
-| `mispricing-trajectory-denormal-drift.json` | `mispricing.trajectory` | 100,022 | 4.13 MB |
+| `mispricing-impulse.json` | `mispricing.impulse` | 13,653 | 0.29 MB |
+| `mispricing-trajectory-calm.json` | `mispricing.trajectory` | 100,022 | 3.95 MB |
+| `mispricing-trajectory-garch-clustered.json` | `mispricing.trajectory` | 100,022 | 3.95 MB |
+| `mispricing-trajectory-news-shocks.json` | `mispricing.trajectory` | 100,022 | 5.90 MB |
+| `mispricing-trajectory-extreme-clamped.json` | `mispricing.trajectory` | 100,022 | 5.90 MB |
+| `mispricing-trajectory-denormal-drift.json` | `mispricing.trajectory` | 100,022 | 3.94 MB |
 
 Seeds used throughout: `0`, `1`, `42`, `2^31`, `0xDEADBEEF`, `2^32-1`.
 Sequences: `0`, `1`, `2`, `3`, `4`, `2^31-1`, `2^31`, `2^32-1`.
 
 ### PRNG
 
-- **`prng-raw-u32`**, first 10,000 raw 32-bit PCG-XSH-RR outputs for all six
+- **`prng-raw-u32`** — first 10,000 raw 32-bit PCG-XSH-RR outputs for all six
   seeds at sequences 0 and 1, plus 512 each across six further sequences.
   `PCG32` is not exported, so these are recovered as `nextFloat() × 2^32`, which
   is exact because `nextFloat()` divides by a power of two.
-- **`prng-floats`**, **`prng-normals`**, first 10,000 outputs of `nextFloat()`
+- **`prng-floats`**, **`prng-normals`** — first 10,000 outputs of `nextFloat()`
   and `nextNormal()` per seed.
-- **`prng-nextint`**, 18 ranges × 3 seeds × 512 draws, including non-power-of-two
+- **`prng-nextint`** — 18 ranges × 3 seeds × 512 draws, including non-power-of-two
   ranges where the modulo bias is real and must be reproduced, plus three
   `min > max` cases in a separate `pathological` block.
-- **`prng-nextbool`**, 10 probabilities including 0, 1, subnormal and
+- **`prng-nextbool`** — 10 probabilities including 0, 1, subnormal and
   out-of-range, plus the zero-argument default.
-- **`prng-mixed-sequence`**, four scripted 2,000-op interleavings of all four
+- **`prng-mixed-sequence`** — four scripted 2,000-op interleavings of all four
   methods, run against four seeds, plus an explicit `spareProbe` walking the
   Box-Muller spare cache. This is the vector that catches a port whose methods
   are each correct but consume the underlying stream in the wrong order.
-- **`prng-checkpoints`**, raw output at draw indices up to 10,000,000. The
+- **`prng-checkpoints`** — raw output at draw indices up to 10,000,000. The
   PCG32 state is private and cannot be inspected, so a deep output is the proxy:
   it is a function of the entire state, so agreement here pins the state.
-- **`prng-derived`**, `createGameRng`, `createRngStreams` (including the four
+- **`prng-derived`** — `createGameRng`, `createRngStreams` (including the four
   derived child seeds) and `forkRng` at three parent warm-up depths.
 
 ### Mispricing
 
-- **`mispricing-constants`**, all eight exported constants, plus the four
+- **`mispricing-constants`** — all eight exported constants, plus the four
   intermediate values `MISPRICING_PHI` is built from.
-- **`mispricing-step-cases`**, 58,080 single steps: 22 finite boundary-adjacent
+- **`mispricing-step-cases`** — 58,080 single steps: 22 finite boundary-adjacent
   `s` values × 22 `sPrev` × 10 innovations × 12 shocks, covering each cap **at**,
   **one ULP inside** and **one ULP beyond**, plus subnormals and `-0`. The ULP
   neighbours are computed by bit manipulation rather than typed as decimals,
   because `0.14999999999999999` rounds straight back onto `0.15` and would have
-  tested nothing, the first draft did exactly that. A separate `nonFinite`
+  tested nothing — the first draft did exactly that. A separate `nonFinite`
   block records the 396 NaN/Infinity combinations.
-- **`mispricing-trajectory-*`**, five scenarios × 100,000 sequential steps.
+- **`mispricing-trajectory-*`** — five scenarios × 100,000 sequential steps.
   Inputs are recorded explicitly rather than regenerated, so a PRNG bug cannot
   masquerade as a mispricing bug. Every step's `s` is recorded so a harness can
   report the **index** at which divergence starts, not merely that it did:
-  - `calm`, 1.5% innovations, no shocks. sd(s) = 11.1%, which is the ≈10% the
+  - `calm` — 1.5% innovations, no shocks. sd(s) = 11.1%, which is the ≈10% the
     module docstring predicts.
-  - `garch-clustered`, GARCH(1,1)-scaled innovations, volatility clustering.
-  - `news-shocks`, sparse shocks drawn wider than `DAILY_SHOCK_CAP`; the shock
+  - `garch-clustered` — GARCH(1,1)-scaled innovations, volatility clustering.
+  - `news-shocks` — sparse shocks drawn wider than `DAILY_SHOCK_CAP`; the shock
     clamp fires 1,993 times, the `s` clamp 5 times.
-  - `extreme-clamped`, 54,105 of 100,000 steps land exactly on
+  - `extreme-clamped` — 54,105 of 100,000 steps land exactly on
     `±MISPRICING_CAP`. The clamp is the hot path, not an edge case.
-  - `denormal-drift`, starts at `5e-324` with innovations near the denormal
+  - `denormal-drift` — starts at `5e-324` with innovations near the denormal
     floor. 49,018 distinct values out of 100,000 steps, because gradual
     underflow keeps collapsing them, and one exact zero.
 - **`mispricing-apply`**, **`mispricing-crowd-lean`**, **`mispricing-roots`**,
-  **`mispricing-impulse`**, full cross products over boundary inputs
+  **`mispricing-impulse`** — full cross products over boundary inputs
   (15 fair values × 25 `s` values; 21 × 21 crowd-lean inputs; 15 φ × 13 θ).
   `mispricing-roots` covers both branches of the discriminant test (125 real,
   70 complex). `mispricing-impulse` includes a 5,000-step unit-root case.
@@ -250,7 +267,7 @@ cost a day if missed.
 1. **`MISPRICING_PHI = Math.pow(0.5, 1/60)` is a transcendental result computed
    by V8 at module load.** Rust `f64::powf` may differ in the last ULP, and a
    one-ULP φ compounds through the entire `s`-process. Hardcode the literal from
-   `mispricing-constants.json` -> `constants.MISPRICING_PHI.bits`
+   `mispricing-constants.json` → `constants.MISPRICING_PHI.bits`
    (`3FEFA1E827A1B38C` = `0.9885140203528962`).
 
 2. **`clamp` is `x < lo ? lo : x > hi ? hi : x`.** NaN fails both comparisons and
@@ -264,7 +281,7 @@ cost a day if missed.
 4. **Order of operations in `stepMispricing` is contractual.**
    `((φ·s + momentum) + innovation) + shock`, strictly left to right, with
    `momentum` computed first from the *unclamped* `s` and `sPrev`. Do not
-   reassociate and **do not use `mul_add`**, a fused multiply-add changes the
+   reassociate and **do not use `mul_add`** — a fused multiply-add changes the
    last bit.
 
 5. **`Math.exp` in `applyMispricing` and `Math.log`/`Math.sin`/`Math.cos` in
@@ -280,7 +297,7 @@ cost a day if missed.
 7. **`nextInt` modulo bias is intentional.** `min + (next() % range)` is
    non-uniform for ranges that are not powers of two. Reproduce the bias; do not
    fix it. Note also that `nextInt(0, -1)` gives `NaN` in JS while Rust would
-   panic on `% 0`, the game never calls it that way, but a port should decide
+   panic on `% 0` — the game never calls it that way, but a port should decide
    deliberately rather than by accident.
 
 8. **`createGameRng(seed)` is not `new GameRng(seed)`.** The factory passes

@@ -633,6 +633,7 @@ fn fair_value(
         // NOT converted: a ratio. Read only when the stock gain is non-zero,
         // so absent and 1.0 both contribute nothing.
         qe_assets_ratio,
+        anticipated_policy_change: None,
     };
     let company = crate::fair_value::CompanyValuationInputs {
         sector_avg_pe: Some(s.avg_pe),
@@ -640,11 +641,14 @@ fn fair_value(
         book_value_per_share,
         // NOT converted: already a fraction in both denominations.
         revenue_growth,
+        trend_growth: None,
+        sector_avg_growth: None,
     };
 
     // The function every engine path calls (`market::tick`, the overnight
     // open). At the reference values it is the two-argument
-    // `compute_fair_value` to the bit, which `fair_value_parity` pins.
+    // `compute_fair_value` to the bit, which the August corpus pinned
+    // (`fair_value_parity` now gates the reference's growth-fade form).
     let b = crate::fair_value::compute_fair_value_at(
         &company, &economy, book_floor, qe_gain, qe_stock_gain, neutral, sensitivity,
     );

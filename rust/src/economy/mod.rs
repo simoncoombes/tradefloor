@@ -36,6 +36,7 @@ pub mod central_bank;
 pub mod cycle;
 pub mod daily;
 mod invariants;
+pub mod reference;
 pub mod state;
 
 pub use central_bank::{update_central_bank, update_central_bank_with, Decision, MeetingOutcome, PolicyOptions};

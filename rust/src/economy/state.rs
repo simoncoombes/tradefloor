@@ -527,6 +527,28 @@ pub struct EconomyState {
     /// gap in the short factor. Never snapshotted or hashed: no reading of
     /// it outlives the step that wrote it.
     pub oil_bound_log_ratio: f64,
+    /// The reference step's state ([`crate::economy::reference`]), read and
+    /// written only by it: never by the dialled step, never snapshotted or
+    /// hashed, because no preset runs the reference step.
+    ///
+    /// `laggedRealRate`: the real policy rate folded into a 180-day
+    /// exponential average (2ccb655). Opens at the funds rate less inflation.
+    pub lagged_real_rate: f64,
+    /// `oilBalanceShock`: an event's oil move recorded as a supply shortfall
+    /// that fades (f27). 0.0 is none.
+    pub oil_balance_shock: f64,
+    /// `oilMarketResponse`: the quantity response built against the price
+    /// gap (f27). 0.0 is none.
+    pub oil_market_response: f64,
+    /// `vixEventPremium`: event fear on top of the VIX, fading at the VIX's
+    /// own pull (136c7a5, a1eee72). 0.0 is none.
+    pub vix_event_premium: f64,
+    /// `vixPremiumApplied`: the part of today's VIX that is premium
+    /// (a1eee72). 0.0 is none.
+    pub vix_premium_applied: f64,
+    /// `vixTargetFloor`: a floor under the VIX target (an election). `None`
+    /// is no floor.
+    pub vix_target_floor: Option<f64>,
     /// `economy.marketPE ?? 18` at the cycle-transition sites. Kept optional
     /// because the reference implementation genuinely leaves it unset before the first market
     /// tick, and the `?? 18` there is a real fallback rather than a
@@ -579,6 +601,11 @@ pub struct InitialEconomyOptions {
     pub inflation_rate: Option<f64>,
     pub gdp_growth: Option<f64>,
     pub unemployment_rate: Option<f64>,
+    /// Open the credit yields on the reference implementation's shared
+    /// formulas (`computeCorporateBondYield`, `computeMortgageRate30Y`,
+    /// c38d331): the corporate spread takes the phase's cycle multiplier and
+    /// the 6.0 cap. `false`, the default, is the opening that stood.
+    pub reference_credit: bool,
 }
 
 pub fn create_initial_economy_state(options: &InitialEconomyOptions) -> EconomyState {
@@ -625,6 +652,15 @@ pub fn create_initial_economy_state(options: &InitialEconomyOptions) -> EconomyS
         treasury_yield_10y + 0.8,
         treasury_yield_10y + corporate_spread,
     );
+    let (mortgage_rate_30y, corporate_bond_yield) = if options.reference_credit {
+        let inputs = crate::economy::reference::CreditYieldInputs {
+            treasury_yield_10y, prime_rate, vix, cycle_phase,
+        };
+        (crate::economy::reference::compute_mortgage_rate_30y(&inputs),
+         crate::economy::reference::compute_corporate_bond_yield(&inputs))
+    } else {
+        (mortgage_rate_30y, corporate_bond_yield)
+    };
 
     EconomyState {
         federal_funds_rate,
@@ -702,6 +738,12 @@ pub fn create_initial_economy_state(options: &InitialEconomyOptions) -> EconomyS
         oil_inflation_level: 0.0,
         zlb_unmet: 0.0,
         oil_bound_log_ratio: 0.0,
+        lagged_real_rate: federal_funds_rate - inflation_rate,
+        oil_balance_shock: 0.0,
+        oil_market_response: 0.0,
+        vix_event_premium: 0.0,
+        vix_premium_applied: 0.0,
+        vix_target_floor: None,
         market_pe: Some(18.0),
 
         qe_pe_boost: 0.0,

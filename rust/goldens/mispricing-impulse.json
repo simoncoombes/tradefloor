@@ -3,11 +3,11 @@
   "meta": {
     "generator": "scripts/rust-port/generate-goldens.ts",
     "generatedFrom": "TypeScript (the parity contract — never regenerate from Rust)",
-    "gitCommit": "51e673d3c536ca350a92b97ca7a09f91ed3f5061",
+    "gitCommit": "9060a8f13b43cab822a0e713e385db6290483c18",
     "sourceFiles": [
       {
         "path": "src/lib/engine/prng.ts",
-        "sha256": "31e7c173c5d62ba0282040ddb46ac4a1c2676448fc767ed60c7723887907e2ab"
+        "sha256": "ef3f868245def98d51d382e75dc1c7a3ab1d4545d74cd6d3078700007c96e2b4"
       },
       {
         "path": "src/lib/engine/mispricing.ts",

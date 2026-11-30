@@ -40,20 +40,20 @@
    "isPublic": true,
    "sectorVolatility": "3FF3333333333333",
    "sectorAvgPe": "4040000000000000",
-   "eps": "402919A623A5D70E",
-   "bookValuePerShare": "4034306935632964",
-   "revenueGrowth": "3FC414D147666666",
+   "eps": "402A7A3C6082F4BB",
+   "bookValuePerShare": "4002C757A78E73E1",
+   "revenueGrowth": "3FC44CDB05D99999",
    "sectorBaseDailyVariance": "3F447AE147AE147C",
    "stock": {
-    "price": "4078D2BCD4AE753A",
-    "previousClose": "4078E2B62A6FECC0",
+    "price": "407910C4888FE001",
+    "previousClose": "407910C4888FE001",
     "previousTickPrice": null,
-    "open": "4078DD6F0F723D4A",
-    "high": "4079352B89D1EEB6",
-    "low": "4078B2B3DA7D5355",
-    "volume": "41429C05B94F2FA5",
-    "avgVolume": "4141DF386C498C9F",
-    "sharesOutstanding": "41BBECC82932EBB8",
+    "open": "407910C4888FE001",
+    "high": "407910C4888FE001",
+    "low": "407910C4888FE001",
+    "volume": "0000000000000000",
+    "avgVolume": "4141B2FE08B984CB",
+    "sharesOutstanding": "41BBA7ACEDA1DF7D",
     "marketCap": "4245A97CC9256CDE",
     "mispricingS": null,
     "mispricingSPrevClose": null,
@@ -61,9 +61,9 @@
     "makerInventory": null,
     "garchVariance": "3F447AE147AE147C",
     "lastDailyReturn": "0000000000000000",
-    "beta": "3FF22CFD6C451EB9",
-    "shortInterest": "4183A778634EAF43",
-    "float": "41B3B6871675D09C"
+    "beta": "3FF490AA5F133333",
+    "shortInterest": "0000000000000000",
+    "float": "41B81B3637E4EA79"
    }
   },
   {
@@ -74,30 +74,30 @@
    "isPublic": true,
    "sectorVolatility": "3FF3333333333333",
    "sectorAvgPe": "4040000000000000",
-   "eps": "400F56BD31F110C1",
-   "bookValuePerShare": "401E0CDAA76DC00C",
-   "revenueGrowth": "3FC86F2FAFE66666",
+   "eps": "402131049D89EB07",
+   "bookValuePerShare": "4003B7E04991C804",
+   "revenueGrowth": "3FB969A7ECB33333",
    "sectorBaseDailyVariance": "3F447AE147AE147C",
    "stock": {
-    "price": "405EF99E7B9C57AB",
-    "previousClose": "405EB0580C599665",
+    "price": "406E875414BF0000",
+    "previousClose": "406E875414BF0000",
     "previousTickPrice": null,
-    "open": "405EEA24286BB074",
-    "high": "405F3A08B76EC3EF",
-    "low": "405E8F18021C9EB8",
-    "volume": "414093EDE77A9F1D",
-    "avgVolume": "414E5D8A3B93C16D",
-    "sharesOutstanding": "41C7B913FE8B6F1D",
-    "marketCap": "4236F6905FAD6A0E",
+    "open": "406E875414BF0000",
+    "high": "406E875414BF0000",
+    "low": "406E875414BF0000",
+    "volume": "0000000000000000",
+    "avgVolume": "4132D72812370887",
+    "sharesOutstanding": "41AD702E9C75FD52",
+    "marketCap": "422C15AA50E2DCAF",
     "mispricingS": null,
     "mispricingSPrevClose": null,
     "mispricingMomentum": null,
     "makerInventory": null,
     "garchVariance": "3F447AE147AE147C",
     "lastDailyReturn": "0000000000000000",
-    "beta": "3FF5D4A60B0A3D70",
-    "shortInterest": "418D18837E8AD49A",
-    "float": "41C5FE999D1351DF"
+    "beta": "3FF637F96A39999A",
+    "shortInterest": "0000000000000000",
+    "float": "41A8F115DCB9299B"
    }
   },
   {
@@ -108,30 +108,30 @@
    "isPublic": true,
    "sectorVolatility": "3FF3333333333333",
    "sectorAvgPe": "4040000000000000",
-   "eps": "4029AC44552266E9",
-   "bookValuePerShare": "404B4C7DB7CD2883",
-   "revenueGrowth": "3FC7C5285FA66666",
+   "eps": "402FFA40EC93ADED",
+   "bookValuePerShare": "3FFE60619A70C51F",
+   "revenueGrowth": "3FCAE6ADD72CCCCD",
    "sectorBaseDailyVariance": "3F447AE147AE147C",
    "stock": {
-    "price": "4079608E362FB354",
-    "previousClose": "40795E715EDF6CB7",
+    "price": "407EFE9CCB7D2000",
+    "previousClose": "407EFE9CCB7D2000",
     "previousTickPrice": null,
-    "open": "407962140FA863E4",
-    "high": "4079639CAFF4A524",
-    "low": "4078E0A4BBFBE706",
-    "volume": "4121C334C3684970",
-    "avgVolume": "412FB36690ADF2E5",
-    "sharesOutstanding": "41A8C4282107E5C3",
-    "marketCap": "4233A3F9E2934462",
+    "open": "407EFE9CCB7D2000",
+    "high": "407EFE9CCB7D2000",
+    "low": "407EFE9CCB7D2000",
+    "volume": "0000000000000000",
+    "avgVolume": "410D51A4F6A8BDCE",
+    "sharesOutstanding": "4186E7C8E0B3D449",
+    "marketCap": "42162F8C58BB6478",
     "mispricingS": null,
     "mispricingSPrevClose": null,
     "mispricingMomentum": null,
     "makerInventory": null,
     "garchVariance": "3F447AE147AE147C",
     "lastDailyReturn": "0000000000000000",
-    "beta": "3FF1969F8503D70A",
-    "shortInterest": "416C428C7E03F56F",
-    "float": "41A65B5B2B177542"
+    "beta": "3FF48A6779599999",
+    "shortInterest": "0000000000000000",
+    "float": "4182CAA4EE70A8BC"
    }
   },
   {
@@ -142,30 +142,30 @@
    "isPublic": true,
    "sectorVolatility": "3FF3333333333333",
    "sectorAvgPe": "4040000000000000",
-   "eps": "4031CA58E192AA53",
-   "bookValuePerShare": "404152325D76BA4C",
-   "revenueGrowth": "3FC7A42A5AE00000",
+   "eps": "40190529A121D7C0",
+   "bookValuePerShare": "401B3EEE5B0792C3",
+   "revenueGrowth": "3FC6A378A6600000",
    "sectorBaseDailyVariance": "3F447AE147AE147C",
    "stock": {
-    "price": "408195F57B7229F6",
-    "previousClose": "4081A9A445D7EB7A",
+    "price": "406836FAED294001",
+    "previousClose": "406836FAED294001",
     "previousTickPrice": null,
-    "open": "4081AB5DF16BBE55",
-    "high": "4081B47FFCAF54C9",
-    "low": "40816C26FD87AB03",
-    "volume": "40E2877E61BDBB4C",
-    "avgVolume": "40DD3EB0A9C0828E",
-    "sharesOutstanding": "4156D8FA049E65FF",
-    "marketCap": "41E91CACC7EEBE12",
+    "open": "406836FAED294001",
+    "high": "406836FAED294001",
+    "low": "406836FAED294001",
+    "volume": "0000000000000000",
+    "avgVolume": "40EC279AD6131C4E",
+    "sharesOutstanding": "4165FEF0F73EEE1D",
+    "marketCap": "41E0A4FF6ACF7BAE",
     "mispricingS": null,
     "mispricingSPrevClose": null,
     "mispricingMomentum": null,
     "makerInventory": null,
     "garchVariance": "3F447AE147AE147C",
     "lastDailyReturn": "0000000000000000",
-    "beta": "3FF01B9D5A3C28F6",
-    "shortInterest": "40FEF47417AA97F5",
-    "float": "415275A47844DB4D"
+    "beta": "3FF4B9638D147AE1",
+    "shortInterest": "0000000000000000",
+    "float": "41643321FE3F6B41"
    }
   },
   {
@@ -176,30 +176,30 @@
    "isPublic": true,
    "sectorVolatility": "3FF3333333333333",
    "sectorAvgPe": "4040000000000000",
-   "eps": "4014165F7E45A980",
-   "bookValuePerShare": "4029C8C4D4699F4B",
-   "revenueGrowth": "3FBB8953A3199999",
+   "eps": "4025498C14AC90CC",
+   "bookValuePerShare": "3FEBF8F09CA28CDE",
+   "revenueGrowth": "3FB7F8352FD99999",
    "sectorBaseDailyVariance": "3F447AE147AE147C",
    "stock": {
-    "price": "4063E1E26916CE18",
-    "previousClose": "40641292BAB7AACF",
+    "price": "40732524EDD80000",
+    "previousClose": "40732524EDD80000",
     "previousTickPrice": null,
-    "open": "4063DA43A221DF3E",
-    "high": "4064103D2805F075",
-    "low": "4063C52F1839ED2C",
-    "volume": "4115339F59DC64FE",
-    "avgVolume": "410F9AB55EC4935F",
-    "sharesOutstanding": "4188B0DDB2099322",
-    "marketCap": "41FEAE9BD56A5840",
+    "open": "40732524EDD80000",
+    "high": "40732524EDD80000",
+    "low": "40732524EDD80000",
+    "volume": "0000000000000000",
+    "avgVolume": "40FB0E624E571C96",
+    "sharesOutstanding": "4175233CCD340E55",
+    "marketCap": "41F94AEA79C87770",
     "mispricingS": null,
     "mispricingSPrevClose": null,
     "mispricingMomentum": null,
     "makerInventory": null,
     "garchVariance": "3F447AE147AE147C",
     "lastDailyReturn": "0000000000000000",
-    "beta": "3FF5AE7B09866666",
-    "shortInterest": "41536DE87F4AFE00",
-    "float": "418334C737B1ABF1"
+    "beta": "3FF25831C05EB852",
+    "shortInterest": "0000000000000000",
+    "float": "41735C64A1CFECDC"
    }
   }
  ],
@@ -17803,59 +17803,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402DC95A12A34EEB",
+    "vix": "402E14DD7D3A8508",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "40124C7D9B164515",
     "qePeBoost": "0000000000000000",
     "fearGreedIndex": "404FA91EA3EF1672",
-    "inflationRate": "4001B4D236301789",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "4078975C28F5C28F",
-     "avgVolume": "4141843680000000",
-     "garchVariance": "3F42C148B3470EA3",
-     "mispricingS": "BF81B26E34F45D24",
-     "mispricingMomentum": "BF81B26E34F45D24",
-     "lastDailyReturn": "BF8322DC507E66CD"
+     "price": "4078B6E147AE147B",
+     "avgVolume": "414158C600000000",
+     "garchVariance": "3F431384CF26C8AA",
+     "mispricingS": "BF8966988CC52C76",
+     "mispricingMomentum": "BF89F00BAB28BCF3",
+     "lastDailyReturn": "BF8CB05BF58D3C50"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405ED9999999999A",
-     "avgVolume": "414D8C4F00000000",
-     "garchVariance": "3F428BADC96250F8",
-     "mispricingS": "3F58E19477F49AEE",
-     "mispricingMomentum": "3F58E19477F49CEE",
-     "lastDailyReturn": "BF708A0DB89D2152"
+     "price": "406E2D1EB851EB85",
+     "avgVolume": "4132740400000000",
+     "garchVariance": "3F42E3F4398E2C20",
+     "mispricingS": "BF734A431A56A19C",
+     "mispricingMomentum": "BF745DF73D288262",
+     "lastDailyReturn": "BF87A398595EC0C9"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "40797A147AE147AE",
-     "avgVolume": "412EB6DA00000000",
-     "garchVariance": "3F428B05FA6E635E",
-     "mispricingS": "3F66F41C137AFC17",
-     "mispricingMomentum": "3F66F41C137AFD17",
-     "lastDailyReturn": "3F7017C708DC7EFD"
+     "price": "407EE9C28F5C28F6",
+     "avgVolume": "410C9E3800000000",
+     "garchVariance": "3F428495619A754F",
+     "mispricingS": "BF69ECDECBC76A3F",
+     "mispricingMomentum": "BF6C11627B3A9888",
+     "lastDailyReturn": "BF6587664CC842E5"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "408100CCCCCCCCCD",
-     "avgVolume": "40DDB40000000000",
-     "garchVariance": "3F45BC2097BA3CC3",
-     "mispricingS": "BFA3059A426A049F",
-     "mispricingMomentum": "BFA3059A426A049F",
-     "lastDailyReturn": "BFA0F6AD8805FAD1"
+     "price": "40676947AE147AE1",
+     "avgVolume": "40EC9F0000000000",
+     "garchVariance": "3F45BEAD069671DA",
+     "mispricingS": "BFA2BD56C3360A1B",
+     "mispricingMomentum": "BFA2DFAC1482C7F4",
+     "lastDailyReturn": "BFA0FD59968ACCC2"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "40642F0A3D70A3D7",
-     "avgVolume": "4110103400000000",
-     "garchVariance": "3F432CD9977694A6",
-     "mispricingS": "3F91136683F2A00B",
-     "mispricingMomentum": "3F91136683F29FCB",
-     "lastDailyReturn": "3F8F0B7A7CF5CF5C"
+     "price": "407347D70A3D70A4",
+     "avgVolume": "40FAD69000000000",
+     "garchVariance": "3F42A534318CAD49",
+     "mispricingS": "3F7BCF23FF5606EB",
+     "mispricingMomentum": "3F7ABB5B4688B0EA",
+     "lastDailyReturn": "3F7CFEFC79F7A75F"
     }
    ]
   },
@@ -35432,59 +35432,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402DA79FFF149B63",
+    "vix": "402DB39604B71E9E",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "4012460D72DEC0DC",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "40517165FFE8FDBE",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "40516F82B6D86931",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "4078933333333333",
-     "avgVolume": "4140F23F00000000",
-     "garchVariance": "3F40F243315B2FE9",
-     "mispricingS": "BF886FF868B4A81D",
-     "mispricingMomentum": "BF6AF628CF012BE4",
-     "lastDailyReturn": "BF45A73A1A1A844A"
+     "price": "4078AAE147AE147B",
+     "avgVolume": "4140CF2400000000",
+     "garchVariance": "3F413EA8F8140AC5",
+     "mispricingS": "BF952CF01044EB3F",
+     "mispricingMomentum": "BF80F34793C4AA08",
+     "lastDailyReturn": "BF5F13355027771D"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405EE51EB851EB85",
-     "avgVolume": "414CD3C380000000",
-     "garchVariance": "3F40C34B684E1EB3",
-     "mispricingS": "BF669894BFF6CE86",
-     "mispricingMomentum": "BF7184AF7DF88DFE",
-     "lastDailyReturn": "3F57E61C0C480639"
+     "price": "406E3AE147AE147B",
+     "avgVolume": "4132213A00000000",
+     "garchVariance": "3F411387F7023C7B",
+     "mispricingS": "BF8D6EDFABC96441",
+     "mispricingMomentum": "BF83C9BE1E9E1373",
+     "lastDailyReturn": "3F5D2EE732467A86"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "40792D47AE147AE1",
-     "avgVolume": "412E4BD800000000",
-     "garchVariance": "3F4129C864BD42AD",
-     "mispricingS": "BF7D927E6094869D",
-     "mispricingMomentum": "BF84864635290254",
-     "lastDailyReturn": "BF881DB15BF93E25"
+     "price": "407E6E147AE147AE",
+     "avgVolume": "410C389000000000",
+     "garchVariance": "3F4173B452216F53",
+     "mispricingS": "BF936A398A11EFF6",
+     "mispricingMomentum": "BF902C9DB09902AE",
+     "lastDailyReturn": "BF9000E9335C02A1"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "4080803D70A3D70A",
-     "avgVolume": "40DEB78000000000",
-     "garchVariance": "3F463311ABF5A25F",
-     "mispricingS": "BFB04EB7B3C12D2A",
-     "mispricingMomentum": "BF9B2FAA4A30AB6A",
-     "lastDailyReturn": "BF9E3E6D1995FCA8"
+     "price": "4066BA8F5C28F5C3",
+     "avgVolume": "40ED306000000000",
+     "garchVariance": "3F46246BD40499D2",
+     "mispricingS": "BFB071AE3EA9F1D0",
+     "mispricingMomentum": "BF9C4C0B743BB30A",
+     "lastDailyReturn": "BF9DDA314A0404A3"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4064EDC28F5C28F6",
-     "avgVolume": "411041E400000000",
-     "garchVariance": "3F45575465CA2AE0",
-     "mispricingS": "3FAAAD5904F4253C",
-     "mispricingMomentum": "3FA223A5C2FAD536",
-     "lastDailyReturn": "3FA2E5FBA7E9CDD5"
+     "price": "40739CCCCCCCCCCD",
+     "avgVolume": "40FAA02000000000",
+     "garchVariance": "3F41B858D1B1E09B",
+     "mispricingS": "3F9C4CF8BEBF9463",
+     "mispricingMomentum": "3F95592FBEEA12A8",
+     "lastDailyReturn": "3F91A040876E6951"
     }
    ]
   },
@@ -53060,59 +53060,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402DC05037DF891C",
+    "vix": "402ED8E77C922F4C",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "401268A9B10A68EB",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "4051CF0BE6A4FB67",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "4051CD54E2E7AF1B",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "407853AE147AE148",
-     "avgVolume": "4140E53580000000",
-     "garchVariance": "3F3F3C5ABD06EB1E",
-     "mispricingS": "BF9497E5D1AF2EC0",
-     "mispricingMomentum": "BF80BFD33AA9B563",
-     "lastDailyReturn": "BF84AD8C79769911"
+     "price": "407852147AE147AE",
+     "avgVolume": "41411C5300000000",
+     "garchVariance": "3F402B42A6FD6CA8",
+     "mispricingS": "BF9DE9833552B6E5",
+     "mispricingMomentum": "BF8179264A1B974C",
+     "lastDailyReturn": "BF8CCC8D0992E013"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405E8147AE147AE1",
-     "avgVolume": "414C557A80000000",
-     "garchVariance": "3F3F3E7ED8F13C2B",
-     "mispricingS": "BF8ADFF4DF6BF896",
-     "mispricingMomentum": "BF8539CFAF6E44F4",
-     "lastDailyReturn": "BF89DA4C50B4F821"
+     "price": "406DA7AE147AE148",
+     "avgVolume": "41325FB300000000",
+     "garchVariance": "3F40804C9F46E9D9",
+     "mispricingS": "BF9B8AABBAF5484A",
+     "mispricingMomentum": "BF89A677CA212C53",
+     "lastDailyReturn": "BF937A32FAD592BB"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "407988F5C28F5C29",
-     "avgVolume": "412E24C400000000",
-     "garchVariance": "3F401BF0094108E5",
-     "mispricingS": "3F77FC8BB3264180",
-     "mispricingMomentum": "3F8AC78509DD640E",
-     "lastDailyReturn": "3F8D21A9A291779C"
+     "price": "407EBB851EB851EC",
+     "avgVolume": "410C47B800000000",
+     "garchVariance": "3F4010516F2948FF",
+     "mispricingS": "BF7D92BF7A58659C",
+     "mispricingMomentum": "3F880B1356F7AD1E",
+     "lastDailyReturn": "3F845BDE03326498"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "4080606666666666",
-     "avgVolume": "40DDEC0000000000",
-     "garchVariance": "3F44366E8D4327ED",
-     "mispricingS": "BFB13AB35897974C",
-     "mispricingMomentum": "BF6D7F749ACD4440",
-     "lastDailyReturn": "BF7EDF96F7E88908"
+     "price": "4066751EB851EB85",
+     "avgVolume": "40ECA38000000000",
+     "garchVariance": "3F4469E254FCEE79",
+     "mispricingS": "BFB1EEA51B9CF3D9",
+     "mispricingMomentum": "BF77CF6DCF302090",
+     "lastDailyReturn": "BF8870F877BA81A3"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "406499999999999A",
-     "avgVolume": "4110406800000000",
-     "garchVariance": "3F44000F06CA2148",
-     "mispricingS": "3FA170411D242574",
-     "mispricingMomentum": "BF927A2FCF9FFF90",
-     "lastDailyReturn": "BF9015C5DE163B43"
+     "price": "40735CA3D70A3D71",
+     "avgVolume": "40FA4FC000000000",
+     "garchVariance": "3F407EC6A16BC126",
+     "mispricingS": "3F8704C344706516",
+     "mispricingMomentum": "BF90CA971C8761D8",
+     "lastDailyReturn": "BF8A2BCADFEC28CA"
     }
    ]
   },
@@ -70688,59 +70688,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402DCF74AEFD178F",
+    "vix": "402FCA4106FDBBF0",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "401274B9ABACB5A6",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "405280495A4D82AD",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "405277FC4F61787F",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "40786EB851EB851F",
-     "avgVolume": "41407C6280000000",
-     "garchVariance": "3F3C5ABD3DA0329B",
-     "mispricingS": "BF94B132AF0102B1",
-     "mispricingMomentum": "BF194CDD51D3F100",
-     "lastDailyReturn": "3F71C8D17793FA51"
+     "price": "4078370A3D70A3D7",
+     "avgVolume": "4140A4D000000000",
+     "garchVariance": "3F3D58B418A1256C",
+     "mispricingS": "BFA0A0EBAA1295EB",
+     "mispricingMomentum": "BF6AC2A0F693A788",
+     "lastDailyReturn": "BF71C9FCFCA6C23F"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405E0147AE147AE1",
-     "avgVolume": "414C0F6B80000000",
-     "garchVariance": "3F3DD5DBD1C895A3",
-     "mispricingS": "BFA136BEB7D85D1B",
-     "mispricingMomentum": "BF94FD82FFFABDEB",
-     "lastDailyReturn": "BF90C8BCFD45C7B1"
+     "price": "406CFF5C28F5C28F",
+     "avgVolume": "41328C4E00000000",
+     "garchVariance": "3F405DC73EFBE4F9",
+     "mispricingS": "BFAA0E8390627CC7",
+     "mispricingMomentum": "BF98925B65CFB144",
+     "lastDailyReturn": "BF96B4299BF2B4C5"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "40795D47AE147AE1",
-     "avgVolume": "412DA47000000000",
-     "garchVariance": "3F3D640F69D6118C",
-     "mispricingS": "BF5EB8FA11FD8B0C",
-     "mispricingMomentum": "BF7FAACA37A5A443",
-     "lastDailyReturn": "BF7B5E971567837C"
+     "price": "407E866666666666",
+     "avgVolume": "410C3E7800000000",
+     "garchVariance": "3F3D508F9CE4D035",
+     "mispricingS": "BF92CE515D5905F3",
+     "mispricingMomentum": "BF86D342FD85D918",
+     "lastDailyReturn": "BF7BA7C930604BC2"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "408057C28F5C28F6",
-     "avgVolume": "40DD670000000000",
-     "garchVariance": "3F4244F8EF1BD601",
-     "mispricingS": "BFB226B4BF08BC36",
-     "mispricingMomentum": "BF6D802CCE249D40",
-     "lastDailyReturn": "BF60E1F6425E3533"
+     "price": "40665C7AE147AE14",
+     "avgVolume": "40EBF50000000000",
+     "garchVariance": "3F427DF0D9FB46D1",
+     "mispricingS": "BFB395B5D7DC91FC",
+     "mispricingMomentum": "BF7A710BC3F9E230",
+     "lastDailyReturn": "BF718E105BA68434"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4064923D70A3D70A",
-     "avgVolume": "410FFDD800000000",
-     "garchVariance": "3F42124CF257DE47",
-     "mispricingS": "3FA3239EF3D313A2",
-     "mispricingMomentum": "3F6B35DD6AEEE2E0",
-     "lastDailyReturn": "BF56DDB372D3C459"
+     "price": "407347D70A3D70A4",
+     "avgVolume": "40FA022000000000",
+     "garchVariance": "3F3DED240BEFBF10",
+     "mispricingS": "3F87DEAF88126861",
+     "mispricingMomentum": "3F3B3D8874406960",
+     "lastDailyReturn": "BF71303C28D28F0B"
     }
    ]
   },
@@ -88316,59 +88316,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402D7222D4814765",
+    "vix": "402D8FF26D7F5B19",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "401261742D1968EC",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "40525C9159FD1FA0",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "405249AC0F98E0AE",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "40785D1EB851EB85",
-     "avgVolume": "414030A280000000",
-     "garchVariance": "3F39B26016D65B98",
-     "mispricingS": "BF9115CA1ADB54C3",
-     "mispricingMomentum": "3F6CDB44A12D6F70",
-     "lastDailyReturn": "BF670D1F9DED6764"
+     "price": "40780AB851EB851F",
+     "avgVolume": "4140720080000000",
+     "garchVariance": "3F3AD82B46DF18F5",
+     "mispricingS": "BFA57AD88028FE94",
+     "mispricingMomentum": "BF8367B35859A2A4",
+     "lastDailyReturn": "BF7D48C9B6865E68"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405E066666666666",
-     "avgVolume": "414B36F580000000",
-     "garchVariance": "3F3AFC4C5044F443",
-     "mispricingS": "BFA01FB18C2538DA",
-     "mispricingMomentum": "3F6170D2BB324410",
-     "lastDailyReturn": "3F45D779321FFE20"
+     "price": "406CC1EB851EB852",
+     "avgVolume": "41325B0200000000",
+     "garchVariance": "3F3DFE96E8BECEEE",
+     "mispricingS": "BFAF15448EE20092",
+     "mispricingMomentum": "BF841B03F9FE0F2C",
+     "lastDailyReturn": "BF80F34F2B0F6D54"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "407992147AE147AE",
-     "avgVolume": "412CD26E00000000",
-     "garchVariance": "3F3AF90C4B6D89AC",
-     "mispricingS": "3F80EAED3C5959CC",
-     "mispricingMomentum": "3F84C20C7E990B2E",
-     "lastDailyReturn": "3F80A73D41F02AC2"
+     "price": "407E7851EB851EB8",
+     "avgVolume": "410BEA7000000000",
+     "garchVariance": "3F3A888FB50C8814",
+     "mispricingS": "BF91FC805B33A3BA",
+     "mispricingMomentum": "3F4A3A2044AC4720",
+     "lastDailyReturn": "BF5D854DF401D82A"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "407FBCCCCCCCCCCD",
-     "avgVolume": "40DDC88000000000",
-     "garchVariance": "3F42FD4F68C6CD25",
-     "mispricingS": "BFBAD66491DEA6F7",
-     "mispricingMomentum": "BFA15F5FA5ABD582",
-     "lastDailyReturn": "BF9DB41DAA173679"
+     "price": "4065780000000000",
+     "avgVolume": "40ECB9A000000000",
+     "garchVariance": "3F456805B441F85F",
+     "mispricingS": "BFBE4C35C9489141",
+     "mispricingMomentum": "BFA56CFFE2D7FE8A",
+     "lastDailyReturn": "BFA46F732F5A74D1"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "40640CCCCCCCCCCD",
-     "avgVolume": "41108BF000000000",
-     "garchVariance": "3F42392E6FE80AA4",
-     "mispricingS": "3F81F8EB52536AA2",
-     "mispricingMomentum": "BF9D4AC83E7C71F3",
-     "lastDailyReturn": "BF99F26781EFCA67"
+     "price": "4072B851EB851EB8",
+     "avgVolume": "40FAFDE000000000",
+     "garchVariance": "3F40069B0D7511B7",
+     "mispricingS": "BF9606F1FB995CBC",
+     "mispricingMomentum": "BFA0FB24DFD14876",
+     "lastDailyReturn": "BF9DC66454258AF1"
     }
    ]
   },
@@ -105944,59 +105944,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402D9697CAC7C91B",
+    "vix": "402EDB5C3C094257",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "40125BD27E972584",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "4051DD744EB68296",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "4051CE898CB1C615",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "4078607AE147AE14",
-     "avgVolume": "413F68E000000000",
-     "garchVariance": "3F374287CB4F59E2",
-     "mispricingS": "BF917C85B55ADCAF",
-     "mispricingMomentum": "BF39AEE69FE1FB00",
-     "lastDailyReturn": "3F41A7074A1DDC25"
+     "price": "40780EE147AE147B",
+     "avgVolume": "41406E2A00000000",
+     "garchVariance": "3F384B3246BD0058",
+     "mispricingS": "BFA6F1C5EE4EC8A6",
+     "mispricingMomentum": "BF676ED6E25CA120",
+     "lastDailyReturn": "3F4625E4D5855140"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405DE851EB851EB8",
-     "avgVolume": "414A538F00000000",
-     "garchVariance": "3F388225AF79DC2F",
-     "mispricingS": "BFA07528FAE9DDEF",
-     "mispricingMomentum": "BF455DDBB1294540",
-     "lastDailyReturn": "BF700780C9E6AD4C"
+     "price": "406CB28F5C28F5C3",
+     "avgVolume": "4132215600000000",
+     "garchVariance": "3F3B26DBA3144BC0",
+     "mispricingS": "BFB06DB00728C9E3",
+     "mispricingMomentum": "BF6C61B7F6F93340",
+     "lastDailyReturn": "BF6117860AD0E26C"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079EBD70A3D70A4",
-     "avgVolume": "412C661800000000",
-     "garchVariance": "3F3983FF69EBFABE",
-     "mispricingS": "3F9AA239B7402441",
-     "mispricingMomentum": "3F922CC31913775B",
-     "lastDailyReturn": "3F8C150C954BDB28"
+     "price": "407F0CCCCCCCCCCD",
+     "avgVolume": "410BC22000000000",
+     "garchVariance": "3F3A25F7DAAA84F9",
+     "mispricingS": "3F53ABF0F04AE337",
+     "mispricingMomentum": "3F93373F6A3851ED",
+     "lastDailyReturn": "3F937DF10B82A595"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "407FAD47AE147AE1",
-     "avgVolume": "40DD9FC000000000",
-     "garchVariance": "3F412AB610AB9793",
-     "mispricingS": "BFBA488972CE7F82",
-     "mispricingMomentum": "3F61BB63E204EEA0",
-     "lastDailyReturn": "BF5F4BF690057D20"
+     "price": "40656D70A3D70A3D",
+     "avgVolume": "40ECBE4000000000",
+     "garchVariance": "3F4357959F3CBDF0",
+     "mispricingS": "BFBEFE5DE51A3950",
+     "mispricingMomentum": "BF6645037A3501E0",
+     "lastDailyReturn": "BF5F7AECBA32B697"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "40640DC28F5C28F6",
-     "avgVolume": "411068C400000000",
-     "garchVariance": "3F407777858A5E31",
-     "mispricingS": "3F84201AB0C49A33",
-     "mispricingMomentum": "3F51397AF3897C88",
-     "lastDailyReturn": "3F2883C43ED1A7E6"
+     "price": "4072AF0A3D70A3D7",
+     "avgVolume": "40FB0B1000000000",
+     "garchVariance": "3F3CFFE8173D4105",
+     "mispricingS": "BF9818AFE2B88BFC",
+     "mispricingMomentum": "BF608DEF38F97A00",
+     "lastDailyReturn": "BF5FB9FB9FB9FAAB"
     }
    ]
   },
@@ -123572,59 +123572,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402DC629E81679E7",
+    "vix": "40304B109C89D4E2",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "40126C56131A6A39",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "4051CDCA35C78A85",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "4051BA7BA16F26E9",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "40782D47AE147AE1",
-     "avgVolume": "413EF93600000000",
-     "garchVariance": "3F357645B0A2D37D",
-     "mispricingS": "BF9DF5B6F208D4E3",
-     "mispricingMomentum": "BF88F262795BF068",
-     "lastDailyReturn": "BF80CD84F573C9C6"
+     "price": "4077868F5C28F5C3",
+     "avgVolume": "4140BB6780000000",
+     "garchVariance": "3F38E291C677B62F",
+     "mispricingS": "BFB08A08AA5DB9C4",
+     "mispricingMomentum": "BF944496CCD955C4",
+     "lastDailyReturn": "BF96AA448399ED50"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405D9CCCCCCCCCCD",
-     "avgVolume": "4149CFFF00000000",
-     "garchVariance": "3F36C331F74D5BD2",
-     "mispricingS": "BFA57889DB78674E",
-     "mispricingMomentum": "BF840D83823A257C",
-     "lastDailyReturn": "BF843371A6D9B751"
+     "price": "406C133333333333",
+     "avgVolume": "41326B0400000000",
+     "garchVariance": "3F3B57CEF6233726",
+     "mispricingS": "BFB5420F6DD895F0",
+     "mispricingMomentum": "BF93517D9ABF3034",
+     "lastDailyReturn": "BF96365F0CA51F11"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079CFAE147AE148",
-     "avgVolume": "412BAF3200000000",
-     "garchVariance": "3F37338B465338BA",
-     "mispricingS": "3F8B300D26E2F7A6",
-     "mispricingMomentum": "BF8A1466479D50DC",
-     "lastDailyReturn": "BF7161C2BE62C8F4"
+     "price": "407E768F5C28F5C3",
+     "avgVolume": "410C0A1800000000",
+     "garchVariance": "3F39C58CCB908551",
+     "mispricingS": "BF9642C5460AA890",
+     "mispricingMomentum": "BF977D84550F56C3",
+     "lastDailyReturn": "BF935AC65E7C2A83"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "407F06B851EB851F",
-     "avgVolume": "40DE278000000000",
-     "garchVariance": "3F40C28463A9A8F6",
-     "mispricingS": "BFC0CA46D21827E6",
-     "mispricingMomentum": "BF9D3010C5874128",
-     "lastDailyReturn": "BF950849E801FACF"
+     "price": "4064BA8F5C28F5C3",
+     "avgVolume": "40EDACC000000000",
+     "garchVariance": "3F449C0CFAD5D834",
+     "mispricingS": "BFC41B66C52723C1",
+     "mispricingMomentum": "BFA270DF4A681C64",
+     "lastDailyReturn": "BFA0B240D05C3B89"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4063D6147AE147AE",
-     "avgVolume": "4110C9A000000000",
-     "garchVariance": "3F3E770392095E15",
-     "mispricingS": "BF65BD767B2B8E64",
-     "mispricingMomentum": "BF898F784F8F7DCC",
-     "lastDailyReturn": "BF863659954F8BF5"
+     "price": "40726CA3D70A3D71",
+     "avgVolume": "40FBB60000000000",
+     "garchVariance": "3F3B5E11988F9FA9",
+     "mispricingS": "BFA45C0855D25F55",
+     "mispricingMomentum": "BF909F60C8EC32AE",
+     "lastDailyReturn": "BF8C6E5E18C41242"
     }
    ]
   },
@@ -141200,59 +141200,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402D5CB09DF1C27E",
+    "vix": "402DDCE365E9ED24",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "40127C7AC37B1E7D",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "405285B724F8F1AF",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "4052653C6D49EC2F",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "4077DA147AE147AE",
-     "avgVolume": "413EBBA800000000",
-     "garchVariance": "3F348340A244F8F1",
-     "mispricingS": "BFA4C741D805AC1B",
-     "mispricingMomentum": "BF8731997C0506A6",
-     "lastDailyReturn": "BF8B87CAE5E474C1"
+     "price": "407728CCCCCCCCCD",
+     "avgVolume": "4140783A80000000",
+     "garchVariance": "3F37F507430A02C3",
+     "mispricingS": "BFB3ED9FA9BF6697",
+     "mispricingMomentum": "BF8B1CB7FB0D6698",
+     "lastDailyReturn": "BF8FE22F1AB8B456"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405DB28F5C28F5C3",
-     "avgVolume": "41492C8780000000",
-     "garchVariance": "3F34AA788FE09C15",
-     "mispricingS": "BFA5BE9C4E8225ED",
-     "mispricingMomentum": "BF41849CC26FA7C0",
-     "lastDailyReturn": "3F6783AF57986F16"
+     "price": "406BF8F5C28F5C29",
+     "avgVolume": "4131E9F400000000",
+     "garchVariance": "3F38D1823637759E",
+     "mispricingS": "BFB5F0B1FAEC3F5A",
+     "mispricingMomentum": "BF65D451A2752D40",
+     "lastDailyReturn": "BF6DE890CCFB7C3D"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079B26666666666",
-     "avgVolume": "412B19EE00000000",
-     "garchVariance": "3F3520CAF6EE0F22",
-     "mispricingS": "3F81FF296E5552FF",
-     "mispricingMomentum": "BF7261C7711B494E",
-     "lastDailyReturn": "BF7226752880D6AD"
+     "price": "407E000000000000",
+     "avgVolume": "410B90B000000000",
+     "garchVariance": "3F38B056443C7D86",
+     "mispricingS": "BF9D1FF1AE4F689B",
+     "mispricingMomentum": "BF7B74B1A113002C",
+     "lastDailyReturn": "BF8F22A62BB590C7"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "407DC80000000000",
-     "avgVolume": "40DEB1C000000000",
-     "garchVariance": "3F43E5E75F2F4149",
-     "mispricingS": "BFC4B3D731BA2DA9",
-     "mispricingMomentum": "BF9F4C82FD102E18",
-     "lastDailyReturn": "BFA48B912592C6C4"
+     "price": "4063F47AE147AE14",
+     "avgVolume": "40EDC62000000000",
+     "garchVariance": "3F46B9278AACD973",
+     "mispricingS": "BFC83C814DDCBEE3",
+     "mispricingMomentum": "BFA0846A22D66C88",
+     "lastDailyReturn": "BFA31C9326746E10"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4064B851EB851EB8",
-     "avgVolume": "4111B3C400000000",
-     "garchVariance": "3F43A0E2F3519F60",
-     "mispricingS": "3FA3CA72794F027C",
-     "mispricingMomentum": "3FA52649E101BB62",
-     "lastDailyReturn": "3FA6CF8E2C0A6393"
+     "price": "40731EB851EB851F",
+     "avgVolume": "40FCC98000000000",
+     "garchVariance": "3F4095B7FC566C21",
+     "mispricingS": "BF74F2F53725A3B1",
+     "mispricingMomentum": "3FA1BDA9AEEDAADF",
+     "lastDailyReturn": "3FA354B6BFCC4FD9"
     }
    ]
   },
@@ -158828,59 +158828,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402D46EC165D262D",
+    "vix": "402D7772EABB3684",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "40127521DBACAFD2",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "4052585425D9D9B3",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "40523CC3A3E39482",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "4078291EB851EB85",
-     "avgVolume": "413E49E800000000",
-     "garchVariance": "3F3394B01C61F24A",
-     "mispricingS": "BF9B5CBBA06D3751",
-     "mispricingMomentum": "3F8C63901F3C41CA",
-     "lastDailyReturn": "3F8A82A206D42D18"
+     "price": "4077D0CCCCCCCCCD",
+     "avgVolume": "4140BCBF80000000",
+     "garchVariance": "3F3A6DAF198E9672",
+     "mispricingS": "BFAA104E5DA200BC",
+     "mispricingMomentum": "3F9B95E1EBB998E4",
+     "lastDailyReturn": "3F9D042E02F8810D"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405E1D70A3D70A3D",
-     "avgVolume": "4148A75500000000",
-     "garchVariance": "3F33E5674EADC721",
-     "mispricingS": "BF9FA63B90F4F6AF",
-     "mispricingMomentum": "3F87ADFA181EAA56",
-     "lastDailyReturn": "3F8CCAA9846DBC23"
+     "price": "406CCDC28F5C28F6",
+     "avgVolume": "4132394500000000",
+     "garchVariance": "3F3BAD1EDA2B0EF8",
+     "mispricingS": "BFAE2974BAEED4BC",
+     "mispricingMomentum": "3F9B6FDE75D353F0",
+     "lastDailyReturn": "3F9E6E0D0A97DFFF"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "407978A3D70A3D71",
-     "avgVolume": "412A826800000000",
-     "garchVariance": "3F3399DFCC1BDC77",
-     "mispricingS": "3F84903CD2F0BD7B",
-     "mispricingMomentum": "3F54889B24DB53E0",
-     "lastDailyReturn": "BF81FB61469070A3"
+     "price": "407E823D70A3D70A",
+     "avgVolume": "410B999800000000",
+     "garchVariance": "3F380C18BC92A428",
+     "mispricingS": "BF8DA709402F4BBA",
+     "mispricingMomentum": "3F8C98DA1C6F857C",
+     "lastDailyReturn": "3F915D867C3ECE22"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "407E6C28F5C28F5C",
-     "avgVolume": "40DEF4C000000000",
-     "garchVariance": "3F4357514482880F",
-     "mispricingS": "BFC23224B28780F6",
-     "mispricingMomentum": "3F940D93F9956598",
-     "lastDailyReturn": "3F960C7C5760E342"
+     "price": "406490F5C28F5C29",
+     "avgVolume": "40EE8A0000000000",
+     "garchVariance": "3F474898CD21A959",
+     "mispricingS": "BFC4628A7A111A05",
+     "mispricingMomentum": "3F9ECFB69E5D26F0",
+     "lastDailyReturn": "3F9F5DD7D87CB26E"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4064B051EB851EB8",
-     "avgVolume": "411183A000000000",
-     "garchVariance": "3F41BCE475584501",
-     "mispricingS": "3FA4F6226B720EBB",
-     "mispricingMomentum": "3F62BAFF2230C3F0",
-     "lastDailyReturn": "BF58B5DE64D18B5E"
+     "price": "40734B851EB851EC",
+     "avgVolume": "40FC1C9000000000",
+     "garchVariance": "3F3E7A57093A6E0A",
+     "mispricingS": "3F835B7E7E24E568",
+     "mispricingMomentum": "3F8DD4F919B7B740",
+     "lastDailyReturn": "3F82BEA93D0DECCD"
     }
    ]
   },
@@ -176456,59 +176456,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402C8BB1E4624350",
+    "vix": "40287D53002B9BE2",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "40128550D793060B",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "40526908F428E96F",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "40525326009441EE",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "40786170A3D70A3D",
-     "avgVolume": "413D677B00000000",
-     "garchVariance": "3F323E2B7BA6B53D",
-     "mispricingS": "BF958C465D63726C",
-     "mispricingMomentum": "3F7741D50C271394",
-     "lastDailyReturn": "3F82A605AE95BB17"
+     "price": "4078000000000000",
+     "avgVolume": "414041AB00000000",
+     "garchVariance": "3F38452B334F45F4",
+     "mispricingS": "BFA99D322BE8841E",
+     "mispricingMomentum": "3F4CC70C6E5F2780",
+     "lastDailyReturn": "3F7FB5D488618C83"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405E0147AE147AE1",
-     "avgVolume": "41482BBA80000000",
-     "garchVariance": "3F321DC3681571C2",
-     "mispricingS": "BFA1EB7F3F4DB162",
-     "mispricingMomentum": "BF70C30BB699B054",
-     "lastDailyReturn": "BF6DEC31796EE43F"
+     "price": "406C96B851EB851F",
+     "avgVolume": "4131F50900000000",
+     "garchVariance": "3F395E4A810A11C2",
+     "mispricingS": "BFB19CC85C51F0B7",
+     "mispricingMomentum": "BF84406FF6D432C8",
+     "lastDailyReturn": "BF7E92E459197970"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079BF5C28F5C28F",
-     "avgVolume": "412A1E6C00000000",
-     "garchVariance": "3F3277403662FBE8",
-     "mispricingS": "3F8CADA3CECECA6E",
-     "mispricingMomentum": "3F703ACDF7BC19E6",
-     "lastDailyReturn": "3F8636329452298F"
+     "price": "407EB570A3D70A3D",
+     "avgVolume": "410AE62800000000",
+     "garchVariance": "3F3606EE46D4042F",
+     "mispricingS": "BF8A4DFE60CEF7FD",
+     "mispricingMomentum": "3F5AC856FB029DE8",
+     "lastDailyReturn": "3F7AD9EFA890BEB5"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "407E780000000000",
-     "avgVolume": "40DE37C000000000",
-     "garchVariance": "3F417AB532ADDD73",
-     "mispricingS": "BFC27FE003F749FA",
-     "mispricingMomentum": "BF636ED45BF24100",
-     "lastDailyReturn": "3F58E86ADE471084"
+     "price": "4064970A3D70A3D7",
+     "avgVolume": "40EDCB0000000000",
+     "garchVariance": "3F4506523BA2614B",
+     "mispricingS": "BFC54265095568BF",
+     "mispricingMomentum": "BF7BFB51E889D740",
+     "lastDailyReturn": "3F52EB99FDFA2E06"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4065575C28F5C28F",
-     "avgVolume": "4112D32000000000",
-     "garchVariance": "3F42F68DF0B52BE9",
-     "mispricingS": "3FB2843AF61A3406",
-     "mispricingMomentum": "3FA0125380C25951",
-     "lastDailyReturn": "3FA025DD32CF6AC5"
+     "price": "4073AC7AE147AE14",
+     "avgVolume": "40FD5F8000000000",
+     "garchVariance": "3F3DD57760C2205A",
+     "mispricingS": "3F9E561512E49701",
+     "mispricingMomentum": "3F94A855D3D2244D",
+     "lastDailyReturn": "3F9419BD43775791"
     }
    ]
   },
@@ -194084,59 +194084,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402C866FD449B6D2",
+    "vix": "40283DD0A08D8317",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "4012720B947F68F4",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "405279C2F4845BC3",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "4052834E50563BEB",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "4078407AE147AE14",
-     "avgVolume": "413C93B700000000",
-     "garchVariance": "3F30B6D0C8222E20",
-     "mispricingS": "BF9760C8DE2CB5C1",
-     "mispricingMomentum": "BF5D48280C943550",
-     "lastDailyReturn": "BF75A15AB6F3AB44"
+     "price": "4077D3AE147AE148",
+     "avgVolume": "41402B3E80000000",
+     "garchVariance": "3F3647FA0FDC2FB6",
+     "mispricingS": "BFAB9FA45361995F",
+     "mispricingMomentum": "BF7013913BC8AA08",
+     "lastDailyReturn": "BF7D8BF258BF2555"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405DD147AE147AE1",
-     "avgVolume": "4147F11E00000000",
-     "garchVariance": "3F30AA811021138D",
-     "mispricingS": "BFA43A9EC5A8ED0E",
-     "mispricingMomentum": "BF7278FC32D9DD60",
-     "lastDailyReturn": "BF79988206BD7E67"
+     "price": "406C55C28F5C28F6",
+     "avgVolume": "413207A400000000",
+     "garchVariance": "3F376D5F2BE55372",
+     "mispricingS": "BFB3AD995B5677FB",
+     "mispricingMomentum": "BF808687F8243A20",
+     "lastDailyReturn": "BF822D82F8C7C6CA"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079E28F5C28F5C3",
-     "avgVolume": "4129756A00000000",
-     "garchVariance": "3F30EB247C64C867",
-     "mispricingS": "3F90390CE573AEB1",
-     "mispricingMomentum": "3F5E23AFE0C497A0",
-     "lastDailyReturn": "3F75DFBC63B9B4FC"
+     "price": "407EC07AE147AE14",
+     "avgVolume": "410ADB9000000000",
+     "garchVariance": "3F33F791E6DE9241",
+     "mispricingS": "BF882AE426A77465",
+     "mispricingMomentum": "3F5118D1D13C1CC0",
+     "lastDailyReturn": "3F57022833C4DA5F"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "407FCC28F5C28F5C",
-     "avgVolume": "40DFF14000000000",
-     "garchVariance": "3F4567DDC4A2962C",
-     "mispricingS": "BFB8A15979060F63",
-     "mispricingMomentum": "3FA8BCCD1DD10922",
-     "lastDailyReturn": "3FA65415621ABD4F"
+     "price": "40654B851EB851EC",
+     "avgVolume": "40EEB24000000000",
+     "garchVariance": "3F4671FA4DC194C3",
+     "mispricingS": "BFC0004BDBC62F4F",
+     "mispricingMomentum": "3FA50864B63CE5C0",
+     "lastDailyReturn": "3FA187E524ED39DD"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4064F28F5C28F5C3",
-     "avgVolume": "4112A1DC00000000",
-     "garchVariance": "3F4222E06BED8DEB",
-     "mispricingS": "3FACCD859FBF5212",
-     "mispricingMomentum": "BF9075E098EA2BF4",
-     "lastDailyReturn": "BF92E49AEC299062"
+     "price": "40736028F5C28F5C",
+     "avgVolume": "40FCC34000000000",
+     "garchVariance": "3F3C55FFB8F8EAF7",
+     "mispricingS": "3F8C6D24955F941A",
+     "mispricingMomentum": "BF901F82C834CCF4",
+     "lastDailyReturn": "BF8F08C45AE401C2"
     }
    ]
   },
@@ -211712,59 +211712,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402C4F2BBF42EE18",
+    "vix": "4026DE980CF5EE52",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "401282F955F960E8",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "4052AA2898223ECC",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "4052CCBB7E4AC1CE",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "40785C0000000000",
-     "avgVolume": "413C0CF100000000",
-     "garchVariance": "3F2E94501B6B7D8E",
-     "mispricingS": "BF928356CDB2862B",
-     "mispricingMomentum": "3F7375C841E8BE58",
-     "lastDailyReturn": "3F7227F79BAA93E7"
+     "price": "4077DA3D70A3D70A",
+     "avgVolume": "413FADB400000000",
+     "garchVariance": "3F3430E14807CE27",
+     "mispricingS": "BFAA492BF8C22A75",
+     "mispricingMomentum": "3F656785A9F6EEA0",
+     "lastDailyReturn": "3F519ED518E12362"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405DFE147AE147AE",
-     "avgVolume": "4147707080000000",
-     "garchVariance": "3F2EAAD6AA917750",
-     "mispricingS": "BF9E174138DF3427",
-     "mispricingMomentum": "3F84BBF8A4E54BEA",
-     "lastDailyReturn": "3F780A2186D0962F"
+     "price": "406C8DC28F5C28F6",
+     "avgVolume": "41320CEE00000000",
+     "garchVariance": "3F35912EC6825282",
+     "mispricingS": "BFB07F979B2E2227",
+     "mispricingMomentum": "3F89700E0142AEA0",
+     "lastDailyReturn": "3F7F9F25B85AB582"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079BEB851EB851F",
-     "avgVolume": "4129608A00000000",
-     "garchVariance": "3F2F0F811C200ADC",
-     "mispricingS": "3F89E01EE837B372",
-     "mispricingMomentum": "BF6A47EB8ABEA7C0",
-     "lastDailyReturn": "BF7627434CFE2BB6"
+     "price": "407E887AE147AE14",
+     "avgVolume": "410B9C2800000000",
+     "garchVariance": "3F32665F091F223F",
+     "mispricingS": "BF931C2C0D0B2470",
+     "mispricingMomentum": "BF7C1AE7E6DDA8F6",
+     "lastDailyReturn": "BF7D22ED639C352D"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "408034E147AE147B",
-     "avgVolume": "40DFD7C000000000",
-     "garchVariance": "3F446FA6E9136749",
-     "mispricingS": "BFB5957037EB6C6A",
-     "mispricingMomentum": "3F885F4A08D517C8",
-     "lastDailyReturn": "3F93D35136C43DF6"
+     "price": "406594CCCCCCCCCD",
+     "avgVolume": "40EED6A000000000",
+     "garchVariance": "3F44CC92F63C934E",
+     "mispricingS": "BFBDCEDBF6C70E29",
+     "mispricingMomentum": "3F818DDE062A83A8",
+     "lastDailyReturn": "3F8B878B2668B52E"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4065E6B851EB851F",
-     "avgVolume": "4113AB3000000000",
-     "garchVariance": "3F468072C1151C78",
-     "mispricingS": "3FB87D4E837B21D7",
-     "mispricingMomentum": "3FA42D176736F19C",
-     "lastDailyReturn": "3FA74FC5D3F174F8"
+     "price": "4073F970A3D70A3D",
+     "avgVolume": "40FD131000000000",
+     "garchVariance": "3F3F44138759FA1C",
+     "mispricingS": "3FA545A39158A04B",
+     "mispricingMomentum": "3F9C54B4D8017689",
+     "lastDailyReturn": "3F9FA4D57B086E55"
     }
    ]
   },
@@ -229340,59 +229340,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402BCD6A7BC05417",
+    "vix": "4024000000000000",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "4012732CE374DC22",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "40520AB1D16178E1",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "405247707C0E94BB",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "407820F5C28F5C29",
-     "avgVolume": "413BA27800000000",
-     "garchVariance": "3F2CD747E9BDEE56",
-     "mispricingS": "BF9C9BB49F1AAE4E",
-     "mispricingMomentum": "BF8430BBA2D05046",
-     "lastDailyReturn": "BF8363C0C2A1DB38"
+     "price": "40776CF5C28F5C29",
+     "avgVolume": "413FD0AC00000000",
+     "garchVariance": "3F3431284421E307",
+     "mispricingS": "BFB169BED55C22A8",
+     "mispricingMomentum": "BF9114A363EC35B6",
+     "lastDailyReturn": "BF92537238D44A8C"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405E266666666666",
-     "avgVolume": "41476DE780000000",
-     "garchVariance": "3F2C3024222F5B5E",
-     "mispricingS": "BF99288ACCB91198",
-     "mispricingMomentum": "3F73BAD9B0988A3C",
-     "lastDailyReturn": "3F7582668DBB3F03"
+     "price": "406C98F5C28F5C29",
+     "avgVolume": "41322AA300000000",
+     "garchVariance": "3F338E29E6FB616C",
+     "mispricingS": "BFAFA1DEA44A391B",
+     "mispricingMomentum": "3F65D5092120B330",
+     "lastDailyReturn": "3F591A812054FDDC"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079BE6666666666",
-     "avgVolume": "41287E2600000000",
-     "garchVariance": "3F2C37784A61FBAE",
-     "mispricingS": "3F8CBDDCB08B1FA8",
-     "mispricingMomentum": "3F56EDEE429B61B0",
-     "lastDailyReturn": "BF0974B0669E9D35"
+     "price": "407E65999999999A",
+     "avgVolume": "410AF51800000000",
+     "garchVariance": "3F30CEF4AB2A0B4C",
+     "mispricingS": "BF950E92D3738B28",
+     "mispricingMomentum": "BF5F266C66866B80",
+     "lastDailyReturn": "BF72472170128710"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "40808851EB851EB8",
-     "avgVolume": "40DFB5C000000000",
-     "garchVariance": "3F43A6A1069BC0A4",
-     "mispricingS": "BFACA15DFC2920E4",
-     "mispricingMomentum": "3F9D1304E75B6FE0",
-     "lastDailyReturn": "3F949818AE6D983D"
+     "price": "4065DDC28F5C28F6",
+     "avgVolume": "40EE97E000000000",
+     "garchVariance": "3F434C8EF6C349F0",
+     "mispricingS": "BFB98259D44816BD",
+     "mispricingMomentum": "3F91320889FBDDB0",
+     "lastDailyReturn": "3F8B0BB2F4915EE5"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4065C8F5C28F5C29",
-     "avgVolume": "41138D9C00000000",
-     "garchVariance": "3F4466738791CB41",
-     "mispricingS": "3FB856D06357427A",
-     "mispricingMomentum": "BF433F1011EFAE80",
-     "lastDailyReturn": "BF75BDC0E8D76D03"
+     "price": "4073BFAE147AE148",
+     "avgVolume": "40FCB84000000000",
+     "garchVariance": "3F3D05E1F1C10232",
+     "mispricingS": "3FA1C1BAF31E1864",
+     "mispricingMomentum": "BF7C1F44F1D43F38",
+     "lastDailyReturn": "BF8722363ABF4CC8"
     }
    ]
   },
@@ -246968,59 +246968,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402C243D33976296",
+    "vix": "40256AAB24EDEEB3",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "40127DFBB19732F8",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "40521909316CAA9A",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "40527887A7B9B4CB",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "40786147AE147AE1",
-     "avgVolume": "413ADC4100000000",
-     "garchVariance": "3F2B7F810A9A3211",
-     "mispricingS": "BF93CE1CB8A598D1",
-     "mispricingMomentum": "3F819B2FCCEA2AFA",
-     "lastDailyReturn": "3F85535A54296E40"
+     "price": "4077CA8F5C28F5C3",
+     "avgVolume": "413F1F2100000000",
+     "garchVariance": "3F33BDA1433EEBE4",
+     "mispricingS": "BFAC3E134340D2BD",
+     "mispricingMomentum": "3F8A55A99DDDCA4C",
+     "lastDailyReturn": "3F8FF709F3953465"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405E41EB851EB852",
-     "avgVolume": "4146AE6980000000",
-     "garchVariance": "3F29C80701320E75",
-     "mispricingS": "BF959AE1A690D0E3",
-     "mispricingMomentum": "3F6C6D49314205A8",
-     "lastDailyReturn": "3F6D35685A57CC35"
+     "price": "406CF23D70A3D70A",
+     "avgVolume": "4131C69200000000",
+     "garchVariance": "3F329BA9B6126B1E",
+     "mispricingS": "BFABFD32A9895352",
+     "mispricingMomentum": "3F7D255FD6072E48",
+     "lastDailyReturn": "3F88F9C18F9C18E6"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079F4A3D70A3D71",
-     "avgVolume": "4127F96E00000000",
-     "garchVariance": "3F2A74C92EEB14FB",
-     "mispricingS": "3F945E4311B58629",
-     "mispricingMomentum": "3F77FD52E5BFD954",
-     "lastDailyReturn": "3F80DAF86E14F550"
+     "price": "407EDFD70A3D70A4",
+     "avgVolume": "410ADB4800000000",
+     "garchVariance": "3F30B6D263619D0B",
+     "mispricingS": "BF816590F6F09ADA",
+     "mispricingMomentum": "3F88B794AFF67B76",
+     "lastDailyReturn": "3F9015FB3060EFA8"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "4080C251EB851EB8",
-     "avgVolume": "40E0540000000000",
-     "garchVariance": "3F424E20F19C83AF",
-     "mispricingS": "BFA53D2B34B5CDAA",
-     "mispricingMomentum": "3F8D90CB1DCD4CE8",
-     "lastDailyReturn": "3F8C10E0D64EBD4D"
+     "price": "406632E147AE147B",
+     "avgVolume": "40EEED6000000000",
+     "garchVariance": "3F421DD94B9E34DE",
+     "mispricingS": "BFB5538DC05BE514",
+     "mispricingMomentum": "3F90BB304FB0C6A4",
+     "lastDailyReturn": "3F8F245DD5FFCB81"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4065D947AE147AE1",
-     "avgVolume": "41135CA800000000",
-     "garchVariance": "3F427372D19670AC",
-     "mispricingS": "3FB7EC93F68B75E2",
-     "mispricingMomentum": "BF5A8F1B32F32600",
-     "lastDailyReturn": "3F67F8F303D1B2CB"
+     "price": "4073EF5C28F5C28F",
+     "avgVolume": "40FC4AA000000000",
+     "garchVariance": "3F3AC6BFA9CA1E5C",
+     "mispricingS": "3FA25E3800E04897",
+     "mispricingMomentum": "3F538FA1B8460660",
+     "lastDailyReturn": "3F83508C420BB2A9"
     }
    ]
   },
@@ -264596,59 +264596,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402C9171E76F55BA",
+    "vix": "402779E41D93E1D1",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "40128486FB9854E9",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "40529534D4752AF0",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "405307DDBA59957A",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "40785CA3D70A3D71",
-     "avgVolume": "4139FA7400000000",
-     "garchVariance": "3F290454E50E67A1",
-     "mispricingS": "BF9589ECBDB6CAE4",
-     "mispricingMomentum": "BF5BBD0051132130",
-     "lastDailyReturn": "BF485C6752F40434"
+     "price": "4077FFD70A3D70A4",
+     "avgVolume": "413E7D6F00000000",
+     "garchVariance": "3F32595F8266B75C",
+     "mispricingS": "BFAA52B588D7E1C7",
+     "mispricingMomentum": "3F6EB5DBA68F0F60",
+     "lastDailyReturn": "3F81EA73DC6FF5CA"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405F0C28F5C28F5C",
-     "avgVolume": "4147303900000000",
-     "garchVariance": "3F2F81C62039D262",
-     "mispricingS": "BF52130F0A8535A7",
-     "mispricingMomentum": "3F9479B0B5E87D89",
-     "lastDailyReturn": "3F9ABC60B4B8872C"
+     "price": "406E17AE147AE148",
+     "avgVolume": "4132D67A00000000",
+     "garchVariance": "3F3A209AC4A381A2",
+     "mispricingS": "BF9267FD6DA1FD9D",
+     "mispricingMomentum": "3FA2C933F2B85484",
+     "lastDailyReturn": "3FA4465A959E3537"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "407A0EE147AE147B",
-     "avgVolume": "41274EEC00000000",
-     "garchVariance": "3F2841B61E8C8A38",
-     "mispricingS": "3F9D3853D181A25F",
-     "mispricingMomentum": "3F81B4217F98386C",
-     "lastDailyReturn": "3F702CE06859B40B"
+     "price": "407F3170A3D70A3D",
+     "avgVolume": "410ADC0800000000",
+     "garchVariance": "3F2F9ADEB6453EDF",
+     "mispricingS": "3F86A97709DC4616",
+     "mispricingMomentum": "3F94078400667078",
+     "lastDailyReturn": "3F8524CCA8B6F47B"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "4080D0147AE147AE",
-     "avgVolume": "40E000C000000000",
-     "garchVariance": "3F40920F14166FC3",
-     "mispricingS": "BFA7CA9662D20192",
-     "mispricingMomentum": "BF746B5970E19F40",
-     "lastDailyReturn": "3F6A46071CD15E7E"
+     "price": "406644CCCCCCCCCD",
+     "avgVolume": "40EE946000000000",
+     "garchVariance": "3F40665925BCE97D",
+     "mispricingS": "BFB4B5589AA64618",
+     "mispricingMomentum": "3F63C6A4B6B3DF80",
+     "lastDailyReturn": "3F69D503881F7BBA"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4066400000000000",
-     "avgVolume": "4114625000000000",
-     "garchVariance": "3F41AA82BEBC9140",
-     "mispricingS": "3FBE05669A263AA8",
-     "mispricingMomentum": "3F98634A8E6B1318",
-     "lastDailyReturn": "3F92CE3F3DF7C4E2"
+     "price": "407439C28F5C28F6",
+     "avgVolume": "40FD805000000000",
+     "garchVariance": "3F397BBF60BEB6D6",
+     "mispricingS": "3FAEA96DBCB38495",
+     "mispricingMomentum": "3F98966B77A677FC",
+     "lastDailyReturn": "3F8DDB66AB6FEAAB"
     }
    ]
   },
@@ -282224,59 +282224,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402C849344A1490F",
+    "vix": "40273429AA088BF6",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "401264E9C7041A99",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "4052A3B83DA62585",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "40531A4DA8B6F1EC",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "40788F3333333333",
-     "avgVolume": "4139304500000000",
-     "garchVariance": "3F278D7B66929DCB",
-     "mispricingS": "BF8046C6619301C9",
-     "mispricingMomentum": "3F8ACD1319DA93FF",
-     "lastDailyReturn": "3F809A5DA43291F2"
+     "price": "40785D999999999A",
+     "avgVolume": "413E001300000000",
+     "garchVariance": "3F3204D8952E846E",
+     "mispricingS": "BF992FC3D711934F",
+     "mispricingMomentum": "3F9B75A73A9E303F",
+     "lastDailyReturn": "3F8F410FCB32D92A"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405F48F5C28F5C29",
-     "avgVolume": "4146F88980000000",
-     "garchVariance": "3F2D4F047CC0D3DF",
-     "mispricingS": "3F8DF59915893863",
-     "mispricingMomentum": "3F901BFD7B6CEF8C",
-     "lastDailyReturn": "3F7F552799430E6E"
+     "price": "406EF4CCCCCCCCCD",
+     "avgVolume": "4133842000000000",
+     "garchVariance": "3F3C814D9AC5F58C",
+     "mispricingS": "3F8F13CD26F0ADA7",
+     "mispricingMomentum": "3FA0F8F2008D2A38",
+     "lastDailyReturn": "3F9D645CCFFFA8DF"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "407A2C28F5C28F5C",
-     "avgVolume": "4126879A00000000",
-     "garchVariance": "3F265207453B6485",
-     "mispricingS": "3FA0C4E139C87FAD",
-     "mispricingMomentum": "3F7145BA883D73EC",
-     "lastDailyReturn": "3F71FA6FE2A02BA5"
+     "price": "407FDF0A3D70A3D7",
+     "avgVolume": "410A9C0000000000",
+     "garchVariance": "3F31240FAB2B83A1",
+     "mispricingS": "3F9C02665A05D524",
+     "mispricingMomentum": "3F90ADAAD517B219",
+     "lastDailyReturn": "3F9642E5942BCE03"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "4081183D70A3D70A",
-     "avgVolume": "40DF8A0000000000",
-     "garchVariance": "3F3F9DADEE7791A5",
-     "mispricingS": "BF9CC1DE20C48EBC",
-     "mispricingMomentum": "3F92D34EA4DF7468",
-     "lastDailyReturn": "3F912AF8D44B948F"
+     "price": "4066F47AE147AE14",
+     "avgVolume": "40EF14C000000000",
+     "garchVariance": "3F41A0449AFD4774",
+     "mispricingS": "BFAA241470FB97FA",
+     "mispricingMomentum": "3F9E8D3988A1E86C",
+     "lastDailyReturn": "3F9F8E6B92BB2E98"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "40666C28F5C28F5C",
-     "avgVolume": "4114328000000000",
-     "garchVariance": "3F40246A587E09AC",
-     "mispricingS": "3FBF5256C4F48F2D",
-     "mispricingMomentum": "3F74CF02ACE54850",
-     "lastDailyReturn": "3F7FC168D0F12845"
+     "price": "40748CF5C28F5C29",
+     "avgVolume": "40FDEDD000000000",
+     "garchVariance": "3F3896CD5664C278",
+     "mispricingS": "3FB32E9CB0BD5AD1",
+     "mispricingMomentum": "3F8ECF2E931CC434",
+     "lastDailyReturn": "3F907451DC4A74B5"
     }
    ]
   },
@@ -299852,59 +299852,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402C510A78683583",
+    "vix": "4026BF7872D0E5B9",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "4012753648152358",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "4052878F3F630C7B",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "40530281F38D10E9",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "4078A147AE147AE1",
-     "avgVolume": "4138C57500000000",
-     "garchVariance": "3F258E9DAD2BAB23",
-     "mispricingS": "BF710695605EBC28",
-     "mispricingMomentum": "3F6F0DEEC58E8ED4",
-     "lastDailyReturn": "3F678EBF0DC0B6F0"
+     "price": "4078351EB851EB85",
+     "avgVolume": "413DC65500000000",
+     "garchVariance": "3F3098B56E854A83",
+     "mispricingS": "BF9DD84F24C70CE7",
+     "mispricingMomentum": "BF72A22D36D5E660",
+     "lastDailyReturn": "BF7A94EB01A94F07"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405F2F5C28F5C28F",
-     "avgVolume": "4146DDD000000000",
-     "garchVariance": "3F2AC2ADE36879CF",
-     "mispricingS": "3F89BAF3099A2BA4",
-     "mispricingMomentum": "BF60EA982FBC32FC",
-     "lastDailyReturn": "BF6A2F60ECF993FD"
+     "price": "406E747AE147AE14",
+     "avgVolume": "4133987B00000000",
+     "garchVariance": "3F3B550468741326",
+     "mispricingS": "3F699D0CC24A73C5",
+     "mispricingMomentum": "BF88AC89F65E10B6",
+     "lastDailyReturn": "BF9094B099A6D4F9"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "407A1A3D70A3D70A",
-     "avgVolume": "4125DB0200000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "3F9B5463AAB9AABA",
-     "mispricingMomentum": "BF78D57B235D5280",
-     "lastDailyReturn": "BF65E8F71319109B"
+     "price": "407F4D47AE147AE1",
+     "avgVolume": "410A536800000000",
+     "garchVariance": "3F3170B6CB275ADA",
+     "mispricingS": "3F8104579FD17634",
+     "mispricingMomentum": "BF93803A8A1D1A0A",
+     "lastDailyReturn": "BF924B2993C8DBB7"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "408148147AE147AE",
-     "avgVolume": "40E07A2000000000",
-     "garchVariance": "3F3D4A4F5750FB44",
-     "mispricingS": "BF9278B6CB516C33",
-     "mispricingMomentum": "3F84924EAAE64512",
-     "lastDailyReturn": "3F866363D33E0336"
+     "price": "406705C28F5C28F6",
+     "avgVolume": "40F03A1000000000",
+     "garchVariance": "3F3FE8B166871DFC",
+     "mispricingS": "BFAA33CD04F99219",
+     "mispricingMomentum": "BF1F7127FBF43E00",
+     "lastDailyReturn": "3F6816C0274185FF"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "40665F5C28F5C28F",
-     "avgVolume": "4113D15400000000",
-     "garchVariance": "3F3D37690CA7D674",
-     "mispricingS": "3FBEA1394C20AC69",
-     "mispricingMomentum": "BF6623AF1A7C5880",
-     "lastDailyReturn": "BF6244720E8E8B2D"
+     "price": "407464A3D70A3D71",
+     "avgVolume": "40FDA92000000000",
+     "garchVariance": "3F369B90EA5C150E",
+     "mispricingS": "3FB015CE573AAC10",
+     "mispricingMomentum": "BF88C672CC157608",
+     "lastDailyReturn": "BF7F64497724D13F"
     }
    ]
   },
@@ -317480,59 +317480,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402C94CE00C89D79",
+    "vix": "4028B997683BF771",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "401249175303D698",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "4051EF62CF8BF88C",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "40526F3C7D35AAAA",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "407855EB851EB852",
-     "avgVolume": "41382F8100000000",
-     "garchVariance": "3F25593FA2E18C12",
-     "mispricingS": "BF944C04DA258B60",
-     "mispricingMomentum": "BF900A5F820DDC56",
-     "lastDailyReturn": "BF887A3B3EACBEB7"
+     "price": "4077B68F5C28F5C3",
+     "avgVolume": "413D6CCE00000000",
+     "garchVariance": "3F31872726CA41AB",
+     "mispricingS": "BFAE6EF5ACAB4EBF",
+     "mispricingMomentum": "BF9F059C348F9097",
+     "lastDailyReturn": "BF94E99B606B71AC"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405FC66666666666",
-     "avgVolume": "4147331580000000",
-     "garchVariance": "3F2C91AB22EEFA86",
-     "mispricingS": "3F9604F0E8388170",
-     "mispricingMomentum": "3F824EEEC6D6D73C",
-     "lastDailyReturn": "3F935F983CBF457C"
+     "price": "406EE570A3D70A3D",
+     "avgVolume": "41340A4B00000000",
+     "garchVariance": "3F39F7D65CF61708",
+     "mispricingS": "3F80D52D7C8A9285",
+     "mispricingMomentum": "3F74DBD497EFEB28",
+     "lastDailyReturn": "3F8DAC31983014DC"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079CC7AE147AE14",
-     "avgVolume": "4125673400000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "3F926C4DB4E94D48",
-     "mispricingMomentum": "BF81D02BEBA0BAE4",
-     "lastDailyReturn": "BF87D50B0ED575D6"
+     "price": "407E735C28F5C28F",
+     "avgVolume": "410A4F0000000000",
+     "garchVariance": "3F34307EE0397730",
+     "mispricingS": "BF902598C2AC05A6",
+     "mispricingMomentum": "BF98A7C49294C0C0",
+     "lastDailyReturn": "BF9BD8F7EDCD91E1"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "408196A3D70A3D71",
-     "avgVolume": "40E10CE000000000",
-     "garchVariance": "3F3C5A28198C5D2C",
-     "mispricingS": "3F7771DF890B5558",
-     "mispricingMomentum": "3F98552EAD944189",
-     "lastDailyReturn": "3F922EFC8ABF28B7"
+     "price": "406766147AE147AE",
+     "avgVolume": "40F09C3000000000",
+     "garchVariance": "3F3E6CA95F558BE7",
+     "mispricingS": "BFA43C081590A59C",
+     "mispricingMomentum": "3F87DF13BDA3B1F4",
+     "lastDailyReturn": "3F90BC249555ED19"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "406619EB851EB852",
-     "avgVolume": "4113AAE400000000",
-     "garchVariance": "3F3B4AFB98D292E7",
-     "mispricingS": "3FBABB004D41828D",
-     "mispricingMomentum": "BF8F31C7F6F94EE0",
-     "lastDailyReturn": "BF88D49A96FC407F"
+     "price": "4073FE3D70A3D70A",
+     "avgVolume": "40FDC18000000000",
+     "garchVariance": "3F36BF4829ED878D",
+     "mispricingS": "3FA44C52496D1ECD",
+     "mispricingMomentum": "BF97BE94CA1072A6",
+     "lastDailyReturn": "BF9415CFAF889E7A"
     }
    ]
   },
@@ -335108,59 +335108,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402C761664D9FDFB",
+    "vix": "4028A8FAE962380C",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "40125B1A3412C28F",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "40524C8B0A3A76E4",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "4052C51C76B073D4",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "4078407AE147AE14",
-     "avgVolume": "4137BA7500000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "BF9C91D9EF170B74",
-     "mispricingMomentum": "BF808BAA29E30028",
-     "lastDailyReturn": "BF6C314200EF01D9"
+     "price": "407783AE147AE148",
+     "avgVolume": "413D482600000000",
+     "garchVariance": "3F3052104C9B5A5B",
+     "mispricingS": "BFB27CBFB8B5A8BD",
+     "mispricingMomentum": "BF8A2A2713000AEC",
+     "lastDailyReturn": "BF812A4912CE05D4"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405F58F5C28F5C29",
-     "avgVolume": "4147398E80000000",
-     "garchVariance": "3F2C1C0A640146FD",
-     "mispricingS": "3F9270D0E416BEBA",
-     "mispricingMomentum": "BF6CA100210E15B0",
-     "lastDailyReturn": "BF8B8DC1B8DC1B72"
+     "price": "406E5F5C28F5C28F",
+     "avgVolume": "4134025500000000",
+     "garchVariance": "3F3932846FBE4704",
+     "mispricingS": "3F5F03D2209D6902",
+     "mispricingMomentum": "BF79E96670EDCACA",
+     "lastDailyReturn": "BF915BD6725D5C33"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079EE8F5C28F5C3",
-     "avgVolume": "4124E27400000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "3F950BE4BA79C125",
-     "mispricingMomentum": "3F64FCB82C839EE8",
-     "lastDailyReturn": "3F7522CAD9A2A6E8"
+     "price": "407EA170A3D70A3D",
+     "avgVolume": "410A6C3000000000",
+     "garchVariance": "3F3281F63347E101",
+     "mispricingS": "BF88D2C988516401",
+     "mispricingMomentum": "3F6DE19FF41A9D2C",
+     "lastDailyReturn": "3F78365A020C9994"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "4081C28F5C28F5C3",
-     "avgVolume": "40E0D1E000000000",
-     "garchVariance": "3F3A358F9A759347",
-     "mispricingS": "3F89733315F43BEF",
-     "mispricingMomentum": "3F7B7486A2DD2286",
-     "lastDailyReturn": "3F83FA0CF68B35B4"
+     "price": "4067623D70A3D70A",
+     "avgVolume": "40F05D0000000000",
+     "garchVariance": "3F3B83F86C9CFA4A",
+     "mispricingS": "BFA1A6450AB5DAD6",
+     "mispricingMomentum": "3F74AE1856D65630",
+     "lastDailyReturn": "BF4501999F33A14F"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "406565C28F5C28F6",
-     "avgVolume": "4115507000000000",
-     "garchVariance": "3F3EACCE1192B9FA",
-     "mispricingS": "3FB1F069D841D32A",
-     "mispricingMomentum": "BFA1952CE9FF5EC6",
-     "lastDailyReturn": "BFA04D9B41A1EAA5"
+     "price": "407365999999999A",
+     "avgVolume": "40FFB9D000000000",
+     "garchVariance": "3F39D973AF83ED2C",
+     "mispricingS": "3F81455F003620B6",
+     "mispricingMomentum": "BF9FF5F512BF2D3F",
+     "lastDailyReturn": "BF9E89DAFAB1B566"
     }
    ]
   },
@@ -352736,59 +352736,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402C5100F06A2C66",
+    "vix": "40285E70DEDCB081",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "4012687E8FCCCF09",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "405274ECB1A3436A",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "4052E7ADA611F2DE",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "4077ED1EB851EB85",
-     "avgVolume": "413797E800000000",
-     "garchVariance": "3F24D21FF5481716",
-     "mispricingS": "BFA354AA218BAB62",
-     "mispricingMomentum": "BF842EF4A80096A0",
-     "lastDailyReturn": "BF8B7F822C819974"
+     "price": "407746147AE147AE",
+     "avgVolume": "413CECC900000000",
+     "garchVariance": "3F2EDFDB393A674C",
+     "mispricingS": "BFB2CF4D69F9B213",
+     "mispricingMomentum": "BF54A36C51025580",
+     "lastDailyReturn": "BF84F517B69145FB"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405FAF5C28F5C28F",
-     "avgVolume": "4147656B00000000",
-     "garchVariance": "3F2AED9941B7FD76",
-     "mispricingS": "3F973B3F16959973",
-     "mispricingMomentum": "3F7329B8C9FB6AE4",
-     "lastDailyReturn": "3F860CB2EDAFC377"
+     "price": "406F0CCCCCCCCCCD",
+     "avgVolume": "41352A7D00000000",
+     "garchVariance": "3F39BE54D239F6E8",
+     "mispricingS": "3F94CD3822B341F3",
+     "mispricingMomentum": "3F92DCFB00A96B63",
+     "lastDailyReturn": "3F96D77AA8880A05"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079DE147AE147AE",
-     "avgVolume": "41244BF400000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "3F946E5B776BEB11",
-     "mispricingMomentum": "BF43B12861BAC280",
-     "lastDailyReturn": "BF64561BD3A663A5"
+     "price": "407EFC28F5C28F5C",
+     "avgVolume": "4109B81800000000",
+     "garchVariance": "3F3193D32B45C59A",
+     "mispricingS": "BF68E801064D3433",
+     "mispricingMomentum": "3F8298C946BE16F4",
+     "lastDailyReturn": "3F87B1A5A4B400CE"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "4081B03D70A3D70A",
-     "avgVolume": "40E0AAE000000000",
-     "garchVariance": "3F37D0ACD7CB42B8",
-     "mispricingS": "3F7B433D8DD431D0",
-     "mispricingMomentum": "BF77A3289E14460E",
-     "lastDailyReturn": "BF708127350B88AF"
+     "price": "40679A8F5C28F5C3",
+     "avgVolume": "40F0075000000000",
+     "garchVariance": "3F396AC7F147E649",
+     "mispricingS": "BF9B20CB253135F4",
+     "mispricingMomentum": "3F80577DE074FF70",
+     "lastDailyReturn": "3F8344A0FCACB3B9"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4064D851EB851EB8",
-     "avgVolume": "41165AA400000000",
-     "garchVariance": "3F3FABC7E3C4E9B2",
-     "mispricingS": "3FA7349A3A1DEBEF",
-     "mispricingMomentum": "BF995872ECCB74CA",
-     "lastDailyReturn": "BF9A70C2C62F142C"
+     "price": "40732B5C28F5C28F",
+     "avgVolume": "40FFCE6000000000",
+     "garchVariance": "3F3834F922570C83",
+     "mispricingS": "3F6068B3075A3FC0",
+     "mispricingMomentum": "BF7A56647CBF218C",
+     "lastDailyReturn": "BF88053694FD2C01"
     }
    ]
   },
@@ -370364,59 +370364,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402BF3C32D0DC153",
+    "vix": "4026B9DCF71A0114",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "401265FDDCC08C83",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "4052737E66777CB4",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "4052E2D2B7D47031",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "4077C3AE147AE148",
-     "avgVolume": "4137349B00000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "BFA7663FFFEF9B89",
-     "mispricingMomentum": "BF804657798FC09C",
-     "lastDailyReturn": "BF7BB63A04AE5913"
+     "price": "407711C28F5C28F6",
+     "avgVolume": "413C6A1200000000",
+     "garchVariance": "3F2CF57351C029B4",
+     "mispricingS": "BFB6BF5E7EB98A9F",
+     "mispricingMomentum": "BF8F8088A5FEC460",
+     "lastDailyReturn": "BF81FBF52A5CA49C"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "405FF70A3D70A3D7",
-     "avgVolume": "41473AF700000000",
-     "garchVariance": "3F296B2DC1BFF609",
-     "mispricingS": "3F9EE98608B858D6",
-     "mispricingMomentum": "3F7EB91BC88AFD8C",
-     "lastDailyReturn": "3F82192099D59530"
+     "price": "406FA0A3D70A3D71",
+     "avgVolume": "4136079400000000",
+     "garchVariance": "3F39572E335154FD",
+     "mispricingS": "3F9C98335529B990",
+     "mispricingMomentum": "3F7F2BECC9D9DE74",
+     "lastDailyReturn": "3F930BA007EA3BE1"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079D23D70A3D70A",
-     "avgVolume": "412394E600000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "3F8BB2CD2F2679C6",
-     "mispricingMomentum": "BF7A53D37F62B8B8",
-     "lastDailyReturn": "BF5D4B3D22DC595E"
+     "price": "407E9CA3D70A3D71",
+     "avgVolume": "4109208800000000",
+     "garchVariance": "3F30CE5BC65BBE58",
+     "mispricingS": "BF929DC7032433A5",
+     "mispricingMomentum": "BF8F018DC4B51A3D",
+     "lastDailyReturn": "BF88A9899ACA2C11"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "40815CA3D70A3D71",
-     "avgVolume": "40E07A8000000000",
-     "garchVariance": "3F3793378A3D5EBF",
-     "mispricingS": "BF87993E5D7F97E0",
-     "mispricingMomentum": "BF929D6E9234D864",
-     "lastDailyReturn": "BF92E7AE68F455DA"
+     "price": "4066FCCCCCCCCCCD",
+     "avgVolume": "40EFC76000000000",
+     "garchVariance": "3F3B06E444882DC8",
+     "mispricingS": "BFAA4EE896FEF47B",
+     "mispricingMomentum": "BF997D0608CCB302",
+     "lastDailyReturn": "BF9ABC1796E7A34F"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4064C6147AE147AE",
-     "avgVolume": "4116387400000000",
-     "garchVariance": "3F3CB432C8EACAF1",
-     "mispricingS": "3FA6A8FE96A6C8BD",
-     "mispricingMomentum": "BF5173746EE46640",
-     "lastDailyReturn": "BF6C003EE11CEBAD"
+     "price": "40732CA3D70A3D71",
+     "avgVolume": "410008F000000000",
+     "garchVariance": "3F35EAEEDA81FB46",
+     "mispricingS": "BF64B90CC0A474E3",
+     "mispricingMomentum": "BF7290DFE3FF5A52",
+     "lastDailyReturn": "3F31180BF3D06519"
     }
    ]
   },
@@ -387992,59 +387992,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402C27F2B4C94DAD",
+    "vix": "40282305E1BD314A",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "40125673D2881CC9",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "405253E278E34BF5",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "4052C8D4440F1A95",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "40778C28F5C28F5C",
-     "avgVolume": "4136836E00000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "BFA6DBECCB9CACE8",
-     "mispricingMomentum": "3F514A668A5DD420",
-     "lastDailyReturn": "BF82B0AE67D52E23"
+     "price": "40770D999999999A",
+     "avgVolume": "413C24DC00000000",
+     "garchVariance": "3F2A54B6725D0D76",
+     "mispricingS": "BFB33CFE9F589612",
+     "mispricingMomentum": "3F8C12FEFB07A468",
+     "lastDailyReturn": "BF4714E92CC87DAC"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "406011999999999A",
-     "avgVolume": "4146AFFB80000000",
-     "garchVariance": "3F277B844A4DE98B",
-     "mispricingS": "3FA4501BADD7589E",
-     "mispricingMomentum": "3F836D62A5ECB0CC",
-     "lastDailyReturn": "3F761AAB4EAFA23D"
+     "price": "40700570A3D70A3D",
+     "avgVolume": "413618F400000000",
+     "garchVariance": "3F37F3FD7FA7EC40",
+     "mispricingS": "3FAAED633489E482",
+     "mispricingMomentum": "3F99429313EA0F74",
+     "lastDailyReturn": "3F8ADF70E4E79310"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079BE3D70A3D70A",
-     "avgVolume": "4122ECC000000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "3F920A7F9DA83CDF",
-     "mispricingMomentum": "3F70C4641853FFF0",
-     "lastDailyReturn": "BF68C929548E84AE"
+     "price": "407EDC51EB851EB8",
+     "avgVolume": "4109566800000000",
+     "garchVariance": "3F2F4AC2A87B8F4E",
+     "mispricingS": "BF57109A0896D720",
+     "mispricingMomentum": "3F912CBD629AC633",
+     "lastDailyReturn": "3F80A4541114B929"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "40817D47AE147AE1",
-     "avgVolume": "40E0542000000000",
-     "garchVariance": "3F35AAAE3EB235D8",
-     "mispricingS": "BF7CB908435CE2B0",
-     "mispricingMomentum": "3F72797477A24D10",
-     "lastDailyReturn": "3F7E14674063AC6E"
+     "price": "406768A3D70A3D71",
+     "avgVolume": "40F089D000000000",
+     "garchVariance": "3F3A6F9DC15215E3",
+     "mispricingS": "BFA058ED844FAA2B",
+     "mispricingMomentum": "3F93EBF6255E94A0",
+     "lastDailyReturn": "3F92C3D5CAEF447D"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4065C9999999999A",
-     "avgVolume": "4118119000000000",
-     "garchVariance": "3F44015C8F33E93A",
-     "mispricingS": "3FB8853C89DAD96A",
-     "mispricingMomentum": "3FAA617A7D0EEA17",
-     "lastDailyReturn": "3FA8FC41BE982954"
+     "price": "40742828F5C28F5C",
+     "avgVolume": "41016CE800000000",
+     "garchVariance": "3F41ABEE8ECBE48B",
+     "mispricingS": "3FAC436993C3AFFA",
+     "mispricingMomentum": "3FAD8EFA5FCDF748",
+     "lastDailyReturn": "3FAA3C29E3A53ECD"
     }
    ]
   },
@@ -405620,59 +405620,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402C1E1BC0759DA4",
+    "vix": "40284940F0D90261",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "401242FB166C3B25",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "4052690D536A4E78",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "4052DA7BCAAB76F3",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "407785999999999A",
-     "avgVolume": "4135FB0200000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "BFAC8834905CA375",
-     "mispricingMomentum": "BF86B11F12FFDA34",
-     "lastDailyReturn": "BF51D459B0E8A5AF"
+     "price": "40775CCCCCCCCCCD",
+     "avgVolume": "413C5C9100000000",
+     "garchVariance": "3F2A15A164F3BD5B",
+     "mispricingS": "BFB49E2AC17B2E8D",
+     "mispricingMomentum": "BF7612C2222987B0",
+     "lastDailyReturn": "3F8B7BFDEAF8665F"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "4060470A3D70A3D7",
-     "avgVolume": "4146B42700000000",
-     "garchVariance": "3F2763227AE9708E",
-     "mispricingS": "3FA5C6D1F8BFB530",
-     "mispricingMomentum": "3F676B64AE85C920",
-     "lastDailyReturn": "3F8A9B0DC2C87532"
+     "price": "40706947AE147AE1",
+     "avgVolume": "41376B3000000000",
+     "garchVariance": "3F392F16F69507F4",
+     "mispricingS": "3FB0ADD584320094",
+     "mispricingMomentum": "3F89B91F4F687298",
+     "lastDailyReturn": "3F98ED48EC537D42"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079D00000000000",
-     "avgVolume": "41224AAC00000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "3F8B76F1F81C4AC5",
-     "mispricingMomentum": "BF713C1A86685DF2",
-     "lastDailyReturn": "3F66139A57E5665F"
+     "price": "407F523D70A3D70A",
+     "avgVolume": "4108F43800000000",
+     "garchVariance": "3F2F0D94AFBBDD30",
+     "mispricingS": "BF5E01C8E2993508",
+     "mispricingMomentum": "BF3BC4BB680977A0",
+     "lastDailyReturn": "3F8E9182D0098A2D"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "4081CCE147AE147B",
-     "avgVolume": "40E0354000000000",
-     "garchVariance": "3F357ED51EAFFE67",
-     "mispricingS": "3F8A0E88CB6A4A47",
-     "mispricingMomentum": "3F943586768C5DD0",
-     "lastDailyReturn": "3F9234911803BBA0"
+     "price": "4068323D70A3D70A",
+     "avgVolume": "40F14EC000000000",
+     "garchVariance": "3F3E99457A4CD50E",
+     "mispricingS": "3F50A8D99103423B",
+     "mispricingMomentum": "3FA0DE3450D7C43D",
+     "lastDailyReturn": "3FA1396D97DC7521"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4066BB3333333333",
-     "avgVolume": "411A70C800000000",
-     "garchVariance": "3F479A8D297CB73E",
-     "mispricingS": "3FC13574E0DB7C6A",
-     "mispricingMomentum": "3FA3CB5A6FB83ED4",
-     "lastDailyReturn": "3FA62D87DB935048"
+     "price": "40750AB851EB851F",
+     "avgVolume": "41032BA000000000",
+     "garchVariance": "3F45A7AED73DE37A",
+     "mispricingS": "3FB8246E639BB781",
+     "mispricingMomentum": "3FA405733373BF08",
+     "lastDailyReturn": "3FA67ACBFBE774E9"
     }
    ]
   },
@@ -423248,59 +423248,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402C0F6F2C9CD164",
+    "vix": "40284A753D4357A8",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "401230B73B14292E",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "40531E00A05C0F13",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "40538B98F230D7B8",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "4077411EB851EB85",
-     "avgVolume": "41357C1D00000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "BFB07C02D3877C66",
-     "mispricingMomentum": "BF81BF445AC9555C",
-     "lastDailyReturn": "BF874A68B6762E86"
+     "price": "407708A3D70A3D71",
+     "avgVolume": "413C503300000000",
+     "garchVariance": "3F2A12F452CD9004",
+     "mispricingS": "BFB68456201EDBD4",
+     "mispricingMomentum": "BF7E62B5EA3AD470",
+     "lastDailyReturn": "BF8CD19F14308AE3"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "406023D70A3D70A4",
-     "avgVolume": "41468BEB80000000",
-     "garchVariance": "3F2627048A4DBFEA",
-     "mispricingS": "3FA511D212CEEC35",
-     "mispricingMomentum": "BF569FFCBE191F60",
-     "lastDailyReturn": "BF814CC9C7C6701E"
+     "price": "40705EB851EB851F",
+     "avgVolume": "4136F13500000000",
+     "garchVariance": "3F36D579856EB719",
+     "mispricingS": "3FB11B8500AFC0F1",
+     "mispricingMomentum": "3F5B6BDF1F701740",
+     "lastDailyReturn": "BF64973B9B9EBC52"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "407A02147AE147AE",
-     "avgVolume": "4121C8E800000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "3F98773B7FD68A42",
-     "mispricingMomentum": "3F8577850790C9BF",
-     "lastDailyReturn": "3F7F0AD5C686EE06"
+     "price": "407FED70A3D70A3D",
+     "avgVolume": "4108945000000000",
+     "garchVariance": "3F3050915CEC8D44",
+     "mispricingS": "3F972F7ACF84E069",
+     "mispricingMomentum": "3F990F975DAE73BA",
+     "lastDailyReturn": "3F93D2065AD3967F"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "4081CCA3D70A3D71",
-     "avgVolume": "40DFD34000000000",
-     "garchVariance": "3F337A1B9D5DC232",
-     "mispricingS": "3F8F1F8574239862",
-     "mispricingMomentum": "3F6443F2A2E5386C",
-     "lastDailyReturn": "BF0B9CED7603F6C7"
+     "price": "4068723D70A3D70A",
+     "avgVolume": "40F179F000000000",
+     "garchVariance": "3F3C4CB115748E46",
+     "mispricingS": "3F812FE9A9ED2BC8",
+     "mispricingMomentum": "3F7E359CEF998701",
+     "lastDailyReturn": "3F852909AAE8BCA5"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "406788A3D70A3D71",
-     "avgVolume": "411ABFE400000000",
-     "garchVariance": "3F48FC0B2D1AA2D0",
-     "mispricingS": "3FC583303F87453B",
-     "mispricingMomentum": "3FA136ED7AAF2344",
-     "lastDailyReturn": "3FA21357B060A0DF"
+     "price": "4075B1C28F5C28F6",
+     "avgVolume": "410355B800000000",
+     "garchVariance": "3F4664125DD8DE74",
+     "mispricingS": "3FBEF27B6DB281CB",
+     "mispricingMomentum": "3F9B3834285B2928",
+     "lastDailyReturn": "3F9FC0FA9FC1F3C7"
     }
    ]
   },
@@ -440876,59 +440876,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402BC7C56A33D128",
+    "vix": "4026F7CD809E9C87",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "4012344B41108B18",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "4053896755B97517",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "4053F3B96C481505",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "40771D999999999A",
-     "avgVolume": "4135002700000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "BFB2F08656B2B96B",
-     "mispricingMomentum": "BF83A41C1959E828",
-     "lastDailyReturn": "BF787074243EFEEC"
+     "price": "40770D47AE147AE1",
+     "avgVolume": "413B924900000000",
+     "garchVariance": "3F27BC700E366254",
+     "mispricingS": "BFB75713D07FD1BE",
+     "mispricingMomentum": "BF6A57B60C1EBD40",
+     "lastDailyReturn": "3F49C8E6D7244284"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "40605C7AE147AE14",
-     "avgVolume": "41465BDF80000000",
-     "garchVariance": "3F266A81AEEC76B8",
-     "mispricingS": "3FABF466A90965E4",
-     "mispricingMomentum": "3F8B8A5258E9E6BC",
-     "lastDailyReturn": "3F8C130890A77E41"
+     "price": "4070E147AE147AE1",
+     "avgVolume": "4137C39200000000",
+     "garchVariance": "3F3A680C37038929",
+     "mispricingS": "3FB91B193CCBB749",
+     "mispricingMomentum": "3F9FFE50F06FD960",
+     "lastDailyReturn": "3F9FE6FA86CD7CD0"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "407A3B0A3D70A3D7",
-     "avgVolume": "4121355000000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "3F9E7DBE9EE865B0",
-     "mispricingMomentum": "3F781A0C7C476DB8",
-     "lastDailyReturn": "3F81854B31E91A43"
+     "price": "40803C28F5C28F5C",
+     "avgVolume": "41084BD000000000",
+     "garchVariance": "3F3084692CA47613",
+     "mispricingS": "3FA5D7FBF0AF1A4A",
+     "mispricingMomentum": "3F94807D11D9542B",
+     "lastDailyReturn": "3F9166406D0C0C20"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "4081FA147AE147AE",
-     "avgVolume": "40E00EA000000000",
-     "garchVariance": "3F323F35BC95C0ED",
-     "mispricingS": "3F9819118BADAEED",
-     "mispricingMomentum": "3F81129DA337C578",
-     "lastDailyReturn": "3F846C561D89C1C2"
+     "price": "4068F6147AE147AE",
+     "avgVolume": "40F2077000000000",
+     "garchVariance": "3F3C37E58BA7B60C",
+     "mispricingS": "3F9D66E6E6686430",
+     "mispricingMomentum": "3F94CEF21171CE4C",
+     "lastDailyReturn": "3F95927D52B720DF"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "40679147AE147AE1",
-     "avgVolume": "411A6E5400000000",
-     "garchVariance": "3F468EC4ED24FB8F",
-     "mispricingS": "3FC51790F75025B8",
-     "mispricingMomentum": "BF6AE7D20DC7E0C0",
-     "lastDailyReturn": "3F577F18842AE82A"
+     "price": "4075EA6666666666",
+     "avgVolume": "41032D3800000000",
+     "garchVariance": "3F44862A8BD4DD66",
+     "mispricingS": "3FC0744F1AD95283",
+     "mispricingMomentum": "3F7F622C800233B0",
+     "lastDailyReturn": "3F84E2F2FB98D5C3"
     }
    ]
   },
@@ -458504,59 +458504,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402BA6D7C6DBB25D",
+    "vix": "4026723851ABDEFE",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "40122F0FDD039697",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "4053165AD43D73F3",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "405384E4FE328D37",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "4076EFD70A3D70A4",
-     "avgVolume": "4134712500000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "BFB4A5A4CE4E06F6",
-     "mispricingMomentum": "BF7B51E779B4D8B0",
-     "lastDailyReturn": "BF7FAC7F0E209304"
+     "price": "4076BBAE147AE148",
+     "avgVolume": "413B486000000000",
+     "garchVariance": "3F27E14EB58EE911",
+     "mispricingS": "BFBA69EFFB45C268",
+     "mispricingMomentum": "BF8896E1562F8550",
+     "lastDailyReturn": "BF8C5198CA10013D"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "4060A8A3D70A3D71",
-     "avgVolume": "41465F9780000000",
-     "garchVariance": "3F28563B236E7E0C",
-     "mispricingS": "3FB28A9830676FFE",
-     "mispricingMomentum": "3F9241936F8AF430",
-     "lastDailyReturn": "3F929E9E624CF18F"
+     "price": "40715A3D70A3D70A",
+     "avgVolume": "41386E3500000000",
+     "garchVariance": "3F3C84B25033DCF1",
+     "mispricingS": "3FC01953ADD3FAED",
+     "mispricingMomentum": "3F9C5E387B70FA44",
+     "lastDailyReturn": "3F9CA9DB9A15D6C3"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "407A0828F5C28F5C",
-     "avgVolume": "4120D3AC00000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "3F98EBCDFC902BE0",
-     "mispricingMomentum": "BF7647C28960E740",
-     "lastDailyReturn": "BF7F09151F972EAE"
+     "price": "4080003D70A3D70A",
+     "avgVolume": "4107C95800000000",
+     "garchVariance": "3F3038F9462B9979",
+     "mispricingS": "3F9FF66E64092CAE",
+     "mispricingMomentum": "BF877312FAAA0FCC",
+     "lastDailyReturn": "BF8D86BDB1A18C25"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "40821770A3D70A3D",
-     "avgVolume": "40DF5E0000000000",
-     "garchVariance": "3F30CB198086FC38",
-     "mispricingS": "3FA0055A2748FCAC",
-     "mispricingMomentum": "3F7FC68B0B9129AC",
-     "lastDailyReturn": "3F7A21A01BA068C6"
+     "price": "406909EB851EB852",
+     "avgVolume": "40F1887000000000",
+     "garchVariance": "3F39959DFC384B39",
+     "mispricingS": "3FA18B85C492E10B",
+     "mispricingMomentum": "3F76C0928AF57798",
+     "lastDailyReturn": "3F696F437F227933"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "406742E147AE147B",
-     "avgVolume": "411A6C7400000000",
-     "garchVariance": "3F44DD8DD8DDAF3F",
-     "mispricingS": "3FC3E29BD2864BED",
-     "mispricingMomentum": "BF834F524C9D9CB0",
-     "lastDailyReturn": "BF8A9CE858DAC4BF"
+     "price": "4075A23D70A3D70A",
+     "avgVolume": "4103163000000000",
+     "garchVariance": "3F43066B720B78F6",
+     "mispricingS": "3FBE4265AC463C7F",
+     "mispricingMomentum": "BF8531C44B634438",
+     "lastDailyReturn": "BF8A574D562BA4BE"
     }
    ]
   },
@@ -476132,59 +476132,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402BA5980D2D5230",
+    "vix": "40268CF79EEC754A",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "4012062914DC5627",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "40530C338F56BCAA",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "4053806BF822F4E6",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "40773CA3D70A3D71",
-     "avgVolume": "41341FEB00000000",
-     "garchVariance": "3F24B650ADED1072",
-     "mispricingS": "BFB0D15C9376652B",
-     "mispricingMomentum": "3F8EA241D6BD0E58",
-     "lastDailyReturn": "3F8AC95C0ED0FA30"
+     "price": "40774FAE147AE148",
+     "avgVolume": "413B95AB00000000",
+     "garchVariance": "3F2D62279C7B6AC6",
+     "mispricingS": "BFB30010FCD45290",
+     "mispricingMomentum": "3F9DA77BF9C5BF60",
+     "lastDailyReturn": "3F9A0A9244827CED"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "4060D8A3D70A3D71",
-     "avgVolume": "4145B3B700000000",
-     "garchVariance": "3F27A8E2D61268BA",
-     "mispricingS": "3FB5427220D29ACD",
-     "mispricingMomentum": "3F85BECF83595678",
-     "lastDailyReturn": "3F870D0B01BF7EEA"
+     "price": "4071C1EB851EB852",
+     "avgVolume": "41385B5400000000",
+     "garchVariance": "3F3D02B4728E711A",
+     "mispricingS": "3FC33317F474C198",
+     "mispricingMomentum": "3F98CE2235063558",
+     "lastDailyReturn": "3F97E65475E03530"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "407A5028F5C28F5C",
-     "avgVolume": "4120887800000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "3FA35DA2507698EF",
-     "mispricingMomentum": "3F8B9EED48BA0BFC",
-     "lastDailyReturn": "3F862070B2E1DA33"
+     "price": "4080975C28F5C28F",
+     "avgVolume": "4108C10000000000",
+     "garchVariance": "3F36C257C47A64D2",
+     "mispricingS": "3FB0486EC356E1D7",
+     "mispricingMomentum": "3FA095A654A92D57",
+     "lastDailyReturn": "3FA2E38E81B3D07D"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "408229AE147AE148",
-     "avgVolume": "40DE6E8000000000",
-     "garchVariance": "3F2EAC53D2847BF0",
-     "mispricingS": "3FA1CA8FE53537F2",
-     "mispricingMomentum": "3F6C535BDEC3B460",
-     "lastDailyReturn": "3F70219B58F95D83"
+     "price": "406982E147AE147B",
+     "avgVolume": "40F1528000000000",
+     "garchVariance": "3F3941E925314566",
+     "mispricingS": "3FA912235431DD68",
+     "mispricingMomentum": "3F8E1A763E7BF174",
+     "lastDailyReturn": "3F9352DA9E317599"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "4067D1EB851EB852",
-     "avgVolume": "411AAB8C00000000",
-     "garchVariance": "3F448BCA197AA3EA",
-     "mispricingS": "3FC779668204AE25",
-     "mispricingMomentum": "3F9CB6557BF311C0",
-     "lastDailyReturn": "3F9898DD8A0CA0F2"
+     "price": "40763B851EB851EC",
+     "avgVolume": "41034A5000000000",
+     "garchVariance": "3F437276BCCC0379",
+     "mispricingS": "3FC2E1641DDDDA84",
+     "mispricingMomentum": "3F9E018A3DD5E224",
+     "lastDailyReturn": "3F9C5745634BF4B7"
     }
    ]
   },
@@ -493760,59 +493760,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402BD562515751BE",
+    "vix": "4027AC7802E178F9",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "40122546D82FD73B",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "4053510D14CCBD3F",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "4053C8D4FFC12025",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "40775F3333333333",
-     "avgVolume": "4133882600000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "BFAF0FB1F5DA282E",
-     "mispricingMomentum": "3F74983988951140",
-     "lastDailyReturn": "3F77CBF1DEE86343"
+     "price": "4077A2B851EB851F",
+     "avgVolume": "413B864100000000",
+     "garchVariance": "3F2CFDC76C7E5AFF",
+     "mispricingS": "BFAF94A39876DBA3",
+     "mispricingMomentum": "3F89ADF984C725F4",
+     "lastDailyReturn": "3F8C7F71ACF33140"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "4060AD70A3D70A3D",
-     "avgVolume": "4145287680000000",
-     "garchVariance": "3F26BD53EEB83462",
-     "mispricingS": "3FB308D8187C8342",
-     "mispricingMomentum": "BF81CCD042B0BC58",
-     "lastDailyReturn": "BF8483D3DAD85BB5"
+     "price": "40719CA3D70A3D71",
+     "avgVolume": "4137BA3E00000000",
+     "garchVariance": "3F3AA322FB294BC3",
+     "mispricingS": "3FC21F31E9B81073",
+     "mispricingMomentum": "BF813E60ABCB1250",
+     "lastDailyReturn": "BF80CB8F6856C958"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "407A21C28F5C28F6",
-     "avgVolume": "41200F8000000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "3F9AAF79024FA9FC",
-     "mispricingMomentum": "BF8817973D3B0FC4",
-     "lastDailyReturn": "BF7C36CC6B0B0C2B"
+     "price": "40803DAE147AE148",
+     "avgVolume": "4108507000000000",
+     "garchVariance": "3F373E6B2849CB6F",
+     "mispricingS": "3FA7D29315F4C75E",
+     "mispricingMomentum": "BF917C94E171F8A0",
+     "lastDailyReturn": "BF959EFC296DD724"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "4082A5AE147AE148",
-     "avgVolume": "40DF07C000000000",
-     "garchVariance": "3F3220FDCC539168",
-     "mispricingS": "3FAD66C814CC9723",
-     "mispricingMomentum": "3F9738705F2EBE62",
-     "lastDailyReturn": "3F9B4EFCDE4AA3F2"
+     "price": "406A67AE147AE148",
+     "avgVolume": "40F21D3000000000",
+     "garchVariance": "3F3E1A1C85037A38",
+     "mispricingS": "3FB5B6A6B4DB89E1",
+     "mispricingMomentum": "3FA25B2A1585365A",
+     "lastDailyReturn": "3FA1EFEB540DCC43"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "406808F5C28F5C29",
-     "avgVolume": "411A3F0800000000",
-     "garchVariance": "3F42CC184B808DEE",
-     "mispricingS": "3FC8C34D323AF7E5",
-     "mispricingMomentum": "3F849E6B03649C00",
-     "lastDailyReturn": "3F827C3D0B646124"
+     "price": "40767F0A3D70A3D7",
+     "avgVolume": "41031C7800000000",
+     "garchVariance": "3F41FBA5C53B3E54",
+     "mispricingS": "3FC493691C3CBC36",
+     "mispricingMomentum": "3F8B204FE5EE1B20",
+     "lastDailyReturn": "3F884BC43D24964F"
     }
    ]
   },
@@ -511388,59 +511388,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402BE90F38CFB316",
+    "vix": "4028482D3F29164A",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "4012181D42B6BA5D",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "4053A82DA833CD70",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "40541CA30D94703A",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "40776B5C28F5C28F",
-     "avgVolume": "4132D9FF00000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "BFAD8E52D31914F2",
-     "mispricingMomentum": "3F6815F22C1133C0",
-     "lastDailyReturn": "3F60A6297FDC127C"
+     "price": "4077A4F5C28F5C29",
+     "avgVolume": "413ACF5D00000000",
+     "garchVariance": "3F2A5B1FB4301473",
+     "mispricingS": "BFAF27B1E993AB3C",
+     "mispricingMomentum": "3F4B3C6BB8CC19C0",
+     "lastDailyReturn": "3F3842FD8AEDE1AF"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "40609A8F5C28F5C3",
-     "avgVolume": "414483FC80000000",
-     "garchVariance": "3F24F55BD086EF35",
-     "mispricingS": "3FB1E9141E211265",
-     "mispricingMomentum": "BF71FC3FA5B70DD0",
-     "lastDailyReturn": "BF721CEF4E8DC111"
+     "price": "40716547AE147AE1",
+     "avgVolume": "41378A9300000000",
+     "garchVariance": "3F38FE6CDA6B90CD",
+     "mispricingS": "3FC0CCC8911A45DB",
+     "mispricingMomentum": "BF85269589DCA980",
+     "lastDailyReturn": "BF89258C21FA21E2"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079F6B851EB851F",
-     "avgVolume": "411F9E6400000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "3F9B17604DC4ABF8",
-     "mispricingMomentum": "3F39F9D2DD407F00",
-     "lastDailyReturn": "BF7A5A3CD929C372"
+     "price": "408019D70A3D70A4",
+     "avgVolume": "41080E9000000000",
+     "garchVariance": "3F357D21CD958641",
+     "mispricingS": "3FA664F19A507932",
+     "mispricingMomentum": "BF66DA17BA44E2C0",
+     "lastDailyReturn": "BF81A77696D6AD75"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "408267C28F5C28F6",
-     "avgVolume": "40DE958000000000",
-     "garchVariance": "3F31707EED77A9EE",
-     "mispricingS": "3FA673836DAD0887",
-     "mispricingMomentum": "BF8BCD129C7E3A70",
-     "lastDailyReturn": "BF8A909AED691D36"
+     "price": "4069EDC28F5C28F6",
+     "avgVolume": "40F216E000000000",
+     "garchVariance": "3F3D2441B05DB92C",
+     "mispricingS": "3FB0F96E221B3A41",
+     "mispricingMomentum": "BF92F4E24B013E80",
+     "lastDailyReturn": "BF92781F6988123D"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "40678C7AE147AE14",
-     "avgVolume": "4119A90400000000",
-     "garchVariance": "3F4230AA86BE331A",
-     "mispricingS": "3FC5C8AC4E77B2A5",
-     "mispricingMomentum": "BF97D5071E1A2A00",
-     "lastDailyReturn": "BF94B7699B223E65"
+     "price": "407600A3D70A3D71",
+     "avgVolume": "4102FDB800000000",
+     "garchVariance": "3F41ABBEEE321F61",
+     "mispricingS": "3FC1B285AECAD61C",
+     "mispricingMomentum": "BF97071B6B8F30D0",
+     "lastDailyReturn": "BF96799039203F33"
     }
    ]
   },
@@ -529016,59 +529016,59 @@
    "phaseChanged": false,
    "meetingHeld": false,
    "economy": {
-    "vix": "402BDEB29CD972A3",
+    "vix": "40283D9401B216B4",
     "federalFundsRate": "4004000000000000",
-    "corporateBondYield": "40123D70A3D70A3E",
+    "corporateBondYield": "401221B6BDCE9BC5",
     "qePeBoost": "0000000000000000",
-    "fearGreedIndex": "4052C9401255FAD9",
-    "inflationRate": "4001B4D236301789",
+    "fearGreedIndex": "405337D0F7CF6C0F",
+    "inflationRate": "40013457F915FD97",
     "cyclePhase": "expansion"
    },
    "companies": [
     {
      "id": "aa8e6464-34de-4299-b6a7-fdca258a4d52",
-     "price": "407768CCCCCCCCCD",
-     "avgVolume": "413252A100000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "BFABCFEDEFAE066E",
-     "mispricingMomentum": "3F6BE64E36B0E840",
-     "lastDailyReturn": "BF3BFBD19FEDD497"
+     "price": "40776F851EB851EC",
+     "avgVolume": "413A206900000000",
+     "garchVariance": "3F28E6E946B51A06",
+     "mispricingS": "BFAC7CC45E4EFAEF",
+     "mispricingMomentum": "3F75576C5A258268",
+     "lastDailyReturn": "BF8214CD335AB259"
     },
     {
      "id": "6e9dfbc8-a99f-4b86-9ebc-134b01a1ac5b",
-     "price": "4060D6147AE147AE",
-     "avgVolume": "414420A980000000",
-     "garchVariance": "3F257012E1AA04BC",
-     "mispricingS": "3FB5AC004014BCB4",
-     "mispricingMomentum": "3F8E17610F9D5278",
-     "lastDailyReturn": "3F8CAD8829799740"
+     "price": "4071D0F5C28F5C29",
+     "avgVolume": "4137855A00000000",
+     "garchVariance": "3F3A12F531E0E8C9",
+     "mispricingS": "3FC41D04D2262C20",
+     "mispricingMomentum": "3F9A81E2085F3228",
+     "lastDailyReturn": "3F98C29FA768592F"
     },
     {
      "id": "5770f716-9e0f-4daa-adae-773e94dcb048",
-     "price": "4079C4F5C28F5C29",
-     "avgVolume": "411E900000000000",
-     "garchVariance": "3F247AE147AE147C",
-     "mispricingS": "3F92B1A040624D6E",
-     "mispricingMomentum": "BF80CB801AC4BD14",
-     "lastDailyReturn": "BF7EAA0F02FEB4DB"
+     "price": "407FBEE147AE147B",
+     "avgVolume": "410786E000000000",
+     "garchVariance": "3F34A7AFE9E43E4A",
+     "mispricingS": "3F9DC7767AD77671",
+     "mispricingMomentum": "BF8E04D97392F7E6",
+     "lastDailyReturn": "BF8D04566F49B5CF"
     },
     {
      "id": "1d100d32-a36e-48bb-9aad-1f7507f7705e",
-     "price": "408241EB851EB852",
-     "avgVolume": "40DECE8000000000",
-     "garchVariance": "3F3034FCB07BB966",
-     "mispricingS": "3FA3408E04C1F041",
-     "mispricingMomentum": "BF7997AB4758C230",
-     "lastDailyReturn": "BF80728A74A73D2B"
+     "price": "4069ABD70A3D70A4",
+     "avgVolume": "40F2675000000000",
+     "garchVariance": "3F3AF0B4A27925E8",
+     "mispricingS": "3FAE738DDAA0F1DF",
+     "mispricingMomentum": "BF7BFA734CAC1518",
+     "lastDailyReturn": "BF8456BC74745B1B"
     },
     {
      "id": "85bc3f19-2197-4903-b598-f88722675ccb",
-     "price": "406628A3D70A3D71",
-     "avgVolume": "411B335000000000",
-     "garchVariance": "3F4AB634365B8086",
-     "mispricingS": "3FBBEEC9B1A836A1",
-     "mispricingMomentum": "BFAF451DD68E5D52",
-     "lastDailyReturn": "BFAE38B843BA0B5F"
+     "price": "4074FAE147AE147B",
+     "avgVolume": "4103FE5800000000",
+     "garchVariance": "3F4656A0695F7EA1",
+     "mispricingS": "3FB79A8463238E5D",
+     "mispricingMomentum": "BFA7950DF4E43BB6",
+     "lastDailyReturn": "BFA7CB2D4A160C69"
     }
    ]
   }

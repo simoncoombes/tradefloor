@@ -535,6 +535,12 @@ OUT_OF_SCOPE = {
         "that stood (a branch in `economy/daily.rs`), firing on a phase's "
         "first two sessions; no draw of its own and no state; at 0.0 it is "
         "also left out of the model's digest",
+    "credit_spread_meeting_carry":
+        "inert at 0.0: a central-bank meeting resets the corporate and "
+        "mortgage yields to their formulas, as it stood (a branch in "
+        "`economy/central_bank.rs` `update_central_bank_with`); no draw and "
+        "no state of its own; at 0.0 it is also left out of the model's "
+        "digest",
     "book_settle_every_order":
         "inert at 0.0: each tick's settlement book keeps 32 orders a side, as "
         "it stood (a branch in `microstructure.rs` `settle_inner`); read only "

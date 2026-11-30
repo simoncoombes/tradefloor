@@ -19,7 +19,8 @@ and that set is enumerable:
 
 Still gated, bit-for-bit (measured on this corpus, 2026-08-21):
   - mathx-v8.json ............ V8 comparison report + determinism pin
-  - fairvalue.json ........... fair value / target PE
+  - fairvalue.json ........... fair value / target PE (since 2026-11-30
+    the reference's growth-fade multiple, compute_target_pe_growth_fade)
   - marketmaker.json ......... quotes, ladders, inventory fills
   - orderbook.json ........... the matching program replay
   - microstructure.json ...... spreads, books, settlement + draw counts
@@ -30,10 +31,11 @@ Still gated, bit-for-bit (measured on this corpus, 2026-08-21):
     momentum roll, lastDailyReturn, sPrevClose, the resets and the
     ReferenceEma avgVolume arm, through the chains' full 500 days (the
     garchVariance assertions retired -- the GJR fork, below)
-  - economy-*.json ........... tier-1 islands; the stagflation and
-    no-central-bank trajectories in full (their recorded VIX never
-    exceeds CRISIS_VIX_THRESHOLD); the other three trajectories up to
-    their crisis-fork day, via the fork gate in economy_parity.rs
+  - economy-*.json ........... since the 2026-11-30 regeneration, the
+    crate's transcription of the reference economy, options no preset
+    sets (economy::reference, credit_spread_meeting_carry, the cycle's
+    monthly rate, the opening's credit formulas): tier-1 islands and all
+    five trajectories in full
   - sector anchors ........... the lib-level sectors gate
   - market-tick-closed-weekend.json, plus the draw-schedule arithmetic
     asserted across all market-tick-*.json (corpus self-checks)
@@ -51,18 +53,10 @@ Forked -- parity RETIRED, tests kept as runnable divergence records:
     cause (the examples and divergence_statistics measure it at mean 1.24%
     over a session); their disposition belongs to the examples' owners.
   - economy-trajectory-{active-shocks,calm-expansion,
-    volatile-contraction}.json: the crisis-trigger fork, landed
-    2026-08-21. CRISIS_VIX_THRESHOLD re-sited the gold/USD crisis gates
-    from the reference's vix > 30 -- which no recorded trajectory ever
-    crosses (hardest: 29.09; active-shocks OPENS at exactly 30.00 and
-    the strict gate does not fire) -- to 25.5, where endogenous VIX
-    actually goes. These three cross 25.5 and diverge on their first
-    crossing day (0 / 306 / 16). Retired under #[ignore] in
-    economy_parity.rs; `cargo test --test economy_parity -- --ignored`
-    reproduces each divergence. Coverage replaced by the fork gate
-    there: bit-parity strictly before the fork day, the draw schedule
-    intact through it, and the divergence equal to the gate terms in
-    exactly the two gated fields.
+    volatile-contraction}.json were retired here on 2026-08-21 for the
+    crisis-trigger fork (CRISIS_VIX_THRESHOLD 25.5 against the reference's
+    30). That fork is the dialled step's; the regenerated vectors gate the
+    reference step, which keeps 30, so all three are live again.
   - the GARCH cases and garchChains in market-islands.json, and the
     garchVariance assertions (cases and chains) in market-daily.json:
     the GJR asymmetry fork, landed 2026-08-21. garch.rs moved from the

@@ -391,6 +391,18 @@ pub struct DailyInputs<'a> {
     pub fear_greed_published: Option<(CyclePhase, f64)>,
     /// The yield curve's daily dials (pt-v20). See [`YieldDials`].
     pub yields: YieldDials,
+    /// Run the reference implementation's step instead
+    /// ([`super::reference::update_economy_daily_reference`]), which reads
+    /// `volatility`, `active_shocks`, `market_return_pct`, `game_day` and the
+    /// two fields below and nothing else. `false`, on every preset: the
+    /// choice between the two steps is the cutover's.
+    pub reference_step: bool,
+    /// The main index's daily closes, oldest first, the reference step's
+    /// VIX target reads (`indexCloses`). Empty is no history.
+    pub reference_index_closes: &'a [f64],
+    /// Whether markets traded today (`isTradingDay`), read by the reference
+    /// step only. `true` by default, as the reference defaults it.
+    pub reference_trading_day: bool,
 }
 
 /// The yield curve's daily step, as dials. [`YieldDials::default`] is the
@@ -696,6 +708,9 @@ impl<'a> Default for DailyInputs<'a> {
             oil_supply_response: 0.0,
             oil_opec_symmetry: 0.0,
             oil_seasonality_target: 0.0,
+            reference_step: false,
+            reference_index_closes: &[],
+            reference_trading_day: true,
         }
     }
 }
@@ -2102,6 +2117,9 @@ pub fn update_economy_daily(
     inputs: &DailyInputs,
     rng: &mut impl Rng,
 ) -> EconomyState {
+    if inputs.reference_step {
+        return super::reference::update_economy_daily_reference(economy, inputs, rng);
+    }
     let volatility = inputs.volatility;
     let mut new_state = economy.clone();
     let phase = phase_characteristics_for(economy.cycle_phase, inputs.cycle_us_calibration != 0.0);
