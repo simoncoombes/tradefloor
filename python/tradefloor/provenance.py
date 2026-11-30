@@ -403,6 +403,18 @@ OUT_OF_SCOPE = {
         "bound nothing changes. Read only with `fed_liftoff_rule` set. At 0.0 "
         "it is also left out of the model's digest. Because 0.0 is off, a gap "
         "of exactly 0.0 can't be set (use +/-0.01)",
+    "treasury_zlb_taper_start":
+        "inert at 0.0: `zlb_taper_gain` passes `treasury_zlb_haven_gain` as it "
+        "stood (a branch), so the close and the meeting are bit-identical. Off "
+        "zero the bound's compression is scaled by unemployment's distance over "
+        "target: whole at and above the start, none at and below "
+        "`treasury_zlb_taper_end`, whole in a published contraction or trough. It "
+        "acts only where the compression acts (the funds rate at or under "
+        "`ZLB_RATE`, the VIX above 20, curve inflation under 4). At 0.0 it is "
+        "also left out of the model's digest",
+    "treasury_zlb_taper_end":
+        "read only with `treasury_zlb_taper_start` set, and then under it; at "
+        "0.0 it is left out of the model's digest",
     "quote_spread_vix_slope":
         "inert at 0.0: `vix_spread_multiplier_with` returns the shipped "
         "`1 + max(0, (vix - 15) / 30)` itself (a branch), so every stock quote "

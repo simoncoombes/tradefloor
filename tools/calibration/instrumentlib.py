@@ -267,6 +267,8 @@ PARAM_SPECS: dict[str, dict] = {
     "market_ladder_tick_spacing": {"kind": "abs", "step_unit": 1.0, "hard_range": (0.0, 1.0), "derived": False},
     "quote_spread_vix_slope": {"kind": "abs", "step_unit": 0.005, "hard_range": (0.0, 1.0), "derived": False},
     "fed_liftoff_gap": {"kind": "abs", "step_unit": 0.05, "hard_range": (-3.0, 3.0), "derived": False},
+    "treasury_zlb_taper_start": {"kind": "abs", "step_unit": 0.05, "hard_range": (0.0, 3.0), "derived": False},
+    "treasury_zlb_taper_end": {"kind": "abs", "step_unit": 0.05, "hard_range": (-3.0, 3.0), "derived": False},
     "volume_idio_scale_on_vol": {"kind": "abs", "step_unit": 1.0, "hard_range": (0.0, 1.0), "derived": False},
     # The index options, their surface and their dealer (pt-v22 phase 2): two
     # switches and the surface's and the dealer's dials; none moves a price.
