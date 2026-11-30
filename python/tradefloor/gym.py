@@ -666,99 +666,28 @@ class TradingEnv(_Base):
         return int(rng.integers(2**32))
 
     def _within_cap(self, weights):
-        """The target weights, scaled down if they ask for more than the cap.
-
-        Returns the weights and whether they were scaled. An action whose
-        absolute weights sum past the cap is scaled as a whole to a gross of
-        ``max_leverage / (1 + _FILL_COST * max_leverage)``: the most a book
-        can hold at the cap after paying fills that cost ``_FILL_COST`` of
-        what they buy. Scaling every weight by one factor keeps the action's
-        proportions, so the position a policy gets does not depend on which
-        name comes first in the roster.
-        """
-        if self.max_leverage is None:
-            return weights, False
-        room = self.max_leverage / (1.0 + _FILL_COST * self.max_leverage)
-        gross = float(_np.abs(weights).sum())
-        if gross <= room:
-            return weights, False
-        return weights * (room / gross), True
+        """See :func:`_cap`."""
+        return _cap(weights, self.max_leverage)
 
     def _prices(self):
         # Asserted rather than assumed: these helpers are only reachable after
         # reset(), but nothing enforced that across a method boundary, and a
         # helper called early would have failed on None with a worse message.
         assert self._engine is not None, "engine not built - call reset()"
-        import struct
-        return _np.array(
-            struct.unpack("<%dd" % self.n, self._engine.prices()), dtype=_np.float64
-        )
+        return _prices_of(self._engine, self.n)
 
     def _rebalance(self, weights) -> tuple[int, float, float]:
-        """Trade towards the target weights.
-
-        Returns how many trades were refused, the dollars traded, and what
-        the fills paid against the last price before trading.
-        """
+        """See :func:`_rebalance_book`."""
         assert self._engine is not None and self._portfolio is not None
-        prices = self._prices()
-        worth = self._portfolio.net_worth(self._engine)
-        shrinking, growing = [], []
-        for i, ticker in enumerate(self._engine.tickers):
-            if prices[i] <= 0:
-                continue
-            target = weights[i] * worth / prices[i]
-            held = self._portfolio.positions.get(ticker, _Zero).quantity
-            delta = target - held
-            # A threshold, so floating-point dust does not generate a trade
-            # every step. One share is the smallest unit anyone would act on.
-            if abs(delta) < 1.0:
-                continue
-            (shrinking if abs(target) < abs(held) else growing).append(
-                (ticker, delta))
-        # Every trade that shrinks a position goes before any that grows one.
-        # In roster order, a move from one name at 1.9x into another at 1.9x
-        # bought first when the new name came first, and the cap refused it.
-        rejected = 0
-        traded = cost = 0.0
-        last = dict(zip(self._engine.tickers, prices))
-        for ticker, delta in shrinking + growing:
-            try:
-                fill = self._portfolio.execute(self._engine, ticker, delta)
-                quantity = float(fill.get("quantity", 0.0))
-                traded += abs(float(fill.get("notional", 0.0)))
-                cost += quantity * (float(fill.get("price", last[ticker])) - last[ticker])
-            except (OrderError, ValidationError):
-                # A refused trade is information, not a failure. Being unable
-                # to reach a target -- because the book is thin or leverage is
-                # capped -- is a fact about the action, and the agent should
-                # experience it rather than have the episode die.
-                rejected += 1
-        return rejected, traded, cost
+        return _rebalance_book(self._engine, self._portfolio, weights,
+                               self._prices())
 
     def _observe(self):
         assert self._engine is not None and self._portfolio is not None
         prices = self._prices()
-        # Log returns, not levels: a level says nothing without its history,
-        # and the range across a roster spans two orders of magnitude.
-        with _np.errstate(divide="ignore", invalid="ignore"):
-            returns = _np.log(prices / self._prev_prices)
-        returns = _np.nan_to_num(returns, nan=0.0, posinf=0.0, neginf=0.0)
+        returns = _log_returns(prices, self._prev_prices)
         self._prev_prices = prices
-
-        worth = self._portfolio.net_worth(self._engine)
-        denom = worth if worth > 0 else 1.0
-        holdings = _np.array(
-            [
-                self._portfolio.positions.get(t, _Zero).quantity * p / denom
-                for t, p in zip(self._engine.tickers, prices)
-            ],
-            dtype=_np.float64,
-        )
-        cash_fraction = _np.array([self._portfolio.cash / denom], dtype=_np.float64)
-        return _np.ascontiguousarray(
-            _np.concatenate([returns, holdings, cash_fraction]), dtype=_np.float64
-        )
+        return _account_observation(self._engine, self._portfolio, prices, returns)
 
     def __getattr__(self, name: str) -> Any:
         # Only reached when normal lookup fails. With gymnasium installed
@@ -949,6 +878,98 @@ def _scenario_pool(scenarios: Any) -> tuple | None:
     for item in pool:
         _fresh_scenario(item)           # refuses a bad entry now, not mid-run
     return pool
+
+
+# -- the account's arithmetic, shared with tradefloor.marl ------------------
+
+def _cap(weights, max_leverage):
+    """The target weights, scaled down if they ask for more than the cap.
+
+    Returns the weights and whether they were scaled. An action whose
+    absolute weights sum past the cap is scaled as a whole to a gross of
+    ``max_leverage / (1 + _FILL_COST * max_leverage)``: the most a book
+    can hold at the cap after paying fills that cost ``_FILL_COST`` of
+    what they buy. Scaling every weight by one factor keeps the action's
+    proportions, so the position a policy gets does not depend on which
+    name comes first in the roster.
+    """
+    if max_leverage is None:
+        return weights, False
+    room = max_leverage / (1.0 + _FILL_COST * max_leverage)
+    gross = float(_np.abs(weights).sum())
+    if gross <= room:
+        return weights, False
+    return weights * (room / gross), True
+
+
+def _prices_of(engine: Engine, n: int):
+    import struct
+    return _np.array(struct.unpack("<%dd" % n, engine.prices()), dtype=_np.float64)
+
+
+def _log_returns(prices, previous):
+    # Log returns, not levels: a level says nothing without its history,
+    # and the range across a roster spans two orders of magnitude.
+    with _np.errstate(divide="ignore", invalid="ignore"):
+        returns = _np.log(prices / previous)
+    return _np.nan_to_num(returns, nan=0.0, posinf=0.0, neginf=0.0)
+
+
+def _rebalance_book(engine: Engine, portfolio: Portfolio, weights,
+                    prices) -> tuple[int, float, float]:
+    """Trade ``portfolio`` towards the target weights.
+
+    Returns how many trades were refused, the dollars traded, and what
+    the fills paid against the last price before trading.
+    """
+    worth = portfolio.net_worth(engine)
+    shrinking, growing = [], []
+    for i, ticker in enumerate(engine.tickers):
+        if prices[i] <= 0:
+            continue
+        target = weights[i] * worth / prices[i]
+        held = portfolio.positions.get(ticker, _Zero).quantity
+        delta = target - held
+        # A threshold, so floating-point dust does not generate a trade
+        # every step. One share is the smallest unit anyone would act on.
+        if abs(delta) < 1.0:
+            continue
+        (shrinking if abs(target) < abs(held) else growing).append(
+            (ticker, delta))
+    # Every trade that shrinks a position goes before any that grows one.
+    # In roster order, a move from one name at 1.9x into another at 1.9x
+    # bought first when the new name came first, and the cap refused it.
+    rejected = 0
+    traded = cost = 0.0
+    last = dict(zip(engine.tickers, prices))
+    for ticker, delta in shrinking + growing:
+        try:
+            fill = portfolio.execute(engine, ticker, delta)
+            quantity = float(fill.get("quantity", 0.0))
+            traded += abs(float(fill.get("notional", 0.0)))
+            cost += quantity * (float(fill.get("price", last[ticker])) - last[ticker])
+        except (OrderError, ValidationError):
+            # A refused trade is information, not a failure. Being unable
+            # to reach a target -- because the book is thin or leverage is
+            # capped -- is a fact about the action, and the agent should
+            # experience it rather than have the episode die.
+            rejected += 1
+    return rejected, traded, cost
+
+
+def _account_observation(engine: Engine, portfolio: Portfolio, prices, returns):
+    """Returns, holdings over net worth, and cash over net worth."""
+    worth = portfolio.net_worth(engine)
+    denom = worth if worth > 0 else 1.0
+    holdings = _np.array(
+        [portfolio.positions.get(t, _Zero).quantity * p / denom
+         for t, p in zip(engine.tickers, prices)],
+        dtype=_np.float64,
+    )
+    cash_fraction = _np.array([portfolio.cash / denom], dtype=_np.float64)
+    return _np.ascontiguousarray(
+        _np.concatenate([returns, holdings, cash_fraction]), dtype=_np.float64
+    )
 
 
 #: What an action means. See `TradingEnv._targets`.
