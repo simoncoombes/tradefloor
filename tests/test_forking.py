@@ -318,6 +318,25 @@ def test_a_checkpoint_of_a_custom_model_resumes_under_that_model():
     assert differences(state(restored), state(engine)) == []
 
 
+def test_a_fork_with_the_cpi_pce_wedge_on_continues_bit_for_bit():
+    """The wedge on, through a fork and 25 days of meetings.
+
+    `_nothing_dormant` holds `cpi_pce_wedge` at 0.0 (see its note), so this
+    is the fork check that runs it on: a mid-day parent at the tape's 0.43
+    and its fork, continued past several meetings, stay identical; and the
+    same parent with the wedge off ends elsewhere, so the wedge acted.
+    """
+    on = tf.ModelParams.from_preset("pt-v22", cpi_pce_wedge=0.43)
+    parent = _mid_day_parent(on, CRISIS)
+    fork, = tf.branch(parent, 1)
+    assert differences(state(fork), state(parent)) == []
+    _continue(parent)
+    _continue(fork)
+    assert differences(state(fork), state(parent)) == []
+    off = _continue(_mid_day_parent(tf.ModelParams.from_preset("pt-v22"), CRISIS))
+    assert differences(state(off), state(parent)) != []
+
+
 # --------------------------------------------------------------------------
 # 3. A fork starts where its source stood
 # --------------------------------------------------------------------------
@@ -1046,6 +1065,14 @@ def _nothing_dormant():
                    # The macro-cycle switches are 0.0 or 1.0.
                    cycle_us_calibration=1.0,
                    fed_liftoff_rule=1.0,
+                   # The CPI-PCE wedge carries no snapshot field, and at a
+                   # blanket 0.05 it moves the bank's CPI-terms target, which
+                   # takes this scenario's stress cut off its inflation gate,
+                   # so the guard below could no longer see
+                   # `fed_stress_vix_max`. Held at its shipped 0.0 here; its
+                   # own tests are in economy::central_bank and
+                   # economy::daily.
+                   cpi_pce_wedge=0.0,
                    market_pe_buybacks=1.0,
                    # ... and so is its knee's fixed-level switch.
                    vix_anchor_weight_level_knee_fixed=1.0,

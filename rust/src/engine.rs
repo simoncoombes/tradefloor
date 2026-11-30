@@ -10467,6 +10467,7 @@ impl Engine {
         crate::economy::PolicyOptions {
             calendar: self.macro_calendar(),
             liftoff: self.params.fed_liftoff_rule,
+            cpi_pce_wedge: self.params.cpi_pce_wedge,
             // The meeting reads the phase after tonight's transition, as it
             // did; under the nowcast that is the belief, which the transition
             // does not move.
@@ -10732,6 +10733,7 @@ impl Engine {
             usd_safe_haven_gain: self.params.usd_safe_haven_gain,
             oil_inflation_tracked: self.carries_oil_inflation_level(),
             core_trend: self.core_trend,
+            cpi_pce_wedge: self.params.cpi_pce_wedge,
             oil_price_floor: self.params.oil_price_floor,
             oil_price_ceiling: self.params.oil_price_ceiling,
             oil_inflation_passthrough: self.params.oil_inflation_passthrough,

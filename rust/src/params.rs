@@ -6001,6 +6001,20 @@ pub struct ModelParams {
     /// `economy::central_bank`.
     pub fed_liftoff_rule: f64,
 
+    /// The CPI-PCE wedge, points. The model's inflation anchor and the bank's
+    /// target are 2.0, the Fed's PCE target, while every row reads the
+    /// model's inflation as CPI. Off zero, the month-start step closes
+    /// headline's gap to 2.0 + this (`economy::daily::inflation_anchor`),
+    /// and the bank's meeting reads its target as 2.0 + this in CPI terms,
+    /// with PCE's 2.0 itself never moved (`economy::central_bank`). 0.0, on
+    /// every shipped preset, is a branch in both places, and a value of 0.0
+    /// is left out of the model's digest.
+    ///
+    /// On the tape CPI less PCE averages 0.43 a year (headline, 1990-2025;
+    /// core 0.42; 0.32 since 2012). Its screening value is set by a rule, not
+    /// here. In [0, 2].
+    pub cpi_pce_wedge: f64,
+
     /// Switch that includes buybacks in the earnings behind `market_pe`.
     /// 0.0, which pt-v1 through pt-v18 carry, leaves them out; pt-v19 and
     /// pt-v20 ship 1.0.
@@ -9420,6 +9434,7 @@ impl ModelParams {
             macro_calendar_days_per_year: 365.0,
             cycle_us_calibration: 0.0,
             fed_liftoff_rule: 0.0,
+            cpi_pce_wedge: 0.0,
             market_pe_buybacks: 0.0,
             vix_anchor_centre: 0.0,
             vix_anchor_weight_level: 0.0,
@@ -12405,6 +12420,7 @@ impl ModelParams {
             "macro_calendar_days_per_year" => self.macro_calendar_days_per_year,
             "cycle_us_calibration" => self.cycle_us_calibration,
             "fed_liftoff_rule" => self.fed_liftoff_rule,
+            "cpi_pce_wedge" => self.cpi_pce_wedge,
             "market_pe_buybacks" => self.market_pe_buybacks,
             "vix_anchor_centre" => self.vix_anchor_centre,
             "vix_anchor_weight_level" => self.vix_anchor_weight_level,
@@ -12903,6 +12919,7 @@ impl ModelParams {
             "macro_calendar_days_per_year" => out.macro_calendar_days_per_year = value,
             "cycle_us_calibration" => out.cycle_us_calibration = value,
             "fed_liftoff_rule" => out.fed_liftoff_rule = value,
+            "cpi_pce_wedge" => out.cpi_pce_wedge = value,
             "market_pe_buybacks" => out.market_pe_buybacks = value,
             "vix_anchor_centre" => out.vix_anchor_centre = value,
             "vix_anchor_weight_level" => out.vix_anchor_weight_level = value,
@@ -15370,6 +15387,12 @@ impl ModelParams {
                  apart) or 1 (one tick apart after the touch, in the market's settlement only).",
                 self.market_ladder_tick_spacing));
         }
+        if !(self.cpi_pce_wedge.is_finite() && (0.0..=2.0).contains(&self.cpi_pce_wedge)) {
+            return Err(format!(
+                "cpi_pce_wedge is {}. It is the CPI-PCE wedge in points, in [0, 2]: 0 keeps the 2.0 anchor and target, \
+                 and off zero CPI's anchor and the bank's CPI-terms target are 2.0 + this.",
+                self.cpi_pce_wedge));
+        }
         if !(self.quote_spread_vix_slope.is_finite()
             && (0.0..=1.0).contains(&self.quote_spread_vix_slope)) {
             return Err(format!(
@@ -15996,6 +16019,7 @@ fn shipped_digests() -> &'static [(&'static str, String)] {
 /// recorded state hash of a custom model moves. Only a switch whose zero is
 /// a branch belongs here; a dial whose zero is arithmetic does not.
 pub const DIGEST_SILENT_AT_ZERO: &[&str] = &[
+    "cpi_pce_wedge",
     "maker_ladder_tick_spacing",
     "market_ladder_tick_spacing",
     "quote_spread_vix_slope",
@@ -16355,6 +16379,7 @@ pub fn settable_names() -> Vec<&'static str> {
         "macro_calendar_days_per_year",
         "cycle_us_calibration",
         "fed_liftoff_rule",
+        "cpi_pce_wedge",
         "market_pe_buybacks",
         "vix_anchor_centre",
         "vix_anchor_weight_level",
@@ -16808,7 +16833,8 @@ mod tests {
     /// ranges.
     #[test]
     fn the_settlement_ladder_and_the_spread_slope_are_silent_at_zero() {
-        for (name, on, refused) in [("market_ladder_tick_spacing", 1.0, 0.5), ("quote_spread_vix_slope", 0.05, 1.5)] {
+        for (name, on, refused) in [("market_ladder_tick_spacing", 1.0, 0.5), ("quote_spread_vix_slope", 0.05, 1.5),
+                                    ("cpi_pce_wedge", 0.43, 3.0)] {
             assert!(settable_names().contains(&name), "{name} is settable");
             assert!(DIGEST_SILENT_AT_ZERO.contains(&name), "{name} is left out of the digest at 0");
             for preset in ["pt-v20", "pt-v21", "pt-v22"] {

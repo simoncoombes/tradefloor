@@ -508,6 +508,9 @@ ZERO_SHIPPED_RANGES: dict[str, tuple[float, float]] = {
     # the shipped 1/30, 1/15 doubles it).
     "market_ladder_tick_spacing": (0.0, 1.0),
     "quote_spread_vix_slope": (0.0, 0.0667),
+    # The CPI-PCE wedge (v23 step 10's leg 2): 0 is the 2.0 anchor; the
+    # 1990-2025 tape's headline wedge is 0.43.
+    "cpi_pce_wedge": (0.0, 1.0),
     "volume_idio_scale_on_vol": (0.0, 1.0),
     # The index options, their surface and their dealer (pt-v22 phase 2):
     # two switches, the surface's skew, curvature, term premia and earnings
