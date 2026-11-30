@@ -275,3 +275,33 @@ fn implementation_is_deterministic() {
 // excluded from the published package; the guard reads only `src/` and ships.
 // It also stopped reading each file at its first `#[cfg(test)]` line, which
 // hid a `f64::ln` in `market/factor_vol.rs` from it.
+
+/// `mathx::log_v8`, the fdlibm port the reference transcriptions read, must
+/// equal V8's `Math.log` on every recorded `log` case (MUSL's `log`, which
+/// `mathx::log` uses, need not and does not everywhere). The last case is the
+/// ratio where the reference step's oil market response met the difference
+/// (economy-trajectory-volatile-contraction, 2026-11-30): V8 gives
+/// -0.28044478022141406, MUSL one bit away.
+#[test]
+fn fdlibm_log_matches_v8() {
+    let raw = fs::read_to_string(vectors_path()).expect("mathx-v8.json");
+    let file: File = serde_json::from_str(&raw).expect("parse mathx-v8.json");
+    let mut checked = 0;
+    for v in file.vectors.iter().filter(|v| v.function == "log") {
+        let inputs = v.inputs.as_ref().expect("log vectors carry inputs");
+        for (input, want) in inputs.iter().zip(&v.outputs) {
+            let x = parse_bits(input);
+            let got = tradefloor::mathx::log_v8(x);
+            let want = parse_bits(want);
+            assert!(
+                got.to_bits() == want.to_bits() || (got.is_nan() && want.is_nan()),
+                "log_v8({x:e}) = {got:e}, V8 {want:e} ({})",
+                v.domain
+            );
+            checked += 1;
+        }
+    }
+    assert!(checked > 3000, "only {checked} log cases");
+    let ratio = 44.76852838179675_f64 / 59.26092678365682;
+    assert_eq!(tradefloor::mathx::log_v8(ratio), -0.28044478022141406);
+}

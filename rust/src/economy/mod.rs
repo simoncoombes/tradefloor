@@ -35,6 +35,7 @@
 pub mod central_bank;
 pub mod cycle;
 pub mod daily;
+pub mod fomc_calendar;
 mod invariants;
 pub mod reference;
 pub mod state;

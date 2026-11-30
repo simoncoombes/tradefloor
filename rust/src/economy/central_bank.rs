@@ -280,6 +280,13 @@ pub struct PolicyOptions {
     /// nothing sets it: making it the engine's rule is the cutover's
     /// decision, as for `DailyInputs::reference_step`.
     pub reference_rule: bool,
+    /// The reference implementation's meeting calendar since 2026-11-30:
+    /// the next meeting is the next scheduled FOMC decision, a Wednesday at
+    /// 14:00 on the Board's pattern ([`super::fomc_calendar`]), with no
+    /// crisis cadence; the uniform the cadence drew is still taken, as the
+    /// reference still takes it. `false`, on every preset, is the drawn
+    /// 42-55 (crisis 21-30) day interval that stood.
+    pub reference_calendar: bool,
 }
 
 /// [`PolicyOptions::shipped`].
@@ -328,6 +335,7 @@ impl PolicyOptions {
             path_owed_excluded: false,
             credit_carry: 0.0,
             reference_rule: false,
+            reference_calendar: false,
         }
     }
 }
@@ -1188,7 +1196,11 @@ pub fn update_central_bank_with(
     // Intervals are calendar days; on another macro calendar they are scaled
     // to its steps (`MacroCalendar::scale_days`, the literal as shipped).
     let cal = options.calendar;
-    new_cb.next_meeting_date = if inflation_crisis {
+    new_cb.next_meeting_date = if options.reference_calendar {
+        // The reference's calendar: the draw is taken and discarded.
+        let _ = rng.next_f64();
+        super::fomc_calendar::next_fomc_decision(current_timestamp)
+    } else if inflation_crisis {
         // Crisis cadence: 21-30 days.
         current_timestamp + cal.scale_days(21 + (rng.next_f64() * 10.0).floor() as i64) * 24 * 60
     } else {

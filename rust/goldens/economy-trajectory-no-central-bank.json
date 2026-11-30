@@ -66,8 +66,8 @@
   ]
  },
  "initialCentralBank": {
-  "lastMeetingDate": 0,
-  "nextMeetingDate": 64800,
+  "lastMeetingDate": -31260,
+  "nextMeetingDate": 39300,
   "targetInflation": "4000000000000000",
   "targetUnemployment": "4010000000000000",
   "qeActive": false,

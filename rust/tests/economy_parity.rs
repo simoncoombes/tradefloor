@@ -44,6 +44,10 @@
 //! - `PolicyOptions::reference_rule`: the reference's inertial Taylor rule
 //!   in quarter points in place of the ladder (its 2026-11-30 Fed fix,
 //!   `reference_decision`); no engine dial;
+//! - `PolicyOptions::reference_calendar`: the reference's FOMC calendar
+//!   (`economy::fomc_calendar`, eight Wednesdays a year at 14:00, its
+//!   2026-11-30 engine audit), with the opening central bank on it
+//!   (`create_initial_central_bank_state_on_calendar`); no engine dial;
 //! - `DailyInputs::reference_step`: the reference's daily step whole
 //!   (`economy::reference`), the credit roll, the lagged real rate, Okun's
 //!   units, oil's clearing model, the fitted VIX and its calendar among it.
@@ -177,6 +181,7 @@ fn reference_meeting() -> PolicyOptions {
     let mut o = PolicyOptions::shipped();
     o.credit_carry = 1.0;
     o.reference_rule = true;
+    o.reference_calendar = true;
     o
 }
 
@@ -496,7 +501,7 @@ fn check_trajectory(file: &str) {
     economy.business_confidence = bits(init["businessConfidence"].as_str().unwrap());
     checked += check_economy(&mut problems, "initialEconomy", &economy, init);
 
-    let mut central_bank = create_initial_central_bank_state(0);
+    let mut central_bank = create_initial_central_bank_state_on_calendar(0);
 
     let mut first_divergence: Option<i64> = None;
 

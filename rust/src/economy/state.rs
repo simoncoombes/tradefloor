@@ -871,6 +871,18 @@ pub fn create_initial_central_bank_state(start_timestamp: i64) -> CentralBankSta
     }
 }
 
+/// The opening central bank on the reference implementation's meeting
+/// calendar (2026-11-30): the last scheduled decision at or before the start
+/// and the next one after it ([`super::fomc_calendar`]). For the parity
+/// tests, with `PolicyOptions::reference_calendar`; no preset reads it.
+pub fn create_initial_central_bank_state_on_calendar(start_timestamp: i64) -> CentralBankState {
+    CentralBankState {
+        last_meeting_date: super::fomc_calendar::previous_fomc_decision(start_timestamp),
+        next_meeting_date: super::fomc_calendar::next_fomc_decision(start_timestamp),
+        ..create_initial_central_bank_state(start_timestamp)
+    }
+}
+
 /// An active economic shock, as `update_economy_daily` reads it.
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[non_exhaustive]

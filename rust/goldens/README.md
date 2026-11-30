@@ -29,6 +29,14 @@
 > and its news, the inflation-scaled 10Y news, no stock-bond step) and the
 > thirteen roster files, whose openings and ratings move with it.
 >
+> Nineteen again on 2026-11-30 for the engine audit (`engine-audit` in
+> `accepted-drift.txt`), same runtime: the six economy files (the FOMC
+> meets on its calendar, eight Wednesdays a year at 14:00, so every
+> meeting's date and the opening central bank move) and the thirteen
+> roster files (the opening universe: sector leverage, share prices,
+> blue-chip order, the balance sheet scaled with the business, sector
+> rating tables).
+>
 > tradefloor's copy (`rust/goldens/`, synced with `rust/sync-goldens.py`)
 > gates what the crate ports faithfully, as its `sync-goldens.py` header
 > lists. The economy vectors are held against the crate's transcription of

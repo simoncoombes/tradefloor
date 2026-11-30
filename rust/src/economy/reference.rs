@@ -254,7 +254,7 @@ pub fn with_oil_balance_shock(economy: &EconomyState, previous_price: f64) -> Ec
     }
     let mut next = economy.clone();
     next.oil_balance_shock = economy.oil_balance_shock
-        + OIL_SHORT_RUN_ELASTICITY * mathx::log(economy.oil_price / previous_price);
+        + OIL_SHORT_RUN_ELASTICITY * mathx::log_v8(economy.oil_price / previous_price);
     next
 }
 
@@ -707,7 +707,8 @@ pub fn update_economy_daily_reference(
             35.0,
             150.0,
         );
-        let price_gap = mathx::log(economy.oil_price / oil_fundamental);
+        // V8's own log: MUSL's differs in the last bit on some ratios (mathx::log_v8).
+        let price_gap = mathx::log_v8(economy.oil_price / oil_fundamental);
         new_state.oil_balance_shock = if balance_shock.abs() > 1e-6 { balance_shock } else { 0.0 };
         new_state.oil_market_response = market_response
             + (OIL_LONG_RUN_ELASTICITY * price_gap - market_response) / OIL_RESPONSE_ADJUSTMENT_DAYS;

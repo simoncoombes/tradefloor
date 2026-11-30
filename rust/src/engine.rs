@@ -10481,6 +10481,8 @@ impl Engine {
             // The reference implementation's inertial rule is the cutover's
             // choice and no preset makes it; see `reference_decision`.
             reference_rule: false,
+            // The reference's meeting calendar, like its rule: parity tests only.
+            reference_calendar: false,
         }
     }
 
