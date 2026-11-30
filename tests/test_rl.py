@@ -435,3 +435,33 @@ def test_the_validation_callback_refuses_a_bad_env_when_built():
     with pytest.raises(ValidationError, match="trains on"):
         model.learn(total_timesteps=16,
                     callback=rl.validation_callback(shared, rl.VALIDATION_SEEDS[:1]))
+
+
+def test_the_ppo_study_trains_saves_without_pickle_and_scores(tmp_path):
+    _sb3()
+    pytest.importorskip("safetensors")
+    import importlib.util
+    import pathlib
+
+    path = (pathlib.Path(__file__).resolve().parent.parent
+            / "examples" / "rl-gymnasium" / "study.py")
+    spec = importlib.util.spec_from_file_location("rl_study", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    small = {"names": 3, "days": 1, "model": "pt-v20"}
+    for seed in (0, 1):
+        run = module.train(seed, timesteps=32, train_seeds=range(2), out=tmp_path,
+                           env_kwargs=small, ppo_kwargs={"n_steps": 32, "batch_size": 16})
+        assert sorted(p.name for p in run.iterdir()) == [
+            "policy.safetensors", "train.json", "vecnormalize.json"]
+    result = module.score(eval_count=2, out=tmp_path, env_kwargs=small, write=False)
+    names = set(result["comparison"]["results"])
+    assert names == {"cash", "equal weight", "random", "PPO seed 0", "PPO seed 1"}
+    assert set(result["vs_equal_weight"]) >= {"PPO seed 0", "PPO seed 1"}
+    # Loading twice gives the same policy: the weights and statistics round-trip.
+    import gymnasium as gym
+    env = gym.make("Tradefloor/Portfolio-v0", **small)
+    obs, _ = env.reset(seed=5)
+    a, _ = module.load(tmp_path / "ppo-seed0", env)
+    b, _ = module.load(tmp_path / "ppo-seed0", env)
+    assert a.act(obs).tobytes() == b.act(obs).tobytes()
