@@ -213,6 +213,9 @@ mean turnover in SB3's logger under `tradefloor/`; `history=[]` collects
 them as a learning curve. `rl.VALIDATION_SEEDS` (from `2**33`) are apart
 from training draws and from `HELD_OUT_SEEDS`, and the callback refuses
 held-out seeds, so a run is tuned on one set and reported on another.
+Its env is a separate `gym.make` env without a seeds pool, since
+validating resets it. A model trained behind `VecNormalize` is scored
+through its current statistics.
 
 ```python
 curve = []

@@ -366,3 +366,56 @@ def test_the_validation_callback_refuses_held_out_seeds():
     _sb3()
     with pytest.raises(ValidationError, match="HELD_OUT"):
         rl.validation_callback(make(), tgym.HELD_OUT_SEEDS[:2])
+
+
+def _ppo(sb3, env, **kwargs):
+    import torch
+
+    torch.set_num_threads(1)
+    return sb3.PPO("MlpPolicy", env, n_steps=16, batch_size=8, seed=0,
+                   device="cpu", verbose=0, **kwargs)
+
+
+def test_the_validation_callback_counts_from_where_a_run_resumes():
+    sb3 = _sb3()
+    model = _ppo(sb3, make(seeds=[1]))
+    model.learn(total_timesteps=32)
+    history = []
+    callback = rl.validation_callback(make(), rl.VALIDATION_SEEDS[:1],
+                                      every=16, history=history)
+    model.learn(total_timesteps=32, callback=callback, reset_num_timesteps=False)
+    assert [h["timesteps"] for h in history] == [48, 64]
+
+
+def test_the_validation_callback_scores_through_the_models_vec_normalize(monkeypatch):
+    sb3 = _sb3()
+    from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
+
+    train = VecNormalize(DummyVecEnv([lambda: make(seeds=[1])]))
+    model = _ppo(sb3, train)
+    seen = []
+    real = rl.from_sb3
+    monkeypatch.setattr(rl, "from_sb3", lambda m, **kw: (seen.append(kw["normalize"]),
+                                                         real(m, **kw))[1])
+    model.learn(total_timesteps=16,
+                callback=rl.validation_callback(make(), rl.VALIDATION_SEEDS[:1], every=16))
+    assert seen == [train]
+
+
+def test_the_validation_callback_refuses_a_bad_env_when_built():
+    sb3 = _sb3()
+    with pytest.raises(ValidationError, match="pool"):
+        rl.validation_callback(make(seeds=[1, 2]))
+    with pytest.raises(ValidationError, match="at least one"):
+        rl.validation_callback(make(), [])
+    with pytest.raises(ValidationError, match="0 or more"):
+        rl.validation_callback(make(), [-1])
+    from stable_baselines3.common.env_util import make_vec_env
+
+    with pytest.raises(ValidationError, match="vector"):
+        rl.validation_callback(make_vec_env(lambda: make(), n_envs=1))
+    shared = make()
+    model = _ppo(sb3, shared)
+    with pytest.raises(ValidationError, match="trains on"):
+        model.learn(total_timesteps=16,
+                    callback=rl.validation_callback(shared, rl.VALIDATION_SEEDS[:1]))

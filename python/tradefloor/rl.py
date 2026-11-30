@@ -824,7 +824,7 @@ VALIDATION_SEEDS = range(2**33, 2**33 + 1_000)
 
 def validation_callback(env: Any, seeds: Iterable[int] = VALIDATION_SEEDS[:5], *,
                         every: int = 2_048, deterministic: bool = True,
-                        history: list | None = None) -> Any:
+                        history: list | None = None, normalize: Any = None) -> Any:
     """A Stable-Baselines3 callback that scores the policy while it trains.
 
     Every ``every`` environment steps it runs the policy being trained on
@@ -833,6 +833,12 @@ def validation_callback(env: Any, seeds: Iterable[int] = VALIDATION_SEEDS[:5], *
     ``tradefloor/``: median and worst return, worst drawdown and mean
     turnover. ``history``, when given, receives each summary with the
     step count, for a learning curve without a tracking service.
+
+    ``env`` is a single env of its own from ``gym.make``, built without a
+    seeds pool: not a vector env and not one the model trains on, since
+    validating resets it. A model that trains behind ``VecNormalize`` is
+    scored through the statistics it has at each validation: the model's
+    own VecNormalize by default, or ``normalize`` when given.
 
     Use :data:`VALIDATION_SEEDS` here and keep
     :data:`tradefloor.gym.HELD_OUT_SEEDS` for the final score, so the
@@ -845,6 +851,15 @@ def validation_callback(env: Any, seeds: Iterable[int] = VALIDATION_SEEDS[:5], *
     from .gym import HELD_OUT_SEEDS
 
     seeds = [int(s) for s in seeds]
+    if not seeds:
+        raise ValidationError("seeds must hold at least one seed")
+    if any(s < 0 for s in seeds):
+        raise ValidationError(f"seeds must be 0 or more, got {min(seeds)}")
+    if hasattr(env, "num_envs"):
+        raise ValidationError(
+            "validation_callback takes a single env of its own (gym.make), "
+            "not a vector env")
+    _check_scoring_env(env)
     if any(s in HELD_OUT_SEEDS for s in seeds):
         raise ValidationError(
             "validation seeds must not be HELD_OUT_SEEDS, which are for the "
@@ -857,11 +872,28 @@ def validation_callback(env: Any, seeds: Iterable[int] = VALIDATION_SEEDS[:5], *
             super().__init__()
             self._next = every
 
+        def _on_training_start(self) -> None:
+            # Counted from where this run starts, which is not 0 when
+            # learn() continues with reset_num_timesteps=False.
+            self._next = self.num_timesteps + every
+            mine = getattr(env, "unwrapped", env)
+            for trained in getattr(self.training_env, "envs", ()):
+                if getattr(trained, "unwrapped", trained) is mine:
+                    raise ValidationError(
+                        "validation_callback's env is one the model trains "
+                        "on, and validating would reset its episode; build "
+                        "a separate env for it")
+
         def _on_step(self) -> bool:
             if self.num_timesteps < self._next:
                 return True
-            self._next += every
-            policy = from_sb3(self.model, deterministic=deterministic)
+            while self._next <= self.num_timesteps:
+                self._next += every
+            stats = normalize
+            if stats is None:
+                stats = self.model.get_vec_normalize_env()
+            policy = from_sb3(self.model, deterministic=deterministic,
+                              normalize=stats)
             summary = evaluate_policy(policy, env, seeds).summary()
             for key in ("median_return", "worst_return", "worst_drawdown",
                         "mean_turnover"):
