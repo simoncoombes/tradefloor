@@ -115,8 +115,8 @@ bit on every statistic and seed, since the QE channel its dial scales
 never fired in 40 days. Its figures are in the pull request that added
 this tool and nowhere else.
 
-The pt-v14 to pt-v16 measurement runs on AWS through
-`tools/calibration/aws/user-data-shapley.sh` (`Universe.random(40,
+The pt-v14 to pt-v16 measurement runs on AWS through a box script kept
+in the project's private archive (`Universe.random(40,
 seed=111)`, seeds 1 to 30, 252 days, 128 subsets, 3,840 panels) and is
 pending; its figures replace this paragraph when it lands.
 """
