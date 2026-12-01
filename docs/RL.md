@@ -209,6 +209,12 @@ with an exact two-sided sign test.
 `examples/rl-gymnasium/quickstart.py` trains PPO on `Portfolio-v0` over a
 pool of 32 markets and scores it this way, and `examples/rl-ppo/` is a
 study of PPO on `TradingEnv` with its results.
+`examples/rl-gymnasium/README.md` has a five-run PPO study on
+`Portfolio-v0` and its follow-up, both negative results: every trained run
+lost to equal weight on markets it hadn't met. Neither a turnover penalty
+(0.0005 or 0.002) nor five times the training steps changed that, on 200
+further markets under a rule fixed before any run. A penalty does cut
+trading, from about 40-54 to 7-16 times net worth an episode.
 
 ### Checking a policy while it trains
 
