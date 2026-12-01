@@ -381,7 +381,7 @@ class World:
                  "_adv", "_ran", "_step_mids", "_step_opens", "_fork_worth",
                  "trusted_agents", "tampered", "history_days", "_history",
                  "margin_interest", "_origins", "_dividends_today",
-                 "population")
+                 "population", "commission_bps", "borrow_bps")
 
     def __init__(
         self,
@@ -404,6 +404,8 @@ class World:
         history_days: int = 0,
         margin_interest: bool = True,
         population: Any = None,
+        commission_bps: float = 0.0,
+        borrow_bps: float = 0.0,
     ) -> None:
         from . import _checks
         from .population import check as _check_population
@@ -436,6 +438,14 @@ class World:
         #: Borrowing pays the policy rate in the portfolios this world
         #: builds. Recorded in the summary and the manifest when off.
         self.margin_interest = bool(margin_interest)
+        # The fee rates' own checks (Portfolio's), before anything is built.
+        Portfolio(commission_bps=commission_bps, borrow_bps=borrow_bps)
+        #: The fee schedule of every portfolio this world builds: a
+        #: commission in basis points of each fill's notional and a
+        #: stock-borrow fee in basis points a year on shorts. Both 0 by
+        #: default; recorded in the summary and the manifest only when set.
+        self.commission_bps = float(commission_bps)
+        self.borrow_bps = float(borrow_bps)
         #: Every step on which agent code changed the engine or a portfolio,
         #: by label, as the error line that says what changed. Empty on an
         #: honest run.
@@ -489,7 +499,9 @@ class World:
         self._portfolios: dict[str, Portfolio] = {
             key: Portfolio(cash=self.cash, max_leverage=max_leverage,
                            owner=key or "agent",
-                           margin_interest=self.margin_interest)
+                           margin_interest=self.margin_interest,
+                           commission_bps=self.commission_bps,
+                           borrow_bps=self.borrow_bps)
             for key in self._agents}
         self.trace: list[dict[str, Any]] = []
         # The cash dividends each portfolio collected at today's open,
@@ -875,6 +887,9 @@ class World:
             access["trusted_agents"] = True
         if not self.margin_interest:
             access["margin_interest"] = False
+        if self.commission_bps or self.borrow_bps:
+            access["fee_schedule"] = {"commission_bps": self.commission_bps,
+                                      "borrow_bps": self.borrow_bps}
         hidden = [label for label, agent in self._agents.items()
                   if declares_hidden_state(agent)]
         if hidden:
@@ -1410,7 +1425,9 @@ class World:
                           # in which it happened.
                           trusted_agents=self.trusted_agents,
                           margin_interest=self.margin_interest,
-                          population=self.population)
+                          population=self.population,
+                          commission_bps=self.commission_bps,
+                          borrow_bps=self.borrow_bps)
             child.tampered = copy.deepcopy(self.tampered)
             child.engine = engine
             # Built with no warm-up of its own: the arm continues this
@@ -1978,6 +1995,10 @@ class World:
             out["trusted_agents"] = True
         if not self.margin_interest:
             out["margin_interest"] = False
+        if self.commission_bps or self.borrow_bps:
+            out["fee_schedule"] = {"commission_bps": self.commission_bps,
+                                   "borrow_bps": self.borrow_bps}
+            out["fees"] = dict(portfolio.fees)
         if declares_hidden_state(self._agents[label]):
             out["uses_hidden_state"] = True
         if self.tampered.get(label):

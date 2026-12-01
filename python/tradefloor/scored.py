@@ -153,7 +153,8 @@ class ScoredManifest:
         result = _plain(ranking.as_dict())
         doc = {
             "schema": SCHEMA, "call": "rank", "written_by": _written_by(),
-            "arguments": _plain({k: (list(call[k]) if k == "seeds" else call[k]) for k in _RANK_ARGS}),
+            "arguments": _plain({**{k: (list(call[k]) if k == "seeds" else call[k]) for k in _RANK_ARGS},
+                                 **{k: call[k] for k in _FEE_ARGS if call.get(k)}}),
             "components": _components(call["universe"], call.get("macro"), call.get("scenario"), call.get("model"),
                                       call["days"], call.get("history_days", 0)),
             "agents": agents,
