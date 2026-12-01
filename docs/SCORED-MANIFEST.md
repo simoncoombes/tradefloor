@@ -61,6 +61,26 @@ note, or the note is amended first, in its own commit.
 - **The file digest is an accident check, not a seal.** It covers `results` only and is unkeyed, so anyone editing the file can
   recompute it. An edit to the arguments, components or agents is caught by `reproduce()` re-running, not by `load()`.
 
+## The report
+`ScoredManifest.report(path)`, or `tradefloor report score.json -o score.html`, writes one static HTML page from an evaluate manifest
+alone (`tradefloor.report`). Nothing is re-run.
+- **Every figure is the scorecard's own.** The page rebuilds each card from the manifest (`Scorecard(**as_dict)`) and prints its fields
+  and read-only properties: P&L, return, final net worth, max drawdown, volatility, Sharpe, Sortino, the 5% expected shortfall, winning
+  days, profit factor, trades, turnover, impact, leverage, rejections, the explanation score and any fees.
+- **The curves:** net worth after each close, and the drawdown from the running peak (the peak starting at the cash given). Before
+  writing, the report checks that the drawdown's deepest point is `max_drawdown_pct` and the last net worth is `final_net_worth`, and
+  refuses rather than contradict its own card.
+- **The page:**
+  - inline CSS (light and dark) and inline SVG charts, each with its numbers in a table;
+  - every number once more as JSON in `<script type="application/json" id="report-data">`, which never runs;
+  - nothing loaded from outside;
+  - every string from the manifest HTML-escaped;
+  - the same manifest on the same build gives the same bytes.
+- **Not yet in it:** exposure, transaction costs and price attribution aren't in a manifest (no fill is recorded, and a card's
+  `as_dict()` leaves the exposure curve out). They need the run replayed, and come in a later version, as do rank manifests, which
+  are refused for now.
+- Tested in tests/test_run_report.py.
+
 ## Tests (in tests/test_scored_manifest.py)
 - **Round trip:** evaluate and rank, each recorded and then reproduced, on pt-v20 with two names and a few steps. Every card is equal.
 - **A known-answer manifest:** a small evaluate of reference StrategySpecs is committed at
