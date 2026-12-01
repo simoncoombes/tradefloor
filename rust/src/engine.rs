@@ -721,6 +721,7 @@ fn earnings_draw_key(marks: &[ReseedMark], key: u64, name: u64, quarter: i64) ->
 /// on or before the fork's day keeps its draws), and `from_meeting` is the
 /// day after the meeting in progress.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct ReseedMark {
     pub root: u64,
     pub from_day: i64,
