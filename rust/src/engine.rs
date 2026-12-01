@@ -10467,6 +10467,7 @@ impl Engine {
         crate::economy::PolicyOptions {
             calendar: self.macro_calendar(),
             liftoff: self.params.fed_liftoff_rule,
+            liftoff_gap: self.params.fed_liftoff_gap,
             // The meeting reads the phase after tonight's transition, as it
             // did; under the nowcast that is the belief, which the transition
             // does not move.
