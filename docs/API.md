@@ -107,6 +107,29 @@ day after the fork. To set macro fields by hand, call
 `shock.intervene(federal_funds_rate=0.06, corporate_bond_yield=0.075)` in
 place of `shock.apply`.
 
+### Reseeded forks
+A fork is a control: every branch replays the parent's random future draw for draw, so the only difference between two branches is
+the one you made. To ask what else could have happened from the same state, fork with a reseed:
+
+```python
+branches = engine.fork(200, reseed=0)        # branch i draws under reseed i
+one, = engine.fork(1, reseed=17)             # the same branch as branches[17]
+some = engine.fork(3, reseed=[5, 90, 4000])  # or name each one
+```
+
+A reseed changes the random future, not the world. Every generator moves to a new stream, and every keyed draw the market hasn't
+read yet moves with it: report surprises, the Fed guidance signal, the oil and rates noise and the oil forecast's paths. The
+following stay the parent's:
+- prices, books and the economy;
+- the earnings calendar's dates;
+- the long runs the forecasts are built on.
+
+A draw the market has already priced also stays as it was: the guidance for the meeting in progress, a report already under way,
+and the day's own forecast.
+
+The same state with the same reseed always gives the same branch. `fork(200, reseed=0)` and `fork(1, reseed=5)` share a branch, so
+batches that must not overlap take disjoint ranges. A reseeded branch snapshots, restores and checkpoints like any other.
+
 ### Rate-shock demo
 
 The examples are in this repository and not in the package, so clone it

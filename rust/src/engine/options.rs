@@ -1346,7 +1346,8 @@ impl Engine {
             return None;
         }
         let phi = self.skew_noise_keep();
-        let z = crate::rng::GameRng::keyed(self.skew_noise_key, crate::rng::SKEW_NOISE_TAG as u64, session as u64)
+        let key = self.day_key(self.skew_noise_key, crate::rng::reseed_slot::SKEW_NOISE, session);
+        let z = crate::rng::GameRng::keyed(key, crate::rng::SKEW_NOISE_TAG as u64, session as u64)
             .next_normal();
         let innovation = self.params.surface_skew_noise_sd * crate::mathx::sqrt(1.0 - phi * phi);
         Some(phi * self.skew_noise + innovation * z)

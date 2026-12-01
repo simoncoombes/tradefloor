@@ -617,6 +617,60 @@ pub mod stream {
     /// The sequence of every keyed generator ([`GameRng::keyed`](crate::rng::GameRng::keyed)): clear of
     /// the stream, surgery and wide-root sequences above.
     pub const KEYED_SEQUENCE: u32 = 1280;
+    /// The sequence base of a reseeded stream ([`GameRng::reseed`]): stream
+    /// `k` of a reseeded fork runs on `1536 + k`, clear of every base above,
+    /// so a reseeded branch traverses an orbit that no stream, surgery,
+    /// wide root or keyed generator ever does, and can never replay a
+    /// stretch of its parent's draws or of a fresh seed's.
+    pub const RESEED_SEQUENCE_BASE: u32 = 1536;
+}
+
+/// The tag of a reseeded fork (`Engine.fork(reseed=k)`), ASCII "RSED": mixed
+/// into the reseed root, into each rekeyed stream's seed and into each key a
+/// reseed mark moves, so nothing a reseed derives is anything a run, a
+/// surgery or a prehistory derives.
+pub const RESEED_TAG: u64 = 0x5253_4544;
+
+/// The root of one reseed: the caller's `k`, mixed with where the engine
+/// stands (`position`, the engine's day and its market stream's state), so
+/// reseed 7 taken on two different days is not one set of draws shifted,
+/// and the same state with the same `k` always gives the same root.
+///
+/// # The reseed derivation contract
+///
+/// A contract like the surgery derivation: a formula a reader reproduces,
+/// pinned by a golden test.
+/// - the root: `r = mix(mix(k ^ RESEED_TAG) ^ mix(position))`;
+/// - stream `id` at LCG state `s`: seed `mix(mix(s ^ (RESEED_TAG << 32 | id)) ^ r)`
+///   on sequence [`stream::RESEED_SEQUENCE_BASE`]` + id`;
+/// - a key `key` under slot `slot`: `mix(key ^ mix(r ^ (RESEED_TAG << 32 | slot)))`;
+///
+/// where `mix` is SplitMix64's finalizer.
+pub fn reseed_root(k: u64, position: u64) -> u64 {
+    splitmix64_mix(splitmix64_mix(k ^ RESEED_TAG) ^ splitmix64_mix(position))
+}
+
+/// A key moved by one reseed (root `root`), for the draw source `slot`. See
+/// [`reseed_root`] for the contract.
+pub fn reseed_key(key: u64, root: u64, slot: u64) -> u64 {
+    splitmix64_mix(key ^ splitmix64_mix(root ^ ((RESEED_TAG << 32) | slot)))
+}
+
+/// The draw sources a reseed mark moves, one slot each, so no two sources
+/// share a moved key. Stream ids where a source is a stream's (arrival,
+/// earnings), and 64 and up for the keyed state draws and the root-derived
+/// draws with no stream id.
+pub mod reseed_slot {
+    pub const ARRIVAL: u64 = super::stream::ARRIVAL as u64;
+    pub const EARNINGS: u64 = super::stream::EARNINGS as u64;
+    pub const FUTURES: u64 = super::stream::DERIVATIVES as u64;
+    pub const OIL_DRIFT: u64 = 64;
+    pub const CORE_TREND: u64 = 65;
+    pub const SPREAD_NOISE: u64 = 66;
+    pub const TERM_PREMIUM: u64 = 67;
+    pub const SKEW_NOISE: u64 = 68;
+    pub const GUIDANCE: u64 = 69;
+    pub const OIL_PATHS: u64 = 70;
 }
 
 /// The SplitMix64 output finalizer. Integer-only, exact on every platform.
@@ -1348,6 +1402,20 @@ impl GameRng {
         }
     }
 
+    /// Move this generator to a reseeded stream: a fresh PCG state derived
+    /// from its current one, the reseed root `root` and its stream id, on
+    /// sequence [`stream::RESEED_SEQUENCE_BASE`]` + stream_id` (the
+    /// contract in [`reseed_root`]). The spare is dropped. The draw counts,
+    /// the site, tag and day, and any log are kept, so an address keeps its
+    /// meaning. The caller refuses a generator with an overlay installed.
+    pub fn reseed(&mut self, root: u64, stream_id: u32) {
+        let seed = splitmix64_mix(
+            splitmix64_mix(self.pcg.state ^ ((RESEED_TAG << 32) | stream_id as u64)) ^ root,
+        );
+        self.pcg = Pcg32::new(seed, stream::RESEED_SEQUENCE_BASE + stream_id);
+        self.spare = None;
+    }
+
     /// Restore a generator to a snapshot. Exact, and O(1). The overlay and
     /// the log are not part of the position; the engine restores an
     /// overlay separately.
@@ -1623,6 +1691,69 @@ mod address_tests {
         let restored = GameRng::restore(rng.snapshot());
         assert_eq!(restored.positions(), (5, 5));
         assert_eq!(restored, rng);
+    }
+}
+
+#[cfg(test)]
+mod reseed_tests {
+    use super::*;
+
+    /// The reseed derivation is a contract: pinned to the formula written
+    /// out independently here, so a change to it fails loudly.
+    #[test]
+    fn reseed_derivation_is_the_documented_formula() {
+        fn mix(x: u64) -> u64 {
+            let mut z = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
+            z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+            z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+            z ^ (z >> 31)
+        }
+        let tag = 0x5253_4544u64;
+        for (k, pos) in [(0u64, 0u64), (7, 123_456_789), (u64::MAX, 42)] {
+            let r = reseed_root(k, pos);
+            assert_eq!(r, mix(mix(k ^ tag) ^ mix(pos)));
+            assert_eq!(reseed_key(99, r, 64), mix(99 ^ mix(r ^ ((tag << 32) | 64))));
+            for id in [0u32, 9, 11, 14] {
+                let mut g = GameRng::substream(42, id);
+                let _ = g.next_f64();
+                let s = g.pcg.state;
+                g.reseed(r, id);
+                let mut want = GameRng::new(mix(mix(s ^ ((tag << 32) | id as u64)) ^ r), 1536 + id);
+                for _ in 0..16 {
+                    assert_eq!(g.next_f64().to_bits(), want.next_f64().to_bits());
+                }
+            }
+        }
+    }
+
+    /// A reseed keeps the draw counts and drops the spare, and two roots
+    /// give two streams.
+    #[test]
+    fn reseed_keeps_counts_and_moves_the_stream() {
+        let mut a = GameRng::substream(3, 0);
+        let _ = a.next_normal();
+        let before = a.snapshot();
+        assert!(before.spare.is_some());
+        let mut b = a.clone();
+        a.reseed(1, 0);
+        b.reseed(2, 0);
+        let (sa, sb) = (a.snapshot(), b.snapshot());
+        assert!(sb.spare.is_none() && sb.increment == sa.increment);
+        assert_eq!((sa.uniforms, sa.normals), (before.uniforms, before.normals));
+        assert!(sa.spare.is_none());
+        assert_eq!(sa.increment, ((1536u64) << 1) | 1);
+        assert_ne!(a.next_f64().to_bits(), b.next_f64().to_bits());
+    }
+
+    /// The sequence base is clear of every other base.
+    #[test]
+    fn reseed_sequence_base_is_clear() {
+        let k = stream::COUNT as u32 + 5;
+        for base in [stream::STREAM_SEQUENCE_BASE, stream::SURGERY_SEQUENCE_BASE, stream::SEED64_SEQUENCE_BASE,
+                     stream::SEED64_SURGERY_SEQUENCE_BASE] {
+            assert!(base + k <= stream::RESEED_SEQUENCE_BASE || base >= stream::RESEED_SEQUENCE_BASE + k);
+        }
+        assert!(stream::KEYED_SEQUENCE < stream::RESEED_SEQUENCE_BASE);
     }
 }
 
