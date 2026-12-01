@@ -145,8 +145,9 @@ is scored on markets it never met.
 ### Training pools
 
 pt-v22 plays 504 sessions of market history when it builds an engine, which
-takes seconds over 8 names on a busy machine
-(`examples/rl-gymnasium/throughput.py` times it on yours). Over 120-step episodes that is most of
+takes 2.5 s over 8 names on an idle Graviton4 core, against 0.2 ms for a pooled reset
+(`examples/rl-gymnasium/throughput.py` times it on yours; the example README's
+"Throughput" table has the step and vector-env rates). Over 120-step episodes that is most of
 the training time. A pool of training markets pays that cost once per market:
 
 ```python
