@@ -35,6 +35,10 @@ _RANK_ARGS = ("seeds", "days", "steps_per_day", "ticks_per_step", "cash", "max_l
               "trusted_agents", "benchmark", "history_days", "margin_interest")
 
 
+#: An evaluate call's fee schedule, carried only when non-zero.
+_FEE_ARGS = ("commission_bps", "borrow_bps")
+
+
 class ReproductionError(ValidationError):
     """A scored manifest did not reproduce: the message names what differed."""
 
@@ -127,7 +131,9 @@ class ScoredManifest:
         results = {name: _plain(card.as_dict()) for name, card in cards.items()}
         doc = {
             "schema": SCHEMA, "call": "evaluate", "written_by": _written_by(),
-            "arguments": _plain({k: call[k] for k in _EVALUATE_ARGS}),
+            # The fee schedule only when it was set, so a manifest without fees is the document it always was.
+            "arguments": _plain({**{k: call[k] for k in _EVALUATE_ARGS},
+                                 **{k: call[k] for k in _FEE_ARGS if call.get(k)}}),
             "components": _components(call["universe"], call.get("macro"), call.get("scenario"), call.get("model"),
                                       call["days"], call.get("history_days", 0)),
             "agents": {name: _agent_entry(value) for name, value in agents.items()},

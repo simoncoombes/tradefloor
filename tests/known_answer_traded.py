@@ -102,8 +102,9 @@ SCORECARD_FIELDS = (
 #: pt-v21, so the digest of a run on one is the one it was before the field
 #: existed.
 #: `population_fingerprint` likewise: "" on every isolated run, which is
-#: every run this script makes.
-SCORECARD_NONZERO = ("dividends", "population_fingerprint")
+#: every run this script makes. `fee_schedule` and `fees` likewise: {} on a
+#: run without a fee schedule, which is every run this script makes.
+SCORECARD_NONZERO = ("dividends", "population_fingerprint", "fee_schedule", "fees")
 
 #: The scorecard fields hashed as a count of their lines.
 SCORECARD_COUNTED = ("errors", "partial_fills")
@@ -167,6 +168,13 @@ def _value(buf: bytearray, value) -> None:
         _int(buf, len(value))
         for item in value:
             _value(buf, item)
+    elif isinstance(value, dict):
+        # By key, so the order a dict was built in can't move a digest.
+        buf.extend(b"M")
+        _int(buf, len(value))
+        for key in sorted(value):
+            _text(buf, key)
+            _value(buf, value[key])
     else:
         raise TypeError(f"no canonical form for {type(value).__name__}")
 
