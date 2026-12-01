@@ -201,6 +201,32 @@ def test_the_throughput_script_measures_every_row():
     assert "reset, pooled" in module.render(result)
 
 
+def test_the_throughput_script_times_each_id_and_names_the_package():
+    """Every id, repeated vector rows with their range, and where tradefloor came from."""
+    import importlib.util
+    import json
+    import pathlib
+
+    path = (pathlib.Path(__file__).resolve().parent.parent
+            / "examples" / "rl-gymnasium" / "throughput.py")
+    spec = importlib.util.spec_from_file_location("rl_throughput", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    res = module.measure_ids(("Tradefloor/Trading-v0", "Tradefloor/Portfolio-v0"), resets=1, steps=4,
+                             envs=(1, 2), modes=("sync",), reps=2, names=2, model="pt-v20", days=1)
+    assert [r["env_id"] for r in res["results"]] == ["Tradefloor/Trading-v0", "Tradefloor/Portfolio-v0"]
+    for r in res["results"]:
+        assert [row["envs"] for row in r["vector"]] == [1, 2]
+        for row in r["vector"]:
+            lo, hi = row["steps_per_s_range"]
+            assert row["reps"] == 2 and 0 < lo <= row["steps_per_s"] <= hi
+    assert res["tradefloor_source"]["version"] and res["tradefloor_source"]["installed"]
+    # each id's new-market resets are held-out seeds no other id met (a built market is reused within a process)
+    a, b = (set(r["new_market_seeds"]) for r in res["results"])
+    assert a and b and not a & b
+    json.dumps(res)                                   # the --json record is plain JSON
+
+
 # -- Stable-Baselines3, when installed ----------------------------------------
 
 def _sb3():

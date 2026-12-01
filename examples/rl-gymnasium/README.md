@@ -14,7 +14,10 @@ python examples/rl-gymnasium/quickstart.py
 
 It prints the table and writes `artifacts/results.json` with the versions,
 the preset, the seeds and the training budget. `throughput.py` times resets,
-steps and vector environments on the machine it runs on.
+steps and vector environments on the machine it runs on: by default all three
+registered ids, sync and async vector envs at 1, 2, 4, 8 and 16 workers, each
+timed three times, with `--json` to keep every number, the machine and where
+`tradefloor` was installed from.
 
 ## Setup
 
