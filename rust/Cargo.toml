@@ -24,10 +24,10 @@ exclude = [
     # Checks or rewrites goldens/, which is not in the package, so it cannot
     # run from the published crate.
     "sync-goldens.py",
-    # Development probes, not user examples: divergence hunts, libm
-    # comparisons, single-function traces. Four of them read the excluded
+    # Development probes, not user examples: two divergence hunts and two
+    # single-function traces. The two divergence probes read the excluded
     # corpus, so `cargo run --example divergence` on the published crate
-    # fails at the first line, and the other five are noise on a crate page.
+    # fails at the first line, and the other two are noise on a crate page.
     # They live in the repository, where the corpus is.
     "examples/**",
     # The parity tests read the excluded corpus and PANIC when it is absent,

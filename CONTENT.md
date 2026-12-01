@@ -5,9 +5,6 @@ meet: the register, the banned constructions, the budgets and the per-surface
 rules. `RELEASING.md` holds the order things happen in at a release. This is
 the document to work from while writing.
 
-The register below moved here from the product brief when that document
-left the repository, because it is the half of it that still binds.
-
 Two tools check the mechanical half:
 
 ```
@@ -29,7 +26,7 @@ scanning for a fact, not being persuaded. This binds all prose in this
 repository and in `tradefloor-docs`: documentation, code comments, commit
 messages, pull request titles and bodies, UI copy, labels and error text.
 
-Rules, set by the plan owner:
+Rules:
 
 - Headings and labels are noun phrases. No commas, no trailing clauses, no
   verbs. "Excluded tables", not "What was left alone, and why".
@@ -54,9 +51,9 @@ When a sentence could open a blog post, rewrite it.
 
 The rules above are this repository's own and predate the standard named
 next. Since 2026-09-12 the reference for all copy here is
-`human-writing-prompt.md` in the `kill-ai-prose` repository, adopted by the
-plan owner. Where the two overlap they agree; where the prompt goes further,
-it governs. Its mechanically checkable rules are asserted by
+`human-writing-prompt.md` in the `kill-ai-prose` repository. Where the two
+overlap they agree; where the prompt goes further, it governs. Its
+mechanically checkable rules are asserted by
 `tests/test_brand_commitments.py`, which also records which of them were
 measured and deliberately left out, and with what counts. Its vocabulary
 lists are guidance rather than assertions, on the prompt's own terms: a word
@@ -76,18 +73,16 @@ prose.
 
 Dual-licensed MIT OR Apache-2.0, at the user's option, which is the
 Rust-ecosystem norm and what `pyproject.toml` and `rust/Cargo.toml` both
-declare. The repository must not reference the commercial product the engine
-was ported from.
+declare. Code and prose call the implementation the engine was ported from
+"the reference implementation" and do not name it.
 
-**The visual identity is deliberately decoupled from the subject matter.** A
-first attempt themed the documentation as trading-desk stationery, deriving
-its world from markets. The plan owner rejected it: theming the library to
-its domain reads as a game artifact and couples the library's identity to the
-product it was extracted from. The standing commitment is the contemporary
-enterprise documentation standard, executed straight, with the Anthropic and
-Mintlify class of developer documentation as the craft bar. Neutral ground,
-one accent, no costume, no subject-derived metaphor. Light and dark are both
-supported.
+**The visual identity is deliberately decoupled from the subject matter.**
+Theming the library to its domain reads as a game artifact, so the
+documentation does not derive its look from markets. The standing commitment
+is the contemporary enterprise documentation standard, executed straight,
+with the Anthropic and Mintlify class of developer documentation as the craft
+bar. Neutral ground, one accent, no costume, no subject-derived metaphor.
+Light and dark are both supported.
 
 ## Budgets
 
