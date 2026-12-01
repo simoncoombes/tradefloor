@@ -143,10 +143,24 @@ def test_the_brief_and_the_payload_travel_as_two_blocks_of_one_user_turn():
     assert "tool_choice" not in request and "tools" not in request
 
 
+def _http():
+    """The HTTP library the installed SDK's client is built on: `httpx2`
+    from anthropic 2.0, `httpx` before it. The mock transport has to be that
+    library's, or the SDK ignores it and the request leaves the process; the
+    anthropic<1.0 CI lane runs these tests on the older one."""
+    import importlib
+    anthropic = pytest.importorskip("anthropic")
+    for base in anthropic.DefaultHttpxClient.__mro__:
+        root = base.__module__.split(".")[0]
+        if root in ("httpx", "httpx2"):
+            return importlib.import_module(root)
+    pytest.fail(f"anthropic {anthropic.__version__}'s DefaultHttpxClient is built on neither httpx nor httpx2")
+
+
 def _sdk_client(handler):
     """A real SDK client whose HTTP requests are answered by `handler`."""
     anthropic = pytest.importorskip("anthropic")
-    httpx = pytest.importorskip("httpx2")
+    httpx = _http()
     # Not a credential: the transport never leaves the process.
     return anthropic.Anthropic(
         api_key="offline", max_retries=0,
@@ -165,7 +179,7 @@ def _message(text, *, stop_reason="end_turn"):
 @needs_sdk
 def test_the_sdk_builds_the_request_this_module_means():
     """The JSON body the SDK would send, read at the HTTP layer."""
-    import httpx2
+    httpx2 = _http()
 
     bodies = []
 
@@ -200,7 +214,7 @@ def test_the_sdk_builds_the_request_this_module_means():
                                         ("max_tokens", "max_tokens")])
 def test_a_refusal_or_a_cut_off_answer_is_a_decision_error(stop, match):
     """Neither is a considered hold, so neither may score as one."""
-    import httpx2
+    httpx2 = _http()
 
     def handler(request):
         return httpx2.Response(200, json=_message("{", stop_reason=stop))
@@ -213,7 +227,7 @@ def test_a_refusal_or_a_cut_off_answer_is_a_decision_error(stop, match):
 
 @needs_sdk
 def test_an_api_error_is_a_framework_error_not_a_decision_error():
-    import httpx2
+    httpx2 = _http()
 
     def handler(request):
         return httpx2.Response(529, json={
