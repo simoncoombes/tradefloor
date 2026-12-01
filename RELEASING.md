@@ -43,12 +43,9 @@ prints each one beside the value its source gives it:
 | `.zenodo.json` | the preset the description names |
 | `mcpb/manifest.json`, `mcpb/pyproject.toml` | the MCP bundle for Claude Desktop and Smithery: its version and its `tradefloor[mcp]==` pin. Publish it to Smithery after the tag (`mcpb/README.md`) |
 | `server.json` | the MCP Registry listing: its version, the PyPI package's, and the `tradefloor[mcp]==` pin `uvx --with` installs; `release.yml` publishes it after PyPI |
-| `tradefloor-docs: docs/reproducing-a-run.md` | the worked example that prints it |
 
-The last row is the one `bump.py` cannot reach. It lives in the PRIVATE
-`simoncoombes/tradefloor-docs` repo, along with every rendered page that
-prints the version. Bump it there, rebuild, and push that repo as part of
-the same release pass.
+The documentation site prints the version on pages that live in its own
+repository, which `bump.py` cannot reach, so step 5 bumps them there.
 
 A copy that disagrees with its source fails `tests/test_metadata_consistency.py`,
 which runs in the suite on every pull request. Dev may carry a version ahead
@@ -174,14 +171,11 @@ no `MOVED` rows at all, because the groups that move were never measured. A
 partial run now labels itself `PARTIAL RUN: n of N`, and `meta.groups_run` in
 `figures.json` is the field that settles it.
 
-**Run it on AWS, not here.** A 504-day 40-name measurement holds about 1.6 GB
-per worker, so eight workers is roughly 13 GB, and it has taken this machine
-out once mid-run. `tools/calibration/aws/user-data-remeasure.sh` runs it on a
-96-vCPU box: 285 figures in 301 seconds at 64 workers, about twenty cents.
-The project's box launcher fills in the script's placeholders and starts the
-box, and the script's header lists the placeholders and the steps. The docs
-repository is private, so the box gets the register from S3, as a tarball
-holding the register and the data files its bound rows read.
+**Run it on a large machine, not a laptop.** A 504-day 40-name measurement
+holds about 1.6 GB per worker, so eight workers is roughly 13 GB, and it has
+taken a laptop out once mid-run. A 96-vCPU cloud machine measured 285 figures
+in 301 seconds at 64 workers. The box script for that run is kept in the
+project's private archive.
 Sixty-four rather than ninety-six because `remeasure` uses a thread pool, so
 the ceiling is how much of the engine releases the GIL, not the core
 count.
@@ -204,12 +198,13 @@ release where the preset moved and the prose did not follow yet.
 
 ### 4b. Re-point the register before believing a MOVED row
 
-The register is `tools/remeasure/inventory.json` in `tradefloor-docs`, beside
-the pages it describes. This repository keeps no copy, and the tools stop and
-say so when neither `TRADEFLOOR_DOCS` nor `--inventory` names one.
+The register is `tools/remeasure/inventory.json` in the documentation site's
+repository, beside the pages it describes. This repository keeps no copy, and
+the tools stop and say so when neither `TRADEFLOOR_DOCS` nor `--inventory`
+names one.
 
 ```
-export TRADEFLOOR_DOCS=/path/to/tradefloor-docs
+export TRADEFLOOR_DOCS=/path/to/the/docs/checkout
 python tools/remeasure/resync.py --lines       # every row's line, no run needed
 python tools/remeasure/resync.py --report      # MOVED rows from the last run
 python tools/remeasure/resync.py --apply       # write what it can re-point
@@ -222,34 +217,10 @@ that row describes a figure no reader can see: retire it or re-anchor it.
 0.10.0's run judged three such rows MOVED. `--apply` writes the register in the docs checkout,
 so the change is committed there, on the docs branch.
 
-Each row cites a built page, `docs/<slug>.html`, by line, because that is
-what a reader sees and the only place a figure the build writes from a data
-file appears. A person edits the page's source, which `build.py` names for the
-slug (`handoff/<Name>.dc.html` or `content/<slug>.md`). Beside its page and
-line, each row carries four fields that the tools read and that a person
-editing a page should keep in step with it.
-
-- `anchor`, the words around the figure as a reader sees them. `--lines`
-  checks that the cited line still shows them, re-points a row whose anchor
-  moved to one other line, and exits non-zero when an anchor is gone, because
-  a rewritten sentence needs reading before anyone knows what it now claims.
-- `also`, the other places the site repeats the figure, each with its own
-  anchor. The report names them beside the row, so an edit reaches all of
-  them.
-- `preset`, the preset the figure describes, or `any`.
-- `bound`, for a figure the build writes from `experiments.json` or
-  `preset-records.json`. `remeasure.py` reads the published value from that
-  file, so a regenerated file does not leave the row stale, and it stops
-  before measuring if the file is missing. A bound row that reads MOVED means
-  the file is stale against this build (rerun its generator in the docs repo)
-  or the recipe here differs from the one that wrote it.
-
 A docs rewrite moves figures and lines, and nothing re-reads them, so the gate
 ends up comparing today's engine against yesterday's prose. At 0.3.0 that
 produced **106 MOVED rows and three structural_fail rows, and not one of them
-was a documentation defect.** Fifty described content the rewrite had deleted,
-several were reading the wrong column of a table the page gets right, and the
-rest recorded a value the page no longer prints.
+was a documentation defect.**
 
 `resync` re-points a MOVED row when the measured value appears exactly once on
 its page and the surrounding lines mention what the row measures, and retires
@@ -262,103 +233,22 @@ tool: `measures.py` called `separation("momentum", "mean_reversion")` where the
 page prints `separation("mean_reversion", "momentum")`, which reverses every
 win count, compared momentum to random where the page compares mean-reversion
 to random, and measured momentum's capture where the page says "the same
-mean-reversion agent". The 0.8.1 re-point found six more, listed below.
+mean-reversion agent". The 0.8.1 re-point found six more recipes that
+measured something other than what their page says.
 
 The gate is worth reading only once it comes back clean. 0.3.0 finished at 285
-figures, 199 reproduced, zero MOVED.
-
-**From 0.5.0 to 0.8.1 this step could not do its job.** The documentation left
-this repository at 0.5.0 and was rebuilt into `.dc.html` under new page names,
-and the register stayed here citing `docs/*.md`, so every row named a page no
-root held. The 0.8.0 run read 260 figures, 85 reproduced and 113 MOVED, all of
-them on pages nobody could open.
-
-At 0.8.1 every row was read against the built site. 65 describe a figure a page
-still prints and were re-pointed, 13 of them bound. 195 describe figures no
-page states any more and moved to the register's `retired` list, each with its
-reason, so a figure that returns can be restored from it. Six recipes measured
-something other than what the page says, and were fixed:
-
-- The factor residual summed seven of the ten factors and graded the median,
-  where every page sums all ten and the glossary states the worst case.
-- Short interest pooled ten 100-name universes, where the page measures the
-  whole 17,576-name ticker space.
-- The crisis threshold read a source constant, which is only the dial's
-  default, where the glossary states the value for pt-v12 and for pt-v14.
-- The draw-divergence count ran the default preset, where the glossary names
-  pt-v14.
-- The snapshot refusal cut a snapshot to one stream, where the schemas page
-  is about a 0.7.x snapshot with eight. restore_state refuses that snapshot
-  for its sixteen draw counts and would accept its rng alone.
-- The branch and resume timings ran a market the page does not describe, and
-  branch's wall clock was judged on the gate's own hardware.
-
-The crisis lever on the presets page is bound to the shipped record and not
-re-measured, because the `vix` group's short pinned recipe reads 3.17 where the
-record's thirty-seed measurement reads 5.22. `tests/test_preset_records.py`
-holds the record. The gate after the re-point, run on AWS at `c618089` against the
-committed register: 65 figures in 364 seconds, 43 reproduced, 14
-`structural_ok`, 5 `covered_by_tests`, 3 `machine_bound`, zero MOVED, zero
-`structural_fail`. The run is stored under `tools/remeasure/out-0.8.1/`.
+figures, 199 reproduced, zero MOVED. The run after 0.8.1's re-point is stored
+under `tools/remeasure/out-0.8.1/`.
 
 ### 5. Documentation site
 
-**The site is not in this repository.** It is `simoncoombes/tradefloor-docs`,
-private, and Vercel serves its `docs/` directory verbatim from `main` with no
-build step, so a push there is a deploy that is live in about a minute.
-`docs/`, `tools/docs/learn/` and `build_site.py` all left with it. The four
-commands this step used to give you have not existed here since that move,
-which is the same failure this step already carries a warning about: a step
-that names paths nobody has is worse than no step, because it reads as done.
-
-Documentation does not follow a release on its own. In the docs repo, on a
-branch:
-
-**5.1 Re-vendor what the site checks itself against**, from this tag:
-`pyproject.toml`, `rust/src/params.rs`, `python/tradefloor/_core.pyi`,
-`measurements/`, `rust/goldens/*.json`, `examples/data/`,
-`python/tradefloor/presets/*.json` and `tools/prose/prose.py`. The last two
-are new: the preset records carry the measured panel the site publishes, and
-`prose.py` is canonical here now rather than in the docs repo, so both trees
-are checked by one copy of the rules. That repo's README
-lists each one and why it is there. The site builds its parameter and API
-reference out of these, so a stale copy is a page that describes the previous
-release.
-
-**5.2 Regenerate the two inventories against the RELEASED wheel.**
-
-```
-python -m venv /tmp/rel && /tmp/rel/bin/pip install tradefloor==X.Y.Z
-python tools/docs/learn/params.py --python /tmp/rel/bin/python
-python tools/docs/learn/api.py
-```
-
-`--python` is required. A local development build reports the same
-version string as the release and can expose parameters the release does not:
-on 2026-08-29 this machine's system interpreter carried a build calling itself
-0.5.0 with 98 settable parameters against the published wheel's 93,
-`qe_pe_stock_gain` among them. Generating from it would have published
-unreleased dials as shipped, under a version that agreed. `params.py` digests
-the settable list beside the version for exactly this reason, and `--check`
-reports the difference in those terms.
-
-**5.3 Build, and pass all five checks** before opening the PR:
-
-```
-python tools/docs/learn/build.py
-python tools/docs/learn/build.py  --check
-python tools/docs/learn/data.py   --check
-python tools/docs/learn/params.py --check --python /tmp/rel/bin/python
-python tools/docs/learn/api.py    --check
-node   tools/docs/learn/verify.cjs docs
-node   tools/docs/learn/wraps.cjs  docs
-```
-
-`build.py --check` needs two runs to settle: each page's `dateModified` comes
-from the last commit touching its sources, so committing moves the date the
-next build writes. A tree still dirty on the third run is a bug, not churn.
-
-**5.4 Open a PR.** Main is production there; it is merged, never pushed to.
+The documentation site is built and deployed from its own repository, and
+its release steps are kept with it. In outline, on a branch there: copy in
+the files the site checks itself against from this tag, regenerate the
+parameter and API inventories against the RELEASED wheel installed from PyPI,
+build and run the site's checks, and open a pull request.
+Documentation does not follow a release on its own, so a release is not done
+until that pull request has merged.
 
 ### 5b. If this release moves the default preset
 
@@ -488,16 +378,10 @@ r = tf.rank(lambda: tf.reference_agents(seed=3), seeds=range(12),
 r.separation("mean_reversion", "momentum")
 ```
 
-Then grep for the figures it supersedes. `data.py --check` catches a moved
-chart because the charts are generated; nothing catches a moved sentence, so
-this one is on the person doing the release. Where a figure is written down,
-write the preset beside it.
-
-The twelve-market grid and the rebalance table are exceptions: the pages bind
-them to `experiments.json`, which `tools/docs/learn/experiments.py` regenerates
-on the shipped default, and the register reads them from there.
-`tools/docs/learn/figures.py` in the docs repo lists every prose figure the
-register does not cover; at 0.8.1 that is 134 of 156.
+Then grep for the figures it supersedes. The site's charts are generated, so
+its checks catch a moved chart; nothing catches a moved sentence, so this one
+is on the person doing the release. Where a figure is written down, write the
+preset beside it.
 
 **What a default move does NOT change.** A figure measured under a preset
 that is still selectable stays true; it just stops describing the default. Say
@@ -609,7 +493,7 @@ gate has to be green BEFORE the merge, because it is what admits the merge.
 
 1. **Branch from `main`.** `release/X.Y.Z`. The version bump, the changelog
    section and the rebuilt site all belong on it.
-2. **Push the branch.** An AWS remeasure clones by branch name, so anything
+2. **Push the branch.** A cloud remeasure clones by branch name, so anything
    the release needs must be on the remote before the run is launched.
 3. **Open the pull request into `main`.** Push fires the determinism gate at
    two targets; the required check is the five-target run, so dispatch it
@@ -644,11 +528,6 @@ main` run from another branch reports `Everything up-to-date` and pushes
 nothing, which reads exactly like a successful deploy. `git branch
 --show-current` after every checkout, and compare `git rev-parse --short HEAD
 origin/main` before believing a push.
-
-**The owner can still push directly to `main`.** `enforce_admins` is off, so
-protection is a workflow, and a hotfix is possible at three in the morning. A
-release that skipped the pull request also skipped the required checks, which
-are the only thing standing between a tag and an unreproducible wheel on PyPI.
 
 ## Tagging
 
@@ -786,13 +665,8 @@ one still 404s after ten minutes, the build failed and the crate page says why.
   from the wrong commit, which no amount of local green will show you. At
   0.6.0 both agreed, which is how the published envelope was known to
   describe the preset the wheel actually runs.
-- **The site deploys from its own repository.** `docs/`, `tools/docs/` and
-  `build_site.py` left this repository at 0.5.0. There is no Pages workflow
-  here and no committed `docs/` tree; `.github/workflows/` holds
-  `determinism.yml`, `release.yml` and `suite.yml`. Step 5 is the whole of
-  what the site needs. Check it serves: `curl -sI https://docs.tradefloor.dev/`.
-- Submit the sitemap in Search Console if the page set changed. Google
-  removed the ping endpoint in 2024, so it is a manual step.
+- **The site deploys from its own repository.** Step 5 is the whole of what
+  the site needs. Check it serves: `curl -sI https://docs.tradefloor.dev/`.
 
 ## DOI (Zenodo)
 
@@ -837,7 +711,7 @@ to Zenodo by hand.
 | 106 figures reported as MOVED, none of them a documentation defect | checking three of them against the page by hand | `resync.py`, run before the gate is believed |
 | two gate rows measured a different pair, and a different agent, from the ones the page names | the rows disagreeing with prose that was right | the measurement follows the call the page prints |
 | the docs quoted the previous default preset's figures | reading a published number after a preset change | step 5b re-measures the grid and names the preset beside the figure |
-| the docs inventory was generated from a development build | two builds reporting one version | `params.py --check` digests the settable list; step 5.2 requires `--python` |
+| the docs inventory was generated from a development build | two builds reporting one version | `params.py --check` digests the settable list; the site's release steps require `--python` |
 | `CITATION.cff` shipped the previous release's date, and twice the previous version | reading the field at the tag | `bump.py` writes both, and `release.yml` runs `bump.py --check` against the tag |
 | a push reported `Everything up-to-date` while the fix sat on another branch | comparing SHAs rather than reading the push output | the branch check in the shipping list |
 
@@ -862,9 +736,8 @@ twelve presets with `pt-v12` as the default.
 
 ## The release-notes page
 
-`docs/releases.html` renders `CHANGELOG.md`: `build_site.py` parses the file
-and inserts one section per released version into the bundle's Release Notes
-page, above the era-boundary notes. An `## Unreleased` section is skipped, so
+The documentation site's release-notes page renders `CHANGELOG.md`, one
+section per released version. An `## Unreleased` section is skipped, so
 work in flight does not appear on the site. Release dates come from the
 annotated tags, so a version cannot be dated by hand.
 
