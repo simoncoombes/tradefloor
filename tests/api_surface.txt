@@ -56,6 +56,7 @@ RATE_SECTOR advanced
 RATE_TICKERS advanced
 Ranking stable
 Renderer advanced
+ReproductionError advanced
 Resample advanced
 RunManifest stable
 SPEC_VERSION stable
@@ -63,6 +64,7 @@ SandboxError stable
 Scenario stable
 ScenarioValidationError stable
 Scorecard stable
+ScoredManifest advanced
 Sequence internal
 StrategySpec stable
 SweepCost advanced
@@ -132,6 +134,7 @@ run_many stable
 run_scenario stable
 sandbox advanced
 scenario advanced
+scored advanced
 sealed_battery stable
 sectors advanced
 spec advanced

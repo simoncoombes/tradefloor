@@ -78,9 +78,18 @@ middle of a session.
 To let a reader rerun a result, publish its `RunManifest`: it records the
 version, preset, seed, universe, macro state and scenario, and `reproduce()`
 stops on a mismatch. It checks the market and carries no score: its `result`
-block holds the market's `digest`, the number of `days` and `draws_consumed`,
-and `tf.evaluate` and `tf.rank` write no manifest. A published score has to be
-rerun to be checked.
+block holds the market's `digest`, the number of `days` and `draws_consumed`.
+
+To publish a score, pass `record="score.json"` to `tf.evaluate` or `tf.rank`.
+That writes a `ScoredManifest` with the call, everything it read (the roster,
+macro, scenario and model, embedded) and every scorecard, or for `tf.rank`
+the `Ranking.as_dict()`. A reader runs
+`tf.ScoredManifest.load("score.json").reproduce()`, which checks the build's
+era first, re-runs the call and compares every field exactly, raising
+`ReproductionError` naming the first that differs. Agents given as
+`StrategySpec`s travel in the file. A hand-written agent can't, so its manifest
+says `complete: False` and `reproduce(agents=...)` needs it passed. The design
+is [SCORED-MANIFEST.md](SCORED-MANIFEST.md).
 [docs/SUPPORT.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/SUPPORT.md)
 says which release to pin for a long study.
 

@@ -81,6 +81,8 @@ ADVANCED: tuple[str, ...] = (
     "BATTERY_VERSION", "Battery", "Cell", "DayLedger", "Explanation",
     "Fingerprint", "FingerprintComparison", "Node", "Verification", "atlas",
     "edgar", "explain", "loss", "manifest", "noise",
+    # a score re-run and checked (docs/SCORED-MANIFEST.md)
+    "ReproductionError", "ScoredManifest", "scored",
     # same value as __version__, kept for callers written before it existed
     "version",
     # rendering for language-model agents
