@@ -49,6 +49,7 @@ scorecard records all three. See :mod:`tradefloor.sandbox`.
 
 from __future__ import annotations
 
+import contextvars
 import math
 import statistics
 import struct
@@ -1396,6 +1397,14 @@ def _is_replay_miss(exc: BaseException) -> bool:
     return isinstance(exc, ReplayMiss)
 
 
+#: An opt-in observer of :func:`_evaluate_one`, for the run report's replay tier (tradefloor.report): None, the default, and the
+#: harness runs as it always has. When set, it is called after each day's close as ``observer("close", name, day, engine)``, and
+#: once at the end as ``observer("end", name, {...})`` with the fills, the roster, the untraded baseline's and the run's final
+#: prices and the impact. It is called outside the agent's guard and after the agent's step, and it only reads, so nothing it does
+#: can reach an agent or a card. Private: a context variable, not an argument, so no public signature changes.
+_OBSERVER: contextvars.ContextVar[Any] = contextvars.ContextVar("tradefloor_harness_observer", default=None)
+
+
 def _evaluate_one(name, agent, seed, universe, macro, days, steps_per_day,
                   ticks_per_step, cash, max_leverage, hour, minute,
                   day_of_week, baseline, scenario=None,
@@ -1405,6 +1414,7 @@ def _evaluate_one(name, agent, seed, universe, macro, days, steps_per_day,
                   history: History | None = None,
                   margin_interest=True, reinvest_dividends=True,
                   commission_bps=0.0, borrow_bps=0.0) -> Scorecard:
+    observer = _OBSERVER.get()
     if engine is None:
         engine = Engine(seed=seed, universe=universe, macro_state=macro,
                         model=model)
@@ -1592,6 +1602,8 @@ def _evaluate_one(name, agent, seed, universe, macro, days, steps_per_day,
         # Marked after the close, which on pt-v20 re-marks every name, so
         # the last value is the final net worth below.
         equity_curve.append(portfolio.net_worth(engine))
+        if observer is not None:
+            observer("close", name, day, engine)
         # Asked after the close, so the scored day is the whole day: a jump
         # at the close moves prices today, and until 0.8.5 the scorer read
         # the attribution before it, so `jump` could never be the answer.
@@ -1623,6 +1635,9 @@ def _evaluate_one(name, agent, seed, universe, macro, days, steps_per_day,
     # name it barely touched does not dominate a small move in the one it
     # traded all day.
     impact_bps = _impact_bps(portfolio, tickers, baseline, actual_prices)
+    if observer is not None:
+        observer("end", name, {"fills": [dict(f) for f in portfolio.fills], "tickers": list(tickers),
+                               "baseline": list(baseline), "actual": list(actual_prices), "impact_bps": impact_bps})
 
     accuracy = (
         sum(1 for claimed, actual in explanations if claimed == actual)

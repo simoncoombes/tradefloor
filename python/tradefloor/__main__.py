@@ -90,6 +90,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     rep.add_argument("manifest", help="the scored manifest's path")
     rep.add_argument("-o", "--output", default=None, metavar="PATH",
                      help="where to write the HTML (default: the manifest's path with .html)")
+    rep.add_argument("--no-replay", action="store_true",
+                     help="the file tier alone: don't re-run the manifest for exposure, costs and attribution")
 
     args = parser.parse_args(argv)
     if args.group == "ci":
@@ -98,7 +100,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         mcp_main()
         return 0
     if args.group == "report":
-        return _report(args.manifest, args.output)
+        return _report(args.manifest, args.output, not args.no_replay)
     if args.command == "validate":
         return _validate(args.files)
     if args.command == "show":
@@ -110,11 +112,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     return _targets()
 
 
-def _report(manifest: str, output: str | None) -> int:
+def _report(manifest: str, output: str | None, replay: bool = True) -> int:
     from .report import report
     out = output or (manifest[:-5] if manifest.endswith(".json") else manifest) + ".html"
     try:
-        report(manifest, out)
+        report(manifest, out, replay=replay)
     except (ValidationError, OSError, ValueError) as exc:
         print(f"{manifest}: no report: {exc}", file=sys.stderr)
         return 1

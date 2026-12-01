@@ -76,9 +76,18 @@ alone (`tradefloor.report`). Nothing is re-run.
   - nothing loaded from outside;
   - every string from the manifest HTML-escaped;
   - the same manifest on the same build gives the same bytes.
-- **Not yet in it:** exposure, transaction costs and price attribution aren't in a manifest (no fill is recorded, and a card's
-  `as_dict()` leaves the exposure curve out). They need the run replayed, and come in a later version, as do rank manifests, which
-  are refused for now.
+- **The replay tier** (the default; `replay=False` or `--no-replay` turns it off):
+  - The report re-runs the manifest with a read-only harness observer (`harness._OBSERVER`, a private context variable that is unset
+    in every other run). It adds each agent's figures only after `reproduce()` matched every recorded field.
+  - **Exposure:** gross exposure after each step, time in market and average gross exposure, off the reproduced card.
+  - **Transaction costs:** per traded name, notional, net shares, the final price against the untraded run's, and the impact in bp,
+    signed worse-for-the-trader. The total is the harness's own impact arithmetic on the same fills and prices, so it is the card's
+    `impact_bps`.
+  - **What moved prices:** the absolute size of each of the twelve attribution factors over the run (`engine.attribution`), and the
+    dominant driver after each close, the one `explain()` is scored against.
+  - A manifest that can't replay (another build, a hand-written agent whose decisions weren't recorded, a tampered card, a
+    divergence) gets the file tier, with the reason on the page.
+- **Not yet in it:** rank manifests, which are refused for now.
 - Tested in tests/test_run_report.py.
 
 ## Tests (in tests/test_scored_manifest.py)

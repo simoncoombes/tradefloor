@@ -127,7 +127,7 @@ def drawdown_curve(cash: float, equity: list[float]) -> list[float]:
     return out
 
 
-def _svg_line(values: list[float], css: str, title: str, unit: str, *, invert: bool = False) -> str:
+def _svg_line(values: list[float], css: str, title: str, unit: str, *, invert: bool = False, places: int = 0) -> str:
     """A line chart on a fixed 1000 x 300 viewBox, with the first and last day and the range labelled."""
     if not values:
         return ""
@@ -145,8 +145,8 @@ def _svg_line(values: list[float], css: str, title: str, unit: str, *, invert: b
         return f"{x:.2f},{y:.2f}"
 
     points = " ".join(xy(i, v) for i, v in enumerate(values))
-    top_label = f"{-hi:.2f}{unit}" if invert else f"{hi:,.0f}{unit}"
-    low_label = "0" + unit if invert else f"{lo:,.0f}{unit}"
+    top_label = f"{-hi:.2f}{unit}" if invert else f"{hi:,.{places}f}{unit}"
+    low_label = "0" + unit if invert else f"{lo:,.{places}f}{unit}"
     return (f'<svg viewBox="0 0 1000 300" role="img" aria-label="{_esc(title)}"><title>{_esc(title)}</title>'
             f'<line class="axis" x1="{left}" y1="{top}" x2="{left}" y2="{h - bottom}"/>'
             f'<line class="axis" x1="{left}" y1="{h - bottom}" x2="{w - 10}" y2="{h - bottom}"/>'
@@ -201,8 +201,125 @@ def _scrub(x: Any) -> Any:
     return _plain_float(x)
 
 
-def report(manifest: Any, path: str | os.PathLike | None = None) -> str:
+class _Collector:
+    """The harness observer the replay runs with (harness._OBSERVER): each close's dominant driver and the absolute size of every
+    attribution factor, read off the engine after the close, and each agent's fills, baseline and final prices at the end."""
+
+    def __init__(self) -> None:
+        self.closes: dict[str, list[dict[str, Any]]] = {}
+        self.ends: dict[str, dict[str, Any]] = {}
+
+    def __call__(self, event: str, name: str, *rest: Any) -> None:
+        from ._arith import ordered_sum
+        from .harness import FACTOR_NAMES, _dominant_factor, _f64
+        if event == "close":
+            day, engine = rest
+            sizes = {f: ordered_sum(abs(x) for x in _f64(engine.attribution(f))) for f in FACTOR_NAMES}
+            self.closes.setdefault(name, []).append({"day": int(day), "dominant": _dominant_factor(engine), "sizes": sizes})
+        elif event == "end":
+            self.ends[name] = rest[0]
+
+
+def _tca(name: str, end: dict[str, Any], impact_bps: float) -> dict[str, Any]:
+    """Per traded name: notional, net quantity, final price against the untraded run's, and the bp, signed worse-for-the-trader as
+    harness._impact_bps signs it. The total is _impact_bps itself on the same fills and prices, and must equal the card's."""
+    from types import SimpleNamespace
+    from ._arith import ordered_sum
+    from .harness import _impact_bps
+    tickers, base, actual = end["tickers"], end["baseline"], end["actual"]
+    traded: dict[str, float] = {}
+    net: dict[str, float] = {}
+    for fill in end["fills"]:
+        if fill["ticker"] not in tickers:
+            continue
+        traded[fill["ticker"]] = traded.get(fill["ticker"], 0.0) + abs(fill["notional"])
+        net[fill["ticker"]] = net.get(fill["ticker"], 0.0) + fill["quantity"]
+    total_notional = ordered_sum(traded.values()) if traded else 0.0
+    rows = []
+    for t in sorted(traded):
+        i = tickers.index(t)
+        bps = None if base[i] == 0 else (actual[i] - base[i]) / base[i] * 10_000 * (-1.0 if net[t] < 0 else 1.0)
+        rows.append({"ticker": t, "notional": traded[t], "net_quantity": net[t], "price": actual[i], "untraded_price": base[i],
+                     "bps": bps, "weight": traded[t] / total_notional if total_notional else None})
+    total = _impact_bps(SimpleNamespace(fills=end["fills"]), tickers, base, actual)
+    if total != impact_bps or end["impact_bps"] != impact_bps:
+        raise ValueError(f"agent {name!r}: the replay's impact {total!r} is not the card's impact_bps {impact_bps!r}")
+    return {"rows": rows, "total_bps": total, "notional": total_notional}
+
+
+def _replay(manifest: Any) -> dict[str, Any]:
+    """Re-run the manifest with the observer attached. reproduce() checks every recorded field first, so what comes back belongs
+    to the run that scored. Any failure is returned as the reason the page falls back to the file tier."""
+    from . import harness
+    collector = _Collector()
+    token = harness._OBSERVER.set(collector)
+    try:
+        fresh = manifest.reproduce()
+    except Exception as exc:                            # noqa: BLE001 (any failure falls back to the file tier, with its reason)
+        return {"status": "not replayed", "reason": f"{type(exc).__name__}: {exc}"}
+    finally:
+        harness._OBSERVER.reset(token)
+    agents = {}
+    try:
+        for name in sorted(fresh):
+            card = fresh[name]
+            closes = collector.closes.get(name, [])
+            totals = {f: sum(c["sizes"][f] for c in closes) for f in (closes[0]["sizes"] if closes else {})}
+            agents[name] = {
+                "exposure_curve": list(card.exposure_curve), "time_in_market": card.time_in_market,
+                "avg_gross_exposure": card.avg_gross_exposure,
+                "tca": _tca(name, collector.ends[name], card.impact_bps),
+                "attribution": {"days": [{"day": c["day"], "dominant": c["dominant"]} for c in closes],
+                                "factor_totals": totals},
+            }
+    except Exception as exc:                            # noqa: BLE001
+        return {"status": "not replayed", "reason": f"{type(exc).__name__}: {exc}"}
+    return {"status": "replayed", "reason": None, "agents": agents}
+
+
+def _replay_html(name: str, r: dict[str, Any]) -> list[str]:
+    out = ["<h3>Gross exposure after each step</h3>",
+           f'<p>Time in market {_fmt(r["time_in_market"], "share")}; average gross exposure '
+           f'{_fmt(r["avg_gross_exposure"], "x")}.</p>',
+           _svg_line(r["exposure_curve"], "equity", f"{name}: gross exposure after each step", "x", places=2)]
+    tca = r["tca"]
+    out.append("<h3>Transaction costs: final price against the untraded run</h3>")
+    if not tca["rows"]:
+        out.append("<p>No trades.</p>")
+    else:
+        out.append("<table><thead><tr><th>name</th><th>notional</th><th>net shares</th><th>price</th><th>untraded</th>"
+                   "<th>impact</th><th>weight</th></tr></thead><tbody>")
+        for row in tca["rows"]:
+            out.append(f'<tr><td>{_esc(row["ticker"])}</td><td class="n">{_fmt(row["notional"], "money")}</td>'
+                       f'<td class="n">{row["net_quantity"]:,.0f}</td><td class="n">{row["price"]:,.2f}</td>'
+                       f'<td class="n">{row["untraded_price"]:,.2f}</td><td class="n">{_fmt(row["bps"], "bp")}</td>'
+                       f'<td class="n">{_fmt(row["weight"], "share")}</td></tr>')
+        out.append(f'<tr><th>total</th><td class="n">{_fmt(tca["notional"], "money")}</td><td></td><td></td><td></td>'
+                   f'<td class="n">{_fmt(tca["total_bps"], "bp")}</td><td></td></tr></tbody></table>')
+        out.append('<p class="muted">Positive is worse for the trader. The total is the card\'s impact.</p>')
+    att = r["attribution"]
+    out.append("<h3>What moved prices</h3>")
+    totals = att["factor_totals"]
+    if totals:
+        out.append("<table><thead><tr><th>factor</th><th>absolute size over the run</th></tr></thead><tbody>")
+        for f in sorted(totals, key=lambda k: (-totals[k], k)):
+            out.append(f'<tr><td>{_esc(f)}</td><td class="n">{totals[f]:.6g}</td></tr>')
+        out.append("</tbody></table>")
+    out.append("<details><summary>The dominant driver after each close</summary><table><thead><tr><th>day</th>"
+               "<th>dominant driver</th></tr></thead><tbody>")
+    for d in att["days"]:
+        out.append(f'<tr><td>{d["day"] + 1}</td><td>{_esc(d["dominant"] or "none")}</td></tr>')
+    out.append("</tbody></table></details>")
+    return out
+
+
+def report(manifest: Any, path: str | os.PathLike | None = None, *, replay: bool = True) -> str:
     """The HTML report of a scored manifest (a :class:`tradefloor.ScoredManifest` or a path to one), written to ``path`` if given.
+
+    With ``replay`` (the default) the manifest is re-run with a read-only harness observer, and the page adds each agent's
+    exposure, transaction costs and price attribution, but only after the re-run reproduced every recorded figure. A manifest that
+    can't replay (another build, a hand-written agent with no recorded decisions, a tampered card, a divergence) gets the file
+    tier, with the reason on the page. ``replay=False`` gives the file tier alone.
 
     Evaluate manifests only for now: a rank manifest is refused, saying so."""
     import tradefloor as tf
@@ -226,6 +343,9 @@ def report(manifest: Any, path: str | os.PathLike | None = None) -> str:
               "universe_fingerprint": comp.get("universe_fingerprint"), "written_by": doc["written_by"],
               "rendered_by": tf.__version__, "digest": doc["digests"]["all"]}
     data = {"schema": DATA_SCHEMA, "header": header, "agents": agents}
+    replayed = _replay(manifest) if replay else None
+    if replayed is not None:
+        data["replay"] = replayed
 
     out = ["<!doctype html>", '<html lang="en"><head><meta charset="utf-8">',
            '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -240,8 +360,13 @@ def report(manifest: Any, path: str | os.PathLike | None = None) -> str:
            f"<li>Fees: {_esc(', '.join(f'{k} {v:g}' for k, v in fees.items()) or 'none')}."
            f"{' Agents ran trusted, with the live engine.' if header['trusted_agents'] else ''}</li>",
            "</ul>",
-           '<p class="muted">Every figure below is the scorecard\'s own. Exposure, transaction costs and price attribution need the '
-           "run replayed, and aren't in this report.</p>"]
+           ('<p class="muted">Every figure below is the scorecard\'s own. Exposure, transaction costs and price attribution need the '
+            "run replayed, and aren't in this report.</p>") if replayed is None else
+           ('<p class="muted">Every figure below is the scorecard\'s own. The run was replayed and reproduced every recorded figure, '
+            "so each agent's exposure, transaction costs and price attribution are shown too.</p>"
+            if replayed["status"] == "replayed" else
+            '<p class="muted">Every figure below is the scorecard\'s own. The run could not be replayed, so exposure, transaction '
+            f'costs and price attribution aren\'t shown: {_esc(replayed["reason"])}</p>')]
     for a in agents:
         f = a["figures"]
         out.append(f"<h2>{_esc(a['name'])}</h2>")
@@ -265,6 +390,8 @@ def report(manifest: Any, path: str | os.PathLike | None = None) -> str:
         for i, (v, d) in enumerate(zip(a["equity_curve"], a["drawdown_curve"]), 1):
             out.append(f'<tr><td>{i}</td><td class="n">{v:,.2f}</td><td class="n">{d:.2f}%</td></tr>')
         out.append("</tbody></table></details>")
+        if replayed is not None and replayed["status"] == "replayed":
+            out.extend(_replay_html(a["name"], replayed["agents"][a["name"]]))
         if a["errors"]:
             shown = a["errors"][:5]
             more = len(a["errors"]) - len(shown)

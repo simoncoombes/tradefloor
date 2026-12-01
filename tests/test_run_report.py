@@ -132,3 +132,101 @@ def test_the_cli_writes_the_report(manifest, tmp_path, capsys):
     assert out.read_text(encoding="utf-8") == manifest.report()
     assert capsys.readouterr().out.strip() == str(out)
     assert main(["report", str(tmp_path / "missing.json")]) == 1
+
+
+# -- the replay tier ---------------------------------------------------------------------------------------------------------
+
+SPECS = {"hold": tf.StrategySpec.hold(), "mom": tf.StrategySpec.momentum(lookback_days=1.0, top_k=1)}
+CALL = dict(seed=9, universe=UNIVERSE, days=20, steps_per_day=2, ticks_per_step=65)
+
+
+@pytest.fixture(scope="module")
+def replayable(tmp_path_factory):
+    """A manifest of StrategySpecs only, which reproduce() rebuilds and re-runs."""
+    path = tmp_path_factory.mktemp("rep") / "specs.json"
+    cards = tf.evaluate(SPECS, record=str(path), commission_bps=2.0, **CALL)
+    return tf.ScoredManifest.load(path), cards
+
+
+def test_the_replay_tier_is_the_scored_run(replayable):
+    manifest, cards = replayable
+    data = data_of(manifest.report())
+    assert data["replay"]["status"] == "replayed", data["replay"]
+    for name, r in data["replay"]["agents"].items():
+        card = cards[name]
+        assert r["tca"]["total_bps"] == card.impact_bps == manifest.results[name]["impact_bps"]
+        assert r["exposure_curve"] == list(card.exposure_curve)
+        assert same(r["time_in_market"], card.time_in_market) and same(r["avg_gross_exposure"], card.avg_gross_exposure)
+        days = r["attribution"]["days"]
+        assert [d["day"] for d in days] == list(range(CALL["days"]))
+        assert set(r["attribution"]["factor_totals"]) == set(tf.harness.FACTOR_NAMES)
+    mom = data["replay"]["agents"]["mom"]
+    assert mom["tca"]["rows"] and abs(sum(row["weight"] for row in mom["tca"]["rows"]) - 1.0) < 1e-12    # not vacuous
+
+
+def test_the_replay_tier_is_on_the_page(replayable):
+    manifest, _ = replayable
+    page = manifest.report()
+    assert "Gross exposure after each step" in page and "Transaction costs" in page and "What moved prices" in page
+    assert page == manifest.report()                                    # the same bytes twice, replay included
+
+
+def test_replay_false_is_the_file_tier(replayable, manifest):
+    spec_manifest, _ = replayable
+    for m in (spec_manifest, manifest):
+        page = m.report(replay=False)
+        assert "replay" not in data_of(page)
+        assert "Gross exposure after each step" not in page
+        assert "need the run replayed, and aren't in this report." in page
+
+
+def test_a_manifest_that_does_not_replay_falls_back_with_its_reason(replayable, tmp_path):
+    manifest, _ = replayable
+    doc = json.loads(manifest.to_json())
+    doc["components"]["universe"]["instruments"][0]["initial_price"] *= 1.5          # the market it would rebuild is another one
+    edited = tmp_path / "edited.json"
+    edited.write_text(json.dumps(doc), encoding="utf-8")
+    m = tf.ScoredManifest.load(edited)
+    page = m.report()
+    data = data_of(page)
+    assert data["replay"]["status"] == "not replayed" and data["replay"]["reason"].startswith("ReproductionError")
+    assert "could not be replayed" in page and "Transaction costs" not in page
+    for a in data["agents"]:                                            # the file tier still stands, from the file
+        card = Scorecard(**m.results[a["name"]])
+        assert same(a["figures"]["pnl"], card.pnl)
+
+
+def test_the_dominant_driver_each_day_is_the_one_explain_was_scored_against(tmp_path):
+    """Needs a hand-written agent's decisions in the manifest, so it replays (the recorded-decisions change)."""
+    if not hasattr(tf.ScoredManifest, "recorded"):
+        pytest.skip("this build's scored manifests don't record a hand-written agent's decisions, so it can't replay")
+
+    class Explainer:
+        def act(self, obs):
+            return {}
+
+        def explain(self, day):
+            return "momentum"
+
+    path = tmp_path / "explain.json"
+    cards = tf.evaluate({"x": Explainer()}, record=str(path), **CALL)
+    data = data_of(tf.ScoredManifest.load(path).report())
+    assert data["replay"]["status"] == "replayed", data["replay"]
+    dominants = [d["dominant"] for d in data["replay"]["agents"]["x"]["attribution"]["days"]]
+    assert [actual for _, actual in cards["x"].explanations] == [d for d in dominants if d is not None]
+    agree = sum(1 for d in dominants if d == "momentum") / len([d for d in dominants if d is not None])
+    assert agree == cards["x"].explanation_accuracy
+
+
+def test_the_observer_is_off_unless_set():
+    from tradefloor import harness
+    assert harness._OBSERVER.get() is None
+    a = tf.evaluate(SPECS, **CALL)
+    seen = []
+    token = harness._OBSERVER.set(lambda *e: seen.append(e[0]))
+    try:
+        b = tf.evaluate(SPECS, **CALL)
+    finally:
+        harness._OBSERVER.reset(token)
+    assert {n: c.as_dict() for n, c in a.items()} == {n: c.as_dict() for n, c in b.items()}
+    assert seen.count("end") == len(SPECS) and seen.count("close") == len(SPECS) * CALL["days"]
