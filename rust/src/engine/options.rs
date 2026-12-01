@@ -1341,7 +1341,7 @@ impl Engine {
     /// The noise after `session`'s close, or `None` with the dial at 0.0:
     /// `phi x + sd sqrt(1 - phi^2) z`, `z` the first normal of
     /// `GameRng::keyed(key, SKEW_NOISE_TAG, session)`.
-    fn skew_noise_step(&self, session: i64) -> Option<f64> {
+    pub(crate) fn skew_noise_step(&self, session: i64) -> Option<f64> {
         if !self.carries_skew_noise() {
             return None;
         }

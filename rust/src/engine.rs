@@ -16333,6 +16333,65 @@ mod tests {
         assert!(again.market_rng == e.market_rng && again.reseeds() == e.reseeds());
     }
 
+    /// What the market reads for the fork's next day, read again on the
+    /// reseeded engine without a step, is bit for bit what it read before:
+    /// the policy path (the guidance's signal for the meeting in progress
+    /// included), the oil drift, the spread noise, the term premium and the
+    /// skew noise. The day after, which no read before the fork can reach,
+    /// moves. Once with a meeting scheduled and once with none.
+    #[test]
+    fn a_reseed_changes_no_draw_the_market_has_read() {
+        for scheduled in [true, false] {
+            let mut p = crate::params::PT_V22;
+            p.oil_target_drift_sd = 0.2;
+            p.corporate_spread_noise_sd = 0.1;
+            p.treasury_term_premium_sd = 0.1;
+            p.surface_skew_noise_sd = 0.1;
+            p.policy_guidance_signal_sd = 25.0;
+            p.policy_anticipation_guidance = 0.5;
+            let mut e = Engine::with_params(
+                7,
+                vec![company("A", 100.0), company("B", 50.0), company("C", 220.0)],
+                create_initial_economy_state(&InitialEconomyOptions::default()),
+                create_initial_central_bank_state(0),
+                sectors(),
+                p,
+            );
+            let day = 40;
+            e.set_current_day(day);
+            e.central_bank.next_meeting_date = if scheduled { (day + 3) * 24 * 60 } else { 0 };
+            let read = |e: &Engine| {
+                (
+                    e.forecast_policy_path(day + 1, 8).iter().map(|x| x.to_bits()).collect::<Vec<_>>(),
+                    [e.oil_drift_step(day + 1), e.spread_noise_step(day + 1), e.term_premium_step(day + 1),
+                     e.skew_noise_step(day + 1)].map(|x| x.expect("the dial is on").to_bits()),
+                )
+            };
+            let ahead = |e: &Engine| {
+                [e.oil_drift_step(day + 2), e.spread_noise_step(day + 2), e.term_premium_step(day + 2),
+                 e.skew_noise_step(day + 2)].map(|x| x.unwrap().to_bits())
+            };
+            let in_progress = e.next_meeting_day(day + 1);
+            let before = (read(&e), ahead(&e), e.guidance_posterior(0.25, 0.0, in_progress));
+            let later = e.reseeds().len();
+            assert_eq!(later, 0);
+            let after_meeting = |e: &Engine| e.guidance_posterior(0.25, 0.0, in_progress + 1);
+            let before_next = after_meeting(&e);
+            e.reseed(3).unwrap();
+            let mark = e.reseeds()[0];
+            assert_eq!(mark.from_meeting, in_progress + 1, "scheduled {scheduled}");
+            assert_eq!(read(&e), before.0, "scheduled {scheduled}: a read of the next day moved");
+            assert_eq!(e.guidance_posterior(0.25, 0.0, in_progress).to_bits(), before.2.to_bits());
+            // Not vacuous: the day after the next, and the meeting after the
+            // one in progress, take the reseed.
+            let moved = ahead(&e);
+            for (i, (a, b)) in moved.iter().zip(before.1.iter()).enumerate() {
+                assert_ne!(a, b, "source {i} did not move at from_day");
+            }
+            assert_ne!(after_meeting(&e).to_bits(), before_next.to_bits());
+        }
+    }
+
     /// [`engine`] under pt-v19: the snapshot-priced flow path, where an
     /// agent's fills reach the first tick's `order_volumes`. pt-v20 and
     /// pt-v21 turn `fill_impact_coefficient` on and routes them

@@ -98,6 +98,32 @@ def test_a_reseeded_branch_snapshots_its_marks_and_round_trips(parent):
     assert again.state_hash() == branch.state_hash()
 
 
+def test_the_python_state_hash_reads_a_reseeded_snapshot_as_the_engine_does(parent):
+    """`manifest.state_hash` mirrors the engine's hash, the reseeds block in
+    the same place (before the population), so a RunManifest of a reseeded
+    branch verifies. Once with one mark and once with a chain of two."""
+    from tradefloor import manifest
+    one, = parent.fork(1, reseed=21)
+    two, = one.fork(1, reseed=22)
+    for branch in (one, two):
+        snap = branch.state_snapshot()
+        assert manifest.state_hash(snap) == branch.state_hash()
+    assert manifest.state_hash(parent.state_snapshot()) == parent.state_hash()
+
+
+def test_the_python_state_hash_orders_the_reseeds_before_the_population():
+    """With a population the reseeds block is no longer last: the engine
+    hashes it before the population, and so must the mirror."""
+    from tradefloor import manifest
+    from tradefloor.population import Population
+    engine = tf.Engine(seed=SEED, universe=UNIVERSE, model="pt-v20", population=Population.standard())
+    advance(engine, 3)
+    branch, = engine.fork(1, reseed=8)
+    snap = branch.state_snapshot()
+    assert "population" in snap and "reseeds" in snap
+    assert manifest.state_hash(snap) == branch.state_hash()
+
+
 # --------------------------------------------------------------------------
 # 2. Only the generators move
 # --------------------------------------------------------------------------

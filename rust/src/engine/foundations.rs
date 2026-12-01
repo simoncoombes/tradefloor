@@ -676,7 +676,7 @@ impl Engine {
     /// taken for `day`: the first close whose timestamp reaches the date on
     /// the calendar, and no earlier than `day + 1`. Its decision is the rate
     /// the close of session `first - 1` sets.
-    fn next_meeting_day(&self, day: i64) -> i64 {
+    pub(crate) fn next_meeting_day(&self, day: i64) -> i64 {
         let minutes = 24 * 60;
         let next = self.central_bank.next_meeting_date;
         let first = if next <= 0 { day + 1 } else { (next + minutes - 1) / minutes };
@@ -725,7 +725,7 @@ impl Engine {
     /// and the posterior mean over the decisions it can make, the 25 bp grid
     /// around the published shadow `published`, weighted by
     /// [`GUIDANCE_PRIOR`]. Percentage points.
-    fn guidance_posterior(&self, reading: f64, published: f64, meeting: i64) -> f64 {
+    pub(crate) fn guidance_posterior(&self, reading: f64, published: f64, meeting: i64) -> f64 {
         let sd = self.params.policy_guidance_signal_sd / 100.0;
         // A reseed moves the signal of every meeting after the one in
         // progress at the fork, which the market has already priced.
@@ -757,7 +757,7 @@ impl Engine {
         sum / total
     }
 
-    fn forecast_policy_path(&self, day: i64, horizon: usize) -> Vec<f64> {
+    pub(crate) fn forecast_policy_path(&self, day: i64, horizon: usize) -> Vec<f64> {
         let p = &self.params;
         let r0 = self.economy.federal_funds_rate;
         let request = Self::meeting_request(day);

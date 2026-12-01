@@ -619,9 +619,12 @@ pub mod stream {
     pub const KEYED_SEQUENCE: u32 = 1280;
     /// The sequence base of a reseeded stream ([`GameRng::reseed`]): stream
     /// `k` of a reseeded fork runs on `1536 + k`, clear of every base above,
-    /// so a reseeded branch traverses an orbit that no stream, surgery,
-    /// wide root or keyed generator ever does, and can never replay a
-    /// stretch of its parent's draws or of a fresh seed's.
+    /// so a reseeded stream runs on a different orbit from every stream,
+    /// surgery, wide-root and keyed generator: it cannot replay a stretch of
+    /// a never-reseeded parent's draws or of a fresh seed's. Sibling
+    /// branches, and a chained reseed and its reseeded parent, share the
+    /// orbit `1536 + k` at independent pseudo-random offsets, so an overlap
+    /// between them is astronomically unlikely rather than impossible.
     pub const RESEED_SEQUENCE_BASE: u32 = 1536;
 }
 
