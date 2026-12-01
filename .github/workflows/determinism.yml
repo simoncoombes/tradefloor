@@ -213,11 +213,16 @@ jobs:
           # calibration work) is deliberately NOT here. Adding it would turn a
           # three-minute gate into a long one and most of it cannot move a
           # fork.
+          #
+          # The scored manifest's known answer is here for the same reason:
+          # a published score must re-run to the same scorecards on every
+          # target, and it is one small evaluate (docs/SCORED-MANIFEST.md).
           python -m pytest -q \
             tests/test_forking.py \
             tests/test_checkpoint.py \
             tests/test_replay.py \
-            tests/test_packaging.py
+            tests/test_packaging.py \
+            "tests/test_scored_manifest.py::test_the_known_answer_manifest_reproduces_on_this_build"
 
       - name: The optional surfaces
         # One target, not five. What these cover is protocol plumbing and

@@ -58,11 +58,14 @@ note, or the note is amended first, in its own commit.
   if a reviewer wants the stream itself.
 - **A referenced agent is checked only by its result.** A different agent with the same scores would pass. Its manifest says
   `complete: False`.
+- **The file digest is an accident check, not a seal.** It covers `results` only and is unkeyed, so anyone editing the file can
+  recompute it. An edit to the arguments, components or agents is caught by `reproduce()` re-running, not by `load()`.
 
 ## Tests (in tests/test_scored_manifest.py)
 - **Round trip:** evaluate and rank, each recorded and then reproduced, on pt-v20 with two names and a few steps. Every card is equal.
-- **A known-answer manifest:** a small evaluate of reference StrategySpecs is committed under `tests/data/`. CI reproduces it on every
-  target, which is the plan's "five platforms".
+- **A known-answer manifest:** a small evaluate of reference StrategySpecs is committed at
+  `tests/fixtures/manifests/scored-evaluate-kat.json`. determinism.yml's reproducibility step reproduces it against the installed
+  wheel on every target, all five on a pull request or push, which is the plan's "five platforms".
 - **Mismatches:** an edited card field, a changed seed, a different agent passed for a referenced name, and a wrong era each raise,
   naming the field.
 - **Refusals:** a population; an unserialisable model; reproducing a referenced manifest without its agents or factory.
