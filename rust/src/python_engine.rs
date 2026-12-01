@@ -5348,15 +5348,50 @@ impl PyEngine {
     /// empty, and a `Checkpoint` taken on one then replayed a market that
     /// began at day zero, with no error, because a checkpoint has no way to
     /// know the history it was handed is short.
-    #[pyo3(signature = (count = 2))]
-    fn fork(&self, count: i64) -> PyResult<Vec<PyEngine>> {
+    ///
+    /// # Reseeded forks
+    ///
+    /// With `reseed` the copies draw DIFFERENT random futures from this one
+    /// state: `reseed=k`, an int from 0 to 2**64 - 1, gives copy `i` the
+    /// reseed `k + i`, and a list of `count` ints gives copy `i` the `i`-th.
+    /// `fork(200, reseed=7)[i]` is `fork(1, reseed=7 + i)[0]`, so a loop and a
+    /// batch give the same branches, and `fork(200, reseed=0)` and
+    /// `fork(1, reseed=5)` share a branch: disjoint batches take disjoint
+    /// ranges. The same state and the same reseed always give the same
+    /// branch, and a reseed taken on two different days is not one future
+    /// shifted.
+    ///
+    /// A reseed changes the random future, not the world. Every generator
+    /// moves to a reseeded stream and every keyed draw not yet read moves
+    /// with it (the reports' surprises, the guidance's signal, the oil and
+    /// rates noise, the oil forecast's paths). Prices, books, the economy,
+    /// the earnings calendar's dates and the long runs the forecasts are
+    /// built on are this engine's, and a draw the market has already read
+    /// (the meeting in progress, a report already begun, the day's
+    /// intraday forecast) stays as it was. See `Engine::reseed`.
+    ///
+    /// `reseed=None`, the default, is the plain copy above, byte for byte.
+    /// A reseed is refused while a draw surgery's overlay is installed.
+    #[pyo3(signature = (count = 2, reseed = None))]
+    fn fork(&self, count: i64, reseed: Option<&Bound<'_, PyAny>>) -> PyResult<Vec<PyEngine>> {
         if count < 1 {
             return Err(ValidationError::new_err(format!(
                 "count must be at least 1, got {count}"
             )));
         }
+        let keys: Option<Vec<u64>> = match reseed {
+            None => None,
+            Some(r) if r.is_none() => None,
+            Some(r) => Some(reseed_keys(r, count)?),
+        };
         self.copies.bump();
-        Ok((0..count).map(|_| self.clone()).collect())
+        let mut out: Vec<PyEngine> = (0..count).map(|_| self.clone()).collect();
+        if let Some(keys) = keys {
+            for (copy, k) in out.iter_mut().zip(keys) {
+                copy.inner.reseed(k).map_err(ValidationError::new_err)?;
+            }
+        }
+        Ok(out)
     }
 
     /// How many times `fork`, `state_snapshot` or `restore_state` has been
@@ -7014,4 +7049,38 @@ impl PySurface {
             self.inner.fit.moments.skew_index()
         )
     }
+}
+
+/// The reseed of each of `count` copies: `k + i` for an int `k`, or the
+/// list's items for a list of `count` ints, each from 0 to 2**64 - 1.
+fn reseed_keys(r: &Bound<'_, PyAny>, count: i64) -> PyResult<Vec<u64>> {
+    let range = "a reseed is an int from 0 to 2**64 - 1";
+    if r.is_instance_of::<pyo3::types::PyBool>() {
+        return Err(ValidationError::new_err(format!("{range}, or a list of them; got a bool")));
+    }
+    if r.is_instance_of::<pyo3::types::PyInt>() {
+        let k: u64 = r.extract().map_err(|_| ValidationError::new_err(format!("{range}, got {r}")))?;
+        let last = k.checked_add((count - 1) as u64).ok_or_else(|| {
+            ValidationError::new_err(format!("reseed {k} with count {count} runs past 2**64 - 1"))
+        })?;
+        return Ok((k..=last).collect());
+    }
+    let items: Vec<Bound<'_, PyAny>> = r
+        .iter()
+        .map_err(|_| ValidationError::new_err(format!("{range}, or a list of them; got {}", r.get_type())))?
+        .collect::<PyResult<_>>()?;
+    if items.len() as i64 != count {
+        return Err(ValidationError::new_err(format!(
+            "a reseed list gives one reseed per copy: {} for count {count}", items.len()
+        )));
+    }
+    items
+        .iter()
+        .map(|x| {
+            if x.is_instance_of::<pyo3::types::PyBool>() || !x.is_instance_of::<pyo3::types::PyInt>() {
+                return Err(ValidationError::new_err(format!("{range}, got {x}")));
+            }
+            x.extract::<u64>().map_err(|_| ValidationError::new_err(format!("{range}, got {x}")))
+        })
+        .collect()
 }
