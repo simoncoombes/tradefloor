@@ -676,7 +676,7 @@ impl Engine {
     /// taken for `day`: the first close whose timestamp reaches the date on
     /// the calendar, and no earlier than `day + 1`. Its decision is the rate
     /// the close of session `first - 1` sets.
-    fn next_meeting_day(&self, day: i64) -> i64 {
+    pub(crate) fn next_meeting_day(&self, day: i64) -> i64 {
         let minutes = 24 * 60;
         let next = self.central_bank.next_meeting_date;
         let first = if next <= 0 { day + 1 } else { (next + minutes - 1) / minutes };
@@ -725,10 +725,14 @@ impl Engine {
     /// and the posterior mean over the decisions it can make, the 25 bp grid
     /// around the published shadow `published`, weighted by
     /// [`GUIDANCE_PRIOR`]. Percentage points.
-    fn guidance_posterior(&self, reading: f64, published: f64, meeting: i64) -> f64 {
+    pub(crate) fn guidance_posterior(&self, reading: f64, published: f64, meeting: i64) -> f64 {
         let sd = self.params.policy_guidance_signal_sd / 100.0;
+        // A reseed moves the signal of every meeting after the one in
+        // progress at the fork, which the market has already priced.
+        let key = self.key_at(crate::rng::guidance_signal_key(self.root_seed), crate::rng::reseed_slot::GUIDANCE,
+                              meeting, |m| m.from_meeting);
         let z = crate::rng::GameRng::keyed(
-            crate::rng::guidance_signal_key(self.root_seed),
+            key,
             crate::rng::GUIDANCE_SIGNAL_TAG as u64,
             meeting as u64,
         )
@@ -753,7 +757,7 @@ impl Engine {
         sum / total
     }
 
-    fn forecast_policy_path(&self, day: i64, horizon: usize) -> Vec<f64> {
+    pub(crate) fn forecast_policy_path(&self, day: i64, horizon: usize) -> Vec<f64> {
         let p = &self.params;
         let r0 = self.economy.federal_funds_rate;
         let request = Self::meeting_request(day);
@@ -1607,6 +1611,8 @@ impl Engine {
         let tag = crate::rng::AGE_LAW_TAG;
         let root = self.root_seed;
         let mut e = self.clone();
+        // The world's constants: no reseed reaches them.
+        e.reseeds.clear();
         e.market_rng = GameRng::surgery(root, stream::MARKET, tag);
         e.economy_rng = GameRng::surgery(root, stream::ECONOMY, tag);
         e.external_rng = GameRng::surgery(root, stream::EXTERNAL, tag);
@@ -2200,7 +2206,7 @@ impl OilPaths {
                 believed = j;
             }
         }
-        let mut rng = crate::rng::oil_paths_rng(engine.root_seed, day);
+        let mut rng = crate::rng::oil_paths_rng(engine.day_key(engine.root_seed, crate::rng::reseed_slot::OIL_PATHS, day), day);
         let n = OIL_FORECAST_PATHS;
         // The start's law as one list: each phase's share of the belief
         // times each of its age bins' share of the phase.

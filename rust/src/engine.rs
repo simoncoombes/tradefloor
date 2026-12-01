@@ -681,6 +681,54 @@ enum RemarkGrowth {
 /// diverged from the parent it was supposed to be a copy of. A derived clone
 /// cannot omit a field, because a field added to this struct is copied
 /// without anyone remembering to.
+/// Where an engine stands, for a reseed's root: its day and its market
+/// stream's LCG state.
+fn splitmix_position(day: i64, market_state: u64) -> u64 {
+    market_state ^ (day as u64).rotate_left(32)
+}
+
+/// `key` as the draw source `slot` reads it at `index`, under `marks`: moved
+/// by every mark whose threshold `index` has reached, in order.
+fn reseed_fold(marks: &[ReseedMark], key: u64, slot: u64, index: i64, threshold: fn(&ReseedMark) -> i64) -> u64 {
+    marks.iter().fold(key, |key, mark| {
+        if index >= threshold(mark) { crate::rng::reseed_key(key, mark.root, slot) } else { key }
+    })
+}
+
+/// The draws' key of report `quarter` of the name hashing to `name`, under
+/// `marks`: the calendar's own key moved by every mark the report's
+/// reaction session has reached. The report's DATE is always read on the
+/// calendar's own key.
+fn earnings_draw_key(marks: &[ReseedMark], key: u64, name: u64, quarter: i64) -> u64 {
+    if marks.is_empty() {
+        return key;
+    }
+    let session = crate::earnings::reaction_session(key, name, quarter);
+    reseed_fold(marks, key, crate::rng::reseed_slot::EARNINGS, session, |m| m.from_session)
+}
+
+/// One reseed of an engine ([`Engine::reseed`]): the reseed's root and,
+/// for each kind of keyed draw, the first index that takes it.
+///
+/// A keyed draw is a pure function of a key and an index, and some are
+/// read again and again (the guidance's signal for the next meeting, the
+/// earnings calendar, the oil forecast's paths), so a key moved in place
+/// would change a draw the market has already read. A mark moves a key only
+/// for the indices at or past its threshold, each the first index that
+/// cannot have been read before the fork: with `e` the engine's day at the
+/// fork, `from_day` is `e + 2` (a day's close reads day `e + 1`, and so does
+/// the day's intraday forecast), `from_session` is `e + 1` (a report reacting
+/// on or before the fork's day keeps its draws), and `from_meeting` is the
+/// day after the meeting in progress.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
+pub struct ReseedMark {
+    pub root: u64,
+    pub from_day: i64,
+    pub from_session: i64,
+    pub from_meeting: i64,
+}
+
 #[derive(Clone)]
 pub struct Engine {
     /// True only while the economy runs alone before day zero (the
@@ -706,6 +754,10 @@ pub struct Engine {
     crisis_epicentre_rng: GameRng,
     /// `stream::CYCLE_NOWCAST`: drawn only while `cycle_nowcast_accuracy` is set.
     cycle_nowcast_rng: GameRng,
+    /// The reseeds this engine's future was drawn under, in order
+    /// ([`Engine::reseed`]); empty on every engine never reseeded, and then
+    /// absent from the snapshot and the state hash.
+    reseeds: Vec<ReseedMark>,
     /// The opening mispricing draws, one standard normal per name of the
     /// roster the engine was built with and one more for the market's
     /// common level, from the one-shot [`stream::OPENING`]. Empty unless
@@ -2442,6 +2494,7 @@ impl Engine {
             market_vol_level_rng: GameRng::substream(seed, stream::MARKET_VOL_LEVEL),
             crisis_epicentre_rng: GameRng::substream(seed, stream::CRISIS_EPICENTRE),
             cycle_nowcast_rng: GameRng::substream(seed, stream::CYCLE_NOWCAST),
+            reseeds: Vec::new(),
             // One normal per name, then one for the market's common level,
             // whenever either opening dial is on.
             opening_z: if params.opening_mispricing_sigma != 0.0
@@ -2729,6 +2782,7 @@ impl Engine {
         let tag = crate::rng::PREHISTORY_TAG;
         let root = self.root_seed;
         let mut pre = self.clone();
+        pre.reseeds.clear();
         pre.market_rng = GameRng::surgery(root, stream::MARKET, tag);
         pre.economy_rng = GameRng::surgery(root, stream::ECONOMY, tag);
         pre.external_rng = GameRng::surgery(root, stream::EXTERNAL, tag);
@@ -4488,6 +4542,94 @@ impl Engine {
         }
     }
 
+    /// Give this engine a different random future from where it stands:
+    /// the reseed `k` of `Engine.fork(reseed=k)`.
+    ///
+    /// A reseed changes the random future, not the world. Every streamed
+    /// generator (the ten streams, the cycle nowcast's and the futures')
+    /// moves to a reseeded stream ([`GameRng::reseed`]), and a mark
+    /// ([`ReseedMark`]) moves every keyed draw not yet read: the oil drift,
+    /// the core trend, the spread and skew noise, the term premium, the
+    /// guidance's signal, the oil forecast's paths, the book's arrival order,
+    /// and the draws of every earnings report not yet begun. It leaves alone
+    /// everything that is the world rather than its future: prices, books,
+    /// the economy, every report's date (the calendar is known), and the
+    /// long runs the forecasts are built on, which are computed from the
+    /// root seed and cached as the world's constants. The same state and the
+    /// same `k` always give the same future.
+    ///
+    /// The stream table, every id placed (a test holds it): 0-9 and 11
+    /// rekeyed here; 10 (`OPENING`) drawn at construction only; 12
+    /// (`ARRIVAL`) and 13 (`EARNINGS`) through the mark; 14
+    /// (`DERIVATIVES`) rekeyed here, and through the mark if listed later.
+    ///
+    /// Refused while a draw surgery's overlay is installed on any stream:
+    /// the overlay is a table of the old stream's draws.
+    pub fn reseed(&mut self, k: u64) -> Result<(), String> {
+        for id in 0..stream::COUNT as u32 {
+            if self.stream_rng(id).overlay().is_some() {
+                return Err(format!(
+                    "stream {id} carries a draw surgery's overlay, which is a table of the stream's own \
+                     draws: reseed before the surgery, or run the surgery on the reseeded branch"
+                ));
+            }
+        }
+        let position = splitmix_position(self.elapsed_days, self.market_rng.snapshot().state);
+        let root = crate::rng::reseed_root(k, position);
+        for id in 0..stream::COUNT as u32 {
+            self.stream_rng_mut(id).reseed(root, id);
+        }
+        self.cycle_nowcast_rng.reseed(root, stream::CYCLE_NOWCAST);
+        self.futures.rng.reseed(root, stream::DERIVATIVES);
+        let e = self.elapsed_days;
+        let minutes = 24 * 60;
+        let next = self.central_bank.next_meeting_date;
+        let in_progress = if next <= 0 { 0 } else { (next + minutes - 1) / minutes };
+        self.reseeds.push(ReseedMark {
+            root,
+            from_day: e + 2,
+            from_session: e + 1,
+            from_meeting: std::cmp::max(in_progress, e + 2) + 1,
+        });
+        Ok(())
+    }
+
+    /// The reseeds this engine's future was drawn under, in order.
+    pub fn reseeds(&self) -> &[ReseedMark] {
+        &self.reseeds
+    }
+
+    /// Set the reseeds, as a restore does.
+    pub fn set_reseeds(&mut self, marks: Vec<ReseedMark>) {
+        self.reseeds = marks;
+    }
+
+    /// `key` as the draw source `slot` reads it at `index`: moved by every
+    /// mark whose threshold (`threshold(mark)`) `index` has reached. With no
+    /// marks, `key` itself.
+    pub(crate) fn key_at(&self, key: u64, slot: u64, index: i64, threshold: fn(&ReseedMark) -> i64) -> u64 {
+        reseed_fold(&self.reseeds, key, slot, index, threshold)
+    }
+
+    /// A day-indexed keyed draw's key (oil drift, core trend, spread and
+    /// skew noise, term premium, the oil paths' root).
+    pub(crate) fn day_key(&self, key: u64, slot: u64, day: i64) -> u64 {
+        self.key_at(key, slot, day, |m| m.from_day)
+    }
+
+    /// The key of report `quarter` of the name hashing to `name`: its
+    /// date always on the calendar's own key, its draws on that key moved
+    /// by every mark its reaction session has reached.
+    pub(crate) fn earnings_draw_key(&self, name: u64, quarter: i64) -> u64 {
+        earnings_draw_key(&self.reseeds, self.earnings_key, name, quarter)
+    }
+
+    /// The seed a futures state is built on: the root seed, moved by every
+    /// mark (a listing after a reseed is after every fork).
+    pub(crate) fn futures_seed(&self) -> u64 {
+        self.key_at(self.root_seed, crate::rng::reseed_slot::FUTURES, i64::MAX, |_| i64::MIN)
+    }
+
     fn stream_rng_mut(&mut self, id: u32) -> &mut GameRng {
         match id {
             stream::MARKET => &mut self.market_rng,
@@ -5771,7 +5913,7 @@ impl Engine {
             out.sort();
             return out;
         }
-        let seed = self.root_seed;
+        let seed = self.key_at(self.root_seed, crate::rng::reseed_slot::ARRIVAL, day as i64, |m| m.from_session);
         let mut keyed: Vec<(u64, String)> = out
             .drain(..)
             .map(|l| (crate::rng::arrival_priority(seed, day, step_of_day, &l), l))
@@ -8076,7 +8218,6 @@ impl Engine {
         let per_minute = crate::market::hours::intraday_vol(minute as f64 / MINUTES as f64)
             / crate::mathx::sqrt(
                 MINUTES as f64 * crate::market::index_var::intraday_variance_factor());
-        let key = self.earnings_key;
         let mut moves: Vec<(usize, f64)> = Vec::new();
         for ((i, c), slot) in self.companies.iter().enumerate().zip(calendar) {
             if c.is_bankrupt || !c.is_public || c.stock.mispricing_s.is_none() {
@@ -8087,13 +8228,13 @@ impl Engine {
             let mut u = 0.0;
             if ss != 0.0 {
                 if let Some(q) = slot.today {
-                    u += ss * crate::earnings::session_unit(key, name, q, minute);
+                    u += ss * crate::earnings::session_unit(self.earnings_draw_key(name, q), name, q, minute);
                     sd2 += ss * ss;
                 }
             }
             if sf != 0.0 {
                 if let Some(q) = slot.yesterday {
-                    u += sf * crate::earnings::followthrough_unit(key, name, q, minute);
+                    u += sf * crate::earnings::followthrough_unit(self.earnings_draw_key(name, q), name, q, minute);
                     sd2 += sf * sf;
                 }
             }
@@ -8232,6 +8373,7 @@ impl Engine {
             self.earnings_withheld.resize(self.companies.len(), 0.0);
         }
         let key = self.earnings_key;
+        let marks = self.reseeds.clone();
         let day = self.elapsed_days;
         // The idiosyncratic variance state (`idio_vol_alpha`) reaches the
         // night's own draw as it reaches the session's: through the own unit,
@@ -8372,7 +8514,7 @@ impl Engine {
             if let Some(q) = quarter {
                 let x = crate::earnings::mean_one(
                     p.earnings_surprise_sigma * own_sigma,
-                    crate::earnings::surprise_unit(key, name, q, p.earnings_surprise_df));
+                    crate::earnings::surprise_unit(earnings_draw_key(&marks, key, name, q), name, q, p.earnings_surprise_df));
                 let v = company.stock.fair_value_offset.unwrap_or(0.0);
                 company.stock.fair_value_offset = Some(v + x);
                 self.earnings_moves[index] = x;
@@ -11081,7 +11223,8 @@ impl Engine {
             return None;
         }
         let z = crate::rng::GameRng::keyed(
-            self.oil_drift_key, crate::rng::OIL_DRIFT_TAG as u64, game_day as u64).next_normal();
+            self.day_key(self.oil_drift_key, crate::rng::reseed_slot::OIL_DRIFT, game_day),
+            crate::rng::OIL_DRIFT_TAG as u64, game_day as u64).next_normal();
         let pull = 1.0 - self.params.oil_target_drift_reversion;
         Some(pull * self.oil_target_drift - 0.5 * sigma * sigma + sigma * z)
     }
@@ -11126,7 +11269,8 @@ impl Engine {
             return None;
         }
         let z = crate::rng::GameRng::keyed(
-            self.core_trend_key, crate::rng::CORE_TREND_TAG as u64, (game_day / month) as u64).next_normal();
+            self.day_key(self.core_trend_key, crate::rng::reseed_slot::CORE_TREND, game_day),
+            crate::rng::CORE_TREND_TAG as u64, (game_day / month) as u64).next_normal();
         Some(self.params.core_trend_persistence * self.core_trend + sigma * z)
     }
 
@@ -11182,7 +11326,8 @@ impl Engine {
             return None;
         }
         let z = crate::rng::GameRng::keyed(
-            self.spread_noise_key, crate::rng::SPREAD_NOISE_TAG as u64, game_day as u64).next_normal();
+            self.day_key(self.spread_noise_key, crate::rng::reseed_slot::SPREAD_NOISE, game_day),
+            crate::rng::SPREAD_NOISE_TAG as u64, game_day as u64).next_normal();
         Some(self.spread_noise_keep() * self.spread_noise + self.params.corporate_spread_noise_sd * z)
     }
 
@@ -11291,7 +11436,8 @@ impl Engine {
         }
         let index = if self.economy_alone { game_day as u64 | 1 << 40 } else { game_day as u64 };
         let z = crate::rng::GameRng::keyed(
-            self.term_premium_key, crate::rng::TERM_PREMIUM_TAG as u64, index).next_normal();
+            self.day_key(self.term_premium_key, crate::rng::reseed_slot::TERM_PREMIUM, game_day),
+            crate::rng::TERM_PREMIUM_TAG as u64, index).next_normal();
         Some(self.term_premium_keep() * self.term_premium + self.params.treasury_term_premium_sd * z)
     }
 
@@ -15080,6 +15226,19 @@ impl Engine {
                 hash_f64(&mut buf, value);
             }
         }
+        // The reseeds, behind their name and only on a reseeded engine, so
+        // every other engine hashes as it did: each mark's root and its
+        // three thresholds, LENGTH-PREFIXED.
+        if !self.reseeds.is_empty() {
+            hash_str(&mut buf, "reseeds");
+            hash_u32(&mut buf, self.reseeds.len() as u32);
+            for m in &self.reseeds {
+                hash_u64(&mut buf, m.root);
+                hash_i64(&mut buf, m.from_day);
+                hash_i64(&mut buf, m.from_session);
+                hash_i64(&mut buf, m.from_meeting);
+            }
+        }
         // The population, last and only on an engine that holds one: its
         // fingerprint, its roster and every number of its state.
         if let Some(pop) = self.population.as_deref() {
@@ -16109,6 +16268,128 @@ mod tests {
             create_initial_central_bank_state(0),
             sectors(),
         )
+    }
+
+    /// Every stream id rng.rs declares is placed in [`Engine::reseed`]'s
+    /// table. Read off the source, so a stream added later fails here until
+    /// someone says what a reseed does to it.
+    #[test]
+    fn every_stream_id_is_placed_for_a_reseed() {
+        // id -> what a reseed does: "rekeyed" (moved in `reseed`), "mark"
+        // (read through a reseed mark), "construction" (drawn only when the
+        // engine is built).
+        let placed: &[(&str, u32, &str)] = &[
+            ("MARKET", 0, "rekeyed"), ("ECONOMY", 1, "rekeyed"), ("EXTERNAL", 2, "rekeyed"),
+            ("JUMPS", 3, "rekeyed"), ("VOLUME", 4, "rekeyed"), ("NEWS", 5, "rekeyed"),
+            ("VOLUME_IDIO", 6, "rekeyed"), ("OVERNIGHT", 7, "rekeyed"), ("MARKET_VOL_LEVEL", 8, "rekeyed"),
+            ("CRISIS_EPICENTRE", 9, "rekeyed"), ("OPENING", 10, "construction"),
+            ("CYCLE_NOWCAST", 11, "rekeyed"), ("ARRIVAL", 12, "mark"), ("EARNINGS", 13, "mark"),
+            ("DERIVATIVES", 14, "rekeyed"),
+        ];
+        let src = include_str!("rng.rs");
+        let body = &src[src.find("pub mod stream {").unwrap()..];
+        let body = &body[..body.find("\n}\n").unwrap()];
+        let mut declared = Vec::new();
+        for line in body.lines() {
+            let line = line.trim();
+            if let Some(rest) = line.strip_prefix("pub const ") {
+                if let Some((name, value)) = rest.split_once(": u32 = ") {
+                    let v: u32 = value.trim_end_matches(';').replace('_', "").parse().unwrap_or(u32::MAX);
+                    if v < 256 && !name.ends_with("_TAG") {
+                        declared.push((name.to_string(), v));
+                    }
+                }
+            }
+        }
+        declared.sort_by_key(|d| d.1);
+        let want: Vec<(String, u32)> = placed.iter().map(|(n, v, _)| (n.to_string(), *v)).collect();
+        assert_eq!(declared, want, "a stream id is declared in rng.rs and not placed for a reseed");
+        assert_eq!(stream::COUNT, 10, "the rekeyed streams 0..COUNT changed: place each in reseed");
+    }
+
+    /// A reseed moves the generators and adds one mark, and nothing else in
+    /// the snapshot's prices or economy; with no marks every key is itself.
+    #[test]
+    fn a_reseed_moves_generators_and_leaves_the_world() {
+        let mut e = engine(5);
+        assert_eq!(e.key_at(77, 64, 1_000, |m| m.from_day), 77);
+        let before = e.clone();
+        e.reseed(9).unwrap();
+        assert_eq!(e.reseeds().len(), 1);
+        for id in 0..stream::COUNT as u32 {
+            assert!(e.stream_rng(id) != before.stream_rng(id), "stream {id}");
+        }
+        assert!(e.cycle_nowcast_rng != before.cycle_nowcast_rng);
+        assert_eq!(e.earnings_key, before.earnings_key);
+        assert_eq!(e.oil_drift_key, before.oil_drift_key);
+        let mark = e.reseeds()[0];
+        assert_eq!((mark.from_day, mark.from_session), (e.elapsed_days + 2, e.elapsed_days + 1));
+        // Before a mark's thresholds a key is unmoved; at them it moves.
+        assert_eq!(e.day_key(77, 64, mark.from_day - 1), 77);
+        assert_ne!(e.day_key(77, 64, mark.from_day), 77);
+        // The same state and k give the same branch.
+        let mut again = before.clone();
+        again.reseed(9).unwrap();
+        assert!(again.market_rng == e.market_rng && again.reseeds() == e.reseeds());
+    }
+
+    /// What the market reads for the fork's next day, read again on the
+    /// reseeded engine without a step, is bit for bit what it read before:
+    /// the policy path (the guidance's signal for the meeting in progress
+    /// included), the oil drift, the spread noise, the term premium and the
+    /// skew noise. The day after, which no read before the fork can reach,
+    /// moves. Once with a meeting scheduled and once with none.
+    #[test]
+    fn a_reseed_changes_no_draw_the_market_has_read() {
+        for scheduled in [true, false] {
+            let mut p = crate::params::PT_V22;
+            p.oil_target_drift_sd = 0.2;
+            p.corporate_spread_noise_sd = 0.1;
+            p.treasury_term_premium_sd = 0.1;
+            p.surface_skew_noise_sd = 0.1;
+            p.policy_guidance_signal_sd = 25.0;
+            p.policy_anticipation_guidance = 0.5;
+            let mut e = Engine::with_params(
+                7,
+                vec![company("A", 100.0), company("B", 50.0), company("C", 220.0)],
+                create_initial_economy_state(&InitialEconomyOptions::default()),
+                create_initial_central_bank_state(0),
+                sectors(),
+                p,
+            );
+            let day = 40;
+            e.set_current_day(day);
+            e.central_bank.next_meeting_date = if scheduled { (day + 3) * 24 * 60 } else { 0 };
+            let read = |e: &Engine| {
+                (
+                    e.forecast_policy_path(day + 1, 8).iter().map(|x| x.to_bits()).collect::<Vec<_>>(),
+                    [e.oil_drift_step(day + 1), e.spread_noise_step(day + 1), e.term_premium_step(day + 1),
+                     e.skew_noise_step(day + 1)].map(|x| x.expect("the dial is on").to_bits()),
+                )
+            };
+            let ahead = |e: &Engine| {
+                [e.oil_drift_step(day + 2), e.spread_noise_step(day + 2), e.term_premium_step(day + 2),
+                 e.skew_noise_step(day + 2)].map(|x| x.unwrap().to_bits())
+            };
+            let in_progress = e.next_meeting_day(day + 1);
+            let before = (read(&e), ahead(&e), e.guidance_posterior(0.25, 0.0, in_progress));
+            let later = e.reseeds().len();
+            assert_eq!(later, 0);
+            let after_meeting = |e: &Engine| e.guidance_posterior(0.25, 0.0, in_progress + 1);
+            let before_next = after_meeting(&e);
+            e.reseed(3).unwrap();
+            let mark = e.reseeds()[0];
+            assert_eq!(mark.from_meeting, in_progress + 1, "scheduled {scheduled}");
+            assert_eq!(read(&e), before.0, "scheduled {scheduled}: a read of the next day moved");
+            assert_eq!(e.guidance_posterior(0.25, 0.0, in_progress).to_bits(), before.2.to_bits());
+            // Not vacuous: the day after the next, and the meeting after the
+            // one in progress, take the reseed.
+            let moved = ahead(&e);
+            for (i, (a, b)) in moved.iter().zip(before.1.iter()).enumerate() {
+                assert_ne!(a, b, "source {i} did not move at from_day");
+            }
+            assert_ne!(after_meeting(&e).to_bits(), before_next.to_bits());
+        }
     }
 
     /// [`engine`] under pt-v19: the snapshot-priced flow path, where an
