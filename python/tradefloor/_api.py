@@ -46,7 +46,7 @@ STABLE: tuple[str, ...] = (
     "compare", "counterfactual", "run_scenario", "tca",
     # realism and citing a result
     "RunManifest", "battery", "commit", "envelope", "facts", "fingerprint",
-    "replay", "reveal", "sealed_battery",
+    "replay", "result_provenance", "reveal", "sealed_battery",
     # errors and version
     "OrderError", "SandboxError", "ValidationError", "__version__",
 )

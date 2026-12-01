@@ -390,6 +390,33 @@ class Execution:
             "untouched_moved": self.untouched_moved(),
         }
 
+    @property
+    def provenance(self) -> dict[str, Any]:
+        """Where this report came from (:func:`tradefloor.result_provenance.label`).
+
+        Always with the execution caveat: everything here prices trading, which
+        rests on structure not calibrated below 65 minutes. Not in
+        :meth:`as_dict`; :meth:`to_record` adds it for export.
+        """
+        from . import result_provenance
+
+        return result_provenance.label(
+            model_fingerprint=self.model_fingerprint or "",
+            universe_fingerprint=self.universe_fingerprint or "",
+            seeds=[] if self.seed is None or self.seed < 0 else [self.seed],
+            execution=True)
+
+    def to_record(self, verdict: Any = None) -> dict[str, Any]:
+        """:meth:`as_dict` plus ``provenance`` (with ``verdict`` carried, if given)."""
+        record = self.as_dict()
+        prov = self.provenance
+        if verdict is not None:
+            from . import result_provenance
+
+            prov["envelope"] = result_provenance.envelope_field(verdict)
+        record["provenance"] = prov
+        return record
+
     def __repr__(self) -> str:
         return (
             f"Execution(seed={self.seed}, fills={len(self.fills)}, "

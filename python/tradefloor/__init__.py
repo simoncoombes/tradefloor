@@ -27,6 +27,7 @@ from .sandbox import HiddenState, MarketView, PortfolioView, SandboxError
 from .replay import replay
 from . import edgar
 from . import envelope
+from . import result_provenance
 from .records import preset_record, available as preset_records
 from . import atlas
 from . import baselines
@@ -155,7 +156,7 @@ def _is_star_import(frame: Any) -> bool:
 __version__ = _core.__version__
 __all__ = [
     "atlas",
-    "envelope",
+    "envelope", "result_provenance",
     "preset_record",
     "preset_records",
     "ArrowStream", "Engine", "EngineBatch", "FairValue", "Fill", "GameRng", "Instrument", "Macro",
