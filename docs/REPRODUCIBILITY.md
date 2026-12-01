@@ -93,6 +93,33 @@ is [SCORED-MANIFEST.md](SCORED-MANIFEST.md).
 [docs/SUPPORT.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/SUPPORT.md)
 says which release to pin for a long study.
 
+## Result provenance
+
+Every result this package writes out says what kind of result it is.
+`Scorecard.to_record()` and `tca.Execution.to_record()` return the result's
+`as_dict()` with a `provenance` field added, `rl.compare(...).to_dict()`
+carries one, and every MCP result's `provenance` names its kind. The field
+holds:
+
+- `kind`: always `"synthetic"`. A result here describes how an agent behaved
+  in the simulated market, not a backtest on recorded prices, a paper account
+  or a live one. `tf.result_provenance.KINDS` names all four so a tool that
+  mixes results from several sources can tell them apart.
+- `version`, `preset` (None for a custom model), `model_fingerprint`,
+  `universe_fingerprint`, `mode` (`isolated` or `populated`) and `seeds`.
+- `envelope`: `{"checked": false}` unless you pass the `envelope.check`
+  verdict for the question the run answers, as `to_record(verdict)`. Then it
+  records whether the question was inside, with the refusal's reasons
+  verbatim. It is never "inside" by default.
+- `caveats`: when the result prices trading (a scorecard with trades, every
+  execution report, every RL comparison), the sentence
+  `tf.result_provenance.EXECUTION_CAVEAT`. Impact, slippage, partial fills and
+  sliced-order cost rest on structure that is not calibrated below 65
+  minutes or for crisis depth ([docs/REALISM.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/REALISM.md)).
+
+The field is never part of a digest. `as_dict()` is unchanged, and it is what
+known answers hash.
+
 ## Commitments to seeds
 
 To show a score was not tuned to its seeds, publish `tf.commit(seeds, salt)`

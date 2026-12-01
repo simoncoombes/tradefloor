@@ -151,6 +151,8 @@ publishes its results on [tradefloor.dev](https://tradefloor.dev). Its
 - A result depends on its seed and its preset, so publish both with the
   version. The default preset is `pt-v22`, and
   [docs/REPRODUCIBILITY.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/REPRODUCIBILITY.md) says what replays exactly.
+  `Scorecard.to_record()` writes both in a `provenance` field that also
+  labels the result synthetic.
 
 ## Contributing
 

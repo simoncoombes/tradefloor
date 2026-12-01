@@ -473,6 +473,10 @@ class Comparison:
     reference: str
     seeds: list[int]
     results: dict[str, Evaluation]
+    #: Where these scores came from (:func:`tradefloor.result_provenance.label`):
+    #: synthetic, the env's model, the seeds scored, with the execution caveat
+    #: (every policy's return is net of its trading costs). Empty when built by hand.
+    provenance: dict[str, Any] = field(default_factory=dict)
 
     def paired(self) -> dict[str, dict[str, Any]]:
         """Per policy: seeds won, lost and tied against the reference on
@@ -511,9 +515,12 @@ class Comparison:
         return "\n".join(lines)
 
     def to_dict(self) -> dict[str, Any]:
-        return {"reference": self.reference, "seeds": self.seeds,
-                "paired": self.paired(),
-                "results": {k: v.to_dict() for k, v in self.results.items()}}
+        out = {"reference": self.reference, "seeds": self.seeds,
+               "paired": self.paired(),
+               "results": {k: v.to_dict() for k, v in self.results.items()}}
+        if self.provenance:
+            out["provenance"] = self.provenance
+        return out
 
 
 def compare(policies: Mapping[str, Any], env: Any, seeds: Iterable[int], *,
@@ -528,7 +535,27 @@ def compare(policies: Mapping[str, Any], env: Any, seeds: Iterable[int], *,
         raise ValidationError(f"reference {reference!r} is not one of the policies")
     results = {label: evaluate_policy(p, env, seeds, name=label)
                for label, p in policies.items()}
-    return Comparison(reference=reference, seeds=seeds, results=results)
+    from . import result_provenance
+
+    return Comparison(reference=reference, seeds=seeds, results=results,
+                      provenance=result_provenance.label(
+                          model_fingerprint=_env_model_fingerprint(env),
+                          seeds=seeds, execution=True))
+
+
+def _env_model_fingerprint(env: Any) -> str:
+    """The fingerprint of the model an env prices with (its ``model``
+    argument: a preset name, a ``ModelParams``, or None for the default)."""
+    from ._core import ModelParams
+
+    model = getattr(getattr(env, "unwrapped", env), "model", None)
+    if isinstance(model, ModelParams):
+        return model.fingerprint
+    try:
+        return (ModelParams.from_preset(model) if isinstance(model, str)
+                else ModelParams.from_preset()).fingerprint
+    except Exception:  # an env that is not tradefloor's names no model
+        return ""
 
 
 def _fork_policy(policy: Any) -> Any:

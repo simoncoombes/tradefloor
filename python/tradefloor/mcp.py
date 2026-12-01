@@ -388,6 +388,9 @@ def _provenance(preset: str | None = None, population: Any = None,
     """
     name = tf.model_preset()["name"] if preset is None else preset
     return {
+        # Always "synthetic": a result here is from the simulator, never a
+        # backtest, paper or live run (tf.result_provenance.KINDS).
+        "kind": "synthetic",
         "tradefloor_version": tf.__version__,
         "model_preset": name,
         "model_fingerprint": _preset_fingerprint(name),
@@ -749,7 +752,8 @@ def _caveats(*, days: int, n_seeds: int, signals: set[str],
              sector_concentrated: bool = False,
              macro_regime: bool = False,
              preset: str | None = None,
-             population: Any = None) -> list[str]:
+             population: Any = None,
+             execution: bool = False) -> list[str]:
     """The caveats this particular call earns.
 
     Computed, not selected from a list of stock warnings. Each branch below
@@ -771,6 +775,10 @@ def _caveats(*, days: int, n_seeds: int, signals: set[str],
         out.append(_preset_caveat(preset))
     if population is not None:
         out.append(_population_caveat(population))
+    # Rows that report trading cost (impact, turnover, partial fills) rest on
+    # structure not calibrated below 65 minutes (tf.result_provenance).
+    if execution:
+        out.append(tf.result_provenance.EXECUTION_CAVEAT)
 
     # The envelope decides the horizon question, so the answer cannot drift
     # from what the envelope page says.
@@ -2041,6 +2049,8 @@ def evaluate_strategies(
         days=days, n_seeds=1, signals=_signals_in(specs),
         max_leverage=max_leverage, universe_size=len(roster),
         sector_concentrated=concentrated, preset=preset, population=pop,
+        # The rows report impact and turnover: the execution caveat.
+        execution=any(s.trades for s in scores.values()),
     )
     result["provenance"] = _provenance(
         preset, pop,
