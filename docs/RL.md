@@ -269,7 +269,10 @@ on; the rest of the current day runs as it would have, and the replaced
 path's holds and ramps still open end at that open. Two copies with the
 same scenario and the same actions run the same future: the engine's
 draws are copied with it, so differences between branches come from the
-scenario or the actions.
+scenario or the actions. To draw a different random future from the same
+state instead, fork the engine with a reseed (`Engine.fork(count,
+reseed=k)`, docs/API.md, "Reseeded forks"); the env's own `fork` doesn't
+pass a reseed through yet.
 
 **Stress tests.** `rl.stress_test` runs a policy to a step, forks, and
 finishes the episode in each branch with a copy of the policy, recurrent
