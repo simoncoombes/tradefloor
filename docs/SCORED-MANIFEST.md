@@ -1,0 +1,68 @@
+# Scored manifests: a score anyone can re-run and check (design note)
+
+**Status:** design, written before the code (the user-feedback plan's P0-4). The code follows in the same branch and must match this
+note, or the note is amended first, in its own commit.
+
+## The gap
+- `RunManifest` reproduces a **market**: the roster, the macro, the scenario path and the order log, with a behavioural era check.
+- A **score** is different. `tf.evaluate` and `tf.rank` turn agents into scorecards and a ranking, and nothing records that call. A
+  published score has to be re-run by hand, from prose, to be checked.
+
+## What it does
+- `tf.evaluate(..., record="score.json")` and `tf.rank(..., record="score.json")` write a **scored manifest** beside their usual return
+  value. The return value doesn't change.
+- `tf.ScoredManifest.load("score.json").reproduce(agents=...)` re-runs the same call on this build and compares every scorecard. It
+  returns the fresh result when they all match. On the **first mismatch it raises** `ReproductionError`, naming the seed, the agent,
+  the field and both values.
+
+## What the manifest carries (JSON, canonical as RunManifest's: sorted keys, compact separators, Python's shortest round-trip float text)
+- **written_by:**
+  - the package version;
+  - `era_fingerprint()`, the same behavioural probe RunManifest uses (reproduce refuses on another era, naming both);
+  - the Python version and platform, recorded and not checked.
+- **call:** `"evaluate"` or `"rank"`, and every keyword the call took:
+  - seed or seeds, days, steps_per_day, ticks_per_step, cash, max_leverage, start, cash_interest, trusted_agents, history_days,
+    margin_interest, reinvest_dividends;
+  - for rank: oracle, benchmark and workers. workers is recorded and not used to compare, since the result must not depend on it.
+- **The completeness rule, as RunManifest's.** Anything user-supplied is **embedded**, not only fingerprinted:
+  - the universe (the roster itself), the macro and the scenario, each with its fingerprint;
+  - the model, as its preset name or as the full coefficient dictionary of a `ModelParams`, with `model_fingerprint`.
+- **agents:** each agent's name, with one of two kinds:
+  - **carried**: a `StrategySpec`, embedded in full with its fingerprint. reproduce rebuilds it, so no agent needs to be passed.
+  - **referenced**: a hand-written agent. The manifest records its class's qualified name and nothing it can't serialise. reproduce
+    needs the caller to pass it, and the manifest's `complete` is False, with `gaps` saying why, as RunManifest does.
+- **result:**
+  - every scorecard's `as_dict()` (what `tests/known_answer.py` already hashes), with a SHA-256 of each and of the whole set;
+  - for rank, every seed's scorecards and a digest of `Ranking.report()`'s numbers: each agent's per-seed P&L and excess, the medians,
+    the order.
+
+## What it refuses (at record time, so a manifest that can't reproduce is never written)
+- a `population`: its agents are part of the market, and carrying them is RunManifest's job, not yet joined to this one. The error says
+  so;
+- a `make_agents` factory for rank whose agents aren't all `StrategySpec`s, unless the caller accepts a referenced manifest: the
+  factory itself can't be serialised;
+- a `macro`, `scenario` or `model` that can't be serialised. The error names it.
+
+## Reproducing
+1. **Era:** check `era_fingerprint()` first, and refuse on a mismatch, naming both builds. A different build is not a mismatch of the
+   agent's.
+2. **Rebuild the call:** from the embedded components. A referenced agent comes from `agents=` (evaluate) or `make_agents=` (rank),
+   and a missing one is refused before anything runs.
+3. **Compare:** each scorecard field against the recorded one, exact, with no tolerance. Floats come from the same arithmetic on the
+   same era, so equality is the claim. Python's float text round-trips exactly, so JSON costs no precision.
+
+## Limits, stated
+- **The order-log digest is not part of this first version.** `evaluate` builds its engines inside the call, and exposing each
+  engine's order log means a hook in `harness.evaluate`. The scorecard already carries the trades, turnover, impact, the equity and
+  exposure curves and the fills' shortfall, so a different order stream shows up as a different card. A follow-up can add the digest
+  if a reviewer wants the stream itself.
+- **A referenced agent is checked only by its result.** A different agent with the same scores would pass. Its manifest says
+  `complete: False`.
+
+## Tests (in tests/test_scored_manifest.py)
+- **Round trip:** evaluate and rank, each recorded and then reproduced, on pt-v20 with two names and a few steps. Every card is equal.
+- **A known-answer manifest:** a small evaluate of reference StrategySpecs is committed under `tests/data/`. CI reproduces it on every
+  target, which is the plan's "five platforms".
+- **Mismatches:** an edited card field, a changed seed, a different agent passed for a referenced name, and a wrong era each raise,
+  naming the field.
+- **Refusals:** a population; a non-spec factory without consent; an unserialisable model.
