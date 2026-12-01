@@ -141,3 +141,18 @@ def test_an_rl_comparison_names_the_env_s_model_and_seeds():
     assert prov["preset"] == "pt-v20"
     assert prov["seeds"] == [11]
     assert prov["caveats"] == [rp.EXECUTION_CAVEAT]
+
+
+def test_an_env_built_without_a_model_names_the_fingerprint_its_engine_reports():
+    """a1's check of #372: the default-model fallback must be the engine's own default, not a guess."""
+    pytest.importorskip("gymnasium")
+    pytest.importorskip("numpy")
+    from tradefloor import gym as tgym
+    from tradefloor import rl
+
+    env = tgym.TradingEnv(days=1)
+    try:
+        _, info = env.reset(seed=3)
+        assert rl._env_model_fingerprint(env) == info["model_fingerprint"]
+    finally:
+        env.close()
