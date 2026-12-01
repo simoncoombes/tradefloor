@@ -1,6 +1,6 @@
 # Scored manifests: a score anyone can re-run and check (design note)
 
-**Status:** design, written before the code (the user-feedback plan's P0-4). The code follows in the same branch and must match this
+**Status:** design, written before the code; amended once before the code (rank records `Ranking.as_dict()`; a factory is recorded as referenced, not refused) (the user-feedback plan's P0-4). The code follows in the same branch and must match this
 note, or the note is amended first, in its own commit.
 
 ## The gap
@@ -33,14 +33,14 @@ note, or the note is amended first, in its own commit.
     needs the caller to pass it, and the manifest's `complete` is False, with `gaps` saying why, as RunManifest does.
 - **result:**
   - every scorecard's `as_dict()` (what `tests/known_answer.py` already hashes), with a SHA-256 of each and of the whole set;
-  - for rank, every seed's scorecards and a digest of `Ranking.report()`'s numbers: each agent's per-seed P&L and excess, the medians,
-    the order.
+  - for rank, `Ranking.as_dict()` (each agent's per-seed P&L, captures, wins and conduct counts, the reference P&Ls, the seeds and the
+    fingerprints), with its SHA-256.
 
 ## What it refuses (at record time, so a manifest that can't reproduce is never written)
 - a `population`: its agents are part of the market, and carrying them is RunManifest's job, not yet joined to this one. The error says
   so;
-- a `make_agents` factory for rank whose agents aren't all `StrategySpec`s, unless the caller accepts a referenced manifest: the
-  factory itself can't be serialised;
+- (not refused, recorded as referenced) a `make_agents` factory for rank: a factory can't be serialised, so its agents are recorded by
+  name, `complete` is False with a gap saying so, and reproduce needs the factory passed. A mapping of `StrategySpec`s is carried;
 - a `macro`, `scenario` or `model` that can't be serialised. The error names it.
 
 ## Reproducing
@@ -65,4 +65,4 @@ note, or the note is amended first, in its own commit.
   target, which is the plan's "five platforms".
 - **Mismatches:** an edited card field, a changed seed, a different agent passed for a referenced name, and a wrong era each raise,
   naming the field.
-- **Refusals:** a population; a non-spec factory without consent; an unserialisable model.
+- **Refusals:** a population; an unserialisable model; reproducing a referenced manifest without its agents or factory.
