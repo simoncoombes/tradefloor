@@ -1756,7 +1756,7 @@ mod reseed_tests {
                      stream::SEED64_SURGERY_SEQUENCE_BASE] {
             assert!(base + k <= stream::RESEED_SEQUENCE_BASE || base >= stream::RESEED_SEQUENCE_BASE + k);
         }
-        assert!(stream::KEYED_SEQUENCE < stream::RESEED_SEQUENCE_BASE);
+        const { assert!(stream::KEYED_SEQUENCE < stream::RESEED_SEQUENCE_BASE) };
     }
 }
 
