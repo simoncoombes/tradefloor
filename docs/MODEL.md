@@ -3723,7 +3723,17 @@ against -0.0), R7b (-1.00 against -0.98), AO2 to AO4 (22.9 bp, 18 of 30,
 ### Cash and borrowing
 
 An agent's portfolio pays no commission and no fee to borrow shares for a
-short. Once a day, before the close, `Portfolio.accrue` books
+short unless it is given a fee schedule. `Portfolio(commission_bps=...,
+borrow_bps=...)`, and the same keywords on `tf.evaluate` and the gym
+`TradingEnv`, charge a commission in basis points of every fill's notional
+(price times quantity times the contract's multiplier) and a stock-borrow
+fee in basis points a year of the short stock positions' value at the
+mark, one trading day (1/252) at a time before the close. Both are taken
+from cash and totalled in `Portfolio.fees`, and both are 0 by default, so a
+run without them is the run it always was. Exercise, delivery and expiry
+settlement are not trades and pay no commission. A scorecard from a run
+with fees carries `fee_schedule` and `fees`, and its repr names the
+schedule. Once a day, before the close, `Portfolio.accrue` books
 `cash * r_p / 252` at the policy rate $r^{p}$ the market publishes that
 day. A negative balance, which is borrowing, is charged it by default in
 `tf.evaluate`, `tf.rank` and `World` (`margin_interest=True`). The policy

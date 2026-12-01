@@ -280,6 +280,16 @@ def check_order(ticker: Any, order: Any) -> "Limit | Cancel | Exercise | float |
                                "tf.Cancel or a tf.Exercise")
     return quantity if quantity != 0 else None
 
+def _fee_rate(name: str, value: object) -> float:
+    """A fee rate in basis points: a finite real number, 0 or more."""
+    if isinstance(value, bool) or not isinstance(value, numbers.Real):
+        raise ValidationError(f"{name} is a fee in basis points, a number, got {value!r}")
+    value = float(value)
+    if not math.isfinite(value) or value < 0:
+        raise ValidationError(f"{name} must be finite and 0 or more, got {value}")
+    return value
+
+
 def _finite_positive(value: object) -> bool:
     """Whether ``value`` is a finite number above zero. False for NaN, the
     infinities, and anything that is not a number."""
@@ -494,15 +504,30 @@ class Portfolio:
                  "max_leverage", "_stamp", "cash_interest", "interest",
                  "owner", "_in_book", "margin_interest", "dividends", "distributions",
                  "_collected", "reinvest_dividends", "futures", "margin_calls",
-                 "_margin_call", "liquidations", "settled", "options", "deliveries")
+                 "_margin_call", "liquidations", "settled", "options", "deliveries",
+                 "commission_bps", "borrow_bps", "fees")
 
     def __init__(self, cash: float = 1_000_000.0,
                  *, max_leverage: float | None = None,
                  cash_interest: bool = False,
                  owner: str = "agent",
                  margin_interest: bool = True,
-                 reinvest_dividends: bool = True) -> None:
+                 reinvest_dividends: bool = True,
+                 commission_bps: float = 0.0,
+                 borrow_bps: float = 0.0) -> None:
         """
+        ``commission_bps`` and ``borrow_bps`` are a fee schedule, both 0 by
+        default, and at 0 nothing about a run changes. ``commission_bps`` is
+        charged on every fill, in basis points of its traded notional (price
+        times quantity times the contract's multiplier, so a future pays on
+        its full contract value and an option on its premium). ``borrow_bps``
+        is a stock-borrow fee, in basis points a year of a short stock
+        position's value at the mark, charged one trading day (1/252) at a
+        time by :meth:`accrue`. Each is taken from cash, and :attr:`fees`
+        keeps the totals. Exercise, delivery and expiry settlement are not
+        trades and pay no commission. See :meth:`commission` and
+        :meth:`borrow_fee`.
+
         ``reinvest_dividends`` is a dividend reinvestment plan: on a model
         that pays dividends, a long position's dividend buys more of the
         paying name at the ex-date open, fractional shares, so a holder that
@@ -542,6 +567,11 @@ class Portfolio:
                 f"max_leverage must be finite and positive, got {max_leverage}"
             )
         self.max_leverage = max_leverage
+        self.commission_bps = _fee_rate("commission_bps", commission_bps)
+        self.borrow_bps = _fee_rate("borrow_bps", borrow_bps)
+        #: Fees paid so far: ``commission`` on fills and ``borrow`` on
+        #: shorts. Both stay 0.0 with the default schedule.
+        self.fees = {"commission": 0.0, "borrow": 0.0}
         from . import _checks
         self.cash_interest = _checks.flag("cash_interest", cash_interest)
         self.margin_interest = _checks.flag("margin_interest",
@@ -661,6 +691,7 @@ class Portfolio:
         position = self.positions.setdefault(ticker, Position(ticker))
         self._apply(position, filled, price)
         self.cash -= notional
+        self.commission(notional)
 
         flow = self._flow.setdefault(ticker, [0.0, 0.0])
         flow[0 if filled > 0 else 1] += size
@@ -763,6 +794,7 @@ class Portfolio:
                 self.cash -= signed * f["price"]
             else:
                 multiplier = self._apply_future(engine, f["ticker"], signed, f["price"])
+            self.commission(signed * f["price"] * multiplier)
             if f["order_id"] == skip_order and f["liquidity"] == "taker":
                 continue
             self.fills.append({
@@ -1547,15 +1579,53 @@ class Portfolio:
         higher rate, and a 60/40 portfolio's bond sleeve was compared against
         cash that paid zero.
         """
-        if self.cash >= 0 and not self.cash_interest:
-            return 0.0
-        if self.cash < 0 and not self.margin_interest:
-            return 0.0
-        rate = engine.macro_fields["federal_funds_rate"]
-        amount = self.cash * rate / 252.0
-        self.cash += amount
-        self.interest += amount
+        amount = 0.0
+        if not ((self.cash >= 0 and not self.cash_interest)
+                or (self.cash < 0 and not self.margin_interest)):
+            rate = engine.macro_fields["federal_funds_rate"]
+            amount = self.cash * rate / 252.0
+            self.cash += amount
+            self.interest += amount
+        if self.borrow_bps:
+            # After the interest, so the day's interest is on the balance
+            # the day traded with, as it was before fees existed.
+            self.borrow_fee(engine)
         return amount
+
+    def commission(self, notional: float) -> float:
+        """Charge the commission on one fill of signed ``notional``.
+
+        ``|notional| * commission_bps / 10,000``, taken from cash and added
+        to ``fees["commission"]``. Returns the amount; 0.0, with nothing
+        touched, at the default rate of 0. The portfolio calls it on every
+        fill it applies.
+        """
+        if not self.commission_bps:
+            return 0.0
+        fee = abs(notional) * self.commission_bps / 10_000.0
+        self.cash -= fee
+        self.fees["commission"] += fee
+        return fee
+
+    def borrow_fee(self, engine: Engine) -> float:
+        """Charge one trading day's stock-borrow fee on the short positions.
+
+        The short stock value at the engine's prices now, times
+        ``borrow_bps / 10,000 / 252``, taken from cash and added to
+        ``fees["borrow"]``. Returns the amount; 0.0, asking the engine
+        nothing, with ``borrow_bps`` 0 or no short stock. :meth:`accrue`
+        calls it once a day.
+        """
+        shorts = [p for p in self.positions.values() if p.quantity < 0]
+        if not self.borrow_bps or not shorts:
+            return 0.0
+        prices = self.marks(engine)
+        short_value = ordered_sum(-p.quantity * prices[p.ticker]
+                                  for p in shorts if p.ticker in prices)
+        fee = short_value * self.borrow_bps / 10_000.0 / 252.0
+        self.cash -= fee
+        self.fees["borrow"] += fee
+        return fee
 
     def collect_dividends(self, engine: Engine) -> float:
         """Credit the dividends this session's open made payable.
