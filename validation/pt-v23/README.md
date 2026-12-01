@@ -17,7 +17,7 @@ band. The arm is **dropped** if any graded row:
 A row the base already fails counts only if the arm moves it further away. The arm is **kept** if nothing drops it and its target row
 moves toward its real value by more than 2 standard errors. Otherwise it is **neither**, and nothing changes.
 
-*k* was 2 for every screen before December 2026. From December 2026 it is each screen's own family-wise threshold (10% over all of
+*k* was 2 for every screen read before 30 November 2026. From then on it is each screen's own family-wise threshold (10% over all of
 its tests, about 3.3), and crossing an edge also needs a move larger than *k* standard errors and the floor. The null screen below is
 why the rule changed. Verdicts read under the old rule stand as read.
 
@@ -28,7 +28,7 @@ never be dropped. Under the old rule it almost always was.
 | rule | independent blocks (12 readings) | half-blocks (8 readings) |
 |---|---|---|
 | old: *k* = 2, an edge crossing counts whatever the move | **10 of 12 dropped** | **8 of 8 dropped** |
-| new: *k* = each screen's own threshold, an edge crossing needs a move larger than *k* standard errors and the floor | **0 of 12** | **0 of 8** |
+| new: *k* = the family-wise threshold (about 3.35), an edge crossing needs a move larger than *k* standard errors and the floor | **0 of 12** | **0 of 8** |
 
 At *k* = 2 the drops came from two clauses in about equal parts: rows moving more than 2 standard errors from their real value, and
 rows crossing an edge they sat close to. [null-screen.md](null-screen.md) has the method, all 20 readings and the rows behind each.
@@ -44,12 +44,12 @@ All were read under the old rule (*k* = 2). The base is the v23 working base unl
 | Crisis spread slope at 1/25 | dropped | C4b momentum_1step median excess moved from -37.35 to -38.34 (standard error 0.41), further from the real value of 0. |
 | Crisis spread slope at 1/20 | dropped | The same row: -37.35 to -41.08 (standard error 1.36). |
 | Market-maker depth that thins with the VIX | dropped | C4a: the 65-minute return autocorrelation moved from -0.042 to -0.044 (standard error 0.0004), and the bid-ask bounce ratio from 1.54 to 1.62. Both moved away from their real values, and the autocorrelation used 89% of the room to its edge. |
-| Two-year yield on the expected policy path (first reading) | dropped | C10b recovery (true entry) crossed its lower edge: 4.43 to 3.16, below 3.2. The move was 1.1 standard errors. The target, RF4, moved from +18.0 to -17.7 bp toward the real -44.8. Later read again with the row's shared-entry reader, which compares the two arms on the same entries, it was kept. |
+| Two-year yield on the expected policy path (first reading) | dropped | C10b recovery (true entry: the cycle's turns, read at each arm's own entry dates) crossed its lower edge: 4.43 to 3.16, below 3.2. The move was 1.1 standard errors. The target, RF4, moved from +18.0 to -17.7 bp toward the real -44.8. Later read again with the row's shared-entry reader, which compares the two arms on the same entries, it was kept. |
 | Zero-bound lift-off gap | dropped | Stock-bond correlation H5 moved from -0.299 to -0.317 (standard error 0.008), further from the real -0.188. The target, the share of time at the zero bound, moved toward real (0.120 to 0.202, real 0.255). Re-screened alone on a later base under the new rule, it was kept (below). |
 | CPI target read net of a CPI-PCE wedge | dropped | Its target was met (mean CPI 1.99 to 2.68, real 2.63). It was dropped on the stock-bond correlation R3m (-0.221 to -0.172) and the held bond rows, each 4 to 7 standard errors, on annual volatility B7 (+0.40, 2.3 standard errors), on the bear-market row F-bear (already at its edge on the base), and on C4b momentum_5day (2.3 standard errors). |
 | Zero-bound lift-off gap with a burn-in taper | dropped | H3, the 10-year yield change in sell-offs, moved from -0.434 to -0.411 (standard error 0.010), toward its -0.40 edge with 95% of the room used. C4b momentum_1day median excess moved from -17.44 to -17.73 (standard error 0.13). |
 
-**Changes read under the new rule** (December 2026, each on the v23 base with the two-year path):
+**Changes read under the new rule** (from 1 December 2026, each on the v23 base with the two-year path):
 
 | change | verdict | notes |
 |---|---|---|
@@ -80,7 +80,8 @@ registered values stay for this registration, and the gap is stated here.
 The realism bands were derived from 2015-2025. We measured the same statistics on 1990-2014 with the same method and the same 40
 large companies, and derived 1990-2014 bands with the same rule.
 - The method was fixed and committed before any 1990-2014 data was fetched. As a control, the script first reproduced the published
-  2015-2025 window table exactly.
+  2015-2025 window table: the ten panel statistics exactly, the three correlation-structure ones to five decimal places, and the
+  shipped crisis window.
 - One 1990-2014 window is a crisis by the rule used (the S&P 500 falls 30% or more inside it): 2008-07 to 2009-07. It is excluded
   from the bands, as the 2015-2025 COVID window is.
 
