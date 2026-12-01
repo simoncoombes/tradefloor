@@ -196,10 +196,11 @@ torch 2.15.0 and gymnasium 1.4.0 on Linux arm64, one torch thread per run.
 "vs cash" and "vs equal weight" are each the markets won and lost against
 that policy on the same 200 markets. The verdict reads only the last column.
 
-**All three arms fail: no run beats equal weight, and every run loses to
-it.** The 15 runs win 30 to 80 of the 200 markets against equal weight, and
-every loss is significant (p below 0.006). The control repeats the study's
-loss on the new markets (17 to 31 wins).
+**All three arms fail: no run beats equal weight.** Every run won fewer of
+the 200 markets than it lost against equal weight (30 to 80 wins). 14 of the
+15 losses are significant at the rule's 0.05 / 15 (p from 6e-25 to 9e-5); the
+15th, penalty 0.002 seed 3 at 80-120, has p = 0.0057. The control repeats
+the study's loss on the new markets (17 to 31 wins).
 
 What changed is the trading. With the 0.002 penalty the runs trade 7 to 16
 times their net worth over an episode, against 41 to 54 for the control, and
