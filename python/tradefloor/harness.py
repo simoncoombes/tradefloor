@@ -889,6 +889,7 @@ def evaluate(
     margin_interest: bool = True,
     reinvest_dividends: bool = True,
     population: Any = None,
+    record: Any = None,
 ) -> dict[str, Scorecard]:
     """Run every agent against an identical market and score them.
 
@@ -1008,6 +1009,10 @@ def evaluate(
     isolated run.
 
     Returns a scorecard per agent, keyed by name.
+    
+    ``record`` is a path: the call, everything it read and every scorecard it returned are written there as a
+    :class:`tradefloor.ScoredManifest`, which :meth:`~tradefloor.ScoredManifest.reproduce` re-runs and checks field by field
+    (docs/SCORED-MANIFEST.md). The return value is the same with or without it.
     """
     from .spec import StrategySpec
     from .population import check as _check_population
@@ -1082,6 +1087,13 @@ def evaluate(
             reinvest_dividends=bool(reinvest_dividends),
         )
         _warn_if_every_step_failed(results[name], days * steps_per_day)
+    if record is not None:
+        from .scored import ScoredManifest
+        ScoredManifest.of_evaluate(agents, results, dict(
+            seed=seed, universe=universe, macro=macro, days=days, steps_per_day=steps_per_day, ticks_per_step=ticks_per_step,
+            cash=cash, max_leverage=max_leverage, start=start, scenario=scenario, model=model, cash_interest=cash_interest,
+            trusted_agents=trusted_agents, history_days=history_days, margin_interest=margin_interest,
+            reinvest_dividends=reinvest_dividends, population=population)).write(record)
     return results
 
 
