@@ -137,7 +137,8 @@ termination.
 <!-- mcp-name: io.github.simoncoombes/tradefloor -->
 
 Tradefloor Bench, a benchmark for financial AI agents built on this engine,
-publishes its results at [tradefloor.dev/bench](https://tradefloor.dev/bench).
+publishes its results on [tradefloor.dev](https://tradefloor.dev). Its
+[methodology](https://docs.tradefloor.dev/benchmark.html) is in the docs.
 
 ## Limits
 
