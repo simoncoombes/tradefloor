@@ -533,6 +533,15 @@ class Scorecard:
     read it: the share of steps that ended holding any position, and the
     mean multiple over the steps with a finite one.
 
+    The tail figures are read-only properties too, read off the same daily
+    returns and likewise not in :meth:`as_dict`, so no known answer moves:
+    ``sortino`` (as Sharpe, over the downside deviation),
+    ``expected_shortfall_pct`` (the mean loss on the worst 5% of days),
+    ``win_rate`` (the share of days that gained) and ``profit_factor`` (the
+    days' gains over their losses, in money). Win rate and profit factor are
+    by day, not by trade, and ignore how much risk a day took: report them
+    beside the return and the drawdown, never alone.
+
     Shares an agent did not order, handed over or taken by a single-name
     option's exercise or assignment, are holdings like any
     other: valued at the price in the equity curve and counted in the
@@ -715,6 +724,70 @@ class Scorecard:
         if sd == 0.0:
             return None
         return statistics.fmean(daily) / sd * math.sqrt(252)
+
+    #: The share of days :attr:`expected_shortfall_pct` averages: the worst
+    #: 5%, at least one day.
+    SHORTFALL_TAIL = 0.05
+
+    @property
+    def sortino(self) -> float | None:
+        """Annualised Sortino ratio of the daily returns: their mean over
+        their downside deviation, times the square root of 252, with no
+        risk-free rate subtracted (as :attr:`sharpe`). The downside deviation
+        is the root mean square of ``min(r, 0)`` over every day, the form
+        ``tf.rl``'s episode score uses. None with fewer than two days, once
+        net worth went to zero, or with no losing day."""
+        daily = self._daily_returns()
+        if daily is None or len(daily) < 2:
+            return None
+        downside = math.sqrt(statistics.fmean(min(r, 0.0) ** 2 for r in daily))
+        if downside == 0.0:
+            return None
+        return statistics.fmean(daily) / downside * math.sqrt(252)
+
+    @property
+    def expected_shortfall_pct(self) -> float | None:
+        """The 5% expected shortfall of the daily returns, in percent, as a
+        loss: the mean of the worst ``ceil(0.05 x days)`` daily returns (at
+        least one), negated, so 2.0 means those days lost 2% on average and
+        a negative figure means even the worst days gained. Over a short
+        run it is the worst day or two, so read it with the run's length.
+        None with fewer than two days or once net worth went to zero."""
+        daily = self._daily_returns()
+        if daily is None or len(daily) < 2:
+            return None
+        k = max(1, math.ceil(self.SHORTFALL_TAIL * len(daily)))
+        return -statistics.fmean(sorted(daily)[:k]) * 100.0
+
+    @property
+    def win_rate(self) -> float | None:
+        """The share of days that gained, among the days net worth moved:
+        from 0 to 1, by day and not by trade (the card holds no round
+        trips). Weak evidence on its own, since it ignores how much each day
+        won or lost: read it beside :attr:`profit_factor`. None with no day
+        that moved, or once net worth went to zero."""
+        daily = self._daily_returns()
+        if daily is None:
+            return None
+        moved = [r for r in daily if r != 0.0]
+        if not moved:
+            return None
+        return sum(1 for r in moved if r > 0.0) / len(moved)
+
+    @property
+    def profit_factor(self) -> float | None:
+        """The day-on-day gains in net worth over the losses, both in money,
+        by day and not by trade: above 1 when the winning days made more
+        than the losing days lost. None with no losing day (the ratio has
+        no finite value), or once net worth went to zero."""
+        worth = [self.final_net_worth - self.pnl, *self.equity_curve]
+        if any(w <= 0 for w in worth):
+            return None
+        moves = [b - a for a, b in zip(worth, worth[1:])]
+        lost = -ordered_sum(m for m in moves if m < 0.0)
+        if lost == 0.0:
+            return None
+        return ordered_sum(m for m in moves if m > 0.0) / lost
 
     @property
     def time_in_market(self) -> float | None:

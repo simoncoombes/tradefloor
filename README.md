@@ -56,6 +56,8 @@ scores["mine"].impact_bps            # what its own footprint cost
 scores["mine"].strategy_fingerprint  # sha256, cite this
 scores["mine"].errors                # each step that raised or was refused
 scores["mine"].sharpe                # annualised, from the daily closes
+scores["mine"].sortino               # the same over the downside deviation
+scores["mine"].expected_shortfall_pct  # mean loss on the worst 5% of days
 scores["mine"].time_in_market        # share of steps holding a position
 ```
 
