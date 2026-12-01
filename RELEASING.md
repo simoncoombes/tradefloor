@@ -134,15 +134,15 @@ default preset, and the parity tests would not compile against a struct that
 had gained a field. Neither is visible from pytest, and the first one only
 surfaced from the packaged-crate check in the crate section below.
 
-The second executes all eight notebooks and the research workflow end to end
-(`tests/test_examples.py` globs `0*.ipynb`, which matches 00 through 06 and
-09), 21 tests in all. It is skipped by default because it runs for a minute
-or more, and because it needs `nbformat` and `nbclient`, which the library
-does not depend on. Check the summary line. The exit code is green whether or
-not the eight tests that actually EXECUTE a notebook ran, and those are the
-ones that need
-`nbclient`, so with `nbformat` alone those eight skip, the other thirteen
-report, and the step is green having executed no notebook at all. Both are
+The second executes every notebook under `examples/` and the research
+workflow end to end. `tests/test_examples.py` walks the whole folder, so a
+new notebook is picked up by itself, and finds 16 today, in 79 tests in all. It is skipped by
+default because it runs for a minute or more, and because it needs `nbformat`
+and `nbclient`, which the library does not depend on. Check the summary line.
+The exit code is green whether or not the 16 tests that actually EXECUTE a
+notebook ran, and those are the ones that need `nbclient`, so with `nbformat`
+alone those 16 skip, the other 63 report, and the step is green having
+executed no notebook at all. Both are
 exactly why it goes stale.
 
 The last timed run of the whole file was 96s (`--durations=15` on an idle
