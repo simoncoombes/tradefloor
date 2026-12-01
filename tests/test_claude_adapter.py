@@ -292,3 +292,25 @@ def write_fixture() -> None:  # pragma: no cover - run by hand
     contract.make_world(agent).run(days=2)
     FIXTURE.parent.mkdir(exist_ok=True)
     recorder.save(FIXTURE)
+
+
+def test_the_output_schema_types_every_enum():
+    """The request's schema states a type on every enum. JSON Schema allows an
+    untyped enum, but anthropic's transform_schema before 1.0 refuses one, and
+    the finrobot extra pins anthropic<1.0: installed beside the claude extra,
+    every live decision failed. The decision schema itself is unchanged."""
+    from tradefloor.integrations.claude import _typed_enums
+    from tradefloor.integrations.common import decision_schema
+
+    def untyped(x):
+        if isinstance(x, dict):
+            here = "enum" in x and not any(k in x for k in ("type", "anyOf", "oneOf", "allOf", "$ref"))
+            return here or any(untyped(v) for v in x.values())
+        return isinstance(x, list) and any(untyped(v) for v in x)
+
+    raw = decision_schema()
+    assert untyped(raw), "the decision schema has an untyped enum; if that changed, this test's premise did"
+    fixed = _typed_enums(dict(raw))
+    assert not untyped(fixed)
+    assert decision_schema() == raw                   # the shared schema is not mutated
+    assert fixed["properties"]["actions"]["items"]["properties"]["side"]["type"] == "string"
