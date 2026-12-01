@@ -57,7 +57,8 @@ All were read under the old rule (*k* = 2). The base is the v23 working base unl
 | Book depth exponent 0.47 | kept | No row counts. Q1, the metaorder impact exponent, moved from 0.629 to 0.600, toward its real 0.47 to 0.51. |
 | Crisis spread slope at 1/25, alone | not dropped, not adopted | No row counts, and it improves no graded row, so it doesn't join. |
 | Oil forecast path law with both fixes, with a real-data floor | passed | The forecast error at 126 sessions fell from 1.52 to 0.13 (standard error 0.08). No bias test counted. |
-| The 10-year's lag to equities, and with the credit spread's lag | *to be added when read* | |
+| The 10-year's lag to equities, alone | dropped | Its targets moved toward real (H3 -0.435 to -0.615, H4 -0.283 to -0.383), but R4m, the corporate yield's response to a sell-off, moved away: 0.222 to 0.195 against the real 0.241 (standard error 0.006). |
+| The 10-year's lag with the credit spread's lag | kept | No row counts. H3 moved from -0.435 to -0.600 (real -0.624) and H4 from -0.283 to -0.377 (real -0.473). The credit lag brings R4m to 0.267. |
 | The combination of the kept changes | *to be added when read* | |
 
 ## Real values that don't reproduce
