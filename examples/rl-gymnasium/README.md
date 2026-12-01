@@ -137,3 +137,78 @@ does not learn to trade less here. A turnover penalty, a longer budget or a
 different action design may change that, and each is a separate
 experiment. One configuration was run, and nothing was tuned on the
 held-out markets.
+
+## A follow-up: a turnover penalty and a longer budget, on 200 new markets
+
+The study named three changes that might help. This follow-up tried two of
+them, a turnover penalty and a longer budget, each as its own arm of five
+runs, and failed on both. The rule and every setting were fixed before any
+run, and the result is published as it came out.
+
+| arm | what changes from the study |
+|---|---|
+| penalty 0.0005 | `turnover_penalty=0.0005`: the reward loses 0.0005 times each step's turnover |
+| penalty 0.002 | `turnover_penalty=0.002` |
+| 5x budget | no penalty; 1,003,520 steps instead of 200,704 |
+
+Everything else is the study's: `study.train` with its settings, policy seeds
+0 to 4, the same training pool. Each arm is `study.train(seed,
+env_kwargs={"turnover_penalty": ...})` or `study.train(seed,
+timesteps=1_003_520)` from Python. The scoring repeats `study.score` on 200
+markets none of the runs had met: `HELD_OUT_SEEDS[100:300]`, apart from the
+study's first 100. The study's own five runs were scored again beside them
+as a control.
+
+**The rule.** A run beats equal weight if it wins more of the 200 paired
+markets than it loses, and an exact two-sided sign test gives p below
+0.05 / 15 (Bonferroni over the 15 new runs). An arm passes if at least 4 of
+its 5 runs beat equal weight. The control is reported and decides nothing.
+
+Measured on 2026-12-01 with tradefloor 0.12.0, stable-baselines3 2.9.2,
+torch 2.15.0 and gymnasium 1.4.0 on Linux arm64, one torch thread per run.
+
+| policy | median % | mean % | worst % | worst drawdown % | turnover | vs cash | vs equal weight |
+|---|---|---|---|---|---|---|---|
+| cash | 0.000 | 0.000 | 0.000 | 0.000 | 0.00 |  | 73-127 |
+| equal weight | 1.165 | 1.243 | -9.645 | 22.032 | 1.35 | 127-73 |  |
+| random | -5.812 | -6.002 | -17.866 | 24.895 | 70.51 | 6-194 | 0-200 |
+| PPO, penalty 0.0005, seed 0 | 0.043 | -0.155 | -10.859 | 17.905 | 22.60 | 102-98 | 59-141 |
+| PPO, penalty 0.0005, seed 1 | -0.125 | -0.429 | -16.114 | 22.736 | 30.52 | 96-104 | 38-162 |
+| PPO, penalty 0.0005, seed 2 | 0.017 | -0.187 | -12.844 | 18.631 | 23.52 | 100-100 | 50-150 |
+| PPO, penalty 0.0005, seed 3 | -0.261 | -0.367 | -12.218 | 17.367 | 30.00 | 95-105 | 37-163 |
+| PPO, penalty 0.0005, seed 4 | -0.498 | -0.720 | -17.989 | 23.384 | 37.92 | 89-111 | 30-170 |
+| PPO, penalty 0.002, seed 0 | 1.020 | 0.715 | -12.319 | 16.101 | 7.11 | 122-78 | 72-128 |
+| PPO, penalty 0.002, seed 1 | 0.548 | 0.366 | -12.725 | 18.797 | 16.14 | 115-85 | 59-141 |
+| PPO, penalty 0.002, seed 2 | 0.682 | 0.564 | -11.511 | 17.314 | 8.16 | 115-85 | 70-130 |
+| PPO, penalty 0.002, seed 3 | 0.490 | 0.734 | -12.554 | 17.972 | 8.55 | 125-75 | 80-120 |
+| PPO, penalty 0.002, seed 4 | 0.636 | 0.381 | -13.471 | 19.906 | 15.93 | 123-77 | 69-131 |
+| PPO, 5x budget, seed 0 | 0.360 | 0.076 | -16.323 | 21.281 | 22.08 | 109-91 | 59-141 |
+| PPO, 5x budget, seed 1 | 0.323 | 0.122 | -12.237 | 17.638 | 23.21 | 112-88 | 48-152 |
+| PPO, 5x budget, seed 2 | -0.003 | -0.008 | -15.642 | 18.233 | 22.59 | 100-100 | 54-146 |
+| PPO, 5x budget, seed 3 | -0.057 | -0.286 | -14.774 | 17.114 | 30.48 | 98-102 | 40-160 |
+| PPO, 5x budget, seed 4 | -0.277 | -0.414 | -16.647 | 20.986 | 32.69 | 93-107 | 44-156 |
+| study run (control), seed 0 | -0.729 | -0.983 | -12.767 | 19.545 | 40.91 | 72-128 | 29-171 |
+| study run (control), seed 1 | -0.519 | -0.898 | -16.281 | 22.253 | 44.41 | 80-120 | 27-173 |
+| study run (control), seed 2 | -0.668 | -0.739 | -10.985 | 19.354 | 42.82 | 84-116 | 31-169 |
+| study run (control), seed 3 | -1.113 | -1.271 | -13.169 | 17.666 | 48.34 | 72-128 | 17-183 |
+| study run (control), seed 4 | -0.951 | -1.343 | -18.317 | 23.990 | 54.15 | 68-132 | 21-179 |
+
+"vs cash" and "vs equal weight" are each the markets won and lost against
+that policy on the same 200 markets. The verdict reads only the last column.
+
+**All three arms fail: no run beats equal weight.** Every run won fewer of
+the 200 markets than it lost against equal weight (30 to 80 wins). 14 of the
+15 losses are significant at the rule's 0.05 / 15 (p from 6e-25 to 9e-5); the
+15th, penalty 0.002 seed 3 at 80-120, has p = 0.0057. The control repeats
+the study's loss on the new markets (17 to 31 wins).
+
+What changed is the trading. With the 0.002 penalty the runs trade 7 to 16
+times their net worth over an episode, against 41 to 54 for the control, and
+they beat cash on 115 to 125 of the 200 markets. They still don't beat
+equal weight. The smaller penalty and the longer budget trade 22 to 38
+times and sit near cash.
+
+What this does and does not show: at these budgets, neither a turnover
+penalty nor five times the training steps gets PPO past equal weight here.
+A larger penalty, a different action design or a different algorithm are
+untested.
