@@ -18,6 +18,7 @@
 | rule | independent blocks | half-blocks |
 |---|---|---|
 | old: *k* = 2; an edge crossing counts whatever the move | 10 of 12 dropped | 8 of 8 dropped |
+| old, with the shared-entry C10b reader the screens use now | 6 of 12 | 6 of 8 |
 | old, but an edge crossing needs a move larger than 2 standard errors | 6 of 12 | 4 of 8 |
 | *k* = the family-wise threshold (10% over all the screen's tests, about 3.35) | 6 of 12 | 6 of 8 |
 | **new: the family-wise threshold, and an edge crossing needs a move larger than it and the floor** | **0 of 12** | **0 of 8** |
@@ -60,11 +61,12 @@ Under the new rule, none of the 20 readings drops.
 
 ## What the readings show
 - **Every block drops when it is the base.** The high rate isn't one unusual block.
-- **The true-entry C10b rows were the commonest edge crossing.** The base sits close to both of their edges, and two independent sets
+- **The true-entry C10b rows (the cycle's turns, read at each arm's own entry dates) were the commonest edge crossing.** The base sits close to both of their edges, and two independent sets
   of histories enter at different times. They are now read on entries both arms share. That reading can't be tested on independent
   histories, which share almost none.
 - **The deciding moves of earlier screens, set against these null moves:**
-  - the zero-bound lift-off gap's H5 move, and the taper's H3 move, are larger, in standard errors, than every null reading;
+  - the zero-bound lift-off gap's H5 move, and the taper's H3 move, are larger, in standard errors, than every independent-block
+    reading. On the half-blocks, 2 of 8 readings reach the taper's H3 move; none reaches the gap's H5 move;
   - the crisis spread slope's C4b move is inside the null spread: 2 of the 12 null readings move more in standard errors;
   - the two-year path's C10b recovery move is ordinary (4 of 12).
 
