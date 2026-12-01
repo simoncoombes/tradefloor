@@ -1,9 +1,9 @@
 """Enforce the commitments in `CONTENT.md` that a grep can enforce.
 
-Why this file exists. `CONTENT.md` has said since the project began that "the
-repository must not reference the commercial product the engine was ported
-from". Nothing checked it. On 2026-08-24 a brief for that product's own
-website was committed to `tools/docs/`, naming the product ten times,
+Why this file exists. `CONTENT.md` has said since the project began that the
+implementation the engine was ported from is called "the reference
+implementation" and is not named. Nothing checked it. On 2026-08-24 a brief
+naming it ten times was committed to `tools/docs/`,
 including in its filename and in the commit message that added it, and it sat
 in the public repository for three days until a documentation sweep happened
 to read the surrounding sentence. Alongside it, eighteen modules published to
@@ -57,16 +57,17 @@ EXCLUDED_PREFIXES = (
     "tests/test_brand_commitments.py",
 )
 
-#: The product name, stored encoded so that this guard is not itself the
-#: reference it exists to forbid. Decoded at runtime, never written out.
-_PRODUCT = base64.b64decode("bWFyZ2luY2FsbA==").decode()
+#: The reference implementation's name, stored encoded so that this guard is
+#: not itself the reference it exists to forbid. Decoded at runtime, never
+#: written out.
+_ORIGIN_NAME = base64.b64decode("bWFyZ2luY2FsbA==").decode()
 
 #: Origin locators. Symbol names from the reference are deliberately NOT here:
 #: `simulateMarketTick` and `updateEconomyDaily` help a maintainer read the
 #: port and disclose almost nothing. What is banned is anything that says
 #: WHERE the original lives or WHAT it is written in.
 ORIGIN_PATTERNS = {
-    "the commercial product this engine was extracted from": _PRODUCT,
+    "the reference implementation's name": _ORIGIN_NAME,
     "an origin source path": r"src/lib/engine",
     "an origin build command": r"npx tsx",
     "an origin script directory": r"scripts/rust-port",
@@ -171,7 +172,7 @@ def _is_wasm_consumer_line(line: str) -> bool:
 
 @pytest.mark.parametrize("label,pattern", list(ORIGIN_PATTERNS.items()))
 def test_the_repository_does_not_disclose_the_engine_s_origin(label, pattern):
-    """`CONTENT.md`: the repository must not reference the commercial product.
+    """`CONTENT.md`: the repository does not name the reference implementation.
 
     Reported per pattern rather than as one pass/fail, so a failure names
     which disclosure it found instead of making the reader grep for it.
@@ -190,10 +191,10 @@ def test_the_repository_does_not_disclose_the_engine_s_origin(label, pattern):
 
     assert not offenders, (
         f"{len(offenders)} tracked line(s) disclose {label}.\n"
-        "CONTENT.md commits this repository not to reference the commercial\n"
-        "product the engine was ported from. Say 'the reference\n"
-        "implementation' instead; keep symbol names, drop paths, line\n"
-        "numbers, languages and build commands.\n  "
+        "CONTENT.md commits this repository not to name the implementation\n"
+        "the engine was ported from. Say 'the reference implementation'\n"
+        "instead; keep symbol names, drop paths, line numbers, languages\n"
+        "and build commands.\n  "
         + "\n  ".join(offenders[:40])
     )
 
@@ -207,8 +208,8 @@ def test_the_guard_would_actually_catch_a_disclosure():
     """
     for label, pattern in ORIGIN_PATTERNS.items():
         sample = {
-            "the commercial product this engine was extracted from":
-                f"see {_PRODUCT}.io for the original",
+            "the reference implementation's name":
+                f"see {_ORIGIN_NAME}.io for the original",
             "an origin source path": "ported from `src/lib/engine/market.ts:1230`",
             "an origin build command": "run: npx tsx generate.ts",
             "an origin script directory": "see scripts/rust-port/vectors.ts",
