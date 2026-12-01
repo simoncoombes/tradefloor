@@ -260,6 +260,15 @@ with neither, so the variance they add grows about as the square of their
 size, a little faster at double, where the VIX passes 40 on 5.4 percent of
 days.
 
+## What the next preset tried and didn't keep
+
+Every change proposed for the next default preset (v23) is screened before it can join, and most are not kept.
+[validation/pt-v23/](https://github.com/simoncoombes/tradefloor/blob/main/validation/pt-v23/README.md) lists them all, with the rows
+that decided each. It also has:
+- a test of the screening rule itself on changes that do nothing;
+- three bond-equity real values that don't reproduce from public data;
+- a check of pt-v22 against bands derived from 1990-2014.
+
 ## Limits
 
 These limits are measured and written down. The last column says what would
