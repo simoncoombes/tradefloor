@@ -14,7 +14,10 @@ python examples/rl-gymnasium/quickstart.py
 
 It prints the table and writes `artifacts/results.json` with the versions,
 the preset, the seeds and the training budget. `throughput.py` times resets,
-steps and vector environments on the machine it runs on.
+steps and vector environments on the machine it runs on: by default all three
+registered ids, sync and async vector envs at 1, 2, 4, 8 and 16 workers, each
+timed three times, with `--json` to keep every number, the machine and where
+`tradefloor` was installed from.
 
 ## Setup
 
@@ -56,17 +59,29 @@ cannot separate small differences, and a longer run is the next question.
 
 ## Throughput
 
-`throughput.py` on the same machine and load, `Trading-v0`, 8 names:
+`throughput.py` with its defaults on an otherwise idle AWS c8g.4xlarge (Graviton4, 16 vCPUs; `lscpu` reports
+ARM part 0xd4f), Linux, Python 3.12, tradefloor 0.12.0 installed from PyPI, on 2026-12-01. The load average
+stayed under 2 (the run's own workers). Every number, with each row's range over its three timings, is in
+[`measurements/rl-throughput-c8g-4xlarge.json`](../../measurements/rl-throughput-c8g-4xlarge.json).
 
-| | |
-|---|---|
-| reset onto a new market (pt-v22 plays its 504-session prehistory) | 2.9 s to 5.7 s |
-| reset onto a pooled market (a fork of the stored opening) | 0.2 ms |
-| one step (65 engine ticks) | 1.7 ms to 4.8 ms |
+| | `Trading-v0` | `Portfolio-v0` | `SingleName-v0` |
+|---|---:|---:|---:|
+| reset onto a new market (pt-v22 plays its 504-session prehistory) | 2.53 s | 2.53 s | 1.75 s |
+| reset onto a pooled market (a fork of the stored opening) | 0.2 ms | 0.2 ms | 0.2 ms |
+| one step (65 engine ticks) | 1.65 ms | 1.60 ms | 0.86 ms |
+| sync vector env, 1 env | 581 steps/s | 592 | 1,122 |
+| sync vector env, 16 envs | 608 | 637 | 1,163 |
+| async vector env, 1 env | 549 | 570 | 1,011 |
+| async vector env, 2 envs | 1,082 | 1,111 | 1,973 |
+| async vector env, 4 envs | 2,110 | 2,190 | 3,835 |
+| async vector env, 8 envs | 4,034 | 4,168 | 7,219 |
+| async vector env, 16 envs | 6,572 | 6,591 | 10,947 |
 
-The spread is the load from other work. The vector environment rows varied
-by more than ten times between two runs at this load, so they are left out
-until they are measured on an idle machine.
+A sync vector env steps its envs one after another in one process, so it runs at one env's rate at any
+count (shown at 1 and 16; 2, 4 and 8 are between). An async one runs each env in its own process: each
+doubling of the envs to 8 gives 1.9 to 2.0 times the rate, and 16 envs on 16 vCPUs give 11 to 12 times
+one env. Each row's three timings were within 4% of each other. A new market costs as much as 1,500 to
+2,000 steps of an env, so pool the training markets (see [docs/RL.md](../../docs/RL.md), "Training pools").
 
 ## Limits
 
