@@ -133,15 +133,11 @@ termination.
 | [docs/STATISTICS.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/STATISTICS.md) | the named sets of realism statistics |
 | [docs/SUPPORT.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/SUPPORT.md) | which release lines get fixes, and for how long |
 | [docs/EMBEDDING.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/EMBEDDING.md) | driving the Rust engine from a game or another host, and how much flow of its own the model takes |
-| [ROADMAP.md](https://github.com/simoncoombes/tradefloor/blob/main/ROADMAP.md) | planned work |
 
 <!-- mcp-name: io.github.simoncoombes/tradefloor -->
 
 Tradefloor Bench, a benchmark for financial AI agents built on this engine,
-is in preparation. So far only baseline strategies have been run on it. No
-language model has been scored, so no model results exist yet.
-[ROADMAP.md](https://github.com/simoncoombes/tradefloor/blob/main/ROADMAP.md)
-lists the planned pilot and the public version after it.
+publishes its results at [tradefloor.dev/bench](https://tradefloor.dev/bench).
 
 ## Limits
 
