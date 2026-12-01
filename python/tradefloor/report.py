@@ -40,11 +40,11 @@ FIGURES = (
     ("pnl", "P&L", "money"),
     ("return_pct", "Return", "pct"),
     ("final_net_worth", "Final net worth", "money"),
-    ("max_drawdown_pct", "Max drawdown", "pct"),
-    ("volatility_pct", "Volatility (annualised)", "pct"),
+    ("max_drawdown_pct", "Max drawdown", "mag"),
+    ("volatility_pct", "Volatility (annualised)", "mag"),
     ("sharpe", "Sharpe", "ratio"),
     ("sortino", "Sortino", "ratio"),
-    ("expected_shortfall_pct", "5% expected shortfall (daily)", "pct"),
+    ("expected_shortfall_pct", "5% expected shortfall (daily)", "mag"),
     ("win_rate", "Winning days", "share"),
     ("profit_factor", "Profit factor (days)", "ratio"),
     ("trades", "Trades", "count"),
@@ -104,6 +104,8 @@ def _fmt(value: Any, kind: str) -> str:
         return f"{value:,.0f}"
     if kind == "pct":
         return f"{value:+.2f}%" if value else "0.00%"
+    if kind == "mag":                                   # a size, not a change: no sign
+        return f"{value:.2f}%"
     if kind == "bp":
         return f"{value:+.2f} bp"
     if kind == "ratio":
