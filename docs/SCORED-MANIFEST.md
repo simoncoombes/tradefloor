@@ -29,8 +29,9 @@ note, or the note is amended first, in its own commit.
   - the model, as its preset name or as the full coefficient dictionary of a `ModelParams`, with `model_fingerprint`.
 - **agents:** each agent's name, with one of two kinds:
   - **carried**: a `StrategySpec`, embedded in full with its fingerprint. reproduce rebuilds it, so no agent needs to be passed.
-  - **referenced**: a hand-written agent. The manifest records its class's qualified name and nothing it can't serialise. reproduce
-    needs the caller to pass it, and the manifest's `complete` is False, with `gaps` saying why, as RunManifest does.
+  - **referenced**: a hand-written agent. The manifest records its class's qualified name and nothing it can't serialise. Since
+    12-01 its **decisions** are recorded beside it (below), and reproduce replays them with no agent code. A manifest without them
+    (every one written before) needs the caller to pass the agent, and its `complete` is False, with `gaps` saying why.
 - **result:**
   - every scorecard's `as_dict()` (what `tests/known_answer.py` already hashes), with a SHA-256 of each and of the whole set;
   - for rank, `Ranking.as_dict()` (each agent's per-seed P&L, captures, wins and conduct counts, the reference P&Ls, the seeds and the
@@ -56,8 +57,8 @@ note, or the note is amended first, in its own commit.
   engine's order log means a hook in `harness.evaluate`. The scorecard already carries the trades, turnover, impact, the equity and
   exposure curves and the fills' shortfall, so a different order stream shows up as a different card. A follow-up can add the digest
   if a reviewer wants the stream itself.
-- **A referenced agent is checked only by its result.** A different agent with the same scores would pass. Its manifest says
-  `complete: False`.
+- **A referenced agent passed as `agents=` is checked only by its result.** A different agent with the same scores would pass. A
+  recorded one is checked at every step (below).
 - **The file digest is an accident check, not a seal.** It covers `results` only and is unkeyed, so anyone editing the file can
   recompute it. An edit to the arguments, components or agents is caught by `reproduce()` re-running, not by `load()`.
 
@@ -69,3 +70,27 @@ note, or the note is amended first, in its own commit.
 - **Mismatches:** an edited card field, a changed seed, a different agent passed for a referenced name, and a wrong era each raise,
   naming the field.
 - **Refusals:** a population; an unserialisable model; reproducing a referenced manifest without its agents or factory.
+
+## Amended 12-01: recorded decisions (backlog 112; the run-record note's first PR, ~P2-1)
+- `tf.evaluate(..., record=path)` runs every hand-written agent inside a recording wrapper (`tradefloor.recorded`). The wrapper passes
+  every call through unchanged: `privileged`, `spec` and any other attribute; `refusals()` and `explain()` only when the agent's are
+  callable; exceptions as they are. So a run with `record=` gives the cards it gives without it (tested, the traded known answer
+  included).
+- **What it writes,** in a `decisions` block of the manifest (schema `tradefloor-decisions-1`), only when a hand-written agent ran,
+  so a manifest of StrategySpecs alone is the document it always was:
+  - per agent, a header: privileged, has_explain, has_refusals, and the agent's spec when it carries one;
+  - per `act()`: the step, the day, the observation's digest and what came back (or the exception's type and message), with the
+    refusal lines it reported;
+  - per `explain()`: the day and the answer (or the exception).
+  - Values are tagged losslessly: floats as their bits, so NaN and the infinities survive; lists, tuples and mappings by kind; the
+    order types by their fields; anything else by its type name, repr, float and dtype, which is all the harness reads. So the
+    harness's own validation, and the error lines it writes on the card, replay word for word.
+  - The observation digest is SHA-256 of its values: step, day, steps per day, the roster, the prices, the depth (ADV) the
+    participation cap is sized from, and the agent's cash and holdings.
+  - The block has its own accident digest, checked by `load()`.
+- **reproduce()** replays each recorded agent through a `RecordedAgent` (no model, no agent code) unless the caller passes it.
+  - At every step the observation must hash to the recorded one. If not, `ReproductionError` names the agent and the step where
+    the market diverged. A trusted run's message says the agent may have acted outside `act()`'s return.
+  - A replay that makes fewer calls than the record holds is refused, and so is a card marked `tampered`: tampering happens in
+    agent code a record can't hold.
+- **Not yet:** rank's decisions, per-step fills, the JSON Lines run-record form and the bench exporter. They are the note's next PRs.

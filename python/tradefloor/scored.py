@@ -12,9 +12,11 @@ embedded (the completeness rule of :mod:`tradefloor.manifest`), and every scorec
 :func:`tradefloor.manifest.era_fingerprint` probe RunManifest uses), re-runs the call, and compares every field exactly, raising
 :class:`ReproductionError` naming the first field that differs. docs/SCORED-MANIFEST.md is the design.
 
-An agent given as a :class:`tradefloor.StrategySpec` is carried in full and rebuilt. A hand-written agent can't be serialised: it is
-recorded by name and class, the manifest's :attr:`ScoredManifest.complete` is False, and :meth:`~ScoredManifest.reproduce` needs it
-passed. It is then checked by its results only.
+An agent given as a :class:`tradefloor.StrategySpec` is carried in full and rebuilt. A hand-written agent can't be serialised, so
+:func:`tradefloor.evaluate` records its DECISIONS instead (:mod:`tradefloor.recorded`): each step's observation digest and what
+``act()`` returned or raised, its refusal lines and its ``explain()`` answers. :meth:`~ScoredManifest.reproduce` replays them with
+no agent code, checking the observation at every step, and the manifest is :attr:`~ScoredManifest.complete`. A :func:`tradefloor.rank`
+factory is still recorded by name only, and reproduce needs it passed.
 """
 from __future__ import annotations
 
@@ -123,8 +125,10 @@ class ScoredManifest:
     # -- writing ---------------------------------------------------------------------------------------------------------
 
     @classmethod
-    def of_evaluate(cls, agents: Mapping[str, Any], cards: Mapping[str, Any], call: Mapping[str, Any]) -> "ScoredManifest":
-        """The manifest of one :func:`tradefloor.evaluate` call: ``call`` is its keywords, ``cards`` what it returned."""
+    def of_evaluate(cls, agents: Mapping[str, Any], cards: Mapping[str, Any], call: Mapping[str, Any],
+                    decisions: Mapping[str, Any] | None = None) -> "ScoredManifest":
+        """The manifest of one :func:`tradefloor.evaluate` call: ``call`` is its keywords, ``cards`` what it returned, and
+        ``decisions`` each hand-written agent's recorded decisions (``{name: (header, events)}``, :mod:`tradefloor.recorded`)."""
         if call.get("population") is not None:
             raise ValidationError("a populated evaluation can't be recorded yet: its population is part of the market, and "
                                   "carrying one is RunManifest's job, not yet joined to a scored manifest (docs/SCORED-MANIFEST.md)")
@@ -140,6 +144,12 @@ class ScoredManifest:
             "results": results,
             "digests": {"cards": {name: _sha(r) for name, r in results.items()}, "all": _sha(results)},
         }
+        if decisions:
+            # Only when a hand-written agent ran, so a manifest of StrategySpecs alone is the document it always was.
+            from .recorded import DECISIONS_SCHEMA
+            doc["decisions"] = {"schema": DECISIONS_SCHEMA,
+                                "agents": {n: {"header": h, "events": ev} for n, (h, ev) in sorted(decisions.items())}}
+            doc["digests"]["decisions"] = _sha(doc["decisions"])
         return cls(doc)
 
     @classmethod
@@ -181,6 +191,9 @@ class ScoredManifest:
         if digest != doc["digests"]["all"]:
             raise ReproductionError(f"the manifest's results don't match its own digest ({digest[:12]} against "
                                     f"{doc['digests']['all'][:12]}): the file was changed after it was written")
+        if "decisions" in doc and _sha(doc["decisions"]) != doc["digests"].get("decisions"):
+            raise ReproductionError("the manifest's recorded decisions don't match their own digest: the file was changed "
+                                    "after it was written")
         return m
 
     @classmethod
@@ -197,8 +210,13 @@ class ScoredManifest:
         return self._doc["results"]
 
     @property
+    def recorded(self) -> list[str]:
+        """The hand-written agents whose decisions the manifest carries, so :meth:`reproduce` replays them with no agent code."""
+        return sorted(self._doc.get("decisions", {}).get("agents", {}))
+
+    @property
     def gaps(self) -> list[str]:
-        refs = sorted(n for n, a in self._doc["agents"].items() if "reference" in a)
+        refs = sorted(n for n, a in self._doc["agents"].items() if "reference" in a and n not in self.recorded)
         if not refs:
             return []
         what = "make_agents" if self.call == "rank" else "agents"
@@ -228,13 +246,24 @@ class ScoredManifest:
         carried = {n: StrategySpec.from_json(json.dumps(a["spec"])) for n, a in self._doc["agents"].items() if "spec" in a}
         if self.call == "evaluate":
             given = dict(agents or {})
-            missing = sorted(n for n, a in self._doc["agents"].items() if "reference" in a and n not in given)
+            missing = sorted(n for n, a in self._doc["agents"].items()
+                             if "reference" in a and n not in given and n not in self.recorded)
             if missing:
                 raise ValidationError(f"agents {missing} are hand-written and not carried: pass them as agents=")
             extra = sorted(set(given) - set(self._doc["agents"]))
             if extra:
                 raise ValidationError(f"agents {extra} are not in the manifest")
-            fresh = evaluate({**carried, **given}, **built, **args)
+            replayed = self._recorded_agents(exclude=given)
+            try:
+                fresh = evaluate({**carried, **replayed, **given}, **built, **args)
+            except Exception as exc:
+                from .integrations.common import ReplayMiss
+                if isinstance(exc, ReplayMiss):
+                    raise ReproductionError(f"the recorded decisions didn't replay: {exc}") from None
+                raise
+            for n, agent in replayed.items():
+                if not agent.finished():
+                    raise ReproductionError(f"agent {n!r}: the replay made fewer calls than the record holds")
             self._compare_cards({n: _plain(c.as_dict()) for n, c in fresh.items()})
             return fresh
         if make_agents is None:
@@ -244,6 +273,21 @@ class ScoredManifest:
         ranking = rank(make_agents, **built, **args)
         self._compare(_plain(ranking.as_dict()), self._doc["results"], "ranking")
         return ranking
+
+    def _recorded_agents(self, exclude: Mapping[str, Any]) -> dict[str, Any]:
+        """A :class:`tradefloor.recorded.RecordedAgent` for each hand-written agent the manifest carries decisions for (and the
+        caller didn't pass). A tampered card doesn't replay: the tampering happened in agent code the record can't hold."""
+        from .recorded import RecordedAgent
+        out = {}
+        trusted = bool(self._doc["arguments"].get("trusted_agents"))
+        for n, d in self._doc.get("decisions", {}).get("agents", {}).items():
+            if n in exclude:
+                continue
+            if self._doc["results"].get(n, {}).get("tampered"):
+                raise ReproductionError(f"agent {n!r}'s card is tampered: its run doesn't replay from its decisions, because "
+                                        f"the tampering happened in agent code the record can't hold")
+            out[n] = RecordedAgent(n, d["header"], d["events"], trusted=trusted)
+        return out
 
     def _compare_cards(self, fresh: dict[str, Any]) -> None:
         recorded = self._doc["results"]

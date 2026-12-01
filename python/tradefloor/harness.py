@@ -1199,8 +1199,14 @@ def evaluate(
                              ticks_per_step, hour, minute, day_of_week,
                              scenario, model, engine=template.fork(1)[0])
 
+    # record=: every hand-written agent runs inside a recording wrapper that passes each call through unchanged
+    # (tradefloor.recorded), so the scored manifest can replay its decisions with no agent code.
+    recorders: dict[str, Any] = {}
     for name, entry in agents.items():
         agent = entry.build() if isinstance(entry, StrategySpec) else entry
+        if record is not None and not isinstance(entry, StrategySpec):
+            from .recorded import _Recording
+            agent = recorders[name] = _Recording(agent)
         # Built agents carry their spec (build() attaches it), so the
         # fingerprint flows whether the caller passed the spec or the agent
         # it built. A hand-written agent has none, and its card says so.
@@ -1227,7 +1233,8 @@ def evaluate(
             cash=cash, max_leverage=max_leverage, start=start, scenario=scenario, model=model, cash_interest=cash_interest,
             trusted_agents=trusted_agents, history_days=history_days, margin_interest=margin_interest,
             reinvest_dividends=reinvest_dividends, population=population,
-            commission_bps=float(commission_bps), borrow_bps=float(borrow_bps))).write(record)
+            commission_bps=float(commission_bps), borrow_bps=float(borrow_bps)),
+            decisions={n: (r.header(), r.events) for n, r in recorders.items()}).write(record)
     return results
 
 
