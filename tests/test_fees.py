@@ -150,3 +150,75 @@ def test_gym_env_passes_the_schedule_to_its_portfolio():
         env.close()
     with pytest.raises(tf.ValidationError):
         TradingEnv(days=1, commission_bps=-1.0)
+
+
+# -- the passthroughs: rank, World, MarketEnv and the MCP tools -------------
+
+def test_rank_passes_the_schedule_to_every_evaluation_and_reports_it():
+    specs = {"hold": tf.StrategySpec.hold(), "mom": tf.StrategySpec.momentum(lookback_days=1.0, top_k=1)}
+    plain = tf.rank(specs, seeds=[1, 2], universe=UNIVERSE, days=2)
+    paid = tf.rank(specs, seeds=[1, 2], universe=UNIVERSE, days=2, commission_bps=10.0)
+    assert "fee_schedule" not in plain.as_dict()
+    assert plain.as_dict() == tf.rank(specs, seeds=[1, 2], universe=UNIVERSE, days=2,
+                                      commission_bps=0.0, borrow_bps=0.0).as_dict()
+    assert paid.as_dict()["fee_schedule"] == {"commission_bps": 10.0, "borrow_bps": 0.0}
+    # The traders pay; hold buys once, so it pays too, and every P&L can only fall.
+    for name in specs:
+        assert all(p <= q for p, q in zip(paid.records[name].pnls, plain.records[name].pnls))
+    with pytest.raises(tf.ValidationError):
+        tf.rank(specs, seeds=[1], universe=UNIVERSE, days=1, borrow_bps=-1.0)
+
+
+def test_a_ranking_manifest_carries_the_schedule_and_reproduces(tmp_path):
+    import json
+    specs = {"hold": tf.StrategySpec.hold(), "mom": tf.StrategySpec.momentum(lookback_days=1.0, top_k=1)}
+    p = tmp_path / "rank.json"
+    ranking = tf.rank(specs, seeds=[1, 2], universe=UNIVERSE, days=2, commission_bps=3.0, record=p)
+    assert json.loads(p.read_text())["arguments"]["commission_bps"] == 3.0
+    assert tf.ScoredManifest.load(p).reproduce().as_dict() == ranking.as_dict()
+
+
+def test_a_world_builds_its_portfolios_with_the_schedule():
+    agent = BuyAndHold(leverage=1.0, max_participation=1.0)
+    world = tf.World(seed=3, universe=UNIVERSE, agent=agent, steps_per_day=2, commission_bps=8.0)
+    world.run(2)
+    assert world.portfolio.commission_bps == 8.0 and world.portfolio.fees["commission"] > 0
+    summary = world.summary()
+    assert summary["fee_schedule"] == {"commission_bps": 8.0, "borrow_bps": 0.0}
+    assert summary["fees"] == world.portfolio.fees
+    plain = tf.World(seed=3, universe=UNIVERSE, agent=BuyAndHold(leverage=1.0, max_participation=1.0),
+                     steps_per_day=2)
+    plain.run(2)
+    assert "fee_schedule" not in plain.summary() and "fees" not in plain.summary()
+
+
+def test_a_market_env_gives_every_account_the_schedule():
+    pytest.importorskip("gymnasium")
+    pytest.importorskip("numpy")
+    from tradefloor.marl import MarketEnv
+
+    env = MarketEnv(agents=2, names=3, days=1, model="pt-v20", commission_bps=4.0, borrow_bps=20.0)
+    try:
+        env.reset(seed=1)
+        for book in env._books.values():
+            assert book.commission_bps == 4.0 and book.borrow_bps == 20.0
+    finally:
+        env.close()
+    with pytest.raises(tf.ValidationError):
+        MarketEnv(agents=2, names=3, days=1, model="pt-v20", commission_bps=math.inf)
+
+
+def test_the_mcp_tools_take_the_schedule_and_say_what_each_row_paid():
+    pytest.importorskip("mcp")
+    from tradefloor import mcp
+
+    momentum = {"signal": {"kind": "momentum", "lookback_days": 1.0}, "portfolio": {"top_k": 3}}
+    plain = mcp.evaluate_strategies({"m": momentum}, days=1, universe_size=8, include_baselines=False)
+    paid = mcp.evaluate_strategies({"m": momentum}, days=1, universe_size=8, include_baselines=False,
+                                   commission_bps=10.0)
+    assert plain["ok"] and paid["ok"]
+    assert "fee_schedule" not in plain and all("fees" not in r for r in plain["scores"])
+    assert paid["fee_schedule"] == {"commission_bps": 10.0, "borrow_bps": 0.0}
+    assert all("fees" in r for r in paid["scores"])
+    ranked = mcp.rank_strategies({"m": momentum}, seeds=[1, 2], days=1, universe_size=8, borrow_bps=50.0)
+    assert ranked["ok"] and ranked["fee_schedule"] == {"commission_bps": 0.0, "borrow_bps": 50.0}
