@@ -37,6 +37,15 @@
 > blue-chip order, the balance sheet scaled with the business, sector
 > rating tables).
 >
+> Twenty again on 2026-12-01 for equities through the cycle
+> (`ten-year-path`, `leverage-channel` in `accepted-drift.txt`), same
+> runtime: the seven economy files (the 10Y reads the expected policy path,
+> the reference step's and the meeting's `rate_damping` at 1 - 0.32 in
+> tradefloor; the mortgage rate is no longer floored at prime),
+> `fairvalue.json` (`RATE_PASS_THROUGH` 0.4025: the evidence duration less
+> the index's leverage duration, recorded as `indexModelDebtDuration`) and
+> the thirteen roster files' openings.
+>
 > tradefloor's copy (`rust/goldens/`, synced with `rust/sync-goldens.py`)
 > gates what the crate ports faithfully, as its `sync-goldens.py` header
 > lists. The economy vectors are held against the crate's transcription of

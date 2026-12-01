@@ -47,6 +47,8 @@ struct Meta {
     rate_pass_through: String,
     #[serde(rename = "indexModelRateDuration")]
     index_model_rate_duration: String,
+    #[serde(rename = "indexModelDebtDuration")]
+    index_model_debt_duration: String,
 }
 
 #[derive(Deserialize)]
@@ -295,9 +297,9 @@ fn matches_the_reference_bit_for_bit() {
 }
 
 /// The rate channel's pass-through the crate carries is the reference's, bit
-/// for bit, and it is the one its derivation gives: the evidence duration
-/// over the growth-fade multiple's own duration averaged over the sectors in
-/// the vectors. (The reference sums the sectors in its table's order and a
+/// for bit, and it is the one its derivation gives: the evidence duration,
+/// less the index's leverage duration, over the growth-fade multiple's own
+/// duration averaged over the sectors in the vectors. (The reference sums the sectors in its table's order and a
 /// HashMap does not keep it, so the re-derivation is held to 1e-14 relative;
 /// the carried constant is held to the bits.)
 #[test]
@@ -317,6 +319,8 @@ fn the_rate_pass_through_is_the_references() {
         / n;
     let want = f(&meta.index_model_rate_duration);
     assert!(((index_duration - want) / want).abs() < 1e-14, "{index_duration} vs {want}");
-    let derived = TARGET_INDEX_RATE_DURATION / index_duration;
+    // The evidence duration less what the index's leverage channel carries
+    // (the reference's INDEX_MODEL_DEBT_DURATION, from its sector debt table).
+    let derived = (TARGET_INDEX_RATE_DURATION - f(&meta.index_model_debt_duration)) / index_duration;
     assert!(((derived - RATE_PASS_THROUGH) / RATE_PASS_THROUGH).abs() < 1e-14);
 }

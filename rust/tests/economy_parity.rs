@@ -50,7 +50,11 @@
 //!   (`create_initial_central_bank_state_on_calendar`); no engine dial;
 //! - `DailyInputs::reference_step`: the reference's daily step whole
 //!   (`economy::reference`), the credit roll, the lagged real rate, Okun's
-//!   units, oil's clearing model, the fitted VIX and its calendar among it.
+//!   units, oil's clearing model, the fitted VIX and its calendar among it;
+//! - `rate_damping` at `1 - 0.32` on the meeting and the daily step: the
+//!   reference's 10-year reads the expected policy path, the policy rate
+//!   pulled toward the neutral 2.5 (its 2026-12-01 `tenYearPolicyAnchor`,
+//!   Kuttner's pass-through); the engine dial is `treasury_policy_damping`.
 //!
 //! The vectors' meetings are on a trading day (`dayOfWeek` 3), so the QE
 //! suppression, which the reference now applies on trading days only, runs
@@ -182,8 +186,16 @@ fn reference_meeting() -> PolicyOptions {
     o.credit_carry = 1.0;
     o.reference_rule = true;
     o.reference_calendar = true;
+    o.rate_damping = REFERENCE_TEN_YEAR_DAMPING;
     o
 }
+
+/// The reference's 10-year reads the expected policy path (its 2026-12-01
+/// `tenYearPolicyAnchor`): the policy rate pulled toward the neutral 2.5 by
+/// `1 - 0.32` of its distance (Kuttner 2001), on the daily anchor and the
+/// meeting's target and day move alike. The engine dial is
+/// `treasury_policy_damping`.
+const REFERENCE_TEN_YEAR_DAMPING: f64 = 1.0 - 0.32;
 
 fn bits(hex: &str) -> f64 {
     f64::from_bits(u64::from_str_radix(hex, 16).unwrap_or_else(|e| panic!("bad bits {hex}: {e}")))
@@ -540,6 +552,7 @@ fn check_trajectory(file: &str) {
                 daily_inputs.market_return_pct = market_return;
                 daily_inputs.game_day = day;
                 daily_inputs.reference_step = true;
+                daily_inputs.yields.rate_damping = REFERENCE_TEN_YEAR_DAMPING;
                 // The day's growth news: deterministic in the vectors, as the
                 // market return is.
                 daily_inputs.reference_growth_news =

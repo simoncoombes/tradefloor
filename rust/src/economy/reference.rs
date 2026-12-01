@@ -219,11 +219,13 @@ pub fn compute_corporate_bond_yield(e: &CorporateYieldInputs, crisis_premium: f6
     e.treasury_yield_10y + corporate_spread(e, crisis_premium)
 }
 
-/// `computeMortgageRate30Y`: the 10-year plus a VIX-driven spread, floored
-/// above prime and 50bp over the 10-year, capped 350bp over it.
+/// `computeMortgageRate30Y`: the 10-year plus a VIX-driven spread, at least
+/// 50bp and at most 350bp over the 10-year. Not floored at prime since the
+/// reference's 2026-12-01 change: prime is a short rate, and the 30-year
+/// rate sat under it whenever policy was tight.
 pub fn compute_mortgage_rate_30y(e: &CreditYieldInputs) -> f64 {
     let mortgage_spread = clamp(1.5 + (e.vix - 12.0) * 0.015, MORTGAGE_SPREAD_FLOOR, MORTGAGE_SPREAD_CAP);
-    let mut rate = mathx::max(e.prime_rate + 0.5, e.treasury_yield_10y + mortgage_spread);
+    let mut rate = e.treasury_yield_10y + mortgage_spread;
     rate = mathx::max(e.treasury_yield_10y + 0.5, rate);
     if rate - e.treasury_yield_10y > MORTGAGE_SPREAD_HARD_CAP {
         rate = e.treasury_yield_10y + MORTGAGE_SPREAD_HARD_CAP;
@@ -805,8 +807,19 @@ pub fn update_economy_daily_reference(
             + TEN_YEAR_GROWTH_OUTLOOK_LOADING * (growth_outlook - outlook_before);
         let inflation_uncertainty = 1.0
             + TEN_YEAR_INFLATION_UNCERTAINTY * mathx::max(0.0, economy.inflation_rate - INFLATION_TARGET);
+        // The expected policy path (the reference's 2026-12-01
+        // `tenYearPolicyAnchor`): with `yields.rate_damping` d the anchor
+        // reads the policy rate pulled toward TREASURY_NEUTRAL_RATE by d, the
+        // reference's d being 1 - 0.32 (Kuttner 2001). 0.0 reads the rate
+        // whole, as it stood. The 2-year reads it undamped.
+        let policy_for_10y = if inputs.yields.rate_damping != 0.0 {
+            fed_rate_for_10y
+                - inputs.yields.rate_damping * (fed_rate_for_10y - super::daily::TREASURY_NEUTRAL_RATE)
+        } else {
+            fed_rate_for_10y
+        };
         new_state.treasury_yield_10y = clamp(
-            current_10y + (fed_rate_for_10y + term_premium_10y - current_10y) * 0.05
+            current_10y + (policy_for_10y + term_premium_10y - current_10y) * 0.05
                 + random_normal(rng, 0.0, 0.03 * volatility * inflation_uncertainty),
             0.5,
             12.0,

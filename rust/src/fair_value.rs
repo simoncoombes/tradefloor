@@ -243,13 +243,19 @@ pub const TEN_YEAR_RESPONSE_PER_FUNDS_SURPRISE: f64 = 0.32;
 pub const TARGET_INDEX_RATE_DURATION: f64 =
     EQUITY_RESPONSE_PER_FUNDS_SURPRISE / TEN_YEAR_RESPONSE_PER_FUNDS_SURPRISE;
 /// Share of a real discount-rate move that reaches `k - g_L`:
-/// [`TARGET_INDEX_RATE_DURATION`] over the growth-fade multiple's own
-/// duration averaged over the reference's twelve sectors at the neutral
-/// spread (22.55; [`growth_fade_duration`]), the rest absorbed by the equity
-/// premium. The sector table is the host's, so the value is carried here;
-/// `fair_value_parity.rs` re-derives it from the vectors' sector growth and
-/// checks these bits against the reference's.
-pub const RATE_PASS_THROUGH: f64 = 0.5543087096733431;
+/// [`TARGET_INDEX_RATE_DURATION`] less the index's leverage duration (3.40:
+/// the reference's 2026-12-01 leverage channel, indebted companies' interest
+/// bills repricing to the market's yield as their debt rolls), over the
+/// growth-fade multiple's own duration averaged over the reference's twelve
+/// sectors at the neutral spread (22.55; [`growth_fade_duration`]), the rest
+/// absorbed by the equity premium. The sector tables are the host's, so the
+/// value is carried here; `fair_value_parity.rs` re-derives it from the
+/// vectors' sector growth and leverage duration and checks these bits
+/// against the reference's. The leverage channel itself (the reference's
+/// `debtRepricingAdjustment`, a multiplier on the earnings capitalised that
+/// reads each company's debt, coupon and rating yield) is not in this crate:
+/// PORT BEFORE CUTOVER in the reference's drift ledger (`leverage-channel`).
+pub const RATE_PASS_THROUGH: f64 = 0.4024738783787653;
 /// The reference's inflation target, percent.
 pub const INFLATION_TARGET: f64 = 2.0;
 
