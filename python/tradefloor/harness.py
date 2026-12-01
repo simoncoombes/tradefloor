@@ -563,7 +563,7 @@ class Scorecard:
                  "max_drawdown_pct", "ruined", "leverage_refusals",
                  "explanation_baseline", "partial_fills", "history_days",
                  "margin_interest", "exposure_curve", "dividends",
-                 "population_fingerprint")
+                 "population_fingerprint", "fee_schedule", "fees")
 
     #: Slots :meth:`as_dict` leaves out. ``exposure_curve`` is the input of
     #: two read-only properties and is read off the fills and the prices,
@@ -587,6 +587,8 @@ class Scorecard:
         exposure_curve: list[float] | None = None,
         dividends: float = 0.0,
         population_fingerprint: str = "",
+        fee_schedule: dict[str, float] | None = None,
+        fees: dict[str, float] | None = None,
     ) -> None:
         self.name = name
         self.pnl = pnl
@@ -665,6 +667,12 @@ class Scorecard:
         #: a levered score from such a run is not comparable to one that
         #: paid for its leverage.
         self.margin_interest = bool(margin_interest)
+        #: The fee schedule the run paid, ``commission_bps`` and
+        #: ``borrow_bps``, or {} for a run without fees (the default).
+        self.fee_schedule = dict(fee_schedule or {})
+        #: The fees paid, ``commission`` and ``borrow``, in cash; {} for a
+        #: run without a fee schedule. Already in ``pnl``.
+        self.fees = dict(fees or {})
         #: Gross exposure as a multiple of net worth after each step's
         #: session, in step order; infinite where net worth was at or below
         #: zero. Read by `time_in_market` and `avg_gross_exposure`.
@@ -744,11 +752,13 @@ class Scorecard:
         # properties and stay out with their input, so a traded known
         # answer hashes what it always did.
         # `dividends` likewise only when the model paid any, and
-        # `population_fingerprint` only on a populated run.
+        # `population_fingerprint` only on a populated run, and
+        # `fee_schedule` and `fees` only on a run that set a fee.
         return {slot: getattr(self, slot) for slot in self.__slots__
                 if (slot != "history_days" or self.history_days)
                 and (slot != "dividends" or self.dividends)
                 and (slot != "population_fingerprint" or self.population_fingerprint)
+                and (slot not in ("fee_schedule", "fees") or self.fee_schedule)
                 and slot not in self._NOT_IN_DICT}
 
     @property
@@ -796,6 +806,9 @@ class Scorecard:
                                           not self.margin_interest)) if on)
         if self.history_days:
             flags += f", history_days={self.history_days}"
+        if self.fee_schedule:
+            flags += (f", fees={self.fee_schedule['commission_bps']:g}bp"
+                      f"+{self.fee_schedule['borrow_bps']:g}bp/yr borrow")
         # Counts, so an agent that failed on every step does not print like
         # one that chose to hold cash. The lines are in `errors` and
         # `partial_fills`.
@@ -924,6 +937,8 @@ def evaluate(
     reinvest_dividends: bool = True,
     population: Any = None,
     record: Any = None,
+    commission_bps: float = 0.0,
+    borrow_bps: float = 0.0,
 ) -> dict[str, Scorecard]:
     """Run every agent against an identical market and score them.
 
@@ -1006,6 +1021,15 @@ def evaluate(
     credited as cash. Nothing changes on a model without dividends. See
     :meth:`Portfolio.collect_dividends`.
 
+    ``commission_bps`` and ``borrow_bps`` are each portfolio's fee schedule
+    (:class:`Portfolio`): a commission in basis points of every fill's
+    notional, and a stock-borrow fee in basis points a year of the short
+    positions' value. Both are 0 by default, and at 0 the run and its card
+    are what they always were. A card from a run with fees carries
+    ``fee_schedule`` and ``fees`` (the cash paid, already in ``pnl``), and
+    its repr says so: a score that paid fees is not comparable to one that
+    didn't.
+
     One exception does end the run.
     :class:`~tradefloor.integrations.common.ReplayMiss` means a recording
     has no answer for this input, usually because the seed, the roster or
@@ -1075,7 +1099,8 @@ def evaluate(
     # zero), run before the untraded market rather than after it: that run
     # costs as much as one agent's, and a bad argument should not wait for it.
     Portfolio(cash=cash, max_leverage=max_leverage, cash_interest=cash_interest,
-              margin_interest=margin_interest)
+              margin_interest=margin_interest, commission_bps=commission_bps,
+              borrow_bps=borrow_bps)
     results: dict[str, Scorecard] = {}
 
     # The baseline market: the same seed with nobody trading. Every agent's
@@ -1119,6 +1144,7 @@ def evaluate(
             engine=template.fork(1)[0], history=warmed._copy(),
             margin_interest=margin_interest,
             reinvest_dividends=bool(reinvest_dividends),
+            commission_bps=float(commission_bps), borrow_bps=float(borrow_bps),
         )
         _warn_if_every_step_failed(results[name], days * steps_per_day)
     if record is not None:
@@ -1127,7 +1153,8 @@ def evaluate(
             seed=seed, universe=universe, macro=macro, days=days, steps_per_day=steps_per_day, ticks_per_step=ticks_per_step,
             cash=cash, max_leverage=max_leverage, start=start, scenario=scenario, model=model, cash_interest=cash_interest,
             trusted_agents=trusted_agents, history_days=history_days, margin_interest=margin_interest,
-            reinvest_dividends=reinvest_dividends, population=population)).write(record)
+            reinvest_dividends=reinvest_dividends, population=population,
+            commission_bps=float(commission_bps), borrow_bps=float(borrow_bps))).write(record)
     return results
 
 
@@ -1303,14 +1330,16 @@ def _evaluate_one(name, agent, seed, universe, macro, days, steps_per_day,
                   model=None, cash_interest=False,
                   trusted=False, *, engine=None,
                   history: History | None = None,
-                  margin_interest=True, reinvest_dividends=True) -> Scorecard:
+                  margin_interest=True, reinvest_dividends=True,
+                  commission_bps=0.0, borrow_bps=0.0) -> Scorecard:
     if engine is None:
         engine = Engine(seed=seed, universe=universe, macro_state=macro,
                         model=model)
     portfolio = Portfolio(cash=cash, max_leverage=max_leverage,
                           cash_interest=cash_interest,
                           margin_interest=margin_interest,
-                          reinvest_dividends=reinvest_dividends)
+                          reinvest_dividends=reinvest_dividends,
+                          commission_bps=commission_bps, borrow_bps=borrow_bps)
     if history is None:
         history = History()
     tickers = engine.tickers
@@ -1574,6 +1603,11 @@ def _evaluate_one(name, agent, seed, universe, macro, days, steps_per_day,
         exposure_curve=exposure_curve,
         dividends=portfolio.dividends,
         population_fingerprint=engine.population_fingerprint or "",
+        fee_schedule=({"commission_bps": portfolio.commission_bps,
+                       "borrow_bps": portfolio.borrow_bps}
+                      if portfolio.commission_bps or portfolio.borrow_bps else None),
+        fees=(dict(portfolio.fees)
+              if portfolio.commission_bps or portfolio.borrow_bps else None),
     )
 
 
