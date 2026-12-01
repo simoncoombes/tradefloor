@@ -20,6 +20,7 @@ sign test.
 | counterfactual TCA | your trading cost, from the same seed run with your orders and without them |
 | `tf.rank` | many seeds, paired sign tests |
 | `RunManifest` | what a reader needs to replay a run, checked by `reproduce()` |
+| `ScoredManifest` | a score from `tf.evaluate` or `tf.rank` (`record=`), re-run and checked field by field by `reproduce()` |
 | `World` / `compare` | fork a running experiment, change one variable, and measure where the two came apart |
 | scenarios | eight packaged shocks, and a file format for your own |
 | MCP server | twenty-two tools for a coding agent, sixteen of them read-only, with scenarios, any shipped preset, a shipped population of background traders, and market sessions you step, fork and rewind |

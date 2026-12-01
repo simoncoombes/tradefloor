@@ -998,6 +998,7 @@ def rank(
     benchmark: str = "buy_and_hold",
     history_days: int = 0,
     margin_interest: bool = True,
+    record: Any = None,
 ) -> Ranking:
     """Score agents on many seeds and rank them on the aggregate.
 
@@ -1054,7 +1055,11 @@ def rank(
     print(ranking.report())
     ranking.separation("momentum", "mean_reversion")
     ```
+    ``record`` is a path: the call, everything it read and ``Ranking.as_dict()`` are written there as a
+    :class:`tradefloor.ScoredManifest` (docs/SCORED-MANIFEST.md). A mapping of :class:`tradefloor.StrategySpec` is carried; a
+    ``make_agents`` factory is recorded by name, and reproducing needs it passed.
     """
+    record_path = record    # the record= argument: the body below reuses the name `record` for each AgentRecord
     from . import _checks
     from .baselines import capture_ratio, capture_withheld
     from .harness import evaluate
@@ -1201,6 +1206,14 @@ def rank(
     # Read off a scorecard rather than recomputed here, so the recorded
     # name is the one the evaluations actually ran under.
     model_fingerprint = next(iter(results[0][1].values())).model_fingerprint
-    return Ranking(records, seed_list, unmeasurable, fingerprint_of(roster),
-                   oracle, reference_pnls, model_fingerprint, withheld,
-                   tampered, benchmark_label, benchmark_note, oracle_entered)
+    ranking = Ranking(records, seed_list, unmeasurable, fingerprint_of(roster),
+                      oracle, reference_pnls, model_fingerprint, withheld,
+                      tampered, benchmark_label, benchmark_note, oracle_entered)
+    if record_path is not None:
+        from .scored import ScoredManifest
+        ScoredManifest.of_rank(make_agents, ranking, dict(
+            seeds=seed_list, universe=universe, macro=macro, days=days, steps_per_day=steps_per_day,
+            ticks_per_step=ticks_per_step, cash=cash, max_leverage=max_leverage, start=start, scenario=scenario,
+            oracle=oracle, workers=workers, model=model, trusted_agents=trusted_agents, benchmark=benchmark,
+            history_days=history_days, margin_interest=margin_interest)).write(record_path)
+    return ranking
