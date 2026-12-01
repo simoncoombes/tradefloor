@@ -42,7 +42,7 @@
       "file": "divergence-reference.json",
       "kind": "divergence.reference",
       "bytes": 304219,
-      "sha256": "51369b6c7f2837c773aa16a3872c210db486a8c084c3c40d75514020e7040764",
+      "sha256": "6d672e2ee471d46a9725597ec137e64fed4f8a757c4d5534192d081e774df23a",
       "assertions": null
     },
     {
@@ -119,7 +119,7 @@
       "file": "market-tick-bankrupt-and-private.json",
       "kind": "market.tick",
       "bytes": 185422,
-      "sha256": "c331ff49af2b65f55d99f3a1fdffc2eca0d784d3194e319100b782b12bc99965",
+      "sha256": "eb227166d0f5ee8fdcfb6e1e9b3a11470466cba5eaaa91852365a3336fe238ab",
       "assertions": null
     },
     {
@@ -133,35 +133,35 @@
       "file": "market-tick-closed-weekend.json",
       "kind": "market.tick",
       "bytes": 33447,
-      "sha256": "2cd9e62b15c479869497d56892392d83f5561e53246e8683a28b4355378374c2",
+      "sha256": "d326def45e977f7c85be65f1d4ff62d6fe54cd40c4765292c1c530472e1a4bbc",
       "assertions": null
     },
     {
       "file": "market-tick-crisis-vix.json",
       "kind": "market.tick",
       "bytes": 309206,
-      "sha256": "3407282ff69c25cefc383baf08d7487de8b177853a78d6adebe1c0e4659be5e4",
+      "sha256": "6f81afdad7ef25b2f875a5c6db65a8a445b2c31b407ff3d3ca84d00d404d7f65",
       "assertions": null
     },
     {
       "file": "market-tick-midday.json",
       "kind": "market.tick",
       "bytes": 210549,
-      "sha256": "7e1b96712cf54beeb1838743154f50712eecb19761abb7eeb5ca4f294f8bd529",
+      "sha256": "f9115ede57bff1281cc2e3c5893eab60abf4cf025910705f8755413160903cfc",
       "assertions": null
     },
     {
       "file": "market-tick-open-session.json",
       "kind": "market.tick",
       "bytes": 407733,
-      "sha256": "3f631e978deb363cf7df7efc7c86f91cacc4ef8086d4ec65c66a6c770259f974",
+      "sha256": "503dd8d0b8f5169ee14bf553e34a77fb5679306e4a492062d93e02a543be816c",
       "assertions": null
     },
     {
       "file": "market-tick-pre-market.json",
       "kind": "market.tick",
       "bytes": 113461,
-      "sha256": "a2637a3f566faa0239078ebde4a6ad2dcf58eda402e1685b4d9919ee14925c83",
+      "sha256": "92500459003f6eb3aa1d67a971085813808bb622d0d6e45787ccc9b8e5a7ac29",
       "assertions": null
     },
     {
