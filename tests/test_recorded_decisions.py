@@ -206,3 +206,49 @@ def test_an_opaque_value_keeps_its_name_repr_float_and_dtype():
     back = untag(json.loads(json.dumps(tag(np.float32(2.5)))))
     assert type(back).__name__ == "float32" and repr(back) == repr(np.float32(2.5)) and float(back) == 2.5
     assert str(back.dtype) == "float32" and back.dtype.kind == "f"
+
+
+class NoRepr:
+    """A valid share count whose repr raises: shares() never calls repr on a valid count (a2's check of #380)."""
+    def __float__(self):
+        return 10.0
+
+    def __repr__(self):
+        raise RuntimeError("no repr")
+
+
+class Huge:
+    def act(self, obs):
+        from fractions import Fraction
+        return {T0: Fraction(10 ** 400, 1)} if obs.step == 0 else {}
+
+
+class Weird:
+    def act(self, obs):
+        return {T0: NoRepr()} if obs.step == 0 else {}
+
+
+@pytest.mark.parametrize("make", [Weird, Huge])
+def test_a_recording_never_changes_the_run(tmp_path, make):
+    """A value whose repr raises, or whose float() overflows: the card is the same with and without record=, and it replays."""
+    with_record, p = run({"x": make()}, tmp_path)
+    without = tf.evaluate({"x": make()}, seed=11, universe=U, days=3, model="pt-v20")
+    same(with_record, without)
+    same(tf.ScoredManifest.load(p).reproduce(), with_record)
+
+
+def test_an_untaggable_return_never_reaches_the_harness_and_refuses_to_replay(tmp_path, monkeypatch):
+    import tradefloor.recorded as R
+    real = R.tag
+
+    def failing(value):
+        if isinstance(value, dict) and value.get(T0) == 10:
+            raise RuntimeError("cannot store this")
+        return real(value)
+    monkeypatch.setattr(R, "tag", failing)
+    with_record, p = run({"r": Raises()}, tmp_path)
+    monkeypatch.setattr(R, "tag", real)
+    without = tf.evaluate({"r": Raises()}, seed=11, universe=U, days=3, model="pt-v20")
+    same(with_record, without)
+    with pytest.raises(tf.ReproductionError, match=r"agent 'r', step 0: what act\(\) returned couldn't be recorded"):
+        tf.ScoredManifest.load(p).reproduce()

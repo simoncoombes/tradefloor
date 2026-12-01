@@ -55,14 +55,39 @@ def tag(value: Any) -> Any:
         return {"tuple": [tag(v) for v in value]}
     if isinstance(value, Mapping):
         return {"map": [[tag(k), tag(v)] for k, v in value.items()]}
+    # Never raises: a recording must not change the run (a2's check of #380). What repr() and float() did, value or exception,
+    # is what the harness can see of this value, so both outcomes are kept.
+    body: dict[str, Any] = {"type": type(value).__name__, "repr": None, "repr_error": None, "float": None, "float_error": None,
+                            "dtype": None}
     try:
-        f = float(value)
-        as_float = _bits(f)
-    except Exception:                                   # noqa: BLE001 (a value float() refuses has no float form)
-        as_float = None
-    dtype = getattr(value, "dtype", None)
-    return {"opaque": {"type": type(value).__name__, "repr": repr(value), "float": as_float,
-                       "dtype": None if dtype is None else {"str": str(dtype), "kind": getattr(dtype, "kind", None)}}}
+        body["repr"] = repr(value)
+    except Exception as exc:                            # noqa: BLE001
+        body["repr_error"] = _error(exc)
+    try:
+        body["float"] = _bits(float(value))
+    except Exception as exc:                            # noqa: BLE001
+        body["float_error"] = _error(exc)
+    try:
+        dtype = getattr(value, "dtype", None)
+        if dtype is not None:
+            body["dtype"] = {"str": str(dtype), "kind": getattr(dtype, "kind", None)}
+    except Exception:                                   # noqa: BLE001
+        pass
+    return {"opaque": body}
+
+
+def _error(exc: BaseException) -> dict[str, str]:
+    return {"type": type(exc).__name__, "message": str(exc)}
+
+
+def _exception(err: Mapping[str, str]) -> BaseException:
+    """The recorded exception again: the builtin class when the name is one (so ``except OverflowError`` catches it as it
+    did), otherwise a class of the same name."""
+    import builtins
+    cls = getattr(builtins, err["type"], None)
+    if not (isinstance(cls, type) and issubclass(cls, Exception)):
+        cls = type(err["type"], (Exception,), {})
+    return cls(err["message"])
 
 
 def untag(value: Any) -> Any:
@@ -95,10 +120,19 @@ def untag(value: Any) -> Any:
 def _opaque(body: dict) -> Any:
     """An object with the recorded type name and repr, whose float() is the recorded float, and whose dtype (if it had one)
     names the recorded kind: what portfolio.shares() and _describe() read of a value the record couldn't hold as itself."""
-    ns: dict[str, Any] = {"__repr__": lambda self: body["repr"]}
+    def _repr(self: Any) -> str:
+        if body.get("repr_error"):
+            raise _exception(body["repr_error"])
+        return body["repr"]
+
+    ns: dict[str, Any] = {"__repr__": _repr}
     if body["float"] is not None:
         f = _unbits(body["float"])
         ns["__float__"] = lambda self: f
+    elif body.get("float_error"):
+        def _float(self: Any) -> float:
+            raise _exception(body["float_error"])
+        ns["__float__"] = _float
     if body.get("dtype") is not None:
         d = body["dtype"]
         dtype = type("dtype", (), {"__str__": lambda self: d["str"], "kind": d["kind"]})()
@@ -160,7 +194,10 @@ class _Recording:
         except Exception as exc:                        # noqa: BLE001 (the harness scores it; the record keeps it)
             event["raised"] = {"type": type(exc).__name__, "message": str(exc)}
             raise
-        event["returned"] = tag(out)
+        try:
+            event["returned"] = tag(out)
+        except Exception as exc:                        # noqa: BLE001 (never reaches the harness: the run stays the run)
+            event["untaggable"] = _error(exc)
         return out
 
     def _refusals(self) -> Any:
@@ -180,7 +217,10 @@ class _Recording:
         except Exception as exc:                        # noqa: BLE001
             event["raised"] = {"type": type(exc).__name__, "message": str(exc)}
             raise
-        event["answer"] = tag(answer)
+        try:
+            event["answer"] = tag(answer)
+        except Exception as exc:                        # noqa: BLE001
+            event["untaggable"] = _error(exc)
         return answer
 
     def header(self) -> dict[str, Any]:
@@ -250,6 +290,9 @@ class RecordedAgent:
         self._last_refusals = e.get("refusals", [])
         if "raised" in e:
             _raise(e["raised"])
+        if "untaggable" in e:
+            raise _divergence(f"agent {self._name!r}, step {obs.step}: what act() returned couldn't be recorded "
+                              f"({e['untaggable']['type']}: {e['untaggable']['message']}), so this run doesn't replay")
         return untag(e["returned"])
 
     def _refusals(self) -> Any:
@@ -261,6 +304,9 @@ class RecordedAgent:
             raise _divergence(f"agent {self._name!r}: explain() on day {day}, the record's is day {e['day']}")
         if "raised" in e:
             _raise(e["raised"])
+        if "untaggable" in e:
+            raise _divergence(f"agent {self._name!r}: what explain() returned on day {day} couldn't be recorded "
+                              f"({e['untaggable']['type']}: {e['untaggable']['message']}), so this run doesn't replay")
         return untag(e["answer"])
 
     def finished(self) -> bool:
