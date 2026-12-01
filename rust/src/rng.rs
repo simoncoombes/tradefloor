@@ -617,7 +617,7 @@ pub mod stream {
     /// The sequence of every keyed generator ([`GameRng::keyed`](crate::rng::GameRng::keyed)): clear of
     /// the stream, surgery and wide-root sequences above.
     pub const KEYED_SEQUENCE: u32 = 1280;
-    /// The sequence base of a reseeded stream ([`GameRng::reseed`]): stream
+    /// The sequence base of a reseeded stream ([`GameRng::reseed`](crate::rng::GameRng::reseed)): stream
     /// `k` of a reseeded fork runs on `1536 + k`, clear of every base above,
     /// so a reseeded stream runs on a different orbit from every stream,
     /// surgery, wide-root and keyed generator: it cannot replay a stretch of
