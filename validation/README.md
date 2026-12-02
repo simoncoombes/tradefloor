@@ -20,6 +20,9 @@ run as the control, fails 16 of them. `tf.preset_record("pt-v20")["long_run"]`
 is that verdict, and its paths point into this folder. The sections up to
 "pt-v21" describe pt-v20's folder.
 
+To re-run a grade on your own machine and compare your verdict with the
+published one, see [REPLICATE.md](REPLICATE.md).
+
 ## The files
 
 Everything sits under `pt-v20/programme/`, laid out as it was in the project's
