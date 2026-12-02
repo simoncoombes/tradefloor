@@ -282,15 +282,23 @@ def attach_r1h(block: dict, r1h: dict, se: dict, alias: dict,
     if r1h.get("z") is None or z is None or abs(r1h["z"] - z) > 1e-12:
         problems.append(f"the R1H verdict's z {r1h.get('z')!r} is not the SE table's {z!r}")
     se_rows = se.get("rows") or {}
-    ids = {alias.get(r.get("id"), r.get("id")) for r in rows}
+    # The SE table keys a row by its own id (the joined row: DV1); the R1H verdict, which reads the grade's readings, by the id it
+    # was graded under (--alias: DV1c). A row is placed if either id is a record row's.
+    back = {v: k for k, v in alias.items()}
+    ids = ({r.get("id") for r in rows} | {alias.get(r.get("id"), r.get("id")) for r in rows}
+           | {back.get(r.get("id"), r.get("id")) for r in rows})
     stray = sorted(k for k in se_rows if k not in ids)
     if stray:
         problems.append(f"SE-table rows that no record row carries: {stray[:8]}")
     for r in rows:
         rid = r.get("id")
-        key = alias.get(rid, rid)
+        # An alias pairs a joined row's id with the id it was graded under (DV1=DV1c). Either side may carry either name, so each
+        # lookup tries the row's id, then its pair, in both directions.
+        names = [n for n in (rid, alias.get(rid), back.get(rid)) if n]
+        key = next((n for n in names if n in (r1h.get("rows") or {})), rid)
         status = (r1h.get("rows") or {}).get(key)
-        ent = se_rows.get(key)
+        # The record may name the row either way (DV1, or the graded DV1c the stage's verdict files carry).
+        ent = next((se_rows[n] for n in names if n in se_rows), None)
         det = detail.get(key) or {}
         if r.get("gated"):
             if status not in ("pass", "fail"):

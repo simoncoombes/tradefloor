@@ -63,7 +63,7 @@ def se_table():
         "S1": {"form": "supplied (boot-ga.json), 2 sub-reading(s)", "units": "natural", "subs": {"S1:a": 1.0, "S1:b": 0.5},
                "m": None, "band": None, "p_r1h": 0.99},
         "C4a": {"form": "zero-tolerance", "p_r1h": 0.97},
-        "DV1c": {"form": "normal on 1080", "units": "natural", "se_G": 0.4, "band": [1.0, 5.0], "m": 3.0, "p_r1h": 0.98}}}
+        "DV1": {"form": "normal on 1080", "units": "natural", "se_G": 0.4, "band": [1.0, 5.0], "m": 3.0, "p_r1h": 0.98}}}
 
 
 @pytest.fixture
@@ -116,8 +116,8 @@ def test_r1h_gates_and_each_row_carries_its_se_distance_and_chance(out):
     # Zero tolerance: no se, a stated reason; C4a's is the registered stop. Its raw-band chance is still shown.
     assert r["C4a"]["se"] is None and r["C4a"]["se_reason"] == rec_tool.REASON_STOP
     assert r["C4a"]["pass_chance_basis"] == rec_tool.BASIS_RAW
-    # The alias: DV1 is read through DV1c's se and status.
-    assert r["DV1"]["se"]["value"] == 0.4 and r["DV1"]["pass"] is True
+    # The alias: the SE table keys the joined row (DV1), the R1H verdict the id it was graded under (DV1c), as the real chain does.
+    assert r["DV1"]["se"]["value"] == 0.4 and r["DV1"]["pass"] is True and r["DV1"]["pass_chance"] == 0.98
 
 
 def test_a_record_written_without_r1h_is_what_it_was(out):
@@ -145,10 +145,19 @@ def test_the_writer_refuses(out, capsys, change, says):
     assert (out / "pt-v19.json").read_text() == before          # nothing written
 
 
+def test_a_record_naming_the_graded_id_finds_the_se_row_under_the_joined_id():
+    """The stage's verdict files name the row as graded (DV1c); the SE table names the joined row (DV1)."""
+    rows = [{"id": "DV1c", "value": 3.0, "band": [1.0, 5.0], "pass": True, "gated": True}]
+    v = r1h_verdict(); v["rows"] = {"DV1c": "pass"}; v["detail"] = {"DV1c": v["detail"]["DV1c"]}
+    s = se_table(); s["rows"] = {"DV1": s["rows"]["DV1"]}
+    out, problems = rec_tool.attach_r1h({"rows": rows}, v, s, {"DV1": "DV1c"})
+    assert problems == [] and out["rows"][0]["se"]["value"] == 0.4 and out["rows"][0]["pass_chance"] == 0.98
+
+
 def test_an_unplaced_alias_is_refused(out, capsys):
     assert write(out, alias=None) == 1
     err = capsys.readouterr().err
-    assert "no record row carries: ['DV1c']" in err and "DV1: R1H's status is None" in err
+    assert "DV1: R1H's status is None" in err
 
 
 def test_the_public_strings_are_fixed():
