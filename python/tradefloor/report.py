@@ -272,6 +272,7 @@ def _replay(manifest: Any) -> dict[str, Any]:
     """Re-run the manifest with the observer attached. reproduce() checks every recorded field first, so what comes back belongs
     to the run that scored. Any failure is returned as the reason the page falls back to the file tier."""
     from . import harness
+    from ._arith import ordered_sum
     collector = _Collector()
     token = harness._OBSERVER.set(collector)
     try:
@@ -285,7 +286,7 @@ def _replay(manifest: Any) -> dict[str, Any]:
         for name in sorted(fresh):
             card = fresh[name]
             closes = collector.closes.get(name, [])
-            totals = {f: sum(c["sizes"][f] for c in closes) for f in (closes[0]["sizes"] if closes else {})}
+            totals = {f: ordered_sum(c["sizes"][f] for c in closes) for f in (closes[0]["sizes"] if closes else {})}
             days = [{"day": c["day"], "dominant": c["dominant"]} for c in closes]
             answers = _recorded_answers(manifest, name)
             agreement = None
