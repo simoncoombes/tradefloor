@@ -223,6 +223,125 @@ def _panel_version(panel: dict) -> str:
     return panel.get("tradefloor_version", panel.get("pretium_version"))
 
 
+#: The R1H se rule's fixed public strings (backlog 94's design, section 5):
+#: every `pass_chance_basis` and `se_reason` the record can carry. Fixed here
+#: so the public record says nothing a prose check hasn't read.
+BASIS_WIDENED = "widened by z se"
+BASIS_RAW = "raw band (no row-level se)"
+BASIS_OUTSIDE = "no stage-B row: outside the joint"
+REASON_ZERO = "zero tolerance: the registration reads it with no margin"
+REASON_STOP = "registered stop, no margin (C4a)"
+REASON_SPECIAL = "its own registered clause, judged as written"
+
+
+def _distance(value, band, se):
+    """(the reading minus the nearer band edge) / se, positive inside; a
+    one-sided band uses its one edge. None where a number is missing."""
+    if se in (None, 0) or value is None or not isinstance(band, list) or len(band) != 2:
+        return None
+    lo, hi = band
+    gaps = [g for g in ((value - lo) if lo is not None else None,
+                        (hi - value) if hi is not None else None) if g is not None]
+    return min(gaps) / se if gaps else None
+
+
+def public_se_path(path: str | None) -> str | None:
+    """The SE table's path as the record names it: from `validation/` on, or
+    its file name, never a desk path."""
+    if not path:
+        return None
+    parts = pathlib.Path(path).parts
+    return "/".join(parts[parts.index("validation"):]) if "validation" in parts else pathlib.Path(path).name
+
+
+def attach_r1h(block: dict, r1h: dict, se: dict, alias: dict,
+               se_table: str | None = None) -> tuple[dict, list[str]]:
+    """The long-run block gated by R1H, with each row's se, distance in se
+    and pass chance (backlog 94's design, sections 2 and 5).
+
+    Every number comes from the grade's own outputs: the status and the
+    readings R1H compared from `r1h.py verdict` (its `rows` and `detail`),
+    and the se's and pass chances from its SE table. A row's `pass` becomes
+    R1H's status; the reading's own in-band status stays as `in_band`.
+
+    REFUSES (returned as problems):
+    - an SE-table id that no record row carries (after `alias`);
+    - a gated row R1H didn't judge, or judged "blocked" or "no reading";
+    - a gated row left with neither an se nor a reason;
+    - an R1H verdict without `detail`, or with another z than the SE table's.
+    """
+    problems: list[str] = []
+    rows = [dict(r) for r in block["rows"]]
+    detail = r1h.get("detail")
+    if not isinstance(detail, dict):
+        return block, ["the R1H verdict carries no `detail` (r1h.py verdict's per-row readings): "
+                       "the record can't state what was compared"]
+    if r1h.get("rule") != "R1H":
+        problems.append(f"the verdict's rule is {r1h.get('rule')!r}, not R1H")
+    z = se.get("z")
+    if r1h.get("z") is None or z is None or abs(r1h["z"] - z) > 1e-12:
+        problems.append(f"the R1H verdict's z {r1h.get('z')!r} is not the SE table's {z!r}")
+    se_rows = se.get("rows") or {}
+    ids = {alias.get(r.get("id"), r.get("id")) for r in rows}
+    stray = sorted(k for k in se_rows if k not in ids)
+    if stray:
+        problems.append(f"SE-table rows that no record row carries: {stray[:8]}")
+    for r in rows:
+        rid = r.get("id")
+        key = alias.get(rid, rid)
+        status = (r1h.get("rows") or {}).get(key)
+        ent = se_rows.get(key)
+        det = detail.get(key) or {}
+        if r.get("gated"):
+            if status not in ("pass", "fail"):
+                problems.append(f"{rid}: R1H's status is {status!r}")
+        if status in ("pass", "fail"):
+            r["in_band"] = r.get("pass")
+            r["pass"] = status == "pass"
+        kind = det.get("kind")
+        if kind == "zero" or (ent or {}).get("form") == "zero-tolerance":
+            r["se"] = None
+            r["se_reason"] = REASON_STOP if rid == "C4a" else REASON_ZERO
+        elif kind in ("natural", "usage"):
+            r["se"] = {"value": det["se_G"], "at": se.get("grade"), "units": kind,
+                       "source": (ent or {}).get("form", "")}
+            r["distance_se"] = (_distance(det.get("value"), det.get("band"), det["se_G"]) if kind == "natural"
+                                else (1.0 - det["value"]) / det["se_G"] if det.get("value") is not None and det["se_G"]
+                                else None)
+        elif kind == "subs":
+            subs = []
+            for sid, d in sorted((det.get("readings") or {}).items()):
+                subs.append({"id": sid, "value": d.get("value"), "band": d.get("band"), "se": d.get("se_G"),
+                             "distance_se": _distance(d.get("value"), d.get("band"), d.get("se_G"))})
+            r["sub"] = subs
+            r["se"] = {"value": None, "at": se.get("grade"), "units": "natural",
+                       "source": (ent or {}).get("form", "")}
+            dists = [x["distance_se"] for x in subs if x["distance_se"] is not None]
+            r["distance_se"] = min(dists) if dists else None
+        elif kind in ("R7a-pre", "PH5"):
+            r["se"] = None
+            r["se_reason"] = REASON_SPECIAL
+        if ent is not None and "p_r1h" in ent:
+            r["pass_chance"] = ent.get("p_r1h")
+            r["pass_chance_basis"] = (BASIS_OUTSIDE if ent.get("p_r1h") is None else
+                                      BASIS_WIDENED if ent.get("band") is not None and ent.get("se_G") is not None
+                                      else BASIS_RAW)
+        if r.get("gated") and r.get("se") is None and "se_reason" not in r:
+            problems.append(f"{rid}: a gated row with neither an se nor a reason")
+    out = dict(block)
+    out["rows"] = rows
+    gated = [r for r in rows if r.get("gated")]
+    out["passed"] = sum(1 for r in gated if r.get("pass") is True)
+    out["of"] = len(gated)
+    out["all_rows"] = {"passed": sum(1 for r in rows if r.get("pass") is True), "of": len(rows)}
+    out["verdict"] = "pass" if gated and out["passed"] == len(gated) else "fail"
+    out["rule"] = "R1H"
+    out["se_rule"] = {"z": z, "family": se.get("m"), "alpha": 0.10, "grade_histories": se.get("grade"),
+                      "se_table": se_table}
+    out["pass_chance_joint"] = se.get("joint_r1h")
+    return out, problems
+
+
 def public_paths(block: dict) -> dict:
     """A copy of a `long_run` block whose grade paths point into `validation/`.
 
@@ -1003,6 +1122,17 @@ def main() -> int:
                          "preset BY NAME. A verdict from a box in "
                          "PUBLISHED_GRADES has its paths rewritten under "
                          "validation/")
+    ap.add_argument("--r1h", metavar="R1H_VERDICT",
+                    help="with --long-run: the grade's R1H verdict (r1h.py "
+                         "verdict, with its `detail`), whose status gates each "
+                         "row; needs --se")
+    ap.add_argument("--se", metavar="SE_TABLE",
+                    help="with --long-run and --r1h: the grade's SE table "
+                         "(r1h.py se). Each row gets its se, distance in se "
+                         "and pass chance (docs: the record's `se_rule`)")
+    ap.add_argument("--alias", metavar="ROW=ID", action="append", default=[],
+                    help="with --r1h: a row the grade read under another id, "
+                         "as grade_r1h.sh's --alias (DV1=DV1c)")
     ap.add_argument("--default-since", action="store_true",
                     help="rewrite only `default_since` on every committed "
                          "record from the DEFAULT_SINCE table; no panel "
@@ -1021,7 +1151,11 @@ def main() -> int:
     if args.level_rows:
         return write_level_protocol(args.level_rows)
     if args.long_run:
-        return write_long_run(args.long_run)
+        if bool(args.r1h) != bool(args.se):
+            print("REFUSED: --r1h and --se go together", file=sys.stderr)
+            return 1
+        return write_long_run(args.long_run, r1h_path=args.r1h, se_path=args.se,
+                              alias=dict(a.split("=", 1) for a in args.alias))
     if args.default_since:
         return write_default_since()
     if args.mechanisms:
@@ -1493,7 +1627,8 @@ def write_level_protocol(rows_path: str) -> int:
     return 0
 
 
-def write_long_run(verdict_path: str) -> int:
+def write_long_run(verdict_path: str, r1h_path: str | None = None,
+                   se_path: str | None = None, alias: dict | None = None) -> int:
     """Set the `long_run` block on the record the verdict names.
 
     The owner's adopted pass bar for a preset is
@@ -1540,8 +1675,16 @@ def write_long_run(verdict_path: str) -> int:
         problems.append("a row carries no verdict")
     marked, refused = mark_rows(name or "", doc)
     problems += refused
+    if r1h_path:
+        r1h = json.loads(pathlib.Path(r1h_path).read_text(encoding="utf-8"))
+        se = json.loads(pathlib.Path(se_path).read_text(encoding="utf-8"))
+        marked, refused = attach_r1h(marked, r1h, se, alias or {},
+                                     se_table=public_se_path(se_path))
+        problems += refused
     every = "pass" if rows and passed == len(rows) else "fail"
-    if doc.get("verdict") not in (every, marked["verdict"]):
+    if r1h_path:
+        pass   # the gate is R1H's; attach_r1h set the block's verdict from its statuses
+    elif doc.get("verdict") not in (every, marked["verdict"]):
         problems.append(f"verdict {doc.get('verdict')!r} where the rows say {every!r} "
                         f"and the gated rows {marked['verdict']!r}")
     path = OUT / f"{name}.json"
