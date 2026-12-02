@@ -12,6 +12,10 @@
 //! Since the 2026-11-30 regeneration the reference's target multiple is the
 //! growth-fade (H-model) valuation of its F-26, so these vectors gate
 //! [`compute_target_pe_growth_fade`] and [`compute_fair_value_growth_fade`].
+//! Since the default-risk regeneration (2026-12-02) the reference floors the
+//! going concern at its liquidation value on both sides of zero earnings and
+//! prices it at (1 - its one-year default probability), which the vectors
+//! carry as an input.
 //! The duration form (`compute_target_pe`), which every preset reads, was
 //! gated by the August corpus and is held by this crate's own unit tests.
 //!
@@ -80,6 +84,11 @@ struct Inputs {
     breakeven_10y: Option<String>,
     #[serde(rename = "anticipatedPolicyChange", default)]
     anticipated_policy_change: Option<String>,
+    /// The reference's one-year default probability for the case, read from
+    /// its balance sheet at the going-concern value (credit.ts
+    /// assessCreditAt). Absent or null: the company owes nothing net of cash.
+    #[serde(rename = "defaultProbability", default)]
+    default_probability: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -193,7 +202,8 @@ fn matches_the_reference_bit_for_bit() {
             economy_valuation_inputs
         };
 
-        let fv = compute_fair_value_growth_fade(&company, &economy);
+        let fv = compute_fair_value_growth_fade(
+            &company, &economy, opt(&case.inputs.default_probability).unwrap_or(0.0));
         let e = &case.fair_value;
         for problem in [
             same("fairValue", &case.note, fv.fair_value, &e.fair_value),

@@ -7146,7 +7146,9 @@ pub struct ModelParams {
     /// which every shipped preset carries, is off.
     ///
     /// At 0.0 the valuation switches hard at `eps > 0`, as the reference
-    /// implementation does: a company earning 0.01 is valued on earnings
+    /// implementation did until 2026-12-02 (it now floors both sides at its
+    /// liquidation value, 0.55x book: `fair_value::compute_fair_value_growth_fade`,
+    /// `REFERENCE_LIQUIDATION_PRICE_TO_BOOK`): a company earning 0.01 is valued on earnings
     /// and one earning exactly 0 is valued at
     /// `book * LOSS_MAKING_PRICE_TO_BOOK`. Fair value therefore JUMPS UP as
     /// earnings fall through zero, and a barely profitable company is worth

@@ -4,7 +4,7 @@
   "sourceModule": "src/lib/engine/fairValue.ts",
   "generatedFrom": "TypeScript — the parity contract. Never regenerate from Rust.",
   "floatEncoding": "raw IEEE-754 f64, big-endian, 16 hex digits",
-  "note": "fairValue.ts has zero transcendentals per call (the leverage channel's roll rate, -4 ln 0.95, is a constant no case reaches), so this is a hard bit-identical gate.",
+  "note": "fairValue.ts has zero transcendentals per call on what the crate computes (the leverage channel's roll rate, -4 ln 0.95, is a constant no case reaches; the default probability, a Merton solve, is an input), so this is a hard bit-identical gate.",
   "sectorAnchors": {
    "technology": 32,
    "financial_services": 12,
@@ -49,7 +49,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406276bca3978d19",
@@ -78,7 +79,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404e000000000000",
@@ -107,7 +109,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405d0bb6df6b9518",
@@ -136,7 +139,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4049ba589069297e",
@@ -165,7 +169,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4058707cad661e7a",
@@ -194,7 +199,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405956b41d8aafb2",
@@ -223,7 +229,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4055400000000000",
@@ -252,7 +259,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4051bcb147e11497",
@@ -281,7 +289,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4066830d7e5c044e",
@@ -310,7 +319,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4054f1a543d5acc5",
@@ -339,7 +349,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4052027131e336a6",
@@ -368,7 +379,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40530107162803c6",
@@ -397,7 +409,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40656bfb98ad9476",
@@ -426,7 +439,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40667e2e93830f16",
@@ -455,7 +469,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4069b4c784037ef5",
@@ -484,7 +499,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "407010fcb2822f59",
@@ -513,7 +529,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406672e4bbdfd15d",
@@ -542,7 +559,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4067923cf877cf08",
@@ -571,7 +589,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406af045ae3fc808",
@@ -600,7 +619,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4070d62b8ce7dd05",
@@ -629,7 +649,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406880b702444b27",
@@ -658,7 +679,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4069ba59c2614ee9",
@@ -687,7 +709,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406d674202b85a2e",
@@ -716,7 +739,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4072608941b3385d",
@@ -745,7 +769,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406987a02576880c",
@@ -774,7 +799,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406ace6827560eda",
@@ -803,7 +829,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406ea2c02cf4a341",
@@ -832,7 +859,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "407325b81c18e609",
@@ -861,7 +889,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406b95726bdb01d7",
@@ -890,7 +919,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406cf684f13f8ebc",
@@ -919,7 +949,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40708cde40b69ab4",
@@ -948,7 +979,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4074b015d0e44162",
@@ -977,7 +1009,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406eaa2dd571b886",
@@ -1006,7 +1039,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40701958100ee747",
@@ -1035,7 +1069,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4072661b80110850",
@@ -1064,7 +1099,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4076ffa260154a64",
@@ -1093,7 +1129,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4071e65dc2b67481",
@@ -1122,7 +1159,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4072cb7c0c72c721",
@@ -1151,7 +1189,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40757ad6e9a7bf01",
@@ -1180,7 +1219,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "407ad98ca411aec2",
@@ -1209,7 +1249,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4063dbd1ba0d02cb",
@@ -1238,7 +1279,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4064da029cf40fbc",
@@ -1267,7 +1309,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4067d49545a9368c",
@@ -1296,7 +1339,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406dc9ba9713842f",
@@ -1325,7 +1369,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4064d0ee9f067120",
@@ -1354,7 +1399,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4065db60f3c6c395",
@@ -1383,7 +1429,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4068fab7f207baf4",
@@ -1412,7 +1459,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406f3965ee89a9b0",
@@ -1441,7 +1489,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4066bb2868f94dc9",
@@ -1470,7 +1519,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4067de1da16c2b47",
@@ -1499,7 +1549,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406b46fd4ac4c3be",
@@ -1528,7 +1579,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40710c5e4ebafa57",
@@ -1557,7 +1609,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4067b0454df2bc1f",
@@ -1586,7 +1639,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4068df7bf83edf21",
@@ -1615,7 +1669,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406c6d1ff7234824",
@@ -1644,7 +1699,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4071c433fa760d17",
@@ -1673,7 +1729,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40699a7f17e598c9",
@@ -1702,7 +1759,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406ae238a5e446d3",
@@ -1731,7 +1789,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406eb9654fe050f1",
@@ -1760,7 +1819,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "407333df51ec3297",
@@ -1789,7 +1849,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406c79d5c6d1e3c7",
@@ -1818,7 +1879,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406de653aa5c625e",
@@ -1847,7 +1909,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "407115e6aa7def10",
@@ -1876,7 +1939,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40755b60551d6ad5",
@@ -1905,7 +1969,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4070a1b31fd885b9",
@@ -1934,7 +1999,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40717695ae3cf2cf",
@@ -1963,7 +2029,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4073f53d596a3a11",
@@ -1992,7 +2059,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4078f28cafc4c895",
@@ -2021,7 +2089,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406037c26f25cba0",
@@ -2050,7 +2119,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40610758f4b47c35",
@@ -2079,7 +2149,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4063761c85608df2",
@@ -2108,7 +2179,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406853a3a6b8b16f",
@@ -2137,7 +2209,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40610321198698af",
@@ -2166,7 +2239,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4061dce2c133b9eb",
@@ -2195,7 +2269,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40646a27b83b1d9f",
@@ -2224,7 +2299,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406984b1a649e506",
@@ -2253,7 +2329,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406299de6e4832cf",
@@ -2282,7 +2359,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406387f65a32355a",
@@ -2311,7 +2389,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4066523e1df03cf9",
@@ -2340,7 +2419,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406be6cda56c4c37",
@@ -2369,7 +2449,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4063653d18a8ffdd",
@@ -2398,7 +2479,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40645d8026b1730f",
@@ -2427,7 +2509,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4067464950cacca3",
@@ -2456,7 +2539,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406d17dba4fd7fcb",
@@ -2485,7 +2569,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4064fbfa6d6a99fc",
@@ -2514,7 +2599,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40660893bfafee7c",
@@ -2543,7 +2629,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40692e5fb67febfb",
@@ -2572,7 +2659,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406f79f7a41fe6fa",
@@ -2601,7 +2689,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40675e166c8d012a",
@@ -2630,7 +2719,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40688931252da7a0",
@@ -2659,7 +2749,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406c0a814f0f9afe",
@@ -2688,7 +2779,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40718690d169c0e0",
@@ -2717,7 +2809,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406b56efc0710278",
@@ -2746,7 +2839,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406cb4e223a9dc32",
@@ -2775,7 +2869,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4070675ca6aa34ae",
@@ -2804,7 +2899,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40748133d054c1da",
@@ -2833,7 +2929,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4059db8dc7dd1911",
@@ -2862,7 +2959,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405b268811db5a52",
@@ -2891,7 +2989,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405f0776efd61e14",
@@ -2920,7 +3019,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406364aa55e5d2cc",
@@ -2949,7 +3049,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405b25e5157c83d2",
@@ -2978,7 +3079,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405c8163bcf5f0d0",
@@ -3007,7 +3109,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406049efd9b11be4",
@@ -3036,7 +3139,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40645c6bd01d62dd",
@@ -3065,7 +3169,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405dba93b0bb5954",
@@ -3094,7 +3199,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405f371b132b1dcc",
@@ -3123,7 +3229,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4061d6589d3d3599",
@@ -3152,7 +3259,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40664beec48c82ff",
@@ -3181,7 +3289,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405f04eafe5ac415",
@@ -3210,7 +3319,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406048fb5f22da25",
@@ -3239,7 +3349,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40629c8cff034273",
@@ -3268,7 +3379,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406743b03ec41310",
@@ -3297,7 +3409,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4060cccccccccccd",
@@ -3326,7 +3439,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4061a3d70a3d70a4",
@@ -3355,7 +3469,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406428f5c28f5c29",
@@ -3384,7 +3499,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4069333333333334",
@@ -3413,7 +3529,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4062bc4fc13becef",
@@ -3442,7 +3559,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4063ac208ae55262",
@@ -3471,7 +3589,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40667b92e7e182b8",
@@ -3500,7 +3619,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406c1a77a1d9e366",
@@ -3529,7 +3649,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4065f62a034a77d3",
@@ -3558,7 +3679,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40670f45b6a7ca9e",
@@ -3587,7 +3709,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406a5a98d0bfc2fc",
@@ -3616,7 +3739,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4070789f8277d9de",
@@ -3645,7 +3769,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40555a0642ca95ea",
@@ -3674,7 +3799,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40566b535fbb1d69",
@@ -3703,7 +3829,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40599f3ab68cb3e5",
@@ -3732,7 +3859,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40600384b217f06f",
@@ -3761,7 +3889,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40566f37e2ae3d8f",
@@ -3790,7 +3919,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40578e61146a270a",
@@ -3819,7 +3949,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405aebdca99de378",
@@ -3848,7 +3979,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4060d369ea02ae2c",
@@ -3877,7 +4009,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4058999b22758cd9",
@@ -3906,7 +4039,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4059d47c7dc83a4b",
@@ -3935,7 +4069,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405d85208fc0429e",
@@ -3964,7 +4099,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4062733459d829a3",
@@ -3993,7 +4129,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4059aeccc259347d",
@@ -4022,7 +4159,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405af78a327743ea",
@@ -4051,7 +4189,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405ed1c282d1722f",
@@ -4080,7 +4219,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4063431991c2e75e",
@@ -4109,7 +4249,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405bd930022083c9",
@@ -4138,7 +4279,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405d3da59bd5572d",
@@ -4167,7 +4309,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4060b5833479e8ac",
@@ -4196,7 +4339,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4064e2e4019862d7",
@@ -4225,7 +4369,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405f18c4e1cb7ab9",
@@ -4254,7 +4399,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406053675cf13a08",
@@ -4283,7 +4429,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4062a8762113b009",
@@ -4312,7 +4459,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40675293a9589c0b",
@@ -4341,7 +4489,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4062415e809ee07a",
@@ -4370,7 +4519,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40632b09a0a6d21a",
@@ -4399,7 +4549,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4065e80b00bea6f9",
@@ -4428,7 +4579,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406b620dc0ee50b8",
@@ -4457,7 +4609,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405216b3cdcdf049",
@@ -4486,7 +4639,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4052fe3ccb4b6f80",
@@ -4515,7 +4669,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4055b4d7c3c3ed24",
@@ -4544,7 +4699,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405b220db4b4e86e",
@@ -4573,7 +4729,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405304cf0c9a7790",
@@ -4602,7 +4759,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4053f83fcd3bca57",
@@ -4631,7 +4789,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4056d2920f1fc2ad",
@@ -4660,7 +4819,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405c873692e7b358",
@@ -4689,7 +4849,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4054e1058a33861f",
@@ -4718,7 +4879,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4055ec45d11c8007",
@@ -4747,7 +4909,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40590e06a5d76dbf",
@@ -4776,7 +4939,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405f51884f4d492e",
@@ -4805,7 +4969,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4055cf20c9000d67",
@@ -4834,7 +4999,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4056e648d30cdae0",
@@ -4863,7 +5029,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405a2bc0f1334348",
@@ -4892,7 +5059,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40605b5896c00a0d",
@@ -4921,7 +5089,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4057ab5746991bf7",
@@ -4950,7 +5119,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4058da4ed6ed9090",
@@ -4979,7 +5149,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405c673587eaee5c",
@@ -5008,7 +5179,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4061c08174f2d4f9",
@@ -5037,7 +5209,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405a75a902feb1cd",
@@ -5066,7 +5239,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405bc857dcbea118",
@@ -5095,7 +5269,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405fc06469fe6ef5",
@@ -5124,7 +5299,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4063d83ec23f055a",
@@ -5153,7 +5329,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405f1c313cfd5635",
@@ -5182,7 +5359,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40605533733833a9",
@@ -5211,7 +5389,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4062aa83f164cd53",
@@ -5240,7 +5419,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40675524edbe00a8",
@@ -5269,7 +5449,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404b6c7239c8a53e",
@@ -5298,7 +5479,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404ccb77efdf7a4e",
@@ -5327,7 +5509,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405074448911fcbf",
@@ -5356,7 +5539,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40549155ab567bee",
@@ -5385,7 +5569,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404cdd78eab78eea",
@@ -5414,7 +5599,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404e4ef229a722dc",
@@ -5443,7 +5629,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405151aef33aef58",
@@ -5472,7 +5659,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4055a61ab009ab30",
@@ -5501,7 +5689,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404fbf864c95623f",
@@ -5530,7 +5719,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4050aaf34e9b39fb",
@@ -5559,7 +5749,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40530c83c78cd48b",
@@ -5588,7 +5779,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4057cfa4b97009ae",
@@ -5617,7 +5809,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405098467ec225f4",
@@ -5646,7 +5839,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40516cb06b7f0e40",
@@ -5675,7 +5869,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4053e9ee31b5c725",
@@ -5704,7 +5899,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4058e469be2338ee",
@@ -5733,7 +5929,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4052094d2fb10f9f",
@@ -5762,7 +5959,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4052f02aa546b6ce",
@@ -5791,7 +5989,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4055a4c30607ac58",
@@ -5820,7 +6019,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405b0df3c789976f",
@@ -5849,7 +6049,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405432d739176e1f",
@@ -5878,7 +6079,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40553561fbf233a1",
@@ -5907,7 +6109,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40583d0244828424",
@@ -5936,7 +6139,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405e4c42d5a3252f",
@@ -5965,7 +6169,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4057cd67f36cb64b",
@@ -5994,7 +6199,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4058fe138c655902",
@@ -6023,7 +6229,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405c9016574f4127",
@@ -6052,7 +6259,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4061da0df69188b8",
@@ -6081,7 +6289,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4049db8dc7dd1911",
@@ -6110,7 +6319,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404b268811db5a52",
@@ -6139,7 +6349,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404f0776efd61e14",
@@ -6168,7 +6379,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405364aa55e5d2cc",
@@ -6197,7 +6409,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404b25e5157c83d2",
@@ -6226,7 +6439,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404c8163bcf5f0d0",
@@ -6255,7 +6469,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405049efd9b11be4",
@@ -6284,7 +6499,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40545c6bd01d62dd",
@@ -6313,7 +6529,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404dba93b0bb5954",
@@ -6342,7 +6559,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404f371b132b1dcc",
@@ -6371,7 +6589,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4051d6589d3d3599",
@@ -6400,7 +6619,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40564beec48c82ff",
@@ -6429,7 +6649,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404f04eafe5ac415",
@@ -6458,7 +6679,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405048fb5f22da25",
@@ -6487,7 +6709,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40529c8cff034273",
@@ -6516,7 +6739,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405743b03ec41310",
@@ -6545,7 +6769,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4050cccccccccccd",
@@ -6574,7 +6799,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4051a3d70a3d70a4",
@@ -6603,7 +6829,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405428f5c28f5c29",
@@ -6632,7 +6859,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4059333333333334",
@@ -6661,7 +6889,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4052bc4fc13becef",
@@ -6690,7 +6919,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4053ac208ae55262",
@@ -6719,7 +6949,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40567b92e7e182b8",
@@ -6748,7 +6979,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405c1a77a1d9e366",
@@ -6777,7 +7009,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4055f62a034a77d3",
@@ -6806,7 +7039,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fa999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40570f45b6a7ca9e",
@@ -6835,7 +7069,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fc999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405a5a98d0bfc2fc",
@@ -6864,7 +7099,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fe0000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4060789f8277d9de",
@@ -6893,7 +7129,8 @@
     "federalFundsRate": "4022000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4046c9e48c4410e2",
@@ -6922,7 +7159,8 @@
     "federalFundsRate": "4022000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4034a02943ba66c4",
@@ -6951,7 +7189,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "402794626f944a48",
@@ -6980,7 +7219,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40544d2302be0e85",
@@ -7009,10 +7249,11 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fb999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
-    "fairValue": "402e000000000000",
+    "fairValue": "401b800000000001",
     "targetPE": "0000000000000000",
     "sectorAnchorPE": "4038000000000000",
     "rateAdjustment": "3ff0000000000000",
@@ -7038,10 +7279,11 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fb999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
-    "fairValue": "402e000000000000",
+    "fairValue": "401b800000000001",
     "targetPE": "0000000000000000",
     "sectorAnchorPE": "4038000000000000",
     "rateAdjustment": "3ff0000000000000",
@@ -7067,10 +7309,11 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fb999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
-    "fairValue": "402e000000000000",
+    "fairValue": "401b800000000001",
     "targetPE": "0000000000000000",
     "sectorAnchorPE": "4038000000000000",
     "rateAdjustment": "3ff0000000000000",
@@ -7096,10 +7339,11 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "3fb999999999999a",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
-    "fairValue": "402e000000000000",
+    "fairValue": "401b800000000001",
     "targetPE": "0000000000000000",
     "sectorAnchorPE": "4038000000000000",
     "rateAdjustment": "3ff0000000000000",
@@ -7125,7 +7369,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4064000000000000",
@@ -7154,10 +7399,11 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
-    "fairValue": "4048000000000000",
+    "fairValue": "4036000000000000",
     "targetPE": "0000000000000000",
     "sectorAnchorPE": "4040000000000000",
     "rateAdjustment": "3ff0000000000000",
@@ -7183,7 +7429,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "fff8000000000000",
@@ -7212,7 +7459,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "fff8000000000000",
@@ -7241,7 +7489,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "7ff8000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "fff8000000000000",
@@ -7270,7 +7519,8 @@
     "federalFundsRate": "7ff8000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406276bca3978d19",
@@ -7299,7 +7549,8 @@
     "federalFundsRate": "7ff8000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "fff8000000000000",
@@ -7328,7 +7579,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4064000000000000",
@@ -7357,7 +7609,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "7ff0000000000000",
@@ -7386,7 +7639,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405276bca3978d19",
@@ -7415,7 +7669,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "3f847ae147ae147b",
@@ -7444,7 +7699,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "3f847ae147ae147b",
@@ -7473,15 +7729,16 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
-    "fairValue": "3f847ae147ae147b",
-    "targetPE": "402a7b91672c490a",
+    "fairValue": "4006000000000000",
+    "targetPE": "0000000000000000",
     "sectorAnchorPE": "402c000000000000",
     "rateAdjustment": "3ff0000000000000",
     "qeAdjustment": "3ff0000000000000",
-    "bookValuePath": false
+    "bookValuePath": true
    },
    "computeTargetPE": {
     "targetPE": "402a7b91672c490a",
@@ -7502,7 +7759,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": null,
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "3f847ae147ae147b",
@@ -7531,7 +7789,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": null,
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405b1d7a87c7bb2a",
@@ -7560,7 +7819,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4059800000000000",
@@ -7589,7 +7849,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4065327499251168",
@@ -7618,7 +7879,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40629f892bbf94a5",
@@ -7647,7 +7909,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4065327499251168",
@@ -7676,7 +7939,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406713c20f712bfb",
@@ -7705,7 +7969,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406cec0af39b74cc",
@@ -7734,7 +7999,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406091a89c9ab898",
@@ -7763,7 +8029,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405dc9b37aeeb6b3",
@@ -7792,7 +8059,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406091a89c9ab898",
@@ -7821,7 +8089,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4061bf92566c3cf2",
@@ -7850,7 +8119,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4065327499251168",
@@ -7879,7 +8149,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405dc9b37aeeb6b3",
@@ -7908,7 +8179,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405b01f52a80cfb1",
@@ -7937,7 +8209,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405dc9b37aeeb6b3",
@@ -7966,7 +8239,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405fb8164e158e86",
@@ -7995,7 +8269,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40629f892bbf94a5",
@@ -8024,7 +8299,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405c0f8e30d2f2f1",
@@ -8053,7 +8329,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40598e8660d6a345",
@@ -8082,7 +8359,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405c0f8e30d2f2f1",
@@ -8111,7 +8389,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405dc9b37aeeb6b3",
@@ -8140,7 +8419,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406156ad551cd4e1",
@@ -8169,7 +8449,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4058aa8351742129",
@@ -8198,7 +8479,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4056ab4c85c2d285",
@@ -8227,7 +8509,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4058aa8351742129",
@@ -8256,7 +8539,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405a06395904c985",
@@ -8285,7 +8569,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405dc9b37aeeb6b3",
@@ -8314,7 +8599,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4053732c5c672bba",
@@ -8343,7 +8629,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405222c800d84ca3",
@@ -8372,7 +8659,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4053732c5c672bba",
@@ -8401,7 +8689,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4054530058b44711",
@@ -8430,7 +8719,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4056ab4c85c2d285",
@@ -8459,7 +8749,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "40003d70a3d70a3d",
-    "anticipatedPolicyChange": "bfc47ae147ae147b"
+    "anticipatedPolicyChange": "bfc47ae147ae147b",
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405c966a17af5316",
@@ -8488,7 +8779,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "40003d70a3d70a3d",
-    "anticipatedPolicyChange": "bfb47ae147ae147b"
+    "anticipatedPolicyChange": "bfb47ae147ae147b",
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405c5d1301614611",
@@ -8517,7 +8809,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "40003d70a3d70a3d",
-    "anticipatedPolicyChange": "3fb47ae147ae147b"
+    "anticipatedPolicyChange": "3fb47ae147ae147b",
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405becd0e38997cd",
@@ -8546,7 +8839,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "40003d70a3d70a3d",
-    "anticipatedPolicyChange": "3fceb851eb851eb8"
+    "anticipatedPolicyChange": "3fceb851eb851eb8",
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405b7fad9524c54f",
@@ -8575,7 +8869,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4056f191d3809b9e",
@@ -8604,7 +8899,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40548a097cded85d",
@@ -8633,7 +8929,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4056f191d3809b9e",
@@ -8662,7 +8959,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4058afe8da9dfb61",
@@ -8691,7 +8989,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405e0eb87c9a3bbc",
@@ -8720,7 +9019,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40529a180fe0cf92",
@@ -8749,7 +9049,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405101c1596c7405",
@@ -8778,7 +9079,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40529a180fe0cf92",
@@ -8807,7 +9109,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4053b766299e1b4f",
@@ -8836,7 +9139,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4056f191d3809b9e",
@@ -8865,7 +9169,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405101c1596c7405",
@@ -8894,7 +9199,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404f570ecc474a97",
@@ -8923,7 +9229,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405101c1596c7405",
@@ -8952,7 +9259,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4051eda19bd46685",
@@ -8981,7 +9289,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40548a097cded85d",
@@ -9010,7 +9319,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40502d8eebdd1111",
@@ -9039,7 +9349,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404def00bf71f68b",
@@ -9068,7 +9379,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40502d8eebdd1111",
@@ -9097,7 +9409,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405101c1596c7405",
@@ -9126,7 +9439,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40535475d1bcc2a3",
@@ -9155,7 +9469,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404d10dfaaf46d4f",
@@ -9184,7 +9499,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404b1b7045c4a7e0",
@@ -9213,7 +9529,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404d10dfaaf46d4f",
@@ -9242,7 +9559,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404e63451d261676",
@@ -9271,7 +9589,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405101c1596c7405",
@@ -9300,7 +9619,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4047e749201df1b7",
@@ -9329,7 +9649,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40469371f9730ec1",
@@ -9358,7 +9679,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4047e749201df1b7",
@@ -9387,7 +9709,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4048c7a9bb59000d",
@@ -9416,7 +9739,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404b1b7045c4a7e0",
@@ -9445,7 +9769,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "40003d70a3d70a3d",
-    "anticipatedPolicyChange": "bfc47ae147ae147b"
+    "anticipatedPolicyChange": "bfc47ae147ae147b",
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40506e6a0a6afbea",
@@ -9474,7 +9799,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "40003d70a3d70a3d",
-    "anticipatedPolicyChange": "bfb47ae147ae147b"
+    "anticipatedPolicyChange": "bfb47ae147ae147b",
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405052da6a64dbfb",
@@ -9503,7 +9829,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "40003d70a3d70a3d",
-    "anticipatedPolicyChange": "3fb47ae147ae147b"
+    "anticipatedPolicyChange": "3fb47ae147ae147b",
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40501cd4e7c99b92",
@@ -9532,7 +9859,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "40003d70a3d70a3d",
-    "anticipatedPolicyChange": "3fceb851eb851eb8"
+    "anticipatedPolicyChange": "3fceb851eb851eb8",
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404fd0752a868464",
@@ -9561,7 +9889,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405c164e69b05491",
@@ -9590,7 +9919,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4059062c995bd3f7",
@@ -9619,7 +9949,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405c164e69b05491",
@@ -9648,7 +9979,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405e501713bcc0ef",
@@ -9677,7 +10009,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "406297e7377f6b54",
@@ -9706,7 +10039,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40569017930671db",
@@ -9735,7 +10069,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40548ab9c8dde5ea",
@@ -9764,7 +10099,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40569017930671db",
@@ -9793,7 +10129,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4057fa5b4cd2ea22",
@@ -9822,7 +10159,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405c164e69b05491",
@@ -9851,7 +10189,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40548ab9c8dde5ea",
@@ -9880,7 +10219,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4052da507e398c16",
@@ -9909,7 +10249,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40548ab9c8dde5ea",
@@ -9938,7 +10279,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4055b568c9cd4ef9",
@@ -9967,7 +10309,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4059062c995bd3f7",
@@ -9996,7 +10339,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40537e780a865dce",
@@ -10025,7 +10369,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4051f759ba9e191c",
@@ -10054,7 +10399,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40537e780a865dce",
@@ -10083,7 +10429,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40548ab9c8dde5ea",
@@ -10112,7 +10459,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40577ca9b95bfc1d",
@@ -10141,7 +10489,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40516b85a617dacb",
@@ -10170,7 +10519,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405030777712c159",
@@ -10199,7 +10549,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40516b85a617dacb",
@@ -10228,7 +10579,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4052409976ae0853",
@@ -10257,7 +10609,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40548ab9c8dde5ea",
@@ -10286,7 +10639,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404c5e65099009c9",
@@ -10315,7 +10669,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "3ff0000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404ab6c3880c1dfd",
@@ -10344,7 +10699,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4000000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404c5e65099009c9",
@@ -10373,7 +10729,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4004cccccccccccd",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404d76ae19329dc8",
@@ -10402,7 +10759,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4010000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405030777712c159",
@@ -10431,7 +10789,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "40003d70a3d70a3d",
-    "anticipatedPolicyChange": "bfc47ae147ae147b"
+    "anticipatedPolicyChange": "bfc47ae147ae147b",
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4053d06968749d34",
@@ -10460,7 +10819,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "40003d70a3d70a3d",
-    "anticipatedPolicyChange": "bfb47ae147ae147b"
+    "anticipatedPolicyChange": "bfb47ae147ae147b",
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "4053ad95932f11df",
@@ -10489,7 +10849,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "40003d70a3d70a3d",
-    "anticipatedPolicyChange": "3fb47ae147ae147b"
+    "anticipatedPolicyChange": "3fb47ae147ae147b",
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "40536957add266b1",
@@ -10518,7 +10879,8 @@
     "federalFundsRate": "4004000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "40003d70a3d70a3d",
-    "anticipatedPolicyChange": "3fceb851eb851eb8"
+    "anticipatedPolicyChange": "3fceb851eb851eb8",
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "405326ec0d643802",
@@ -10547,7 +10909,8 @@
     "federalFundsRate": "4008000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": "3fb47ae147ae147b"
+    "anticipatedPolicyChange": "3fb47ae147ae147b",
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "404012d6407e6028",
@@ -10576,7 +10939,8 @@
     "federalFundsRate": "0000000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "4018000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "407961c99c0b1e42",
@@ -10605,7 +10969,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": "7ff8000000000000",
-    "anticipatedPolicyChange": null
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "fff8000000000000",
@@ -10634,7 +10999,8 @@
     "federalFundsRate": "400c000000000000",
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
-    "anticipatedPolicyChange": "7ff8000000000000"
+    "anticipatedPolicyChange": "7ff8000000000000",
+    "defaultProbability": null
    },
    "computeFairValue": {
     "fairValue": "fff8000000000000",
@@ -10650,6 +11016,726 @@
     "rateAdjustment": "fff8000000000000",
     "qeAdjustment": "3ff0000000000000",
     "growthAdjustment": "3fed8ac76c25ae8e"
+   }
+  },
+  {
+   "note": "liquidation floor, profitable eps=0.000001",
+   "in": {
+    "sector": "transportation",
+    "eps": "3eb0c6f7a0b5ed8d",
+    "bookValuePerShare": "4034000000000000",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4010000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
+   },
+   "computeFairValue": {
+    "fairValue": "4026000000000000",
+    "targetPE": "0000000000000000",
+    "sectorAnchorPE": "402e000000000000",
+    "rateAdjustment": "3ff0000000000000",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": true
+   },
+   "computeTargetPE": {
+    "targetPE": "402d2fe952b32721",
+    "sectorAnchorPE": "402e000000000000",
+    "rateAdjustment": "3ff0000000000000",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3fef2209f1d029bd"
+   }
+  },
+  {
+   "note": "liquidation floor, profitable eps=0.01",
+   "in": {
+    "sector": "transportation",
+    "eps": "3f847ae147ae147b",
+    "bookValuePerShare": "4034000000000000",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4010000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
+   },
+   "computeFairValue": {
+    "fairValue": "4026000000000000",
+    "targetPE": "0000000000000000",
+    "sectorAnchorPE": "402e000000000000",
+    "rateAdjustment": "3ff0000000000000",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": true
+   },
+   "computeTargetPE": {
+    "targetPE": "402d2fe952b32721",
+    "sectorAnchorPE": "402e000000000000",
+    "rateAdjustment": "3ff0000000000000",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3fef2209f1d029bd"
+   }
+  },
+  {
+   "note": "liquidation floor, profitable eps=0.05",
+   "in": {
+    "sector": "transportation",
+    "eps": "3fa999999999999a",
+    "bookValuePerShare": "4034000000000000",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4010000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
+   },
+   "computeFairValue": {
+    "fairValue": "4026000000000000",
+    "targetPE": "0000000000000000",
+    "sectorAnchorPE": "402e000000000000",
+    "rateAdjustment": "3ff0000000000000",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": true
+   },
+   "computeTargetPE": {
+    "targetPE": "402d2fe952b32721",
+    "sectorAnchorPE": "402e000000000000",
+    "rateAdjustment": "3ff0000000000000",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3fef2209f1d029bd"
+   }
+  },
+  {
+   "note": "liquidation floor, profitable eps=0.2",
+   "in": {
+    "sector": "transportation",
+    "eps": "3fc999999999999a",
+    "bookValuePerShare": "4034000000000000",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4010000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
+   },
+   "computeFairValue": {
+    "fairValue": "4026000000000000",
+    "targetPE": "0000000000000000",
+    "sectorAnchorPE": "402e000000000000",
+    "rateAdjustment": "3ff0000000000000",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": true
+   },
+   "computeTargetPE": {
+    "targetPE": "402d2fe952b32721",
+    "sectorAnchorPE": "402e000000000000",
+    "rateAdjustment": "3ff0000000000000",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3fef2209f1d029bd"
+   }
+  },
+  {
+   "note": "liquidation floor, profitable eps=0.5",
+   "in": {
+    "sector": "transportation",
+    "eps": "3fe0000000000000",
+    "bookValuePerShare": "4034000000000000",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4010000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
+   },
+   "computeFairValue": {
+    "fairValue": "4026000000000000",
+    "targetPE": "0000000000000000",
+    "sectorAnchorPE": "402e000000000000",
+    "rateAdjustment": "3ff0000000000000",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": true
+   },
+   "computeTargetPE": {
+    "targetPE": "402d2fe952b32721",
+    "sectorAnchorPE": "402e000000000000",
+    "rateAdjustment": "3ff0000000000000",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3fef2209f1d029bd"
+   }
+  },
+  {
+   "note": "liquidation floor, profitable eps=1",
+   "in": {
+    "sector": "transportation",
+    "eps": "3ff0000000000000",
+    "bookValuePerShare": "4034000000000000",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4010000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
+   },
+   "computeFairValue": {
+    "fairValue": "402d2fe952b32721",
+    "targetPE": "402d2fe952b32721",
+    "sectorAnchorPE": "402e000000000000",
+    "rateAdjustment": "3ff0000000000000",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "402d2fe952b32721",
+    "sectorAnchorPE": "402e000000000000",
+    "rateAdjustment": "3ff0000000000000",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3fef2209f1d029bd"
+   }
+  },
+  {
+   "note": "liquidation floor, eps -1e-6",
+   "in": {
+    "sector": "transportation",
+    "eps": "beb0c6f7a0b5ed8d",
+    "bookValuePerShare": "4034000000000000",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4010000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": null
+   },
+   "computeFairValue": {
+    "fairValue": "4026000000000000",
+    "targetPE": "0000000000000000",
+    "sectorAnchorPE": "402e000000000000",
+    "rateAdjustment": "3ff0000000000000",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": true
+   },
+   "computeTargetPE": {
+    "targetPE": "402d2fe952b32721",
+    "sectorAnchorPE": "402e000000000000",
+    "rateAdjustment": "3ff0000000000000",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3fef2209f1d029bd"
+   }
+  },
+  {
+   "note": "default risk industrials eps=4, $40bn debt",
+   "in": {
+    "sector": "industrials",
+    "eps": "4010000000000000",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3f5f604f9d701000"
+   },
+   "computeFairValue": {
+    "fairValue": "404f38df0c11ceac",
+    "targetPE": "402f48351903a76a",
+    "sectorAnchorPE": "4031000000000000",
+    "rateAdjustment": "3fee9ae3d914a19a",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "402f48351903a76a",
+    "sectorAnchorPE": "4031000000000000",
+    "rateAdjustment": "3fee9ae3d914a19a",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3feec8acc6f124c3"
+   }
+  },
+  {
+   "note": "default risk industrials eps=1, $40bn debt",
+   "in": {
+    "sector": "industrials",
+    "eps": "3ff0000000000000",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3f87a89c15d84520"
+   },
+   "computeFairValue": {
+    "fairValue": "402eebb231ab38fd",
+    "targetPE": "402f48351903a76a",
+    "sectorAnchorPE": "4031000000000000",
+    "rateAdjustment": "3fee9ae3d914a19a",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "402f48351903a76a",
+    "sectorAnchorPE": "4031000000000000",
+    "rateAdjustment": "3fee9ae3d914a19a",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3feec8acc6f124c3"
+   }
+  },
+  {
+   "note": "default risk industrials eps=0.3, $40bn debt",
+   "in": {
+    "sector": "industrials",
+    "eps": "3fd3333333333333",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3fa13d47837c69e8"
+   },
+   "computeFairValue": {
+    "fairValue": "40122323b7afc48b",
+    "targetPE": "402f48351903a76a",
+    "sectorAnchorPE": "4031000000000000",
+    "rateAdjustment": "3fee9ae3d914a19a",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "402f48351903a76a",
+    "sectorAnchorPE": "4031000000000000",
+    "rateAdjustment": "3fee9ae3d914a19a",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3feec8acc6f124c3"
+   }
+  },
+  {
+   "note": "default risk industrials eps=0.1, $40bn debt",
+   "in": {
+    "sector": "industrials",
+    "eps": "3fb999999999999a",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3fb21ac0d8cfd4cc"
+   },
+   "computeFairValue": {
+    "fairValue": "3ff7417d2c2bc50e",
+    "targetPE": "402f48351903a76a",
+    "sectorAnchorPE": "4031000000000000",
+    "rateAdjustment": "3fee9ae3d914a19a",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "402f48351903a76a",
+    "sectorAnchorPE": "4031000000000000",
+    "rateAdjustment": "3fee9ae3d914a19a",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3feec8acc6f124c3"
+   }
+  },
+  {
+   "note": "default risk industrials eps=0.03, $40bn debt",
+   "in": {
+    "sector": "industrials",
+    "eps": "3f9eb851eb851eb8",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3fc1cd9e15262bce"
+   },
+   "computeFairValue": {
+    "fairValue": "3fd9da9774d1a74a",
+    "targetPE": "402f48351903a76a",
+    "sectorAnchorPE": "4031000000000000",
+    "rateAdjustment": "3fee9ae3d914a19a",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "402f48351903a76a",
+    "sectorAnchorPE": "4031000000000000",
+    "rateAdjustment": "3fee9ae3d914a19a",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3feec8acc6f124c3"
+   }
+  },
+  {
+   "note": "default risk utilities eps=4, $40bn debt",
+   "in": {
+    "sector": "utilities",
+    "eps": "4010000000000000",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3f33dab43a95a000"
+   },
+   "computeFairValue": {
+    "fairValue": "404eb0629326df00",
+    "targetPE": "402eb2c4118bdba0",
+    "sectorAnchorPE": "4030000000000000",
+    "rateAdjustment": "3feeb2c4118bdba0",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "402eb2c4118bdba0",
+    "sectorAnchorPE": "4030000000000000",
+    "rateAdjustment": "3feeb2c4118bdba0",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3ff0000000000000"
+   }
+  },
+  {
+   "note": "default risk utilities eps=1, $40bn debt",
+   "in": {
+    "sector": "utilities",
+    "eps": "3ff0000000000000",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3f5f828fc437a800"
+   },
+   "computeFairValue": {
+    "fairValue": "402ea3a6da7f8bfc",
+    "targetPE": "402eb2c4118bdba0",
+    "sectorAnchorPE": "4030000000000000",
+    "rateAdjustment": "3feeb2c4118bdba0",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "402eb2c4118bdba0",
+    "sectorAnchorPE": "4030000000000000",
+    "rateAdjustment": "3feeb2c4118bdba0",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3ff0000000000000"
+   }
+  },
+  {
+   "note": "default risk utilities eps=0.3, $40bn debt",
+   "in": {
+    "sector": "utilities",
+    "eps": "3fd3333333333333",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3f7593eec4e1b080"
+   },
+   "computeFairValue": {
+    "fairValue": "4012526b5d68bc76",
+    "targetPE": "402eb2c4118bdba0",
+    "sectorAnchorPE": "4030000000000000",
+    "rateAdjustment": "3feeb2c4118bdba0",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "402eb2c4118bdba0",
+    "sectorAnchorPE": "4030000000000000",
+    "rateAdjustment": "3feeb2c4118bdba0",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3ff0000000000000"
+   }
+  },
+  {
+   "note": "default risk utilities eps=0.1, $40bn debt",
+   "in": {
+    "sector": "utilities",
+    "eps": "3fb999999999999a",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3f8342e5aaf543c0"
+   },
+   "computeFairValue": {
+    "fairValue": "3ff853e23c9c5842",
+    "targetPE": "402eb2c4118bdba0",
+    "sectorAnchorPE": "4030000000000000",
+    "rateAdjustment": "3feeb2c4118bdba0",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "402eb2c4118bdba0",
+    "sectorAnchorPE": "4030000000000000",
+    "rateAdjustment": "3feeb2c4118bdba0",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3ff0000000000000"
+   }
+  },
+  {
+   "note": "default risk utilities eps=0.03, $40bn debt",
+   "in": {
+    "sector": "utilities",
+    "eps": "3f9eb851eb851eb8",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3f8f7fb91eba2920"
+   },
+   "computeFairValue": {
+    "fairValue": "3fdd046130d0123a",
+    "targetPE": "402eb2c4118bdba0",
+    "sectorAnchorPE": "4030000000000000",
+    "rateAdjustment": "3feeb2c4118bdba0",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "402eb2c4118bdba0",
+    "sectorAnchorPE": "4030000000000000",
+    "rateAdjustment": "3feeb2c4118bdba0",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3ff0000000000000"
+   }
+  },
+  {
+   "note": "default risk technology eps=4, $40bn debt",
+   "in": {
+    "sector": "technology",
+    "eps": "4010000000000000",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3f6fce3ff807ad00"
+   },
+   "computeFairValue": {
+    "fairValue": "405b4a7935d258ee",
+    "targetPE": "403b65b451ff2dc6",
+    "sectorAnchorPE": "4040000000000000",
+    "rateAdjustment": "3fee6fb927e4fac1",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "403b65b451ff2dc6",
+    "sectorAnchorPE": "4040000000000000",
+    "rateAdjustment": "3fee6fb927e4fac1",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3fecce033fca9620"
+   }
+  },
+  {
+   "note": "default risk technology eps=1, $40bn debt",
+   "in": {
+    "sector": "technology",
+    "eps": "3ff0000000000000",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3f99d31453e20430"
+   },
+   "computeFairValue": {
+    "fairValue": "403ab4d2eadbbd8c",
+    "targetPE": "403b65b451ff2dc6",
+    "sectorAnchorPE": "4040000000000000",
+    "rateAdjustment": "3fee6fb927e4fac1",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "403b65b451ff2dc6",
+    "sectorAnchorPE": "4040000000000000",
+    "rateAdjustment": "3fee6fb927e4fac1",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3fecce033fca9620"
+   }
+  },
+  {
+   "note": "default risk technology eps=0.3, $40bn debt",
+   "in": {
+    "sector": "technology",
+    "eps": "3fd3333333333333",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3fb66248b4a3b7b8"
+   },
+   "computeFairValue": {
+    "fairValue": "401e0088ee61bc43",
+    "targetPE": "403b65b451ff2dc6",
+    "sectorAnchorPE": "4040000000000000",
+    "rateAdjustment": "3fee6fb927e4fac1",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "403b65b451ff2dc6",
+    "sectorAnchorPE": "4040000000000000",
+    "rateAdjustment": "3fee6fb927e4fac1",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3fecce033fca9620"
+   }
+  },
+  {
+   "note": "default risk technology eps=0.1, $40bn debt",
+   "in": {
+    "sector": "technology",
+    "eps": "3fb999999999999a",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3fc9f585a0068f62"
+   },
+   "computeFairValue": {
+    "fairValue": "40017907dd86cb7b",
+    "targetPE": "403b65b451ff2dc6",
+    "sectorAnchorPE": "4040000000000000",
+    "rateAdjustment": "3fee6fb927e4fac1",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "403b65b451ff2dc6",
+    "sectorAnchorPE": "4040000000000000",
+    "rateAdjustment": "3fee6fb927e4fac1",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3fecce033fca9620"
+   }
+  },
+  {
+   "note": "default risk technology eps=0.03, $40bn debt",
+   "in": {
+    "sector": "technology",
+    "eps": "3f9eb851eb851eb8",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3fd8d835710f32e9"
+   },
+   "computeFairValue": {
+    "fairValue": "3fe0175ea0aeba5f",
+    "targetPE": "403b65b451ff2dc6",
+    "sectorAnchorPE": "4040000000000000",
+    "rateAdjustment": "3fee6fb927e4fac1",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "403b65b451ff2dc6",
+    "sectorAnchorPE": "4040000000000000",
+    "rateAdjustment": "3fee6fb927e4fac1",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3fecce033fca9620"
+   }
+  },
+  {
+   "note": "default risk: cash covers the debt, nothing to default on",
+   "in": {
+    "sector": "industrials",
+    "eps": "3fb999999999999a",
+    "bookValuePerShare": "3fb999999999999a",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "0000000000000000"
+   },
+   "computeFairValue": {
+    "fairValue": "3ff90690e0cfb922",
+    "targetPE": "402f48351903a76a",
+    "sectorAnchorPE": "4031000000000000",
+    "rateAdjustment": "3fee9ae3d914a19a",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": false
+   },
+   "computeTargetPE": {
+    "targetPE": "402f48351903a76a",
+    "sectorAnchorPE": "4031000000000000",
+    "rateAdjustment": "3fee9ae3d914a19a",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3feec8acc6f124c3"
+   }
+  },
+  {
+   "note": "default risk on the liquidation floor",
+   "in": {
+    "sector": "industrials",
+    "eps": "c000000000000000",
+    "bookValuePerShare": "4008000000000000",
+    "revenueGrowth": "3f947ae147ae147b",
+    "corporateBondYield": "4012000000000000",
+    "federalFundsRate": "400c000000000000",
+    "qePeBoost": "0000000000000000",
+    "breakeven10Y": null,
+    "anticipatedPolicyChange": null,
+    "defaultProbability": "3fb184a13b49aaa4"
+   },
+   "computeFairValue": {
+    "fairValue": "3ff897ec2c493402",
+    "targetPE": "0000000000000000",
+    "sectorAnchorPE": "4031000000000000",
+    "rateAdjustment": "3ff0000000000000",
+    "qeAdjustment": "3ff0000000000000",
+    "bookValuePath": true
+   },
+   "computeTargetPE": {
+    "targetPE": "402f48351903a76a",
+    "sectorAnchorPE": "4031000000000000",
+    "rateAdjustment": "3fee9ae3d914a19a",
+    "qeAdjustment": "3ff0000000000000",
+    "growthAdjustment": "3feec8acc6f124c3"
    }
   }
  ]

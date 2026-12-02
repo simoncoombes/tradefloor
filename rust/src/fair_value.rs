@@ -365,27 +365,79 @@ pub fn compute_target_pe_growth_fade(
     }
 }
 
+/// The reference's liquidation floor, as a multiple of book value: what the
+/// owners keep by stopping, the assets sold at their exit value (Berger, Ofek
+/// & Swary 1996: about 55 cents on the book dollar for inventory and fixed
+/// assets). The reference applies it on BOTH sides of zero earnings, so its
+/// fair value is continuous there and never falls as earnings rise: the
+/// construction [`ModelParams::fair_value_book_floor`](crate::params::ModelParams)
+/// offers the presets at [`LOSS_MAKING_PRICE_TO_BOOK`] (1.2x book), at the
+/// exit value instead. Presets keep their own loss-maker anchor and their
+/// opt-in floor; only [`compute_fair_value_growth_fade`] reads this.
+///
+/// Why not 1.2x book: in the reference's opening universes 89 of 485
+/// profitable companies (seeds 1-5) are worth less than 1.2x book on
+/// earnings, mostly REITs, utilities and energy, and a floor that binds stops
+/// a name moving with its earnings and with rates (REITs 2.7% per pp of the
+/// 10Y instead of 13.4%). At 0.55x about 1% bind.
+pub const REFERENCE_LIQUIDATION_PRICE_TO_BOOK: f64 = 0.55;
+
 /// [`compute_fair_value`] on the growth-fade multiple
 /// ([`compute_target_pe_growth_fade`]), the reference's `computeFairValue`
 /// on the inputs this crate carries (no macro earnings adjustment, accrued
 /// dividend or maturing path: those read company state the host owns).
+///
+/// Two things the presets' form does not do, both the reference's:
+///
+/// - the going-concern value is the greater of earnings x the multiple and
+///   the liquidation floor ([`REFERENCE_LIQUIDATION_PRICE_TO_BOOK`]) on both
+///   sides of zero earnings, so there is no jump at zero;
+/// - fair value is the going-concern value x (1 - `default_probability`),
+///   the market paying for the going concern only in the states the company
+///   survives (equity recovers nothing in a default). The probability is
+///   the reference's one-year Merton / KMV default probability read at the
+///   going-concern value (its credit.ts `assessCreditAt`), which reads the
+///   company's balance sheet; the crate has no credit model, so it takes the
+///   probability as an input, as it takes the priced policy change. 0.0 is
+///   a company that owes nothing net of cash.
+///
+/// The comparison is written `!(earnings < floor)` as the reference writes
+/// it, so a NaN earnings value stays on the earnings path and propagates
+/// instead of being laundered into the floor's plausible price.
 pub fn compute_fair_value_growth_fade(
     company: &CompanyValuationInputs,
     economy: &EconomyValuationInputs,
+    default_probability: f64,
 ) -> FairValueBreakdown {
     let eps = company.eps.unwrap_or(0.0);
+    let liquidation = company.book_value_per_share.unwrap_or(0.0) * REFERENCE_LIQUIDATION_PRICE_TO_BOOK;
+    // `+ 0.0` is the reference's accrued dividend, absent here: kept so the
+    // arithmetic is the reference's operation for operation.
+    let priced = |going_concern: f64| {
+        mathx::max(FAIR_VALUE_FLOOR, going_concern * (1.0 - default_probability) + 0.0)
+    };
     if eps > 0.0 {
         let pe = compute_target_pe_growth_fade(company, economy, 1.0, 0.0, NEUTRAL_DISCOUNT_RATE);
-        return FairValueBreakdown {
-            fair_value: mathx::max(FAIR_VALUE_FLOOR, eps * pe.target_pe),
-            target_pe: pe.target_pe,
-            sector_anchor_pe: pe.sector_anchor_pe,
-            rate_adjustment: pe.rate_adjustment,
-            qe_adjustment: pe.qe_adjustment,
-            book_value_path: false,
-        };
+        let earnings = eps * pe.target_pe;
+        if !(earnings < liquidation) {
+            return FairValueBreakdown {
+                fair_value: priced(earnings),
+                target_pe: pe.target_pe,
+                sector_anchor_pe: pe.sector_anchor_pe,
+                rate_adjustment: pe.rate_adjustment,
+                qe_adjustment: pe.qe_adjustment,
+                book_value_path: false,
+            };
+        }
     }
-    compute_fair_value(company, economy)
+    FairValueBreakdown {
+        fair_value: priced(liquidation),
+        target_pe: 0.0,
+        sector_anchor_pe: sector_anchor_pe(company.sector_avg_pe),
+        rate_adjustment: 1.0,
+        qe_adjustment: 1.0,
+        book_value_path: true,
+    }
 }
 
 /// The STOCK channel of QE valuation: concave in the level of holdings.
@@ -480,8 +532,9 @@ pub fn compute_fair_value(
 ///
 /// # The discontinuity this exists to close
 ///
-/// The reference switches hard at `eps > 0`. Measured, book value 20.00 and a
-/// transportation anchor:
+/// The reference switched hard at `eps > 0` until 2026-12-02 (it now floors
+/// both sides at its liquidation value: [`compute_fair_value_growth_fade`]).
+/// Measured, book value 20.00 and a transportation anchor:
 ///
 /// | eps | fair value |
 /// |---|---|

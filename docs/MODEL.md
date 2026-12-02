@@ -5135,7 +5135,7 @@ pt-v20. Each dial is 0 unless stated. Earlier presets use some of them.
 - **Forced selling** (`forced_flow_gain` and its four partner dials): no correlated selling above a VIX threshold, so a crowded trade unwinding, or any other correlated deleveraging, cannot be represented on pt-v20.
 - **Remembered stress** (`universe_stress_weight`, `universe_stress_decay`, `regime_stress_points`): the crisis spike reads today's VIX only, and the business cycle has no direct path to prices.
 - **QE valuation channels** (`qe_pe_gain`, `qe_pe_stock_gain`): QE reaches fair value only through the 10-year yield.
-- **Book-value floor on earnings** (`fair_value_book_floor`).
+- **Book-value floor on earnings** (`fair_value_book_floor`). The reference implementation adopted the construction on 2026-12-02 at its liquidation value, 0.55x book, rather than the loss-maker anchor (`fair_value::compute_fair_value_growth_fade`, parity only).
 - **Variance cascade and per-name persistence spread** (`garch_cascade_components`, `garch_beta_dispersion`, `garch_omega_sector_scaled`, `garch_innovation_commensurate`).
 - **Market-variance extras** (`market_vol_level_sigma`, `market_vol_vix_excursion`, `market_vol_alpha_excursion`, `market_vol_vix_smooth`, `market_burn_in_sessions`).
 - **Self-exciting jumps** (`jump_idio_excitation`), and jumps in the market-variance shock (`jump_market_variance_share`).
