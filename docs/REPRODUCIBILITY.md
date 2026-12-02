@@ -87,8 +87,9 @@ the `Ranking.as_dict()`. A reader runs
 `tf.ScoredManifest.load("score.json").reproduce()`, which checks the build's
 era first, re-runs the call and compares every field exactly, raising
 `ReproductionError` naming the first that differs. Agents given as
-`StrategySpec`s travel in the file. A hand-written agent can't, so its manifest
-says `complete: False` and `reproduce(agents=...)` needs it passed. The design
+`StrategySpec`s travel in the file. A hand-written agent can't, so its
+decisions do: `reproduce()` replays them with no agent code, checking every
+step's observation, and the manifest is `complete`. The design
 is [SCORED-MANIFEST.md](SCORED-MANIFEST.md).
 [docs/SUPPORT.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/SUPPORT.md)
 says which release to pin for a long study.
