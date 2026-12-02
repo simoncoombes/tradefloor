@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import pathlib
 import re
 import subprocess
@@ -268,7 +269,12 @@ def attach_r1h(block: dict, r1h: dict, se: dict, alias: dict,
     - an SE-table id that no record row carries (after `alias`);
     - a gated row R1H didn't judge, or judged "blocked" or "no reading";
     - a gated row left with neither an se nor a reason;
-    - an R1H verdict without `detail`, or with another z than the SE table's.
+    - an R1H verdict without `detail`, or with another z than the SE table's;
+    - a pass chance outside [0, 1], or a `joint_r1h` that isn't the product
+      of the rows' pass chances in it (the non-null ones);
+    - an R1H verdict that is "not decidable", or a block whose verdict and
+      failing gated rows aren't R1H's own ("passes", or exactly the rows its
+      "fails (...)" names).
     """
     problems: list[str] = []
     rows = [dict(r) for r in block["rows"]]
@@ -330,12 +336,24 @@ def attach_r1h(block: dict, r1h: dict, se: dict, alias: dict,
             r["se"] = None
             r["se_reason"] = REASON_SPECIAL
         if ent is not None and "p_r1h" in ent:
-            r["pass_chance"] = ent.get("p_r1h")
+            pc = ent.get("p_r1h")
+            if pc is not None and not (0.0 <= pc <= 1.0):
+                problems.append(f"{rid}: pass chance {pc!r} is outside [0, 1]")
+            r["pass_chance"] = pc
             r["pass_chance_basis"] = (BASIS_OUTSIDE if ent.get("p_r1h") is None else
                                       BASIS_WIDENED if ent.get("band") is not None and ent.get("se_G") is not None
                                       else BASIS_RAW)
         if r.get("gated") and r.get("se") is None and "se_reason" not in r:
             problems.append(f"{rid}: a gated row with neither an se nor a reason")
+    # The joint is the product of the joint's own factors (r1h.py's se_table multiplies every joined row's p_r1h, in the table's
+    # order; a gated reading with no joined row, p_r1h null, is outside it).
+    product = 1.0
+    for ent in se_rows.values():
+        if ent.get("p_r1h") is not None:
+            product *= ent["p_r1h"]
+    joint = se.get("joint_r1h")
+    if joint is None or not math.isclose(product, joint, rel_tol=1e-12, abs_tol=0.0):
+        problems.append(f"the SE table's joint_r1h {joint!r} is not the product of its rows' pass chances ({product!r})")
     out = dict(block)
     out["rows"] = rows
     gated = [r for r in rows if r.get("gated")]
@@ -343,6 +361,19 @@ def attach_r1h(block: dict, r1h: dict, se: dict, alias: dict,
     out["of"] = len(gated)
     out["all_rows"] = {"passed": sum(1 for r in rows if r.get("pass") is True), "of": len(rows)}
     out["verdict"] = "pass" if gated and out["passed"] == len(gated) else "fail"
+    # The record and the grade it cites must agree: R1H's own verdict, and the rows it fails, by name.
+    said = str(r1h.get("verdict", ""))
+    if "not decidable" in said:
+        problems.append(f"R1H's verdict is {said!r}: a record isn't written from an undecided grade")
+    else:
+        want = said == "passes"
+        if (out["verdict"] == "pass") != want:
+            problems.append(f"the block's verdict {out['verdict']!r} isn't R1H's {said!r}")
+        def graded(rid):
+            return next((n for n in (rid, alias.get(rid), back.get(rid)) if n and n in (r1h.get("rows") or {})), rid)
+        ours = sorted(graded(r.get("id")) for r in gated if r.get("pass") is not True)
+        if ours != sorted(r1h.get("failed") or []):
+            problems.append(f"the record's failing gated rows {ours} aren't R1H's {sorted(r1h.get('failed') or [])}")
     out["rule"] = "R1H"
     out["se_rule"] = {"z": z, "family": se.get("m"), "alpha": 0.10, "grade_histories": se.get("grade"),
                       "se_table": se_table}

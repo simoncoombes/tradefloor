@@ -50,13 +50,13 @@ def r1h_verdict(**over):
                                                  "S1:b": {"value": 20.0, "band": [None, 21.0], "se_G": 0.5}}},
              "C4a": {"kind": "zero", "value": -0.04, "band": [-0.05, 0.0]},
              "DV1c": {"kind": "natural", "value": 3.0, "band": [1.0, 5.0], "se_G": 0.4, "widen": Z * 0.4}},
-         "verdict": "passes"}
+         "verdict": "passes", "failed": []}
     v.update(over)
     return v
 
 
 def se_table():
-    return {"z": Z, "grade": 1080, "m": 204, "joint_r1h": 0.5, "rows": {
+    t = {"z": Z, "grade": 1080, "m": 204, "rows": {
         "N1": {"form": "normal, stage B 270/3", "units": "natural", "se_G": 0.1, "band": [0.0, 2.0], "m": 1.0, "p_r1h": 0.9},
         "N2": {"form": "normal, stage B 270/3", "units": "natural", "se_G": 0.1, "band": [0.0, 2.0], "m": 2.0, "p_r1h": 0.7},
         "U1": {"form": "five-readings", "units": "usage", "se_G": 0.05, "band": [None, 1.0], "m": 0.9, "p_r1h": 0.95},
@@ -64,6 +64,8 @@ def se_table():
                "m": None, "band": None, "p_r1h": 0.99},
         "C4a": {"form": "zero-tolerance", "p_r1h": 0.97},
         "DV1": {"form": "normal on 1080", "units": "natural", "se_G": 0.4, "band": [1.0, 5.0], "m": 3.0, "p_r1h": 0.98}}}
+    t["joint_r1h"] = math.prod(e["p_r1h"] for e in t["rows"].values() if e.get("p_r1h") is not None)
+    return t
 
 
 @pytest.fixture
@@ -96,7 +98,7 @@ def test_r1h_gates_and_each_row_carries_its_se_distance_and_chance(out):
     b = block(out)
     assert b["rule"] == "R1H" and b["verdict"] == "pass" and b["passed"] == b["of"] == 6
     assert b["se_rule"] == {"z": Z, "family": 204, "alpha": 0.10, "grade_histories": 1080, "se_table": "se.json"}
-    assert b["pass_chance_joint"] == 0.5
+    assert b["pass_chance_joint"] == math.prod([0.9, 0.7, 0.95, 0.99, 0.97, 0.98])
     r = {x["id"]: x for x in b["rows"]}
     # Outside its band as read, inside the band widened by z se: R1H passes it, and the record says both.
     assert r["N2"]["pass"] is True and r["N2"]["in_band"] is False
@@ -135,6 +137,11 @@ def test_a_record_written_without_r1h_is_what_it_was(out):
     (lambda v, s: s["rows"].update(X9={"form": "normal", "p_r1h": 1.0}), "no record row carries: ['X9']"),
     (lambda v, s: v.update(z=3.0), "is not the SE table's"),
     (lambda v, s: v["detail"].update(N1={"kind": "unknown"}), "N1: a gated row with neither an se nor a reason"),
+    (lambda v, s: s.update(joint_r1h=0.5), "is not the product of its rows' pass chances"),
+    (lambda v, s: s["rows"]["N1"].update(p_r1h=1.2), "N1: pass chance 1.2 is outside [0, 1]"),
+    (lambda v, s: v.update(verdict="not decidable: rows without a registered se"), "a record isn't written from an undecided grade"),
+    (lambda v, s: v.update(verdict="fails (N2)", failed=["N2"]), "the block's verdict 'pass' isn't R1H's 'fails (N2)'"),
+    (lambda v, s: (v["rows"].update(N2="fail"), v.update(verdict="fails (N1)", failed=["N1"])), "aren't R1H's ['N1']"),
 ])
 def test_the_writer_refuses(out, capsys, change, says):
     v, s = r1h_verdict(), se_table()
@@ -145,11 +152,18 @@ def test_the_writer_refuses(out, capsys, change, says):
     assert (out / "pt-v19.json").read_text() == before          # nothing written
 
 
+def test_a_failing_grade_writes_a_failing_block_naming_r1hs_rows(out):
+    v = r1h_verdict(verdict="fails (N2)", failed=["N2"]); v["rows"]["N2"] = "fail"; v["detail"]["N2"]["status"] = "fail"
+    assert write(out, v) == 0
+    b = block(out)
+    assert b["verdict"] == "fail" and [r["id"] for r in b["rows"] if r["gated"] and not r["pass"]] == ["N2"]
+
+
 def test_a_record_naming_the_graded_id_finds_the_se_row_under_the_joined_id():
     """The stage's verdict files name the row as graded (DV1c); the SE table names the joined row (DV1)."""
     rows = [{"id": "DV1c", "value": 3.0, "band": [1.0, 5.0], "pass": True, "gated": True}]
     v = r1h_verdict(); v["rows"] = {"DV1c": "pass"}; v["detail"] = {"DV1c": v["detail"]["DV1c"]}
-    s = se_table(); s["rows"] = {"DV1": s["rows"]["DV1"]}
+    s = se_table(); s["rows"] = {"DV1": s["rows"]["DV1"]}; s["joint_r1h"] = 0.98
     out, problems = rec_tool.attach_r1h({"rows": rows}, v, s, {"DV1": "DV1c"})
     assert problems == [] and out["rows"][0]["se"]["value"] == 0.4 and out["rows"][0]["pass_chance"] == 0.98
 
