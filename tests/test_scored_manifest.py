@@ -58,9 +58,15 @@ def test_a_custom_model_is_carried(tmp_path):
 
 
 def test_a_hand_written_agent_is_referenced_and_must_be_passed(tmp_path):
+    """A hand-written agent is referenced by class. Its decisions are recorded too (tests/test_recorded_decisions.py), so a new
+    manifest is complete; a manifest without them (every manifest written before decisions were recorded) still names the gap
+    and needs the agent passed."""
     p = tmp_path / "ev.json"
     tf.evaluate({"bh": BuyAndHold(), **SPECS}, seed=11, universe=U, days=2, model="pt-v20", record=p)
     m = tf.ScoredManifest.load(p)
+    assert m.complete and m.recorded == ["bh"] and m._doc["agents"]["bh"]["reference"].endswith("BuyAndHold")
+    old = _rewrite(p, lambda d: (d.pop("decisions"), d["digests"].pop("decisions")))
+    m = tf.ScoredManifest.load(old)
     assert not m.complete and "bh" in m.gaps[0] and "BuyAndHold" in m.gaps[0]
     with pytest.raises(tf.ValidationError, match="pass them as agents="):
         m.reproduce()
