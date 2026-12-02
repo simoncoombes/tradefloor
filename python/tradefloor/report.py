@@ -247,6 +247,27 @@ def _tca(name: str, end: dict[str, Any], impact_bps: float) -> dict[str, Any]:
     return {"rows": rows, "total_bps": total, "notional": total_notional}
 
 
+def _recorded_answers(manifest: Any, name: str) -> dict[int, Any] | None:
+    """A recorded agent's explain() answers by day (None for a day it raised), from the manifest's recorded decisions; None for an
+    agent whose decisions the manifest doesn't carry (a StrategySpec, or a build that doesn't record them)."""
+    events = manifest._doc.get("decisions", {}).get("agents", {}).get(name, {}).get("events")
+    if events is None:
+        return None
+    from .recorded import untag
+    return {e["day"]: (untag(e["answer"]) if "answer" in e else None) for e in events if e.get("t") == "explain"}
+
+
+def _agreement(name: str, days: list[dict[str, Any]], answers: dict[int, Any], accuracy: Any) -> float | None:
+    """The explanation score again, by the harness's rule: a day counts when the agent gave an answer and a dominant factor exists,
+    and it agrees when they're equal. It must equal the card's explanation_accuracy."""
+    pairs = [(answers.get(d["day"]), d["dominant"]) for d in days]
+    pairs = [(c, a) for c, a in pairs if c is not None and a is not None]
+    score = sum(1 for c, a in pairs if c == a) / len(pairs) if pairs else None
+    if score != accuracy:
+        raise ValueError(f"agent {name!r}: the replay's explanation agreement {score!r} is not the card's {accuracy!r}")
+    return score
+
+
 def _replay(manifest: Any) -> dict[str, Any]:
     """Re-run the manifest with the observer attached. reproduce() checks every recorded field first, so what comes back belongs
     to the run that scored. Any failure is returned as the reason the page falls back to the file tier."""
@@ -265,12 +286,18 @@ def _replay(manifest: Any) -> dict[str, Any]:
             card = fresh[name]
             closes = collector.closes.get(name, [])
             totals = {f: sum(c["sizes"][f] for c in closes) for f in (closes[0]["sizes"] if closes else {})}
+            days = [{"day": c["day"], "dominant": c["dominant"]} for c in closes]
+            answers = _recorded_answers(manifest, name)
+            agreement = None
+            if answers is not None and answers:
+                for d in days:
+                    d["answer"] = answers.get(d["day"])
+                agreement = _agreement(name, days, answers, card.explanation_accuracy)
             agents[name] = {
                 "exposure_curve": list(card.exposure_curve), "time_in_market": card.time_in_market,
                 "avg_gross_exposure": card.avg_gross_exposure,
                 "tca": _tca(name, collector.ends[name], card.impact_bps),
-                "attribution": {"days": [{"day": c["day"], "dominant": c["dominant"]} for c in closes],
-                                "factor_totals": totals},
+                "attribution": {"days": days, "factor_totals": totals, "agreement": agreement},
             }
     except Exception as exc:                            # noqa: BLE001
         return {"status": "not replayed", "reason": f"{type(exc).__name__}: {exc}"}
@@ -305,10 +332,15 @@ def _replay_html(name: str, r: dict[str, Any]) -> list[str]:
         for f in sorted(totals, key=lambda k: (-totals[k], k)):
             out.append(f'<tr><td>{_esc(f)}</td><td class="n">{totals[f]:.6g}</td></tr>')
         out.append("</tbody></table>")
+    answered = any("answer" in d for d in att["days"])
+    if att.get("agreement") is not None:
+        out.append(f'<p>The agent\'s explain() answer agreed with the dominant driver on {_fmt(att["agreement"], "share")} of the '
+                   "days it answered, which is the card's explanation score.</p>")
     out.append("<details><summary>The dominant driver after each close</summary><table><thead><tr><th>day</th>"
-               "<th>dominant driver</th></tr></thead><tbody>")
+               "<th>dominant driver</th>" + ("<th>the agent's answer</th>" if answered else "") + "</tr></thead><tbody>")
     for d in att["days"]:
-        out.append(f'<tr><td>{d["day"] + 1}</td><td>{_esc(d["dominant"] or "none")}</td></tr>')
+        cell = f'<td>{_esc(d.get("answer") if d.get("answer") is not None else "none")}</td>' if answered else ""
+        out.append(f'<tr><td>{d["day"] + 1}</td><td>{_esc(d["dominant"] or "none")}</td>{cell}</tr>')
     out.append("</tbody></table></details>")
     return out
 

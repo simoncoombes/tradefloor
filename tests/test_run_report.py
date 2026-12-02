@@ -216,6 +216,9 @@ def test_the_dominant_driver_each_day_is_the_one_explain_was_scored_against(tmp_
     assert [actual for _, actual in cards["x"].explanations] == [d for d in dominants if d is not None]
     agree = sum(1 for d in dominants if d == "momentum") / len([d for d in dominants if d is not None])
     assert agree == cards["x"].explanation_accuracy
+    att = data["replay"]["agents"]["x"]["attribution"]
+    assert att["agreement"] == cards["x"].explanation_accuracy                 # the report's own, by the harness's rule
+    assert all(d["answer"] == "momentum" for d in att["days"])
 
 
 def test_the_observer_is_off_unless_set():
