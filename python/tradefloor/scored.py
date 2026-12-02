@@ -227,11 +227,11 @@ class ScoredManifest:
     def complete(self) -> bool:
         return not self.gaps
 
-    def report(self, path: str | os.PathLike | None = None) -> str:
+    def report(self, path: str | os.PathLike | None = None, *, replay: bool = True) -> str:
         """This manifest as a static HTML report (:func:`tradefloor.report.report`), written to ``path`` if given. Every figure is the
         recorded scorecard's own; evaluate manifests only, for now."""
         from .report import report
-        return report(self, path)
+        return report(self, path, replay=replay)
 
     # -- reproducing -----------------------------------------------------------------------------------------------------
 
