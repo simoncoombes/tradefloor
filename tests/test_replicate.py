@@ -16,8 +16,8 @@ V = ROOT / "validation"
 sys.path.insert(0, str(V))
 import compare_verdict as cv  # noqa: E402
 
-VERDICTS = {"pt-v20": V / "pt-v20/programme/results/ptv20/verdict-pt-v20-g6.json",
-            "pt-v21": V / "pt-v21/programme/results/ptv21/verdict-pt-v21-c1.json"}
+VERDICTS = {"pt-v20": ROOT / "validation/pt-v20/programme/results/ptv20/verdict-pt-v20-g6.json",
+            "pt-v21": ROOT / "validation/pt-v21/programme/results/ptv21/verdict-pt-v21-c1.json"}
 
 
 @pytest.mark.parametrize("name", sorted(VERDICTS))
