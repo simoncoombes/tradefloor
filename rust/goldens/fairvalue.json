@@ -11390,10 +11390,10 @@
     "qePeBoost": "0000000000000000",
     "breakeven10Y": null,
     "anticipatedPolicyChange": null,
-    "defaultProbability": "3f4717e814dfb960"
+    "defaultProbability": "3f47ed16727a0040"
    },
    "computeFairValue": {
-    "fairValue": "404ead3a36887461",
+    "fairValue": "404ead0715ef7dd6",
     "targetPE": "402eb2c4118bdba0",
     "sectorAnchorPE": "4030000000000000",
     "rateAdjustment": "3feeb2c4118bdba0",

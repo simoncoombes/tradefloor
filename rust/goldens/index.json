@@ -35,14 +35,14 @@
       "file": "divergence-multiday.json",
       "kind": "divergence.multiday",
       "bytes": 285501,
-      "sha256": "4a710fff250dc94134cb397d660b5f5edffca5825415befb29a82dbc0b7cdd75",
+      "sha256": "3e506ac369dff9f454a316fef78f08c175b0eab7b5e55e6524777ee2a1c204b1",
       "assertions": null
     },
     {
       "file": "divergence-reference.json",
       "kind": "divergence.reference",
       "bytes": 304219,
-      "sha256": "02a53ceffb96f07212680aea67cf3b30941533f3389e2ccbbbbdb8cedea7ccbc",
+      "sha256": "f8f3fc1d43e08de86b9f9e6bb946df34edd855556d31ba85c782d1870aaec77e",
       "assertions": null
     },
     {
@@ -91,7 +91,7 @@
       "file": "fairvalue.json",
       "kind": "fairvalue",
       "bytes": 363691,
-      "sha256": "083bde081e046b98ba6f0ecfc3684eafd82513365cbe3abf927b08f18b70d4c9",
+      "sha256": "bbac37abcca3cdc2716b697cc46449be9925e171910a8ed473a80220e10d1f69",
       "assertions": 390
     },
     {
@@ -112,63 +112,63 @@
       "file": "market-tick-after-hours.json",
       "kind": "market.tick",
       "bytes": 113466,
-      "sha256": "621e67e332f4e8daaa0ccc8ca61fa21342c1ea713661ab5c1b31c71db6fbcb23",
+      "sha256": "e3a9dde8a60372dd56843f6de42813338907921bf13643fb52c9f4361911b9b3",
       "assertions": null
     },
     {
       "file": "market-tick-bankrupt-and-private.json",
       "kind": "market.tick",
       "bytes": 185422,
-      "sha256": "bd90ce52f7d90047b3694e865bd2fa8b6e36e626ea147f763c3e7a2155aedfed",
+      "sha256": "631582e17ca23da5b745ac961093788a28986daf4cc211e934c0eb27a32ec740",
       "assertions": null
     },
     {
       "file": "market-tick-breaker-binding.json",
       "kind": "market.tick",
       "bytes": 259901,
-      "sha256": "f230907fce9ff0b2c053b50bc6e42d1082530a874a0f119b3596fd59cd1bef7a",
+      "sha256": "3182c443d5d13ef19d1db6b24ec9e67ee56b840712e68203da9a7aaeff6fb7c9",
       "assertions": null
     },
     {
       "file": "market-tick-closed-weekend.json",
       "kind": "market.tick",
       "bytes": 33447,
-      "sha256": "423f710e9034a3adb55dc8670454bd821c5dd0f14aba41c3610fb4419a588941",
+      "sha256": "b4a60494d96c588d17d156651aad8e03cbb5f8d4860394300cc32ddb64218a2d",
       "assertions": null
     },
     {
       "file": "market-tick-crisis-vix.json",
       "kind": "market.tick",
       "bytes": 309206,
-      "sha256": "2a85008a8374c95e6def6fa3d7a808304a3fc1f1da28f9291a27dcf8c203be4f",
+      "sha256": "396dfce3317422906e2c415913cb153d06a2846062e7be7f76c37d6337beb69a",
       "assertions": null
     },
     {
       "file": "market-tick-midday.json",
       "kind": "market.tick",
       "bytes": 210549,
-      "sha256": "5eee24a17d220faf2d6cecb89aaed99a015a900ad068362df88929278db338e8",
+      "sha256": "fd0f84f1e347e830b0ca2111a85958e0dd8ffdf0ccc74a9b9f24bcfc620400e7",
       "assertions": null
     },
     {
       "file": "market-tick-open-session.json",
       "kind": "market.tick",
       "bytes": 407733,
-      "sha256": "6effdfbd3da586d4bdc2e06c01ef074072a1eb7d60ba7439cedc5950cf463078",
+      "sha256": "d9cb9267110d57526f87510d7f8e475f816426e9d50f813d4fff5fe5e31a847a",
       "assertions": null
     },
     {
       "file": "market-tick-pre-market.json",
       "kind": "market.tick",
       "bytes": 113461,
-      "sha256": "e70b6acfce51f77220eca1685f80b89a02fabad18f0830f6c22ee0b6f99ac4d5",
+      "sha256": "f64006c6bbfe45fcbf7af5dcd0d1ed8fa4b8376464cc200ff8a9294c5c67d5a7",
       "assertions": null
     },
     {
       "file": "market-tick-squeeze-and-cascade.json",
       "kind": "market.tick",
       "bytes": 259931,
-      "sha256": "fd4c70eb5c368f1779a67421e1a4cbecbcfb5a4e0d08770caf59d60e4fff67d1",
+      "sha256": "03f9c90680eb40de03f891494ccd1ebc0c7be6e4ab48faef115daafad6403829",
       "assertions": null
     },
     {
@@ -343,14 +343,14 @@
       "file": "thirty-day-calm.json",
       "kind": "engine.thirtyDay",
       "bytes": 13822642,
-      "sha256": "1625ee8e98af2aa2edbc558d82e732e68c94899b359d957f54a76ecc960a2f77",
+      "sha256": "33e8a9895cd1390701636ec2e5950559c75dacfaf36f1a4aaa430c6c48122e57",
       "assertions": null
     },
     {
       "file": "thirty-day-eventful.json",
       "kind": "engine.thirtyDay",
       "bytes": 13823027,
-      "sha256": "cbcfc49ceeb156876529ee761b0974747a4afd9c68368b86ab15bcdd0908b31f",
+      "sha256": "f8a77ce13492d91906c98e3429fcd36e3030b3300cd2d43098f87d69177bb20f",
       "assertions": null
     }
   ]
