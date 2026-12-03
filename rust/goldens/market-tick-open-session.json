@@ -50,8 +50,8 @@
    "isPublic": true,
    "sectorVolatility": "3FF3333333333333",
    "sectorAvgPe": "4040000000000000",
-   "eps": "400879B14D7BDC61",
-   "bookValuePerShare": "4030D7AB040976B4",
+   "eps": "4008794D2B3D0733",
+   "bookValuePerShare": "4030D7661C1C498C",
    "revenueGrowth": "3FBC4CB3E2400000",
    "stock": {
     "price": "4055402CBF9385DF",
@@ -83,19 +83,19 @@
    "isPublic": true,
    "sectorVolatility": "3FF3333333333333",
    "sectorAvgPe": "4040000000000000",
-   "eps": "40245EF022F92E5D",
-   "bookValuePerShare": "4032802A75EF9966",
+   "eps": "402465685A7C82AD",
+   "bookValuePerShare": "4032860A9FB4BB7D",
    "revenueGrowth": "3FC8AC51E3866666",
    "stock": {
-    "price": "40732054B2DEF910",
-    "previousClose": "40732054B2DEF910",
+    "price": "40732054B2DEF911",
+    "previousClose": "40732054B2DEF911",
     "previousTickPrice": null,
-    "open": "40732054B2DEF910",
-    "high": "40732054B2DEF910",
-    "low": "40732054B2DEF910",
+    "open": "40732054B2DEF911",
+    "high": "40732054B2DEF911",
+    "low": "40732054B2DEF911",
     "volume": "0000000000000000",
-    "avgVolume": "41109B6115E2953F",
-    "sharesOutstanding": "4189F2C7B2320932",
+    "avgVolume": "41109B6115E2953E",
+    "sharesOutstanding": "4189F2C7B2320931",
     "marketCap": "420F04BC0FAEC0A2",
     "mispricingS": null,
     "mispricingSPrevClose": null,
@@ -105,7 +105,7 @@
     "lastDailyReturn": "0000000000000000",
     "beta": "3FF6D692DB800000",
     "shortInterest": "0000000000000000",
-    "float": "41854F4AA37FB0C4"
+    "float": "41854F4AA37FB0C3"
    }
   },
   {
@@ -116,8 +116,8 @@
    "isPublic": true,
    "sectorVolatility": "3FF3333333333333",
    "sectorAvgPe": "4040000000000000",
-   "eps": "400A216EC0BDCC78",
-   "bookValuePerShare": "4032931954933D80",
+   "eps": "400A3531D9CC0706",
+   "bookValuePerShare": "4032A12586C15B85",
    "revenueGrowth": "3FC2CA54AA600000",
    "stock": {
     "price": "4057C9477D6AE4EE",
@@ -215,19 +215,19 @@
    "isPublic": true,
    "sectorVolatility": "3FF3333333333333",
    "sectorAvgPe": "4040000000000000",
-   "eps": "4009A660B0C6AA6C",
-   "bookValuePerShare": "4032DE2A8DF6DA2D",
+   "eps": "4009CB8541D2DEDD",
+   "bookValuePerShare": "4032F97CF7AE507F",
    "revenueGrowth": "3FB795F260733333",
    "stock": {
-    "price": "4056A5A6D6F914B1",
-    "previousClose": "4056A5A6D6F914B1",
+    "price": "4056A5A6D6F914B0",
+    "previousClose": "4056A5A6D6F914B0",
     "previousTickPrice": null,
-    "open": "4056A5A6D6F914B1",
-    "high": "4056A5A6D6F914B1",
-    "low": "4056A5A6D6F914B1",
+    "open": "4056A5A6D6F914B0",
+    "high": "4056A5A6D6F914B0",
+    "low": "4056A5A6D6F914B0",
     "volume": "0000000000000000",
-    "avgVolume": "41146012367E4FCF",
-    "sharesOutstanding": "418FD61C75255CB4",
+    "avgVolume": "41146012367E4FD0",
+    "sharesOutstanding": "418FD61C75255CB5",
     "marketCap": "41F688018FD90506",
     "mispricingS": null,
     "mispricingSPrevClose": null,
@@ -237,7 +237,7 @@
     "lastDailyReturn": "0000000000000000",
     "beta": "3FF10034CFBC28F6",
     "shortInterest": "0000000000000000",
-    "float": "418C544E515BB34A"
+    "float": "418C544E515BB34B"
    }
   },
   {
@@ -248,8 +248,8 @@
    "isPublic": true,
    "sectorVolatility": "3FF3333333333333",
    "sectorAvgPe": "4040000000000000",
-   "eps": "3FF4329246416DAD",
-   "bookValuePerShare": "40041E9CE402C733",
+   "eps": "3FF4369CB44C1984",
+   "bookValuePerShare": "400422A353DD2B6D",
    "revenueGrowth": "3FC4E760EA666666",
    "stock": {
     "price": "4042B7310B889CF1",
@@ -281,19 +281,19 @@
    "isPublic": true,
    "sectorVolatility": "3FF3333333333333",
    "sectorAvgPe": "4040000000000000",
-   "eps": "3FF41740BB99C17F",
-   "bookValuePerShare": "401F14AF84693A66",
+   "eps": "3FF41A20443E5BC3",
+   "bookValuePerShare": "401F1921660199B0",
    "revenueGrowth": "3FCC1830C9A66666",
    "stock": {
-    "price": "404390F1C13782D4",
-    "previousClose": "404390F1C13782D4",
+    "price": "404390F1C13782D3",
+    "previousClose": "404390F1C13782D3",
     "previousTickPrice": null,
-    "open": "404390F1C13782D4",
-    "high": "404390F1C13782D4",
-    "low": "404390F1C13782D4",
+    "open": "404390F1C13782D3",
+    "high": "404390F1C13782D3",
+    "low": "404390F1C13782D3",
     "volume": "0000000000000000",
-    "avgVolume": "410C00D91D506544",
-    "sharesOutstanding": "4185E0A99EE6CF1D",
+    "avgVolume": "410C00D91D506545",
+    "sharesOutstanding": "4185E0A99EE6CF1E",
     "marketCap": "41DAC0F9F37501E6",
     "mispricingS": null,
     "mispricingSPrevClose": null,
@@ -303,7 +303,7 @@
     "lastDailyReturn": "0000000000000000",
     "beta": "3FF1BB0D159AE148",
     "shortInterest": "0000000000000000",
-    "float": "4183A7C4C9930B71"
+    "float": "4183A7C4C9930B72"
    }
   },
   {
@@ -314,8 +314,8 @@
    "isPublic": true,
    "sectorVolatility": "3FF3333333333333",
    "sectorAvgPe": "4040000000000000",
-   "eps": "3FEAA4E0807FCA53",
-   "bookValuePerShare": "40097DCA639F49F6",
+   "eps": "3FEACC22E121C0A2",
+   "bookValuePerShare": "4009A359F6FF61E9",
    "revenueGrowth": "3FB69F061B333333",
    "stock": {
     "price": "40376805D56F7998",
@@ -347,19 +347,19 @@
    "isPublic": true,
    "sectorVolatility": "3FF199999999999A",
    "sectorAvgPe": "4028000000000000",
-   "eps": "40081A8670F40FAC",
-   "bookValuePerShare": "4020E38DBCAD05C3",
+   "eps": "400819624058D15B",
+   "bookValuePerShare": "4020E2C10181D0A4",
    "revenueGrowth": "3FAD6B75E7CCCCCD",
    "stock": {
-    "price": "40411C67C4E00798",
-    "previousClose": "40411C67C4E00798",
+    "price": "40411C67C4E00797",
+    "previousClose": "40411C67C4E00797",
     "previousTickPrice": null,
-    "open": "40411C67C4E00798",
-    "high": "40411C67C4E00798",
-    "low": "40411C67C4E00798",
+    "open": "40411C67C4E00797",
+    "high": "40411C67C4E00797",
+    "low": "40411C67C4E00797",
     "volume": "0000000000000000",
-    "avgVolume": "418CA7661E4D345C",
-    "sharesOutstanding": "420662C7C7AC50E8",
+    "avgVolume": "418CA7661E4D345E",
+    "sharesOutstanding": "420662C7C7AC50E9",
     "marketCap": "4257F0B2511E19C4",
     "mispricingS": null,
     "mispricingSPrevClose": null,
@@ -369,7 +369,7 @@
     "lastDailyReturn": "0000000000000000",
     "beta": "3FF4408EBFF33334",
     "shortInterest": "0000000000000000",
-    "float": "4202C6806E277612"
+    "float": "4202C6806E277613"
    }
   },
   {
@@ -380,8 +380,8 @@
    "isPublic": true,
    "sectorVolatility": "3FF199999999999A",
    "sectorAvgPe": "4028000000000000",
-   "eps": "40312045EA31F31C",
-   "bookValuePerShare": "403026B66579FB7B",
+   "eps": "40311841BC866768",
+   "bookValuePerShare": "40301F2708195066",
    "revenueGrowth": "3FB27559C2CCCCCD",
    "stock": {
     "price": "4068A535E416FBCC",
@@ -413,19 +413,19 @@
    "isPublic": true,
    "sectorVolatility": "3FF199999999999A",
    "sectorAvgPe": "4028000000000000",
-   "eps": "401E2596D18BF82B",
-   "bookValuePerShare": "4042B19B832C7B61",
+   "eps": "401E2124792045C6",
+   "bookValuePerShare": "4042AED9A27A42E3",
    "revenueGrowth": "3FB32FF4F8D9999A",
    "stock": {
-    "price": "4055DD61950C3920",
-    "previousClose": "4055DD61950C3920",
+    "price": "4055DD61950C391F",
+    "previousClose": "4055DD61950C391F",
     "previousTickPrice": null,
-    "open": "4055DD61950C3920",
-    "high": "4055DD61950C3920",
-    "low": "4055DD61950C3920",
+    "open": "4055DD61950C391F",
+    "high": "4055DD61950C391F",
+    "low": "4055DD61950C391F",
     "volume": "0000000000000000",
-    "avgVolume": "4140EA3D67F8A11C",
-    "sharesOutstanding": "41BA6DFFF2747BBC",
+    "avgVolume": "4140EA3D67F8A11D",
+    "sharesOutstanding": "41BA6DFFF2747BBD",
     "marketCap": "42220F083F4904CA",
     "mispricingS": null,
     "mispricingSPrevClose": null,
@@ -435,7 +435,7 @@
     "lastDailyReturn": "0000000000000000",
     "beta": "3FF4AE18F14E147B",
     "shortInterest": "0000000000000000",
-    "float": "41B8959D54DD7155"
+    "float": "41B8959D54DD7156"
    }
   }
  ],
@@ -798,18 +798,18 @@
      "low": "40553F5C28F5C28F",
      "volume": "40FF365000000000",
      "marketCap": "425666FAA2776A47",
-     "mispricingS": "BF4E13BE9965DE87",
+     "mispricingS": "BF4E13BEA1F26D1D",
      "makerInventory": "C0EF364000000000"
     },
     {
      "id": "b2cedb3d-0b2a-4689-b519-b2edfce8598e",
      "price": "407321C28F5C28F6",
-     "previousTickPrice": "40732054B2DEF910",
+     "previousTickPrice": "40732054B2DEF911",
      "high": "407321C28F5C28F6",
-     "low": "40732054B2DEF910",
+     "low": "40732054B2DEF911",
      "volume": "4097680000000000",
-     "marketCap": "420F070D67AF91F0",
-     "mispricingS": "BF49FEE03C04B136",
+     "marketCap": "420F070D67AF91EF",
+     "mispricingS": "BF49FEC92B9478BA",
      "makerInventory": "C087600000000000"
     },
     {
@@ -820,7 +820,7 @@
      "low": "4057C7AE147AE148",
      "volume": "40BEB10000000000",
      "marketCap": "421839689194F602",
-     "mispricingS": "BF37E4EFD8B12D3E",
+     "mispricingS": "BF37E30906EFD9C8",
      "makerInventory": "40AEB00000000000"
     },
     {
@@ -848,12 +848,12 @@
     {
      "id": "c4ec4a11-de82-4161-8881-f6c16a27eb19",
      "price": "4056A8F5C28F5C29",
-     "previousTickPrice": "4056A5A6D6F914B1",
+     "previousTickPrice": "4056A5A6D6F914B0",
      "high": "4056A8F5C28F5C29",
-     "low": "4056A5A6D6F914B1",
+     "low": "4056A5A6D6F914B0",
      "volume": "409D100000000000",
-     "marketCap": "41F68B4C26CB41CE",
-     "mispricingS": "BF48DBCB09556FB5",
+     "marketCap": "41F68B4C26CB41CF",
+     "mispricingS": "BF48DBCAB32783ED",
      "makerInventory": null
     },
     {
@@ -864,18 +864,18 @@
      "low": "4042B7310B889CF1",
      "volume": "4070400000000000",
      "marketCap": "41B39F6387BB9BA3",
-     "mispricingS": "BF51FF6655032E8A",
+     "mispricingS": "BF51FF6B2B24659C",
      "makerInventory": "C060400000000000"
     },
     {
      "id": "21eeea1a-aa35-4940-99f2-921c30039b25",
      "price": "4043933333333333",
-     "previousTickPrice": "404390F1C13782D4",
+     "previousTickPrice": "404390F1C13782D3",
      "high": "4043933333333333",
-     "low": "404390F1C13782D4",
+     "low": "404390F1C13782D3",
      "volume": "4090D80000000000",
-     "marketCap": "41DAC40F8534C7CA",
-     "mispricingS": "BF36E44EEBDF64A6",
+     "marketCap": "41DAC40F8534C7CB",
+     "mispricingS": "BF36E43E058EE979",
      "makerInventory": "4080D00000000000"
     },
     {
@@ -886,18 +886,18 @@
      "low": "40376805D56F7998",
      "volume": "4080A00000000000",
      "marketCap": "41BC859CE6676995",
-     "mispricingS": "BF1C74E96CA7DFE7",
+     "mispricingS": "BF1C6A36487892EE",
      "makerInventory": null
     },
     {
      "id": "d1b46c59-35f8-48bd-814d-156cb7bf4244",
      "price": "40411D70A3D70A3D",
-     "previousTickPrice": "40411C67C4E00798",
+     "previousTickPrice": "40411C67C4E00797",
      "high": "40411D70A3D70A3D",
-     "low": "40411C67C4E00798",
+     "low": "40411C67C4E00797",
      "volume": "41116EF800000000",
-     "marketCap": "4257F224E6F2A4F1",
-     "mispricingS": "BF29A04649FAA870",
+     "marketCap": "4257F224E6F2A4F2",
+     "mispricingS": "BF29A04649FAC870",
      "makerInventory": "C1016EF000000000"
     },
     {
@@ -908,18 +908,18 @@
      "low": "4068A535E416FBCC",
      "volume": "40A7620000000000",
      "marketCap": "4212701F7C3C1A03",
-     "mispricingS": "3F0C300F9364EF30",
+     "mispricingS": "3F0C33F3CD5BBA40",
      "makerInventory": "C097600000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
      "price": "4055DB851EB851EC",
-     "previousTickPrice": "4055DD61950C3920",
-     "high": "4055DD61950C3920",
+     "previousTickPrice": "4055DD61950C391F",
+     "high": "4055DD61950C391F",
      "low": "4055DB851EB851EC",
      "volume": "40C7308000000000",
      "marketCap": "42220D7EB94EE233",
-     "mispricingS": "BF23C7B4BC66FCF1",
+     "mispricingS": "BF23C8A25F79D356",
      "makerInventory": null
     }
    ]
@@ -1282,7 +1282,7 @@
      "low": "40553F5C28F5C28F",
      "volume": "410EEA0000000000",
      "marketCap": "425668541F9916B0",
-     "mispricingS": "BF4E7F75855CDE78",
+     "mispricingS": "BF4E7F7680AFF884",
      "makerInventory": "C1071C5000000000"
     },
     {
@@ -1290,10 +1290,10 @@
      "price": "4073235C28F5C28F",
      "previousTickPrice": "407321C28F5C28F6",
      "high": "4073235C28F5C28F",
-     "low": "40732054B2DEF910",
+     "low": "40732054B2DEF911",
      "volume": "40A92E0000000000",
-     "marketCap": "420F09A5AEDAFD56",
-     "mispricingS": "BF57FA07583EAB5C",
+     "marketCap": "420F09A5AEDAFD55",
+     "mispricingS": "BF57FA1F4D560A3B",
      "makerInventory": "C087600000000000"
     },
     {
@@ -1304,7 +1304,7 @@
      "low": "4057C7AE147AE148",
      "volume": "40CF2E0000000000",
      "marketCap": "42183B5D4568BC47",
-     "mispricingS": "3F384DBAFFB46EC2",
+     "mispricingS": "3F3852C93D030122",
      "makerInventory": "C05F000000000000"
     },
     {
@@ -1334,10 +1334,10 @@
      "price": "4056AC28F5C28F5C",
      "previousTickPrice": "4056A8F5C28F5C29",
      "high": "4056AC28F5C28F5C",
-     "low": "4056A5A6D6F914B1",
+     "low": "4056A5A6D6F914B0",
      "volume": "40AD320000000000",
-     "marketCap": "41F68E7B29A3C58A",
-     "mispricingS": "BF2E02C5F7BA9B8C",
+     "marketCap": "41F68E7B29A3C58B",
+     "mispricingS": "BF2DF99E26CF6D84",
      "makerInventory": "C09D500000000000"
     },
     {
@@ -1348,7 +1348,7 @@
      "low": "4042B70A3D70A3D7",
      "volume": "407E600000000000",
      "marketCap": "41B3960305288D7D",
-     "mispricingS": "BF45EC17F75254EA",
+     "mispricingS": "BF45EC013D428C8B",
      "makerInventory": "4057800000000000"
     },
     {
@@ -1356,10 +1356,10 @@
      "price": "404395C28F5C28F6",
      "previousTickPrice": "4043933333333333",
      "high": "404395C28F5C28F6",
-     "low": "404390F1C13782D4",
+     "low": "404390F1C13782D3",
      "volume": "40A0E00000000000",
-     "marketCap": "41DAC78FA05871D7",
-     "mispricingS": "BF30121BA9F54C0B",
+     "marketCap": "41DAC78FA05871D8",
+     "mispricingS": "BF3011FFD6EDAD34",
      "makerInventory": "4080D00000000000"
     },
     {
@@ -1370,7 +1370,7 @@
      "low": "40376805D56F7998",
      "volume": "4091B00000000000",
      "marketCap": "41BC79287A270B85",
-     "mispricingS": "3F06ECC82B0343F6",
+     "mispricingS": "3F0708908079F362",
      "makerInventory": "4072C00000000000"
     },
     {
@@ -1380,8 +1380,8 @@
      "high": "40411D70A3D70A3D",
      "low": "40411C28F5C28F5C",
      "volume": "41237B3C00000000",
-     "marketCap": "4257F05A7090C01E",
-     "mispricingS": "BF33C64117DA1596",
+     "marketCap": "4257F05A7090C01F",
+     "mispricingS": "BF33C64117DA2596",
      "makerInventory": "40E0624000000000"
     },
     {
@@ -1392,18 +1392,18 @@
      "low": "4068A535E416FBCC",
      "volume": "40B5370000000000",
      "marketCap": "42127151D8CEF579",
-     "mispricingS": "BF356B4A4FF7D534",
+     "mispricingS": "BF356A8E19C00527",
      "makerInventory": "C071600000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
      "price": "4055DCCCCCCCCCCD",
      "previousTickPrice": "4055DB851EB851EC",
-     "high": "4055DD61950C3920",
+     "high": "4055DD61950C391F",
      "low": "4055DB851EB851EC",
-     "volume": "40D7048000000000",
+     "volume": "40D7044000000000",
      "marketCap": "42220E8D5D2561BD",
-     "mispricingS": "3F1412B888C0E01C",
+     "mispricingS": "3F1405D6B0F30D04",
      "makerInventory": null
     }
    ]
@@ -1766,7 +1766,7 @@
      "low": "40553F5C28F5C28F",
      "volume": "4117D97C00000000",
      "marketCap": "425669AD9CBAC318",
-     "mispricingS": "BF5629E8BA3175B4",
+     "mispricingS": "BF5629E793D25607",
      "makerInventory": "C0FD6FC000000000"
     },
     {
@@ -1774,10 +1774,10 @@
      "price": "407324F5C28F5C29",
      "previousTickPrice": "4073235C28F5C28F",
      "high": "407324F5C28F5C29",
-     "low": "40732054B2DEF910",
+     "low": "40732054B2DEF911",
      "volume": "40B3050000000000",
-     "marketCap": "420F0C3DF60668BE",
-     "mispricingS": "BF5716319047CAD2",
+     "marketCap": "420F0C3DF60668BD",
+     "mispricingS": "BF57164786B5E214",
      "makerInventory": "C087600000000000"
     },
     {
@@ -1786,9 +1786,9 @@
      "previousTickPrice": "4057C9999999999A",
      "high": "4057C9999999999A",
      "low": "4057C7AE147AE148",
-     "volume": "40D7904000000000",
+     "volume": "40D7908000000000",
      "marketCap": "421839689194F602",
-     "mispricingS": "3F45D1D8A82707BA",
+     "mispricingS": "3F45D4E5C80FE18B",
      "makerInventory": "40AEEC0000000000"
     },
     {
@@ -1818,10 +1818,10 @@
      "price": "4056AF5C28F5C28F",
      "previousTickPrice": "4056AC28F5C28F5C",
      "high": "4056AF5C28F5C28F",
-     "low": "4056A5A6D6F914B1",
+     "low": "4056A5A6D6F914B0",
      "volume": "40B4FC0000000000",
      "marketCap": "41F691AA2C7C4947",
-     "mispricingS": "BF236DD7120FBBCA",
+     "mispricingS": "BF23633231A9A3F6",
      "makerInventory": "C090900000000000"
     },
     {
@@ -1832,7 +1832,7 @@
      "low": "4042AE147AE147AE",
      "volume": "4087680000000000",
      "marketCap": "41B38CA282957F57",
-     "mispricingS": "BF4442C3F9A36B5A",
+     "mispricingS": "BF4442AB089356D3",
      "makerInventory": "4057800000000000"
     },
     {
@@ -1840,10 +1840,10 @@
      "price": "40439851EB851EB8",
      "previousTickPrice": "404395C28F5C28F6",
      "high": "40439851EB851EB8",
-     "low": "404390F1C13782D4",
+     "low": "404390F1C13782D3",
      "volume": "40AA120000000000",
-     "marketCap": "41DACB0FBB7C1BE3",
-     "mispricingS": "BF40D423D2AB6DD2",
+     "marketCap": "41DACB0FBB7C1BE4",
+     "mispricingS": "BF40D41A8E61858F",
      "makerInventory": "4080D00000000000"
     },
     {
@@ -1854,7 +1854,7 @@
      "low": "40376805D56F7998",
      "volume": "409AA40000000000",
      "marketCap": "41BC859CE6676995",
-     "mispricingS": "3F578A1EC264628C",
+     "mispricingS": "3F578C020A287C78",
      "makerInventory": "402C000000000000"
     },
     {
@@ -1864,8 +1864,8 @@
      "high": "40411D70A3D70A3D",
      "low": "40411C28F5C28F5C",
      "volume": "412E475A00000000",
-     "marketCap": "4257F224E6F2A4F1",
-     "mispricingS": "3F29C5CCCF9C3508",
+     "marketCap": "4257F224E6F2A4F2",
+     "mispricingS": "3F29C5CCCF9C1508",
      "makerInventory": "C1017FA000000000"
     },
     {
@@ -1876,18 +1876,18 @@
      "low": "4068A535E416FBCC",
      "volume": "40C0210000000000",
      "marketCap": "421272843561D0F1",
-     "mispricingS": "3F41CA5CAC2B8DFC",
+     "mispricingS": "3F41C46DB9C659A6",
      "makerInventory": "C071600000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
      "price": "4055DB851EB851EC",
      "previousTickPrice": "4055DCCCCCCCCCCD",
-     "high": "4055DD61950C3920",
+     "high": "4055DD61950C391F",
      "low": "4055DB851EB851EC",
-     "volume": "40E138A000000000",
+     "volume": "40E1388000000000",
      "marketCap": "42220D7EB94EE233",
-     "mispricingS": "3F30F9BA50E870CA",
+     "mispricingS": "3F30F6F65C6E9DE8",
      "makerInventory": null
     }
    ]
@@ -2250,7 +2250,7 @@
      "low": "40553F5C28F5C28F",
      "volume": "411FE6F800000000",
      "marketCap": "42566B0719DC6F81",
-     "mispricingS": "BF56A6EF9BE48A43",
+     "mispricingS": "BF56A6EE53B599BD",
      "makerInventory": "C0FD6FC000000000"
     },
     {
@@ -2258,10 +2258,10 @@
      "price": "407323851EB851EC",
      "previousTickPrice": "407324F5C28F5C29",
      "high": "407324F5C28F5C29",
-     "low": "40732054B2DEF910",
+     "low": "40732054B2DEF911",
      "volume": "40B9C80000000000",
-     "marketCap": "420F09E81C5F54E2",
-     "mispricingS": "BF5EA455C6F391BE",
+     "marketCap": "420F09E81C5F54E1",
+     "mispricingS": "BF5EA488AC273D5D",
      "makerInventory": "405D000000000000"
     },
     {
@@ -2270,9 +2270,9 @@
      "previousTickPrice": "4057C7AE147AE148",
      "high": "4057C9999999999A",
      "low": "4057C7AE147AE148",
-     "volume": "40DE62C000000000",
+     "volume": "40DE634000000000",
      "marketCap": "42183B5D4568BC47",
-     "mispricingS": "3F47D1FEBCC723DF",
+     "mispricingS": "3F47D520912E4E01",
      "makerInventory": "407D200000000000"
     },
     {
@@ -2302,10 +2302,10 @@
      "price": "4056B28F5C28F5C3",
      "previousTickPrice": "4056AF5C28F5C28F",
      "high": "4056B28F5C28F5C3",
-     "low": "4056A5A6D6F914B1",
+     "low": "4056A5A6D6F914B0",
      "volume": "40BC850000000000",
-     "marketCap": "41F694D92F54CD04",
-     "mispricingS": "3F36E48F8FDA660D",
+     "marketCap": "41F694D92F54CD05",
+     "mispricingS": "3F36EC9968D81AAC",
      "makerInventory": "C09FA00000000000"
     },
     {
@@ -2316,7 +2316,7 @@
      "low": "4042A51EB851EB85",
      "volume": "408E900000000000",
      "marketCap": "41B3834200027131",
-     "mispricingS": "BF55BBC065546638",
+     "mispricingS": "BF55BBC85BA51B06",
      "makerInventory": "C034000000000000"
     },
     {
@@ -2324,10 +2324,10 @@
      "price": "404395C28F5C28F6",
      "previousTickPrice": "40439851EB851EB8",
      "high": "40439851EB851EB8",
-     "low": "404390F1C13782D4",
+     "low": "404390F1C13782D3",
      "volume": "40B2550000000000",
-     "marketCap": "41DAC78FA05871D7",
-     "mispricingS": "BF45EE3F4D1B1765",
+     "marketCap": "41DAC78FA05871D8",
+     "mispricingS": "BF45EE3A3BB65201",
      "makerInventory": "4093000000000000"
     },
     {
@@ -2338,7 +2338,7 @@
      "low": "40376805D56F7998",
      "volume": "40A1EA0000000000",
      "marketCap": "41BC921152A7C7A5",
-     "mispricingS": "3F61C7A0429BF4A6",
+     "mispricingS": "3F61C8DAC6491938",
      "makerInventory": "402C000000000000"
     },
     {
@@ -2348,8 +2348,8 @@
      "high": "40411EB851EB851F",
      "low": "40411C28F5C28F5C",
      "volume": "41343A1000000000",
-     "marketCap": "4257F3EF5D5489C5",
-     "mispricingS": "BF2AEBB354DBE8FD",
+     "marketCap": "4257F3EF5D5489C7",
+     "mispricingS": "BF2AEBB354DC08FD",
      "makerInventory": "C112EC9000000000"
     },
     {
@@ -2360,18 +2360,18 @@
      "low": "4068A535E416FBCC",
      "volume": "40C5820000000000",
      "marketCap": "42127151D8CEF579",
-     "mispricingS": "3F3509CC8A31FD8D",
+     "mispricingS": "3F34FC9AFA2C2DB6",
      "makerInventory": "40A3540000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
      "price": "4055DCCCCCCCCCCD",
      "previousTickPrice": "4055DB851EB851EC",
-     "high": "4055DD61950C3920",
+     "high": "4055DD61950C391F",
      "low": "4055DB851EB851EC",
-     "volume": "40E665E000000000",
+     "volume": "40E665C000000000",
      "marketCap": "42220E8D5D2561BD",
-     "mispricingS": "BF434B9220AFCE1D",
+     "mispricingS": "BF434BCA7CF600E2",
      "makerInventory": "C0B4B40000000000"
     }
    ]
@@ -2734,7 +2734,7 @@
      "low": "40553F5C28F5C28F",
      "volume": "4123F54800000000",
      "marketCap": "42566A5A5B4B994D",
-     "mispricingS": "BF4CFD88A5C33B1C",
+     "mispricingS": "BF4CFD838E04ED20",
      "makerInventory": "C0EAD14000000000"
     },
     {
@@ -2742,10 +2742,10 @@
      "price": "407322147AE147AE",
      "previousTickPrice": "407323851EB851EC",
      "high": "407324F5C28F5C29",
-     "low": "40732054B2DEF910",
+     "low": "40732054B2DEF911",
      "volume": "40BFA30000000000",
-     "marketCap": "420F079242B84104",
-     "mispricingS": "BF4B2D5B39A6C1CA",
+     "marketCap": "420F079242B84103",
+     "mispricingS": "BF4B2DA8A6681B14",
      "makerInventory": "408B000000000000"
     },
     {
@@ -2754,9 +2754,9 @@
      "previousTickPrice": "4057C9999999999A",
      "high": "4057CB851EB851EC",
      "low": "4057C7AE147AE148",
-     "volume": "40E2CEA000000000",
+     "volume": "40E2CEE000000000",
      "marketCap": "42183D51F93C828B",
-     "mispricingS": "3F40C58E3E4B1BB7",
+     "mispricingS": "3F40C6D65E4F2482",
      "makerInventory": "40B0460000000000"
     },
     {
@@ -2786,10 +2786,10 @@
      "price": "4056AF5C28F5C28F",
      "previousTickPrice": "4056B28F5C28F5C3",
      "high": "4056B28F5C28F5C3",
-     "low": "4056A5A6D6F914B1",
+     "low": "4056A5A6D6F914B0",
      "volume": "40C1688000000000",
      "marketCap": "41F691AA2C7C4947",
-     "mispricingS": "3F23378E7B077D40",
+     "mispricingS": "3F233B62F37B4666",
      "makerInventory": "C079C00000000000"
     },
     {
@@ -2800,7 +2800,7 @@
      "low": "40429C28F5C28F5C",
      "volume": "4093000000000000",
      "marketCap": "41B379E17D6F630B",
-     "mispricingS": "BF55A585E4673F9B",
+     "mispricingS": "BF55A5A5C3037073",
      "makerInventory": "C034000000000000"
     },
     {
@@ -2808,10 +2808,10 @@
      "price": "40439851EB851EB8",
      "previousTickPrice": "404395C28F5C28F6",
      "high": "40439851EB851EB8",
-     "low": "404390F1C13782D4",
+     "low": "404390F1C13782D3",
      "volume": "40B7980000000000",
-     "marketCap": "41DACB0FBB7C1BE3",
-     "mispricingS": "3F48E5A19BDD5F52",
+     "marketCap": "41DACB0FBB7C1BE4",
+     "mispricingS": "3F48E5B37601A788",
      "makerInventory": "4081000000000000"
     },
     {
@@ -2822,7 +2822,7 @@
      "low": "40376805D56F7998",
      "volume": "40A6A20000000000",
      "marketCap": "41BC9E85BEE825B7",
-     "mispricingS": "3F67E3F6333EBC10",
+     "mispricingS": "3F67E525287CA045",
      "makerInventory": "402C000000000000"
     },
     {
@@ -2832,8 +2832,8 @@
      "high": "40411EB851EB851F",
      "low": "40411C28F5C28F5C",
      "volume": "41392A0800000000",
-     "marketCap": "4257F224E6F2A4F1",
-     "mispricingS": "BF263B040C3AC8F0",
+     "marketCap": "4257F224E6F2A4F2",
+     "mispricingS": "BF263B040C3AE8F0",
      "makerInventory": "C112EC9000000000"
     },
     {
@@ -2844,7 +2844,7 @@
      "low": "4068A535E416FBCC",
      "volume": "40CB310000000000",
      "marketCap": "42127246EFAAD83F",
-     "mispricingS": "BF2BD52FF79824EE",
+     "mispricingS": "BF2BE0F60D4233E2",
      "makerInventory": "40AEB00000000000"
     },
     {
@@ -2853,9 +2853,9 @@
      "previousTickPrice": "4055DCCCCCCCCCCD",
      "high": "4055DEB851EB851F",
      "low": "4055DB851EB851EC",
-     "volume": "40ECE68000000000",
+     "volume": "40ECE66000000000",
      "marketCap": "4222102352E7210C",
-     "mispricingS": "BF520C852F117F31",
+     "mispricingS": "BF520BE8781392B0",
      "makerInventory": "C0D22E0000000000"
     }
    ]
@@ -3218,7 +3218,7 @@
      "low": "40553F5C28F5C28F",
      "volume": "412756EA00000000",
      "marketCap": "425669AD9CBAC318",
-     "mispricingS": "BF52BE902DF50D1B",
+     "mispricingS": "BF52BE8DFB963572",
      "makerInventory": "407DE00000000000"
     },
     {
@@ -3226,10 +3226,10 @@
      "price": "4073207AE147AE14",
      "previousTickPrice": "407322147AE147AE",
      "high": "407324F5C28F5C29",
-     "low": "40732054B2DEF910",
+     "low": "40732054B2DEF911",
      "volume": "40C2FF8000000000",
-     "marketCap": "420F04F9FB8CD59C",
-     "mispricingS": "BF59EDC988C86226",
+     "marketCap": "420F04F9FB8CD59B",
+     "mispricingS": "BF59EE096384BC92",
      "makerInventory": "408B000000000000"
     },
     {
@@ -3238,9 +3238,9 @@
      "previousTickPrice": "4057CB851EB851EC",
      "high": "4057CB851EB851EC",
      "low": "4057C7AE147AE148",
-     "volume": "40E6706000000000",
+     "volume": "40E670A000000000",
      "marketCap": "42183B5D4568BC47",
-     "mispricingS": "3F1119D7C793F6D4",
+     "mispricingS": "3F11229F70146730",
      "makerInventory": "40BECC0000000000"
     },
     {
@@ -3270,10 +3270,10 @@
      "price": "4056AC28F5C28F5C",
      "previousTickPrice": "4056AF5C28F5C28F",
      "high": "4056B28F5C28F5C3",
-     "low": "4056A5A6D6F914B1",
+     "low": "4056A5A6D6F914B0",
      "volume": "40C5050000000000",
-     "marketCap": "41F68E7B29A3C58A",
-     "mispricingS": "3F3EDC5CE221B05C",
+     "marketCap": "41F68E7B29A3C58B",
+     "mispricingS": "3F3EE2494C9D3E35",
      "makerInventory": "4080000000000000"
     },
     {
@@ -3284,7 +3284,7 @@
      "low": "4042933333333333",
      "volume": "4097300000000000",
      "marketCap": "41B37080FADC54E5",
-     "mispricingS": "BF51319A938634E0",
+     "mispricingS": "BF5131A860D246EA",
      "makerInventory": "C034000000000000"
     },
     {
@@ -3292,10 +3292,10 @@
      "price": "40439AE147AE147B",
      "previousTickPrice": "40439851EB851EB8",
      "high": "40439AE147AE147B",
-     "low": "404390F1C13782D4",
+     "low": "404390F1C13782D3",
      "volume": "40BCD60000000000",
-     "marketCap": "41DACE8FD69FC5F0",
-     "mispricingS": "3F43F05B3C309562",
+     "marketCap": "41DACE8FD69FC5F2",
+     "mispricingS": "3F43F0702D5E328E",
      "makerInventory": "C05F800000000000"
     },
     {
@@ -3306,7 +3306,7 @@
      "low": "40376805D56F7998",
      "volume": "40AB1C0000000000",
      "marketCap": "41BCAAFA2B2883C7",
-     "mispricingS": "3F65991637C13ED7",
+     "mispricingS": "3F659A4E3A1359EE",
      "makerInventory": "4072C00000000000"
     },
     {
@@ -3316,8 +3316,8 @@
      "high": "40411EB851EB851F",
      "low": "40411C28F5C28F5C",
      "volume": "413DFAAB00000000",
-     "marketCap": "4257F3EF5D5489C5",
-     "mispricingS": "3F2411B5BC564441",
+     "marketCap": "4257F3EF5D5489C7",
+     "mispricingS": "3F2411B5BC562441",
      "makerInventory": "C112EC9000000000"
     },
     {
@@ -3328,7 +3328,7 @@
      "low": "4068A535E416FBCC",
      "volume": "40D0578000000000",
      "marketCap": "4212733C0686BB05",
-     "mispricingS": "3F54A60CADA54CA0",
+     "mispricingS": "3F549F69295880F7",
      "makerInventory": "40A3B40000000000"
     },
     {
@@ -3337,9 +3337,9 @@
      "previousTickPrice": "4055DEB851EB851F",
      "high": "4055DEB851EB851F",
      "low": "4055DB851EB851EC",
-     "volume": "40F178A000000000",
-     "marketCap": "42220F14AF10A181",
-     "mispricingS": "BF53D32AF663F535",
+     "volume": "40F1789000000000",
+     "marketCap": "42220F14AF10A182",
+     "mispricingS": "BF53D21299F274C6",
      "makerInventory": "C0D22E0000000000"
     }
    ]
@@ -3702,7 +3702,7 @@
      "low": "40553F5C28F5C28F",
      "volume": "412ABC9E00000000",
      "marketCap": "425668541F9916B0",
-     "mispricingS": "BF519D92C7A15438",
+     "mispricingS": "BF519D90AB84EA17",
      "makerInventory": "407DE00000000000"
     },
     {
@@ -3710,10 +3710,10 @@
      "price": "407321EB851EB852",
      "previousTickPrice": "4073207AE147AE14",
      "high": "407324F5C28F5C29",
-     "low": "40732054B2DEF910",
+     "low": "40732054B2DEF911",
      "volume": "40C5D68000000000",
-     "marketCap": "420F074FD533E97A",
-     "mispricingS": "BF5216A801593190",
+     "marketCap": "420F074FD533E979",
+     "mispricingS": "BF5216CC161759D5",
      "makerInventory": "4098D80000000000"
     },
     {
@@ -3722,9 +3722,9 @@
      "previousTickPrice": "4057C9999999999A",
      "high": "4057CB851EB851EC",
      "low": "4057C7AE147AE148",
-     "volume": "40EA632000000000",
+     "volume": "40EA636000000000",
      "marketCap": "42183D51F93C828B",
-     "mispricingS": "3F43D8FA17F7FFEA",
+     "mispricingS": "3F43DAF6C4B71680",
      "makerInventory": "40BECC0000000000"
     },
     {
@@ -3754,10 +3754,10 @@
      "price": "4056A8F5C28F5C29",
      "previousTickPrice": "4056AC28F5C28F5C",
      "high": "4056B28F5C28F5C3",
-     "low": "4056A5A6D6F914B1",
+     "low": "4056A5A6D6F914B0",
      "volume": "40C8260000000000",
-     "marketCap": "41F68B4C26CB41CE",
-     "mispricingS": "BF39FA8716DDC7DB",
+     "marketCap": "41F68B4C26CB41CF",
+     "mispricingS": "BF39FA5713F11456",
      "makerInventory": "4094800000000000"
     },
     {
@@ -3768,7 +3768,7 @@
      "low": "4042933333333333",
      "volume": "409AB00000000000",
      "marketCap": "41B379E17D6F630B",
-     "mispricingS": "BF421B2F0C05C318",
+     "mispricingS": "BF421B309A84A910",
      "makerInventory": "C06E800000000000"
     },
     {
@@ -3776,10 +3776,10 @@
      "price": "40439851EB851EB8",
      "previousTickPrice": "40439AE147AE147B",
      "high": "40439AE147AE147B",
-     "low": "404390F1C13782D4",
+     "low": "404390F1C13782D3",
      "volume": "40C1160000000000",
-     "marketCap": "41DACB0FBB7C1BE3",
-     "mispricingS": "3F5CD4226816412E",
+     "marketCap": "41DACB0FBB7C1BE4",
+     "mispricingS": "3F5CD437B0276626",
      "makerInventory": "C089400000000000"
     },
     {
@@ -3790,7 +3790,7 @@
      "low": "40376805D56F7998",
      "volume": "40B0350000000000",
      "marketCap": "41BCB76E9768E1D8",
-     "mispricingS": "3F71116963677E66",
+     "mispricingS": "3F71124BC1454736",
      "makerInventory": "4083F00000000000"
     },
     {
@@ -3800,8 +3800,8 @@
      "high": "40411EB851EB851F",
      "low": "40411C28F5C28F5C",
      "volume": "4141887F00000000",
-     "marketCap": "4257F224E6F2A4F1",
-     "mispricingS": "BF3BE05B824A15D0",
+     "marketCap": "4257F224E6F2A4F2",
+     "mispricingS": "BF3BE05B824A25D0",
      "makerInventory": "C112EC9000000000"
     },
     {
@@ -3812,7 +3812,7 @@
      "low": "4068A535E416FBCC",
      "volume": "40D2AA8000000000",
      "marketCap": "42127209A9F3DF8D",
-     "mispricingS": "3F50465298191234",
+     "mispricingS": "3F503E1496685FF0",
      "makerInventory": "40B3260000000000"
     },
     {
@@ -3821,9 +3821,9 @@
      "previousTickPrice": "4055DD70A3D70A3D",
      "high": "4055DF5C28F5C28F",
      "low": "4055DB851EB851EC",
-     "volume": "40F47C6000000000",
-     "marketCap": "422210AAA4D260D0",
-     "mispricingS": "BF5A2785C2A8C88E",
+     "volume": "40F47C5000000000",
+     "marketCap": "422210AAA4D260D1",
+     "mispricingS": "BF5A26B4C6C654A6",
      "makerInventory": "C0D8358000000000"
     }
    ]
@@ -4186,7 +4186,7 @@
      "low": "40553F5C28F5C28F",
      "volume": "412EFBA800000000",
      "marketCap": "425666FAA2776A47",
-     "mispricingS": "BF6280C8CBC270B2",
+     "mispricingS": "BF6280C7652DA90C",
      "makerInventory": "407DE00000000000"
     },
     {
@@ -4194,10 +4194,10 @@
      "price": "4073235C28F5C28F",
      "previousTickPrice": "407321EB851EB852",
      "high": "407324F5C28F5C29",
-     "low": "40732054B2DEF910",
+     "low": "40732054B2DEF911",
      "volume": "40C8F50000000000",
-     "marketCap": "420F09A5AEDAFD56",
-     "mispricingS": "BF6633D640C6DB6E",
+     "marketCap": "420F09A5AEDAFD55",
+     "mispricingS": "BF6633FA0F20D844",
      "makerInventory": "4088C00000000000"
     },
     {
@@ -4206,9 +4206,9 @@
      "previousTickPrice": "4057CB851EB851EC",
      "high": "4057CB851EB851EC",
      "low": "4057C7AE147AE148",
-     "volume": "40EDDCE000000000",
+     "volume": "40EDDD2000000000",
      "marketCap": "42183B5D4568BC47",
-     "mispricingS": "BF0F87DB26B2B740",
+     "mispricingS": "BF0F5F5943FC5CF0",
      "makerInventory": "40C6590000000000"
     },
     {
@@ -4238,10 +4238,10 @@
      "price": "4056AC28F5C28F5C",
      "previousTickPrice": "4056A8F5C28F5C29",
      "high": "4056B28F5C28F5C3",
-     "low": "4056A5A6D6F914B1",
+     "low": "4056A5A6D6F914B0",
      "volume": "40CBA38000000000",
-     "marketCap": "41F68E7B29A3C58A",
-     "mispricingS": "BF4B675A09B8AD85",
+     "marketCap": "41F68E7B29A3C58B",
+     "mispricingS": "BF4B6613DEF806E2",
      "makerInventory": "407A400000000000"
     },
     {
@@ -4252,7 +4252,7 @@
      "low": "4042933333333333",
      "volume": "409EF80000000000",
      "marketCap": "41B371D7E8F156EA",
-     "mispricingS": "BF652CD1678942E2",
+     "mispricingS": "BF652CE08C22EC3E",
      "makerInventory": "C077C00000000000"
     },
     {
@@ -4260,10 +4260,10 @@
      "price": "404395C28F5C28F6",
      "previousTickPrice": "40439851EB851EB8",
      "high": "40439AE147AE147B",
-     "low": "404390F1C13782D4",
+     "low": "404390F1C13782D3",
      "volume": "40C3508000000000",
-     "marketCap": "41DAC78FA05871D7",
-     "mispricingS": "3F510CA0BDCFD9DE",
+     "marketCap": "41DAC78FA05871D8",
+     "mispricingS": "3F510CB732520B66",
      "makerInventory": "C06DC00000000000"
     },
     {
@@ -4274,7 +4274,7 @@
      "low": "40376805D56F7998",
      "volume": "40B2BA0000000000",
      "marketCap": "41BCA7DD10186C43",
-     "mispricingS": "3F6557069C1E2FB9",
+     "mispricingS": "3F65589ED7BA0E0F",
      "makerInventory": "408E000000000000"
     },
     {
@@ -4284,8 +4284,8 @@
      "high": "40411EB851EB851F",
      "low": "40411C28F5C28F5C",
      "volume": "4144174A00000000",
-     "marketCap": "4257F3EF5D5489C5",
-     "mispricingS": "BF52A7962EF13934",
+     "marketCap": "4257F3EF5D5489C7",
+     "mispricingS": "BF52A7962EF13D34",
      "makerInventory": "C123B17000000000"
     },
     {
@@ -4294,9 +4294,9 @@
      "previousTickPrice": "4068A947AE147AE1",
      "high": "4068AAE147AE147B",
      "low": "4068A535E416FBCC",
-     "volume": "40D55AC000000000",
+     "volume": "40D55A8000000000",
      "marketCap": "421270D74D610417",
-     "mispricingS": "3F49C662CE7C6E7D",
+     "mispricingS": "3F49B12DA526899C",
      "makerInventory": "40BDE60000000000"
     },
     {
@@ -4305,9 +4305,9 @@
      "previousTickPrice": "4055DF5C28F5C28F",
      "high": "4055DF5C28F5C28F",
      "low": "4055DB851EB851EC",
-     "volume": "40F7484000000000",
-     "marketCap": "42220F9C00FBE146",
-     "mispricingS": "BF5F98E13DE3DA04",
+     "volume": "40F7483000000000",
+     "marketCap": "42220F9C00FBE147",
+     "mispricingS": "BF5F991DE1E485E6",
      "makerInventory": "C0CA0D0000000000"
     }
    ]
@@ -4670,7 +4670,7 @@
      "low": "40553E147AE147AE",
      "volume": "41319B0F00000000",
      "marketCap": "425665A12555BDDE",
-     "mispricingS": "BF62AD76ED0978AE",
+     "mispricingS": "BF62AD75BA881D2D",
      "makerInventory": "407DE00000000000"
     },
     {
@@ -4678,10 +4678,10 @@
      "price": "407321C28F5C28F6",
      "previousTickPrice": "4073235C28F5C28F",
      "high": "407324F5C28F5C29",
-     "low": "40732054B2DEF910",
+     "low": "40732054B2DEF911",
      "volume": "40CC4B8000000000",
-     "marketCap": "420F070D67AF91F0",
-     "mispricingS": "BF6CF2E95F513328",
+     "marketCap": "420F070D67AF91EF",
+     "mispricingS": "BF6CF323F8B2C622",
      "makerInventory": "4099B80000000000"
     },
     {
@@ -4690,9 +4690,9 @@
      "previousTickPrice": "4057C9999999999A",
      "high": "4057CB851EB851EC",
      "low": "4057C7AE147AE148",
-     "volume": "40F09B3000000000",
+     "volume": "40F09B5000000000",
      "marketCap": "42183D51F93C828B",
-     "mispricingS": "BF515B4517DDAB67",
+     "mispricingS": "BF515AC798E1F394",
      "makerInventory": "40B1E60000000000"
     },
     {
@@ -4722,10 +4722,10 @@
      "price": "4056A8F5C28F5C29",
      "previousTickPrice": "4056AC28F5C28F5C",
      "high": "4056B28F5C28F5C3",
-     "low": "4056A5A6D6F914B1",
+     "low": "4056A5A6D6F914B0",
      "volume": "40CF8C8000000000",
-     "marketCap": "41F68B4C26CB41CE",
-     "mispricingS": "BF54DDC30709912C",
+     "marketCap": "41F68B4C26CB41CF",
+     "mispricingS": "BF54DD9414C26900",
      "makerInventory": "407A400000000000"
     },
     {
@@ -4736,7 +4736,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40A1A60000000000",
      "marketCap": "41B369CE54734ACA",
-     "mispricingS": "BF6902784971D513",
+     "mispricingS": "BF69028C5C3FC5D3",
      "makerInventory": "C06E400000000000"
     },
     {
@@ -4744,10 +4744,10 @@
      "price": "4043933333333333",
      "previousTickPrice": "404395C28F5C28F6",
      "high": "40439AE147AE147B",
-     "low": "404390F1C13782D4",
+     "low": "404390F1C13782D3",
      "volume": "40C5BB8000000000",
-     "marketCap": "41DAC40F8534C7CA",
-     "mispricingS": "3F56A69FCC68BECB",
+     "marketCap": "41DAC40F8534C7CB",
+     "mispricingS": "3F56A6BB01A46E3E",
      "makerInventory": "4077C00000000000"
     },
     {
@@ -4758,7 +4758,7 @@
      "low": "40376805D56F7998",
      "volume": "40B5160000000000",
      "marketCap": "41BC984B88C7F6AF",
-     "mispricingS": "3F5DF7BCD9AA6CAE",
+     "mispricingS": "3F5DFA6F951F44F7",
      "makerInventory": "4093B80000000000"
     },
     {
@@ -4768,8 +4768,8 @@
      "high": "4041200000000000",
      "low": "40411C28F5C28F5C",
      "volume": "4146AD9680000000",
-     "marketCap": "4257F5B9D3B66E98",
-     "mispricingS": "BF51780B3F645154",
+     "marketCap": "4257F5B9D3B66E99",
+     "mispricingS": "BF51780B3F645554",
      "makerInventory": "C123B17000000000"
     },
     {
@@ -4778,9 +4778,9 @@
      "previousTickPrice": "4068A7AE147AE148",
      "high": "4068AAE147AE147B",
      "low": "4068A535E416FBCC",
-     "volume": "40D7A40000000000",
+     "volume": "40D7A38000000000",
      "marketCap": "421271CC643CE6DC",
-     "mispricingS": "3F5075E56BD2F887",
+     "mispricingS": "3F506AAC6E7F8EF4",
      "makerInventory": "40BDE60000000000"
     },
     {
@@ -4789,9 +4789,9 @@
      "previousTickPrice": "4055DE147AE147AE",
      "high": "4055DF5C28F5C28F",
      "low": "4055DB851EB851EC",
-     "volume": "40FA6CE000000000",
+     "volume": "40FA6CD000000000",
      "marketCap": "42220E8D5D2561BD",
-     "mispricingS": "BF65025045CD78D9",
+     "mispricingS": "BF6501E7BD18E594",
      "makerInventory": "C0CA0D0000000000"
     }
    ]
@@ -5154,7 +5154,7 @@
      "low": "40553E147AE147AE",
      "volume": "4133B5DE00000000",
      "marketCap": "425666FAA2776A47",
-     "mispricingS": "BF718B9F00B41FEA",
+     "mispricingS": "BF718B9E7F35B040",
      "makerInventory": "407DE00000000000"
     },
     {
@@ -5164,8 +5164,8 @@
      "high": "407324F5C28F5C29",
      "low": "40732028F5C28F5C",
      "volume": "40D01A8000000000",
-     "marketCap": "420F047520842688",
-     "mispricingS": "BF73F15188F5224D",
+     "marketCap": "420F047520842687",
+     "mispricingS": "BF73F160CB8C4958",
      "makerInventory": "40AC7C0000000000"
     },
     {
@@ -5174,9 +5174,9 @@
      "previousTickPrice": "4057CB851EB851EC",
      "high": "4057CB851EB851EC",
      "low": "4057C7AE147AE148",
-     "volume": "40F2993000000000",
+     "volume": "40F2995000000000",
      "marketCap": "42183B5D4568BC47",
-     "mispricingS": "BF69057F4220D8A2",
+     "mispricingS": "BF69053A7F5F6E87",
      "makerInventory": "40B1E60000000000"
     },
     {
@@ -5206,10 +5206,10 @@
      "price": "4056A5C28F5C28F6",
      "previousTickPrice": "4056A8F5C28F5C29",
      "high": "4056B28F5C28F5C3",
-     "low": "4056A5A6D6F914B1",
+     "low": "4056A5A6D6F914B0",
      "volume": "40D1930000000000",
-     "marketCap": "41F6881D23F2BE12",
-     "mispricingS": "BF68340E1BE2B34D",
+     "marketCap": "41F6881D23F2BE13",
+     "mispricingS": "BF6833E48B858797",
      "makerInventory": "4094F00000000000"
     },
     {
@@ -5220,7 +5220,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40A3EA0000000000",
      "marketCap": "41B3732ED70658F0",
-     "mispricingS": "BF6DC12892D4DFA6",
+     "mispricingS": "BF6DC1265DE3ABE4",
      "makerInventory": "C078200000000000"
     },
     {
@@ -5230,8 +5230,8 @@
      "high": "40439AE147AE147B",
      "low": "404390A3D70A3D71",
      "volume": "40C7DF0000000000",
-     "marketCap": "41DAC08F6A111DBE",
-     "mispricingS": "BF49C932CE2DB434",
+     "marketCap": "41DAC08F6A111DBF",
+     "mispricingS": "BF49C90317AE8112",
      "makerInventory": "4097000000000000"
     },
     {
@@ -5240,9 +5240,9 @@
      "previousTickPrice": "4037828F5C28F5C3",
      "high": "40379C28F5C28F5C",
      "low": "40376805D56F7998",
-     "volume": "40B6EE0000000000",
+     "volume": "40B6EF0000000000",
      "marketCap": "41BC88BA0177811A",
-     "mispricingS": "3F41141944195C1C",
+     "mispricingS": "3F411AEB0D116764",
      "makerInventory": "4093B80000000000"
     },
     {
@@ -5252,8 +5252,8 @@
      "high": "4041200000000000",
      "low": "40411C28F5C28F5C",
      "volume": "41497AE700000000",
-     "marketCap": "4257F3EF5D5489C5",
-     "mispricingS": "BF6981CC719D9DB8",
+     "marketCap": "4257F3EF5D5489C7",
+     "mispricingS": "BF6981CC719D9FB8",
      "makerInventory": "C1294C1000000000"
     },
     {
@@ -5262,9 +5262,9 @@
      "previousTickPrice": "4068A8F5C28F5C29",
      "high": "4068AAE147AE147B",
      "low": "4068A535E416FBCC",
-     "volume": "40DA2A4000000000",
+     "volume": "40DA29C000000000",
      "marketCap": "4212709A07AA0B65",
-     "mispricingS": "BF5A192F9FC24AC1",
+     "mispricingS": "BF5A1F35D0E80978",
      "makerInventory": "40C1790000000000"
     },
     {
@@ -5273,9 +5273,9 @@
      "previousTickPrice": "4055DCCCCCCCCCCD",
      "high": "4055DF5C28F5C28F",
      "low": "4055DB851EB851EC",
-     "volume": "40FE39E000000000",
+     "volume": "40FE39D000000000",
      "marketCap": "4222102352E7210C",
-     "mispricingS": "BF748E57D4BEB07A",
+     "mispricingS": "BF748E04181D0423",
      "makerInventory": "C0CA0D0000000000"
     }
    ]
@@ -5638,7 +5638,7 @@
      "low": "40553E147AE147AE",
      "volume": "4136497D00000000",
      "marketCap": "425668541F9916B0",
-     "mispricingS": "BF76456EC0D627CF",
+     "mispricingS": "BF76456E0E7FB9FC",
      "makerInventory": "C0F47F0000000000"
     },
     {
@@ -5648,8 +5648,8 @@
      "high": "407324F5C28F5C29",
      "low": "40731E8F5C28F5C3",
      "volume": "40D22D0000000000",
-     "marketCap": "420F01DCD958BB21",
-     "mispricingS": "BF763D73C3103CB4",
+     "marketCap": "420F01DCD958BB20",
+     "mispricingS": "BF763D7BDFB4B9F8",
      "makerInventory": "40B6860000000000"
     },
     {
@@ -5658,9 +5658,9 @@
      "previousTickPrice": "4057C9999999999A",
      "high": "4057CB851EB851EC",
      "low": "4057C7AE147AE148",
-     "volume": "40F49F2000000000",
+     "volume": "40F49F4000000000",
      "marketCap": "42183D51F93C828B",
-     "mispricingS": "BF6F5CB6D782C873",
+     "mispricingS": "BF6F5C609BE625AB",
      "makerInventory": "40C10A0000000000"
     },
     {
@@ -5693,7 +5693,7 @@
      "low": "4056A28F5C28F5C3",
      "volume": "40D3D80000000000",
      "marketCap": "41F684EE211A3A56",
-     "mispricingS": "BF6FD598CD3F068E",
+     "mispricingS": "BF6FD58C214198AF",
      "makerInventory": "40A38C0000000000"
     },
     {
@@ -5704,7 +5704,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40A6640000000000",
      "marketCap": "41B36B2542884CCF",
-     "mispricingS": "BF71A1F9266AD6C2",
+     "mispricingS": "BF71A1F5F6EC195D",
      "makerInventory": "C081000000000000"
     },
     {
@@ -5714,8 +5714,8 @@
      "high": "40439AE147AE147B",
      "low": "40438E147AE147AE",
      "volume": "40CABC8000000000",
-     "marketCap": "41DABD0F4EED73B1",
-     "mispricingS": "BF6198CEC2FDF8CB",
+     "marketCap": "41DABD0F4EED73B2",
+     "mispricingS": "BF6198C578437754",
      "makerInventory": "40A6F00000000000"
     },
     {
@@ -5724,9 +5724,9 @@
      "previousTickPrice": "403775C28F5C28F6",
      "high": "40379C28F5C28F5C",
      "low": "40376805D56F7998",
-     "volume": "40B8A90000000000",
+     "volume": "40B8AA0000000000",
      "marketCap": "41BC79287A270B85",
-     "mispricingS": "3F364669FF89C3A6",
+     "mispricingS": "3F36569851D730D0",
      "makerInventory": "4097280000000000"
     },
     {
@@ -5736,8 +5736,8 @@
      "high": "4041200000000000",
      "low": "40411C28F5C28F5C",
      "volume": "414C71D200000000",
-     "marketCap": "4257F224E6F2A4F1",
-     "mispricingS": "BF6DC804DE8364EC",
+     "marketCap": "4257F224E6F2A4F2",
+     "mispricingS": "BF6DC804DE8366EC",
      "makerInventory": "C12F39E400000000"
     },
     {
@@ -5746,9 +5746,9 @@
      "previousTickPrice": "4068A75C28F5C28F",
      "high": "4068AAE147AE147B",
      "low": "4068A535E416FBCC",
-     "volume": "40DCF60000000000",
+     "volume": "40DCF58000000000",
      "marketCap": "42126F67AB172FEE",
-     "mispricingS": "BF52C9C424ACB31D",
+     "mispricingS": "BF52D2295B15455D",
      "makerInventory": "40C4440000000000"
     },
     {
@@ -5757,9 +5757,9 @@
      "previousTickPrice": "4055DEB851EB851F",
      "high": "4055E0A3D70A3D71",
      "low": "4055DB851EB851EC",
-     "volume": "41011A6800000000",
-     "marketCap": "422211B948A8E05B",
-     "mispricingS": "BF7723E929E81F72",
+     "volume": "41011A6000000000",
+     "marketCap": "422211B948A8E05C",
+     "mispricingS": "BF77238031CBD0B9",
      "makerInventory": "C0D4FC0000000000"
     }
    ]
@@ -6122,7 +6122,7 @@
      "low": "40553E147AE147AE",
      "volume": "4138F37500000000",
      "marketCap": "425667A76108407B",
-     "mispricingS": "BF79FDB2A0AD1A24",
+     "mispricingS": "BF79FDB1A8AB072E",
      "makerInventory": "40AA180000000000"
     },
     {
@@ -6132,8 +6132,8 @@
      "high": "407324F5C28F5C29",
      "low": "40731E8F5C28F5C3",
      "volume": "40D4130000000000",
-     "marketCap": "420F03F0457B7774",
-     "mispricingS": "BF79B8D95F8AD3DC",
+     "marketCap": "420F03F0457B7772",
+     "mispricingS": "BF79B8E46A7DA1F5",
      "makerInventory": "40BA520000000000"
     },
     {
@@ -6142,9 +6142,9 @@
      "previousTickPrice": "4057CB851EB851EC",
      "high": "4057CB851EB851EC",
      "low": "4057C7AE147AE148",
-     "volume": "40F6F72000000000",
+     "volume": "40F6F74000000000",
      "marketCap": "42183B5D4568BC47",
-     "mispricingS": "BF716F7A482FFA3A",
+     "mispricingS": "BF716F4598B16E94",
      "makerInventory": "40CA6A0000000000"
     },
     {
@@ -6176,8 +6176,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "4056A28F5C28F5C3",
      "volume": "40D5E30000000000",
-     "marketCap": "41F6881D23F2BE12",
-     "mispricingS": "BF7160424C36EACB",
+     "marketCap": "41F6881D23F2BE13",
+     "mispricingS": "BF71603148B7150F",
      "makerInventory": "40A38C0000000000"
     },
     {
@@ -6188,7 +6188,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40A9260000000000",
      "marketCap": "41B37485C51B5AF5",
-     "mispricingS": "BF79140BC2BF679D",
+     "mispricingS": "BF7914112E526E68",
      "makerInventory": "C08C000000000000"
     },
     {
@@ -6198,8 +6198,8 @@
      "high": "40439AE147AE147B",
      "low": "40438E147AE147AE",
      "volume": "40CD128000000000",
-     "marketCap": "41DAC08F6A111DBE",
-     "mispricingS": "BF4D38540143237C",
+     "marketCap": "41DAC08F6A111DBF",
+     "mispricingS": "BF4D380D0EF7A8D0",
      "makerInventory": "40A6F00000000000"
     },
     {
@@ -6208,9 +6208,9 @@
      "previousTickPrice": "403768F5C28F5C29",
      "high": "40379C28F5C28F5C",
      "low": "40375C28F5C28F5C",
-     "volume": "40BAAD0000000000",
+     "volume": "40BAAE0000000000",
      "marketCap": "41BC6996F2D695F0",
-     "mispricingS": "BF54256AC885C3BB",
+     "mispricingS": "BF54220618DC1CCE",
      "makerInventory": "4093200000000000"
     },
     {
@@ -6220,8 +6220,8 @@
      "high": "4041200000000000",
      "low": "40411C28F5C28F5C",
      "volume": "414F657600000000",
-     "marketCap": "4257F224E6F2A4F1",
-     "mispricingS": "BF72D307CD8A3604",
+     "marketCap": "4257F224E6F2A4F2",
+     "mispricingS": "BF72D307CD8A3704",
      "makerInventory": "C132909600000000"
     },
     {
@@ -6230,9 +6230,9 @@
      "previousTickPrice": "4068A5C28F5C28F6",
      "high": "4068AAE147AE147B",
      "low": "4068A428F5C28F5C",
-     "volume": "40DFC70000000000",
+     "volume": "40DFC6C000000000",
      "marketCap": "42126E354E845477",
-     "mispricingS": "BF5BD17FC47DCB29",
+     "mispricingS": "BF5BDA4CF97B8210",
      "makerInventory": "40C4440000000000"
     },
     {
@@ -6241,9 +6241,9 @@
      "previousTickPrice": "4055E0A3D70A3D71",
      "high": "4055E28F5C28F5C3",
      "low": "4055DB851EB851EC",
-     "volume": "41030B4000000000",
-     "marketCap": "4222134F3E6A9FAA",
-     "mispricingS": "BF7B889D7F666084",
+     "volume": "41030B3800000000",
+     "marketCap": "4222134F3E6A9FAB",
+     "mispricingS": "BF7B8829EE6E8E00",
      "makerInventory": "C0D4FC0000000000"
     }
    ]
@@ -6604,9 +6604,9 @@
      "previousTickPrice": "4055400000000000",
      "high": "4055433333333333",
      "low": "40553E147AE147AE",
-     "volume": "413B703E00000000",
+     "volume": "413B703D00000000",
      "marketCap": "4256664DE3E69413",
-     "mispricingS": "BF78D9CE48B338C9",
+     "mispricingS": "BF78D9CD47A9BEA4",
      "makerInventory": "40F4B70000000000"
     },
     {
@@ -6616,8 +6616,8 @@
      "high": "407324F5C28F5C29",
      "low": "40731E147AE147AE",
      "volume": "40D62E8000000000",
-     "marketCap": "420F011590CBB482",
-     "mispricingS": "BF798AF1442AD7C2",
+     "marketCap": "420F011590CBB480",
+     "mispricingS": "BF798B00E5E342B9",
      "makerInventory": "40C15F0000000000"
     },
     {
@@ -6626,9 +6626,9 @@
      "previousTickPrice": "4057C9999999999A",
      "high": "4057CB851EB851EC",
      "low": "4057C7AE147AE148",
-     "volume": "40F922F000000000",
+     "volume": "40F9231000000000",
      "marketCap": "42183D51F93C828B",
-     "mispricingS": "BF6F2A2B9A49A574",
+     "mispricingS": "BF6F29B1DDEE607B",
      "makerInventory": "40CA6A0000000000"
     },
     {
@@ -6661,7 +6661,7 @@
      "low": "4056A28F5C28F5C3",
      "volume": "40D825C000000000",
      "marketCap": "41F684EE211A3A56",
-     "mispricingS": "BF72ADED2581BDF1",
+     "mispricingS": "BF72AE1939F6C860",
      "makerInventory": "40B2CE0000000000"
     },
     {
@@ -6672,7 +6672,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40AB800000000000",
      "marketCap": "41B36DD31EB250DA",
-     "mispricingS": "BF7590F1F8CD15B2",
+     "mispricingS": "BF7590F37CD8DEBC",
      "makerInventory": "C08C000000000000"
     },
     {
@@ -6682,8 +6682,8 @@
      "high": "40439AE147AE147B",
      "low": "40438E147AE147AE",
      "volume": "40CF0A8000000000",
-     "marketCap": "41DABD0F4EED73B1",
-     "mispricingS": "BF226C2BC89AC5E4",
+     "marketCap": "41DABD0F4EED73B2",
+     "mispricingS": "BF226AEBD9427B90",
      "makerInventory": "40A3000000000000"
     },
     {
@@ -6692,9 +6692,9 @@
      "previousTickPrice": "40375C28F5C28F5C",
      "high": "40379C28F5C28F5C",
      "low": "40375C28F5C28F5C",
-     "volume": "40BC970000000000",
+     "volume": "40BC980000000000",
      "marketCap": "41BC760B5F16F400",
-     "mispricingS": "BF47477A981E2EFC",
+     "mispricingS": "BF474069C62DCA68",
      "makerInventory": "4093200000000000"
     },
     {
@@ -6704,8 +6704,8 @@
      "high": "4041200000000000",
      "low": "40411C28F5C28F5C",
      "volume": "41511A78C0000000",
-     "marketCap": "4257F224E6F2A4F1",
-     "mispricingS": "BF70848E11D8FB6F",
+     "marketCap": "4257F224E6F2A4F2",
+     "mispricingS": "BF70848E11D8FC6F",
      "makerInventory": "C12F823800000000"
     },
     {
@@ -6716,8 +6716,8 @@
      "low": "4068A28F5C28F5C3",
      "volume": "40E11E6000000000",
      "marketCap": "42126D02F1F17901",
-     "mispricingS": "BF58A24FD0DC5DC6",
-     "makerInventory": "40C6B90000000000"
+     "mispricingS": "BF58AA3D88566BEE",
+     "makerInventory": "40C6BA0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -6725,9 +6725,9 @@
      "previousTickPrice": "4055E28F5C28F5C3",
      "high": "4055E28F5C28F5C3",
      "low": "4055DB851EB851EC",
-     "volume": "4104F06800000000",
-     "marketCap": "422212409A94201F",
-     "mispricingS": "BF7A6EAD8A6AB903",
+     "volume": "4104F06000000000",
+     "marketCap": "422212409A942020",
+     "mispricingS": "BF7A6E295E76F650",
      "makerInventory": "C0CACF0000000000"
     }
    ]
@@ -7088,9 +7088,9 @@
      "previousTickPrice": "40553EB851EB851F",
      "high": "4055433333333333",
      "low": "40553E147AE147AE",
-     "volume": "413E0D3900000000",
+     "volume": "413E0D3800000000",
      "marketCap": "425666FAA2776A47",
-     "mispricingS": "BF7A1466BC4D18E9",
+     "mispricingS": "BF7A1465FE632CE9",
      "makerInventory": "4104CF6000000000"
     },
     {
@@ -7100,8 +7100,8 @@
      "high": "407324F5C28F5C29",
      "low": "40731A8F5C28F5C3",
      "volume": "40D8734000000000",
-     "marketCap": "420EFB60276C2E9F",
-     "mispricingS": "BF8133CA80E1D1D1",
+     "marketCap": "420EFB60276C2E9E",
+     "mispricingS": "BF8133DEBA5FBE91",
      "makerInventory": "40C5E70000000000"
     },
     {
@@ -7110,9 +7110,9 @@
      "previousTickPrice": "4057CB851EB851EC",
      "high": "4057CB851EB851EC",
      "low": "4057C7AE147AE148",
-     "volume": "40FBA0B000000000",
+     "volume": "40FBA0D000000000",
      "marketCap": "42183B5D4568BC47",
-     "mispricingS": "BF742D9377F32614",
+     "mispricingS": "BF742D77B02F2A35",
      "makerInventory": "40D72C0000000000"
     },
     {
@@ -7144,8 +7144,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "40569F5C28F5C28F",
      "volume": "40DA504000000000",
-     "marketCap": "41F681BF1E41B698",
-     "mispricingS": "BF79702B65A45834",
+     "marketCap": "41F681BF1E41B699",
+     "mispricingS": "BF7970D9B30C3296",
      "makerInventory": "40BB760000000000"
     },
     {
@@ -7156,7 +7156,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40ADF40000000000",
      "marketCap": "41B3788A8F5A6106",
-     "mispricingS": "BF7744C0E961CD38",
+     "mispricingS": "BF7744C1326DD793",
      "makerInventory": "C08C000000000000"
     },
     {
@@ -7166,8 +7166,8 @@
      "high": "40439AE147AE147B",
      "low": "40438B851EB851EC",
      "volume": "40D0B40000000000",
-     "marketCap": "41DAB98F33C9C9A5",
-     "mispricingS": "BF4C9231A0E7A02F",
+     "marketCap": "41DAB98F33C9C9A6",
+     "mispricingS": "BF4C91E7DCCAC018",
      "makerInventory": "40A3000000000000"
     },
     {
@@ -7176,9 +7176,9 @@
      "previousTickPrice": "4037666666666666",
      "high": "40379C28F5C28F5C",
      "low": "40375C28F5C28F5C",
-     "volume": "40BEE50000000000",
+     "volume": "40BEE60000000000",
      "marketCap": "41BC827FCB575212",
-     "mispricingS": "BF6325B8277EDD35",
+     "mispricingS": "BF63244F99EEF5AC",
      "makerInventory": "4097B80000000000"
     },
     {
@@ -7188,8 +7188,8 @@
      "high": "4041200000000000",
      "low": "40411C28F5C28F5C",
      "volume": "4152A20B00000000",
-     "marketCap": "4257F224E6F2A4F1",
-     "mispricingS": "BF6E4A386D3CD232",
+     "marketCap": "4257F224E6F2A4F2",
+     "mispricingS": "BF6E4A386D3CD432",
      "makerInventory": "C12963F000000000"
     },
     {
@@ -7200,8 +7200,8 @@
      "low": "4068A0A3D70A3D71",
      "volume": "40E2756000000000",
      "marketCap": "42126B934FA7A4D8",
-     "mispricingS": "BF55EE9F7BFC55E1",
-     "makerInventory": "40C6B90000000000"
+     "mispricingS": "BF55F4D7C3D0A9C1",
+     "makerInventory": "40C6BA0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -7209,9 +7209,9 @@
      "previousTickPrice": "4055E147AE147AE1",
      "high": "4055E28F5C28F5C3",
      "low": "4055DB851EB851EC",
-     "volume": "4106F26000000000",
+     "volume": "4106F25800000000",
      "marketCap": "42221131F6BDA096",
-     "mispricingS": "BF7DC6AED1D46CA5",
+     "mispricingS": "BF7DC5D4E53492EE",
      "makerInventory": "C0CACF0000000000"
     }
    ]
@@ -7572,9 +7572,9 @@
      "previousTickPrice": "40553F5C28F5C28F",
      "high": "4055433333333333",
      "low": "40553E147AE147AE",
-     "volume": "41402BEC00000000",
+     "volume": "41402BEB80000000",
      "marketCap": "425665A12555BDDE",
-     "mispricingS": "BF780948E2063881",
+     "mispricingS": "BF780948F3022E05",
      "makerInventory": "4104CF6000000000"
     },
     {
@@ -7584,8 +7584,8 @@
      "high": "407324F5C28F5C29",
      "low": "407318A3D70A3D71",
      "volume": "40DA998000000000",
-     "marketCap": "420EF84305381423",
-     "mispricingS": "BF8190F3D546FB31",
+     "marketCap": "420EF84305381422",
+     "mispricingS": "BF8191065659024A",
      "makerInventory": "40C80D0000000000"
     },
     {
@@ -7594,9 +7594,9 @@
      "previousTickPrice": "4057C9999999999A",
      "high": "4057CB851EB851EC",
      "low": "4057C7AE147AE148",
-     "volume": "40FDC6C000000000",
+     "volume": "40FDC6E000000000",
      "marketCap": "421839689194F602",
-     "mispricingS": "BF73F7E3AD918A1A",
+     "mispricingS": "BF73F7B1F554F8D7",
      "makerInventory": "40D72C0000000000"
     },
     {
@@ -7628,8 +7628,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "40569B851EB851EC",
      "volume": "40DCE80000000000",
-     "marketCap": "41F67DED1AD77EEA",
-     "mispricingS": "BF7AC7B353BE74A8",
+     "marketCap": "41F67DED1AD77EEB",
+     "mispricingS": "BF7AC86BF0E10887",
      "makerInventory": "40C0520000000000"
     },
     {
@@ -7640,7 +7640,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40B0550000000000",
      "marketCap": "41B37080FADC54E5",
-     "mispricingS": "BF7E6D0C656EA3D0",
+     "mispricingS": "BF7E6D16B7325EFC",
      "makerInventory": "C086A00000000000"
     },
     {
@@ -7650,8 +7650,8 @@
      "high": "40439AE147AE147B",
      "low": "404388F5C28F5C29",
      "volume": "40D1DD4000000000",
-     "marketCap": "41DAB60F18A61F98",
-     "mispricingS": "BF5E7FEC842C0F68",
+     "marketCap": "41DAB60F18A61F99",
+     "mispricingS": "BF5E7FCED48E63D4",
      "makerInventory": "40A7A40000000000"
     },
     {
@@ -7660,9 +7660,9 @@
      "previousTickPrice": "403770A3D70A3D71",
      "high": "40379C28F5C28F5C",
      "low": "40375C28F5C28F5C",
-     "volume": "40C09E0000000000",
+     "volume": "40C09E8000000000",
      "marketCap": "41BC72EE4406DC7D",
-     "mispricingS": "BF6894A90C4B4B5E",
+     "mispricingS": "BF6893588125C8FF",
      "makerInventory": "40A0840000000000"
     },
     {
@@ -7672,8 +7672,8 @@
      "high": "4041200000000000",
      "low": "40411C28F5C28F5C",
      "volume": "4154003F00000000",
-     "marketCap": "4257F3EF5D5489C5",
-     "mispricingS": "BF6E1EFFFD54D5C5",
+     "marketCap": "4257F3EF5D5489C7",
+     "mispricingS": "BF6E1EFFFD54D7C5",
      "makerInventory": "C12EDCC000000000"
     },
     {
@@ -7682,10 +7682,10 @@
      "previousTickPrice": "4068A0A3D70A3D71",
      "high": "4068AAE147AE147B",
      "low": "40689EB851EB851F",
-     "volume": "40E3B6A000000000",
+     "volume": "40E3B6C000000000",
      "marketCap": "42126A23AD5DD0B0",
-     "mispricingS": "BF4308C0D7AA823B",
-     "makerInventory": "40C93B0000000000"
+     "mispricingS": "BF4319C2BD359564",
+     "makerInventory": "40C93C0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -7693,9 +7693,9 @@
      "previousTickPrice": "4055E00000000000",
      "high": "4055E28F5C28F5C3",
      "low": "4055DB851EB851EC",
-     "volume": "41090CC800000000",
+     "volume": "41090CB800000000",
      "marketCap": "422212C7EC7F5FE5",
-     "mispricingS": "BF7DF0C9AB5EBEE9",
+     "mispricingS": "BF7DEFEB066E415B",
      "makerInventory": "C0B3F80000000000"
     }
    ]
@@ -8056,9 +8056,9 @@
      "previousTickPrice": "40553E147AE147AE",
      "high": "4055433333333333",
      "low": "40553E147AE147AE",
-     "volume": "4141518B80000000",
+     "volume": "4141518B00000000",
      "marketCap": "4256664DE3E69413",
-     "mispricingS": "BF7283C497ACB659",
+     "mispricingS": "BF7283C486EA3CB7",
      "makerInventory": "4104CF6000000000"
     },
     {
@@ -8068,8 +8068,8 @@
      "high": "407324F5C28F5C29",
      "low": "4073168F5C28F5C3",
      "volume": "40DCAB0000000000",
-     "marketCap": "420EF4E3757FA21D",
-     "mispricingS": "BF7ED7709ECEB28F",
+     "marketCap": "420EF4E3757FA21C",
+     "mispricingS": "BF7ED79D6642D4E1",
      "makerInventory": "40CA1E0000000000"
     },
     {
@@ -8078,9 +8078,9 @@
      "previousTickPrice": "4057C7AE147AE148",
      "high": "4057CB851EB851EC",
      "low": "4057C5C28F5C28F6",
-     "volume": "40FFA2D000000000",
+     "volume": "40FFA2F000000000",
      "marketCap": "42183773DDC12FBE",
-     "mispricingS": "BF6B325E3BB81CF3",
+     "mispricingS": "BF6B31F08AD04EB2",
      "makerInventory": "40DAE40000000000"
     },
     {
@@ -8112,8 +8112,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "405697AE147AE148",
      "volume": "40DF3AC000000000",
-     "marketCap": "41F67A1B176D473B",
-     "mispricingS": "BF75DF06E6FAEC49",
+     "marketCap": "41F67A1B176D473C",
+     "mispricingS": "BF75DFCFB35DCF15",
      "makerInventory": "40C0520000000000"
     },
     {
@@ -8124,7 +8124,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40B1750000000000",
      "marketCap": "41B37B386B846510",
-     "mispricingS": "BF768B05B6FA222A",
+     "mispricingS": "BF768B0CE9CD80F2",
      "makerInventory": "C08FA00000000000"
     },
     {
@@ -8134,8 +8134,8 @@
      "high": "40439AE147AE147B",
      "low": "404388F5C28F5C29",
      "volume": "40D2DDC000000000",
-     "marketCap": "41DAB98F33C9C9A5",
-     "mispricingS": "3F3B83062191753C",
+     "marketCap": "41DAB98F33C9C9A6",
+     "mispricingS": "3F3B839FF186028C",
      "makerInventory": "40A3A40000000000"
     },
     {
@@ -8144,9 +8144,9 @@
      "previousTickPrice": "403763D70A3D70A4",
      "high": "40379C28F5C28F5C",
      "low": "4037570A3D70A3D7",
-     "volume": "40C1B70000000000",
+     "volume": "40C1B78000000000",
      "marketCap": "41BC635CBCB666E8",
-     "mispricingS": "BF5D2B3FBA6014BC",
+     "mispricingS": "BF5D28DDE4EC8E26",
      "makerInventory": "40A0840000000000"
     },
     {
@@ -8156,8 +8156,8 @@
      "high": "4041200000000000",
      "low": "40411C28F5C28F5C",
      "volume": "415562DF80000000",
-     "marketCap": "4257F5B9D3B66E98",
-     "mispricingS": "BF6998D1024EDFD5",
+     "marketCap": "4257F5B9D3B66E99",
+     "mispricingS": "BF6998D1024EE1D5",
      "makerInventory": "C12EDCC000000000"
     },
     {
@@ -8166,10 +8166,10 @@
      "previousTickPrice": "40689EB851EB851F",
      "high": "4068AAE147AE147B",
      "low": "40689EB851EB851F",
-     "volume": "40E4CFE000000000",
+     "volume": "40E4D02000000000",
      "marketCap": "42126B18C439B375",
-     "mispricingS": "BF349F1B9F4C48B3",
-     "makerInventory": "40C7090000000000"
+     "mispricingS": "BF34C4A4BBD347FD",
+     "makerInventory": "40C70A0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -8177,9 +8177,9 @@
      "previousTickPrice": "4055E1EB851EB852",
      "high": "4055E28F5C28F5C3",
      "low": "4055DB851EB851EC",
-     "volume": "410AED6000000000",
-     "marketCap": "422211B948A8E05B",
-     "mispricingS": "BF7D32C15CB97BEF",
+     "volume": "410AED4800000000",
+     "marketCap": "422211B948A8E05C",
+     "mispricingS": "BF7D31D60DE2F712",
      "makerInventory": "40C40C0000000000"
     }
    ]
@@ -8540,9 +8540,9 @@
      "previousTickPrice": "40553EB851EB851F",
      "high": "4055433333333333",
      "low": "40553E147AE147AE",
-     "volume": "4142790400000000",
+     "volume": "4142790380000000",
      "marketCap": "425666FAA2776A47",
-     "mispricingS": "BF73D9F8DCD9B45E",
+     "mispricingS": "BF73D9F8F3327F0F",
      "makerInventory": "4104CF6000000000"
     },
     {
@@ -8552,8 +8552,8 @@
      "high": "407324F5C28F5C29",
      "low": "4073147AE147AE14",
      "volume": "40DEFB8000000000",
-     "marketCap": "420EF183E5C73015",
-     "mispricingS": "BF816E4AE3F0FB29",
+     "marketCap": "420EF183E5C73014",
+     "mispricingS": "BF816E653FBC5103",
      "makerInventory": "40CA1E0000000000"
     },
     {
@@ -8562,9 +8562,9 @@
      "previousTickPrice": "4057C5C28F5C28F6",
      "high": "4057CB851EB851EC",
      "low": "4057C5C28F5C28F6",
-     "volume": "4100F0D000000000",
+     "volume": "4100F0E000000000",
      "marketCap": "421838C1AAF90940",
-     "mispricingS": "BF6FE709E7AD95C9",
+     "mispricingS": "BF6FE6A695E77AFF",
      "makerInventory": "40DAE40000000000"
     },
     {
@@ -8596,8 +8596,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "405693D70A3D70A4",
      "volume": "40E0CD0000000000",
-     "marketCap": "41F6764914030F8C",
-     "mispricingS": "BF79C48DC910C788",
+     "marketCap": "41F6764914030F8D",
+     "mispricingS": "BF79C58842C0B1B4",
      "makerInventory": "40C0520000000000"
     },
     {
@@ -8608,7 +8608,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40B28F0000000000",
      "marketCap": "41B385EFDC2C753C",
-     "mispricingS": "BF72C73F800DCFB8",
+     "mispricingS": "BF72C73C8A0E0BE1",
      "makerInventory": "C092000000000000"
     },
     {
@@ -8618,8 +8618,8 @@
      "high": "40439AE147AE147B",
      "low": "404388F5C28F5C29",
      "volume": "40D3D48000000000",
-     "marketCap": "41DAB60F18A61F98",
-     "mispricingS": "BF41E884DABAE9C5",
+     "marketCap": "41DAB60F18A61F99",
+     "mispricingS": "BF41E84190E12E8A",
      "makerInventory": "40A77C0000000000"
     },
     {
@@ -8628,9 +8628,9 @@
      "previousTickPrice": "4037570A3D70A3D7",
      "high": "40379C28F5C28F5C",
      "low": "4037570A3D70A3D7",
-     "volume": "40C2B48000000000",
+     "volume": "40C2B50000000000",
      "marketCap": "41BC6FD128F6C4F8",
-     "mispricingS": "BF5F30D27FE57B20",
+     "mispricingS": "BF5F2E28D3FC4CB3",
      "makerInventory": "409D180000000000"
     },
     {
@@ -8640,8 +8640,8 @@
      "high": "40412147AE147AE1",
      "low": "40411C28F5C28F5C",
      "volume": "4156962140000000",
-     "marketCap": "4257F7844A18536B",
-     "mispricingS": "BF6560BB8FAB8FC4",
+     "marketCap": "4257F7844A18536C",
+     "mispricingS": "BF6560BB8FAB91C4",
      "makerInventory": "C12EDCC000000000"
     },
     {
@@ -8650,10 +8650,10 @@
      "previousTickPrice": "4068A00000000000",
      "high": "4068AAE147AE147B",
      "low": "40689E147AE147AE",
-     "volume": "40E6228000000000",
+     "volume": "40E622C000000000",
      "marketCap": "421269A921EFDF4D",
-     "mispricingS": "BF43849AD87FAD5E",
-     "makerInventory": "40C9AE0000000000"
+     "mispricingS": "BF4390BB3FF2F482",
+     "makerInventory": "40C9AF0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -8661,9 +8661,9 @@
      "previousTickPrice": "4055E0A3D70A3D71",
      "high": "4055E28F5C28F5C3",
      "low": "4055DB851EB851EC",
-     "volume": "410CCC1800000000",
+     "volume": "410CCBF800000000",
      "marketCap": "4222102352E7210C",
-     "mispricingS": "BF7D807A4A017C34",
+     "mispricingS": "BF7D7F64625262AE",
      "makerInventory": "40D8FB0000000000"
     }
    ]
@@ -9024,9 +9024,9 @@
      "previousTickPrice": "40553F5C28F5C28F",
      "high": "4055433333333333",
      "low": "40553E147AE147AE",
-     "volume": "414384C180000000",
+     "volume": "414384C100000000",
      "marketCap": "425665A12555BDDE",
-     "mispricingS": "BF71E56573B3A22A",
+     "mispricingS": "BF71E565712D72B5",
      "makerInventory": "410D2D4000000000"
     },
     {
@@ -9036,8 +9036,8 @@
      "high": "407324F5C28F5C29",
      "low": "4073126666666666",
      "volume": "40E07DA000000000",
-     "marketCap": "420EEE24560EBE0F",
-     "mispricingS": "BF7DC0ADCC29C016",
+     "marketCap": "420EEE24560EBE0E",
+     "mispricingS": "BF7DC0D7D1D18A4A",
      "makerInventory": "40CC1D0000000000"
     },
     {
@@ -9046,9 +9046,9 @@
      "previousTickPrice": "4057C70A3D70A3D7",
      "high": "4057CB851EB851EC",
      "low": "4057C51EB851EB85",
-     "volume": "4101EDA800000000",
+     "volume": "4101EDB800000000",
      "marketCap": "421836CCF72542FC",
-     "mispricingS": "BF614397E4BA23B2",
+     "mispricingS": "BF6142A99FA12FCE",
      "makerInventory": "40DED70000000000"
     },
     {
@@ -9080,8 +9080,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "4056900000000000",
      "volume": "40E1C3A000000000",
-     "marketCap": "41F672771098D7DD",
-     "mispricingS": "BF72B9870F232469",
+     "marketCap": "41F672771098D7DE",
+     "mispricingS": "BF72BA0918711412",
      "makerInventory": "40C23F0000000000"
     },
     {
@@ -9092,7 +9092,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40B3A70000000000",
      "marketCap": "41B37F3D35C36B20",
-     "mispricingS": "BF718ADF13C05258",
+     "mispricingS": "BF718ADE216CB2E2",
      "makerInventory": "C08FA00000000000"
     },
     {
@@ -9102,8 +9102,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40D50D0000000000",
-     "marketCap": "41DAB28EFD82758A",
-     "mispricingS": "BF55F3230E1FD164",
+     "marketCap": "41DAB28EFD82758C",
+     "mispricingS": "BF55F30E7453663E",
      "makerInventory": "40B09E0000000000"
     },
     {
@@ -9112,9 +9112,9 @@
      "previousTickPrice": "40376147AE147AE1",
      "high": "40379C28F5C28F5C",
      "low": "4037547AE147AE14",
-     "volume": "40C3E00000000000",
+     "volume": "40C3E08000000000",
      "marketCap": "41BC603FA1A64F63",
-     "mispricingS": "BF5AD046AA37E698",
+     "mispricingS": "BF5ACDDC1E7678CB",
      "makerInventory": "4098700000000000"
     },
     {
@@ -9124,8 +9124,8 @@
      "high": "40412147AE147AE1",
      "low": "40411C28F5C28F5C",
      "volume": "4158093DC0000000",
-     "marketCap": "4257F7844A18536B",
-     "mispricingS": "BF65EAF45E022B98",
+     "marketCap": "4257F7844A18536C",
+     "mispricingS": "BF65EAF45E022D98",
      "makerInventory": "C129105000000000"
     },
     {
@@ -9134,10 +9134,10 @@
      "previousTickPrice": "40689E147AE147AE",
      "high": "4068AAE147AE147B",
      "low": "40689C28F5C28F5C",
-     "volume": "40E7764000000000",
+     "volume": "40E7768000000000",
      "marketCap": "421268397FA60B24",
-     "mispricingS": "BF5E9D2FDEE83E6E",
-     "makerInventory": "40CC550000000000"
+     "mispricingS": "BF5E9EA9856AC7F6",
+     "makerInventory": "40CC560000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -9145,9 +9145,9 @@
      "previousTickPrice": "4055DEB851EB851F",
      "high": "4055E28F5C28F5C3",
      "low": "4055DB851EB851EC",
-     "volume": "410EBE1000000000",
+     "volume": "410EBDF000000000",
      "marketCap": "42220E8D5D2561BD",
-     "mispricingS": "BF7EA7EDEA5E1054",
+     "mispricingS": "BF7EA6D0C167EB9F",
      "makerInventory": "40E0614000000000"
     }
    ]
@@ -9508,9 +9508,9 @@
      "previousTickPrice": "40553E147AE147AE",
      "high": "4055433333333333",
      "low": "40553CCCCCCCCCCD",
-     "volume": "4144A40480000000",
+     "volume": "4144A40400000000",
      "marketCap": "42566447A8341176",
-     "mispricingS": "BF72A57D0C7C5073",
+     "mispricingS": "BF72A57CDCC9F2DA",
      "makerInventory": "410D2D4000000000"
     },
     {
@@ -9520,8 +9520,8 @@
      "high": "407324F5C28F5C29",
      "low": "40730EE147AE147B",
      "volume": "40E186A000000000",
-     "marketCap": "420EE86EECAF382C",
-     "mispricingS": "BF80EBD79F6F6B5D",
+     "marketCap": "420EE86EECAF382B",
+     "mispricingS": "BF80EBF50BC77494",
      "makerInventory": "40CE2F0000000000"
     },
     {
@@ -9530,10 +9530,10 @@
      "previousTickPrice": "4057C51EB851EB85",
      "high": "4057CB851EB851EC",
      "low": "4057C51EB851EB85",
-     "volume": "4102D70800000000",
+     "volume": "4102D71000000000",
      "marketCap": "4218381AC45D1C7E",
-     "mispricingS": "BF59C43F859949EE",
-     "makerInventory": "40DB318000000000"
+     "mispricingS": "BF59C1E4E32B0818",
+     "makerInventory": "40DB320000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -9564,8 +9564,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "4056900000000000",
      "volume": "40E2C06000000000",
-     "marketCap": "41F6750312DFA7A7",
-     "mispricingS": "BF752E79B487824C",
+     "marketCap": "41F6750312DFA7A8",
+     "mispricingS": "BF752F2E3D8AD06A",
      "makerInventory": "40C4380000000000"
     },
     {
@@ -9576,7 +9576,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40B4880000000000",
      "marketCap": "41B3788A8F5A6106",
-     "mispricingS": "BF6675F14415CA2A",
+     "mispricingS": "BF6675D941009C57",
      "makerInventory": "C08FA00000000000"
     },
     {
@@ -9586,8 +9586,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40D60A4000000000",
-     "marketCap": "41DAB60F18A61F98",
-     "mispricingS": "BF4C61047F40D538",
+     "marketCap": "41DAB60F18A61F99",
+     "mispricingS": "BF4C60D05A669314",
      "makerInventory": "40AD480000000000"
     },
     {
@@ -9596,9 +9596,9 @@
      "previousTickPrice": "4037547AE147AE14",
      "high": "40379C28F5C28F5C",
      "low": "403747AE147AE148",
-     "volume": "40C5080000000000",
+     "volume": "40C5088000000000",
      "marketCap": "41BC50AE1A55D9CF",
-     "mispricingS": "BF6463CA845F58FE",
+     "mispricingS": "BF6462ECA2585B08",
      "makerInventory": "4098700000000000"
     },
     {
@@ -9608,8 +9608,8 @@
      "high": "40412147AE147AE1",
      "low": "40411C28F5C28F5C",
      "volume": "41593F09C0000000",
-     "marketCap": "4257F5B9D3B66E98",
-     "mispricingS": "BF5F83DD7DA13684",
+     "marketCap": "4257F5B9D3B66E99",
+     "mispricingS": "BF5F83DD7DA13A84",
      "makerInventory": "C12DE78000000000"
     },
     {
@@ -9618,10 +9618,10 @@
      "previousTickPrice": "40689C28F5C28F5C",
      "high": "4068AAE147AE147B",
      "low": "40689A3D70A3D70A",
-     "volume": "40E8A84000000000",
+     "volume": "40E8A88000000000",
      "marketCap": "421266C9DD5C36FC",
-     "mispricingS": "BF515C40833A5C40",
-     "makerInventory": "40D08E8000000000"
+     "mispricingS": "BF515F13039166A7",
+     "makerInventory": "40D08F0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -9629,9 +9629,9 @@
      "previousTickPrice": "4055DCCCCCCCCCCD",
      "high": "4055E28F5C28F5C3",
      "low": "4055DAE147AE147B",
-     "volume": "4110513C00000000",
-     "marketCap": "42220CF76763A26D",
-     "mispricingS": "BF7B6F2609298388",
+     "volume": "4110512800000000",
+     "marketCap": "42220CF76763A26E",
+     "mispricingS": "BF7B6E0E1E9195F7",
      "makerInventory": "40E42A0000000000"
     }
    ]
@@ -9992,9 +9992,9 @@
      "previousTickPrice": "40553CCCCCCCCCCD",
      "high": "4055433333333333",
      "low": "40553B851EB851EC",
-     "volume": "4145C98780000000",
+     "volume": "4145C98700000000",
      "marketCap": "425662EE2B12650E",
-     "mispricingS": "BF70E1B35411A1FB",
+     "mispricingS": "BF70E1B2F5069EBE",
      "makerInventory": "410D2D4000000000"
     },
     {
@@ -10004,8 +10004,8 @@
      "high": "407324F5C28F5C29",
      "low": "40730EE147AE147B",
      "volume": "40E281E000000000",
-     "marketCap": "420EE9BB1044EDE0",
-     "mispricingS": "BF7F110B3B98B784",
+     "marketCap": "420EE9BB1044EDDF",
+     "mispricingS": "BF7F1145945D16A9",
      "makerInventory": "40CC390000000000"
     },
     {
@@ -10014,10 +10014,10 @@
      "previousTickPrice": "4057C66666666666",
      "high": "4057CB851EB851EC",
      "low": "4057C47AE147AE14",
-     "volume": "41039E1800000000",
+     "volume": "41039E2000000000",
      "marketCap": "421836261089563A",
-     "mispricingS": "BF57D827EE1CBA62",
-     "makerInventory": "40DE4D8000000000"
+     "mispricingS": "BF57D63F195EBFBA",
+     "makerInventory": "40DE4E0000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -10049,7 +10049,7 @@
      "low": "4056900000000000",
      "volume": "40E3B10000000000",
      "marketCap": "41F6778F15267771",
-     "mispricingS": "BF6D31320246693E",
+     "mispricingS": "BF6D31C29F535B93",
      "makerInventory": "40C4380000000000"
     },
     {
@@ -10060,7 +10060,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40B5560000000000",
      "marketCap": "41B3834200027131",
-     "mispricingS": "BF567FCFCE565E46",
+     "mispricingS": "BF567F8A6A99952C",
      "makerInventory": "C091680000000000"
     },
     {
@@ -10070,8 +10070,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40D6F38000000000",
-     "marketCap": "41DAB98F33C9C9A5",
-     "mispricingS": "BF014E693A4F4AA0",
+     "marketCap": "41DAB98F33C9C9A6",
+     "mispricingS": "BF014AD3CA5DC620",
      "makerInventory": "40A6000000000000"
     },
     {
@@ -10080,9 +10080,9 @@
      "previousTickPrice": "403747AE147AE148",
      "high": "40379C28F5C28F5C",
      "low": "40373AE147AE147B",
-     "volume": "40C6108000000000",
+     "volume": "40C6110000000000",
      "marketCap": "41BC411C9305643A",
-     "mispricingS": "BF47481BB61FBCBE",
+     "mispricingS": "BF4742F50BFA82B2",
      "makerInventory": "4098700000000000"
     },
     {
@@ -10092,8 +10092,8 @@
      "high": "40412147AE147AE1",
      "low": "40411C28F5C28F5C",
      "volume": "415A7A5600000000",
-     "marketCap": "4257F7844A18536B",
-     "mispricingS": "BF5B7286C070B436",
+     "marketCap": "4257F7844A18536C",
+     "mispricingS": "BF5B7286C070B835",
      "makerInventory": "C1316A5800000000"
     },
     {
@@ -10102,10 +10102,10 @@
      "previousTickPrice": "40689A3D70A3D70A",
      "high": "4068AAE147AE147B",
      "low": "40689A3D70A3D70A",
-     "volume": "40E9EA6000000000",
+     "volume": "40E9EAA000000000",
      "marketCap": "42126781AE812110",
-     "mispricingS": "BF4966277F500C74",
-     "makerInventory": "40CE990000000000"
+     "mispricingS": "BF496D7717E1A4F6",
+     "makerInventory": "40CE9A0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -10113,10 +10113,10 @@
      "previousTickPrice": "4055DAE147AE147B",
      "high": "4055E28F5C28F5C3",
      "low": "4055D8F5C28F5C29",
-     "volume": "41115D1C00000000",
-     "marketCap": "42220B6171A1E31E",
-     "mispricingS": "BF7C8815AF92676E",
-     "makerInventory": "40E8598000000000"
+     "volume": "41115D0400000000",
+     "marketCap": "42220B6171A1E31F",
+     "mispricingS": "BF7C86D1027D0620",
+     "makerInventory": "40E8594000000000"
     }
    ]
   },
@@ -10476,9 +10476,9 @@
      "previousTickPrice": "40553B851EB851EC",
      "high": "4055433333333333",
      "low": "40553A3D70A3D70A",
-     "volume": "4146D64880000000",
+     "volume": "4146D64800000000",
      "marketCap": "42566194ADF0B8A4",
-     "mispricingS": "BF6C6B4E384EE16B",
+     "mispricingS": "BF6C6B4DB32E80DB",
      "makerInventory": "4112C9A000000000"
     },
     {
@@ -10488,8 +10488,8 @@
      "high": "407324F5C28F5C29",
      "low": "40730C28F5C28F5C",
      "volume": "40E38F2000000000",
-     "marketCap": "420EE405A6E567FC",
-     "mispricingS": "BF7ECB00B4A46975",
+     "marketCap": "420EE405A6E567FB",
+     "mispricingS": "BF7ECB42E4F74C6F",
      "makerInventory": "40CE530000000000"
     },
     {
@@ -10498,10 +10498,10 @@
      "previousTickPrice": "4057C47AE147AE14",
      "high": "4057CB851EB851EC",
      "low": "4057C47AE147AE14",
-     "volume": "41046FC000000000",
+     "volume": "41046FC800000000",
      "marketCap": "42183773DDC12FBE",
-     "mispricingS": "BF5BDBBD6B5CFB96",
-     "makerInventory": "40E0CA0000000000"
+     "mispricingS": "BF5BDA85CDA4137A",
+     "makerInventory": "40E0CA4000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -10532,8 +10532,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "4056900000000000",
      "volume": "40E4A6E000000000",
-     "marketCap": "41F67A1B176D473B",
-     "mispricingS": "BF62B80CCD3398D8",
+     "marketCap": "41F67A1B176D473C",
+     "mispricingS": "BF62B7FBBA866261",
      "makerInventory": "40C24D0000000000"
     },
     {
@@ -10544,7 +10544,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40B6360000000000",
      "marketCap": "41B38DF970AA815C",
-     "mispricingS": "BF5CB8EDEA327C32",
+     "mispricingS": "BF5CB8C2F8E9C294",
      "makerInventory": "C093280000000000"
     },
     {
@@ -10554,8 +10554,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40D7FBC000000000",
-     "marketCap": "41DAB60F18A61F98",
-     "mispricingS": "BF38F83406ED47A0",
+     "marketCap": "41DAB60F18A61F99",
+     "mispricingS": "BF38F7E226D05D6B",
      "makerInventory": "40A6000000000000"
     },
     {
@@ -10564,9 +10564,9 @@
      "previousTickPrice": "40373AE147AE147B",
      "high": "40379C28F5C28F5C",
      "low": "40373AE147AE147B",
-     "volume": "40C6FB0000000000",
+     "volume": "40C6FB8000000000",
      "marketCap": "41BC4D90FF45C24A",
-     "mispricingS": "BF30EF6FBDFA1FF4",
+     "mispricingS": "BF30E57351D58181",
      "makerInventory": "4091200000000000"
     },
     {
@@ -10576,8 +10576,8 @@
      "high": "40412147AE147AE1",
      "low": "40411C28F5C28F5C",
      "volume": "415B911380000000",
-     "marketCap": "4257F7844A18536B",
-     "mispricingS": "BF5D0A4610A3391C",
+     "marketCap": "4257F7844A18536C",
+     "mispricingS": "BF5D0A4610A33D1B",
      "makerInventory": "C12E79BC00000000"
     },
     {
@@ -10586,10 +10586,10 @@
      "previousTickPrice": "40689B3333333333",
      "high": "4068AAE147AE147B",
      "low": "40689947AE147AE1",
-     "volume": "40EB2B0000000000",
+     "volume": "40EB2B4000000000",
      "marketCap": "421266120C374CE7",
-     "mispricingS": "BF4B9C594ED80192",
-     "makerInventory": "40CE990000000000"
+     "mispricingS": "BF4BA17EAD75B302",
+     "makerInventory": "40CE9A0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -10597,10 +10597,10 @@
      "previousTickPrice": "4055D8F5C28F5C29",
      "high": "4055E28F5C28F5C3",
      "low": "4055D8F5C28F5C29",
-     "volume": "4112527400000000",
-     "marketCap": "42220C70157862A8",
-     "mispricingS": "BF7B573E7AB46094",
-     "makerInventory": "40E8598000000000"
+     "volume": "4112525800000000",
+     "marketCap": "42220C70157862A9",
+     "mispricingS": "BF7B55FCCBFFC5DA",
+     "makerInventory": "40E8594000000000"
     }
    ]
   },
@@ -10960,9 +10960,9 @@
      "previousTickPrice": "40553A3D70A3D70A",
      "high": "4055433333333333",
      "low": "405538F5C28F5C29",
-     "volume": "4147DCB400000000",
+     "volume": "4147DCB380000000",
      "marketCap": "4256603B30CF0C3C",
-     "mispricingS": "BF69FDBA8E925BD8",
+     "mispricingS": "BF69FDB9FBCE62B7",
      "makerInventory": "411AFCF000000000"
     },
     {
@@ -10972,8 +10972,8 @@
      "high": "407324F5C28F5C29",
      "low": "40730851EB851EB8",
      "volume": "40E48AE000000000",
-     "marketCap": "420EDDCB627D3304",
-     "mispricingS": "BF7BD264572F6831",
+     "marketCap": "420EDDCB627D3303",
+     "mispricingS": "BF7BD29FFC7250E8",
      "makerInventory": "40D1208000000000"
     },
     {
@@ -10982,10 +10982,10 @@
      "previousTickPrice": "4057C5C28F5C28F6",
      "high": "4057CB851EB851EC",
      "low": "4057C47AE147AE14",
-     "volume": "410554F800000000",
+     "volume": "4105550000000000",
      "marketCap": "421838C1AAF90940",
-     "mispricingS": "BF555762C11E49EA",
-     "makerInventory": "40DA6B0000000000"
+     "mispricingS": "BF55561A6CDF07EE",
+     "makerInventory": "40DA6B8000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -11016,8 +11016,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "4056900000000000",
      "volume": "40E5786000000000",
-     "marketCap": "41F6764914030F8C",
-     "mispricingS": "BF634596A6F8BA5E",
+     "marketCap": "41F6764914030F8D",
+     "mispricingS": "BF6345D68581D3B2",
      "makerInventory": "40C3F00000000000"
     },
     {
@@ -11028,7 +11028,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40B70C0000000000",
      "marketCap": "41B38746CA417741",
-     "mispricingS": "BF62BBBE61DCE115",
+     "mispricingS": "BF62BBB54176E07A",
      "makerInventory": "C08FB00000000000"
     },
     {
@@ -11038,8 +11038,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40D916C000000000",
-     "marketCap": "41DAB98F33C9C9A5",
-     "mispricingS": "3EFCD262BC463490",
+     "marketCap": "41DAB98F33C9C9A6",
+     "mispricingS": "3EFCD7B390D3E950",
      "makerInventory": "40AA6C0000000000"
     },
     {
@@ -11048,9 +11048,9 @@
      "previousTickPrice": "4037451EB851EB85",
      "high": "40379C28F5C28F5C",
      "low": "40373AE147AE147B",
-     "volume": "40C7F80000000000",
+     "volume": "40C7F88000000000",
      "marketCap": "41BC5A056B86205B",
-     "mispricingS": "BF430A11DE2B4190",
+     "mispricingS": "BF43060CBF4FA158",
      "makerInventory": "4091200000000000"
     },
     {
@@ -11060,8 +11060,8 @@
      "high": "4041228F5C28F5C3",
      "low": "40411C28F5C28F5C",
      "volume": "415CC94E00000000",
-     "marketCap": "4257F94EC07A383F",
-     "mispricingS": "BF59EFBF25AB0760",
+     "marketCap": "4257F94EC07A3841",
+     "mispricingS": "BF59EFBF25AB0B5F",
      "makerInventory": "C12E79BC00000000"
     },
     {
@@ -11070,10 +11070,10 @@
      "previousTickPrice": "40689947AE147AE1",
      "high": "4068AAE147AE147B",
      "low": "40689947AE147AE1",
-     "volume": "40EC58C000000000",
+     "volume": "40EC590000000000",
      "marketCap": "421266C9DD5C36FC",
-     "mispricingS": "BF4DFE56544D8B67",
-     "makerInventory": "40CC3E0000000000"
+     "mispricingS": "BF4E0274351EF270",
+     "makerInventory": "40CC3F0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -11081,10 +11081,10 @@
      "previousTickPrice": "4055DA3D70A3D70A",
      "high": "4055E28F5C28F5C3",
      "low": "4055D851EB851EB8",
-     "volume": "4113515C00000000",
-     "marketCap": "42220ADA1FB6A359",
-     "mispricingS": "BF7C7A25390A7D4C",
-     "makerInventory": "40F0284000000000"
+     "volume": "4113513C00000000",
+     "marketCap": "42220ADA1FB6A35A",
+     "mispricingS": "BF7C78C804F1A690",
+     "makerInventory": "40F0282000000000"
     }
    ]
   },
@@ -11444,9 +11444,9 @@
      "previousTickPrice": "405538F5C28F5C29",
      "high": "4055433333333333",
      "low": "405537AE147AE148",
-     "volume": "4148E6D500000000",
+     "volume": "4148E6D480000000",
      "marketCap": "42565EE1B3AD5FD4",
-     "mispricingS": "BF710E6F1A611CB6",
+     "mispricingS": "BF710E6EA6A3F349",
      "makerInventory": "411F257000000000"
     },
     {
@@ -11456,8 +11456,8 @@
      "high": "407324F5C28F5C29",
      "low": "407304A3D70A3D71",
      "volume": "40E58AA000000000",
-     "marketCap": "420ED7D38B995598",
-     "mispricingS": "BF7C6E41DABC3589",
+     "marketCap": "420ED7D38B995596",
+     "mispricingS": "BF7C6E71C1EE5167",
      "makerInventory": "40D2200000000000"
     },
     {
@@ -11468,8 +11468,8 @@
      "low": "4057C47AE147AE14",
      "volume": "410650C000000000",
      "marketCap": "421836CCF72542FC",
-     "mispricingS": "BF63043C7425E7B4",
-     "makerInventory": "40E1248000000000"
+     "mispricingS": "BF6303B29828D769",
+     "makerInventory": "40E124C000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -11500,8 +11500,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "4056900000000000",
      "volume": "40E65D4000000000",
-     "marketCap": "41F678D51649DF55",
-     "mispricingS": "BF6596E93CC7D2C0",
+     "marketCap": "41F678D51649DF56",
+     "mispricingS": "BF6596DF0D208B0C",
      "makerInventory": "40C3F00000000000"
     },
     {
@@ -11512,7 +11512,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40B8240000000000",
      "marketCap": "41B3809423D86D27",
-     "mispricingS": "BF70296B10677ADC",
+     "mispricingS": "BF70296C80AA9C1B",
      "makerInventory": "C08FB00000000000"
     },
     {
@@ -11522,8 +11522,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40DA2E0000000000",
-     "marketCap": "41DAB60F18A61F98",
-     "mispricingS": "3F1380B2045FB72F",
+     "marketCap": "41DAB60F18A61F99",
+     "mispricingS": "3F138275B8B608F7",
      "makerInventory": "40AA6C0000000000"
     },
     {
@@ -11532,9 +11532,9 @@
      "previousTickPrice": "40374F5C28F5C28F",
      "high": "40379C28F5C28F5C",
      "low": "40373AE147AE147B",
-     "volume": "40C91F0000000000",
+     "volume": "40C91F8000000000",
      "marketCap": "41BC6679D7C67E6C",
-     "mispricingS": "BF62A1ABD4B84E04",
+     "mispricingS": "BF62A0F6D180445E",
      "makerInventory": "4089100000000000"
     },
     {
@@ -11544,8 +11544,8 @@
      "high": "404123D70A3D70A4",
      "low": "40411C28F5C28F5C",
      "volume": "415DF872C0000000",
-     "marketCap": "4257FB1936DC1D12",
-     "mispricingS": "BF61C7108F08D423",
+     "marketCap": "4257FB1936DC1D13",
+     "mispricingS": "BF61C7108F08D622",
      "makerInventory": "C12E79BC00000000"
     },
     {
@@ -11554,10 +11554,10 @@
      "previousTickPrice": "40689A3D70A3D70A",
      "high": "4068AAE147AE147B",
      "low": "40689851EB851EB8",
-     "volume": "40ED896000000000",
+     "volume": "40ED89A000000000",
      "marketCap": "4212655A3B1262D3",
-     "mispricingS": "BF57D3390F2917DC",
-     "makerInventory": "40CC3E0000000000"
+     "mispricingS": "BF57D43FCC2C1526",
+     "makerInventory": "40CC3F0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -11565,10 +11565,10 @@
      "previousTickPrice": "4055D851EB851EB8",
      "high": "4055E28F5C28F5C3",
      "low": "4055D66666666666",
-     "volume": "4114497000000000",
+     "volume": "4114494C00000000",
      "marketCap": "4222094429F4E40A",
-     "mispricingS": "BF804A56151DB72E",
-     "makerInventory": "40F2186000000000"
+     "mispricingS": "BF804997E864B371",
+     "makerInventory": "40F2184000000000"
     }
    ]
   },
@@ -11928,9 +11928,9 @@
      "previousTickPrice": "405537AE147AE148",
      "high": "4055433333333333",
      "low": "405537AE147AE148",
-     "volume": "4149EF5600000000",
+     "volume": "4149EF5580000000",
      "marketCap": "42565F8E723E3607",
-     "mispricingS": "BF70C326DF6DC4F2",
+     "mispricingS": "BF70C326186E96EF",
      "makerInventory": "411B037000000000"
     },
     {
@@ -11940,8 +11940,8 @@
      "high": "407324F5C28F5C29",
      "low": "407304A3D70A3D71",
      "volume": "40E6796000000000",
-     "marketCap": "420ED8DD41AAB3C0",
-     "mispricingS": "BF7C260E00A173D8",
+     "marketCap": "420ED8DD41AAB3BF",
+     "mispricingS": "BF7C26438F1B2520",
      "makerInventory": "40D0430000000000"
     },
     {
@@ -11952,8 +11952,8 @@
      "low": "4057C47AE147AE14",
      "volume": "41074AF800000000",
      "marketCap": "4218381AC45D1C7E",
-     "mispricingS": "BF64D993EED26A48",
-     "makerInventory": "40E1248000000000"
+     "mispricingS": "BF64D953116E2898",
+     "makerInventory": "40E124C000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -11984,8 +11984,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "4056900000000000",
      "volume": "40E7230000000000",
-     "marketCap": "41F6750312DFA7A7",
-     "mispricingS": "BF5CEF86B853AF54",
+     "marketCap": "41F6750312DFA7A8",
+     "mispricingS": "BF5CEEB54B924BB6",
      "makerInventory": "40C7060000000000"
     },
     {
@@ -11996,7 +11996,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40B9490000000000",
      "marketCap": "41B379E17D6F630B",
-     "mispricingS": "BF7250215FBEE6AC",
+     "mispricingS": "BF725029965933FD",
      "makerInventory": "C08FB00000000000"
     },
     {
@@ -12006,8 +12006,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40DB270000000000",
-     "marketCap": "41DAB98F33C9C9A5",
-     "mispricingS": "3F431ADA85038637",
+     "marketCap": "41DAB98F33C9C9A6",
+     "mispricingS": "3F431B14E7BBF208",
      "makerInventory": "40AA6C0000000000"
     },
     {
@@ -12016,9 +12016,9 @@
      "previousTickPrice": "403759999999999A",
      "high": "40379C28F5C28F5C",
      "low": "40373AE147AE147B",
-     "volume": "40CA498000000000",
+     "volume": "40CA4A0000000000",
      "marketCap": "41BC72EE4406DC7D",
-     "mispricingS": "BF650B9CE0E9252F",
+     "mispricingS": "BF650B2C3898975D",
      "makerInventory": "407F800000000000"
     },
     {
@@ -12028,8 +12028,8 @@
      "high": "4041251EB851EB85",
      "low": "40411C28F5C28F5C",
      "volume": "415F489E40000000",
-     "marketCap": "4257FCE3AD3E01E5",
-     "mispricingS": "BF615FD504C6114C",
+     "marketCap": "4257FCE3AD3E01E6",
+     "mispricingS": "BF615FD504C6134B",
      "makerInventory": "C129391000000000"
     },
     {
@@ -12038,10 +12038,10 @@
      "previousTickPrice": "40689851EB851EB8",
      "high": "4068AAE147AE147B",
      "low": "40689851EB851EB8",
-     "volume": "40EEDF0000000000",
+     "volume": "40EEDF4000000000",
      "marketCap": "4212664F51EE4599",
-     "mispricingS": "BF5C1D64681E1D95",
-     "makerInventory": "40C6E80000000000"
+     "mispricingS": "BF5C1E609DAE91C8",
+     "makerInventory": "40C6E90000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -12049,10 +12049,10 @@
      "previousTickPrice": "4055D66666666666",
      "high": "4055E28F5C28F5C3",
      "low": "4055D47AE147AE14",
-     "volume": "411543B400000000",
-     "marketCap": "422207AE343324BA",
-     "mispricingS": "BF7D5B8695F73F6F",
-     "makerInventory": "40F40CE000000000"
+     "volume": "4115438C00000000",
+     "marketCap": "422207AE343324BB",
+     "mispricingS": "BF7D5A64D9CCAA9E",
+     "makerInventory": "40F40CC000000000"
     }
    ]
   },
@@ -12412,9 +12412,9 @@
      "previousTickPrice": "40553851EB851EB8",
      "high": "4055433333333333",
      "low": "4055370A3D70A3D7",
-     "volume": "414B13DE00000000",
+     "volume": "414B13DD80000000",
      "marketCap": "42565E34F51C899F",
-     "mispricingS": "BF720716C66E394A",
+     "mispricingS": "BF7207163294CFE6",
      "makerInventory": "411F959000000000"
     },
     {
@@ -12423,10 +12423,10 @@
      "previousTickPrice": "40730547AE147AE1",
      "high": "407324F5C28F5C29",
      "low": "407301999999999A",
-     "volume": "40E7724000000000",
-     "marketCap": "420ED2E56AC6D653",
-     "mispricingS": "BF81DC515B525C06",
-     "makerInventory": "40D2340000000000"
+     "volume": "40E7726000000000",
+     "marketCap": "420ED2E56AC6D652",
+     "mispricingS": "BF81DC76D0764E30",
+     "makerInventory": "40D2350000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -12436,8 +12436,8 @@
      "low": "4057C47AE147AE14",
      "volume": "41082F9000000000",
      "marketCap": "421836261089563A",
-     "mispricingS": "BF691E1B5895E514",
-     "makerInventory": "40E4B68000000000"
+     "mispricingS": "BF691DDBED448E8B",
+     "makerInventory": "40E4B6C000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -12468,8 +12468,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "40568EB851EB851F",
      "volume": "40E7D5A000000000",
-     "marketCap": "41F671310F756FF8",
-     "mispricingS": "BF53336043D9F08D",
+     "marketCap": "41F671310F756FF9",
+     "mispricingS": "BF5330E10A7F279C",
      "makerInventory": "40C7060000000000"
     },
     {
@@ -12480,7 +12480,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40BA870000000000",
      "marketCap": "41B3732ED70658F0",
-     "mispricingS": "BF7AF9DA42CA2DED",
+     "mispricingS": "BF7AF9EDF97CE022",
      "makerInventory": "C08AC00000000000"
     },
     {
@@ -12490,8 +12490,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40DC414000000000",
-     "marketCap": "41DAB60F18A61F98",
-     "mispricingS": "BF115BD82CFC5B48",
+     "marketCap": "41DAB60F18A61F99",
+     "mispricingS": "BF115A21EF24F138",
      "makerInventory": "40AA6C0000000000"
     },
     {
@@ -12500,9 +12500,9 @@
      "previousTickPrice": "403763D70A3D70A4",
      "high": "40379C28F5C28F5C",
      "low": "40373AE147AE147B",
-     "volume": "40CB768000000000",
+     "volume": "40CB770000000000",
      "marketCap": "41BC635CBCB666E8",
-     "mispricingS": "BF66FF28E90472B9",
+     "mispricingS": "BF66FE9A3485D258",
      "makerInventory": "4069800000000000"
     },
     {
@@ -12512,8 +12512,8 @@
      "high": "4041251EB851EB85",
      "low": "40411C28F5C28F5C",
      "volume": "4160451800000000",
-     "marketCap": "4257FB1936DC1D12",
-     "mispricingS": "BF66C2A48710B596",
+     "marketCap": "4257FB1936DC1D13",
+     "mispricingS": "BF66C2A48710B796",
      "makerInventory": "C12432CC00000000"
     },
     {
@@ -12522,10 +12522,10 @@
      "previousTickPrice": "406899999999999A",
      "high": "4068AAE147AE147B",
      "low": "40689851EB851EB8",
-     "volume": "40F00ED000000000",
+     "volume": "40F00EF000000000",
      "marketCap": "4212674468CA285F",
-     "mispricingS": "BF55369F415BFD60",
-     "makerInventory": "40C46B0000000000"
+     "mispricingS": "BF553B042CD808BF",
+     "makerInventory": "40C46C0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -12533,10 +12533,10 @@
      "previousTickPrice": "4055D47AE147AE14",
      "high": "4055E28F5C28F5C3",
      "low": "4055D28F5C28F5C3",
-     "volume": "4116311000000000",
-     "marketCap": "422206183E71656C",
-     "mispricingS": "BF8016DFA7AA82E4",
-     "makerInventory": "40F40CE000000000"
+     "volume": "411630E400000000",
+     "marketCap": "422206183E71656D",
+     "mispricingS": "BF80164494EA35FD",
+     "makerInventory": "40F40CC000000000"
     }
    ]
   },
@@ -12896,9 +12896,9 @@
      "previousTickPrice": "4055370A3D70A3D7",
      "high": "4055433333333333",
      "low": "405535C28F5C28F6",
-     "volume": "414BFC6500000000",
+     "volume": "414BFC6480000000",
      "marketCap": "42565CDB77FADD37",
-     "mispricingS": "BF6D3F5CB81C6C8D",
+     "mispricingS": "BF6D3F5BE877DE86",
      "makerInventory": "411F959000000000"
     },
     {
@@ -12907,10 +12907,10 @@
      "previousTickPrice": "407301999999999A",
      "high": "407324F5C28F5C29",
      "low": "4072FDEB851EB852",
-     "volume": "40E8652000000000",
-     "marketCap": "420ECCED93E2F8E5",
-     "mispricingS": "BF81A5A4BD9784CD",
-     "makerInventory": "40D4190000000000"
+     "volume": "40E8654000000000",
+     "marketCap": "420ECCED93E2F8E4",
+     "mispricingS": "BF81A5CEC13433FB",
+     "makerInventory": "40D41A0000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -12920,8 +12920,8 @@
      "low": "4057C47AE147AE14",
      "volume": "4109017000000000",
      "marketCap": "42183773DDC12FBE",
-     "mispricingS": "BF623960A09D0E40",
-     "makerInventory": "40E4B68000000000"
+     "mispricingS": "BF62390A7CC985F8",
+     "makerInventory": "40E4B6C000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -12953,7 +12953,7 @@
      "low": "40568EB851EB851F",
      "volume": "40E88A0000000000",
      "marketCap": "41F6731A112A8BD0",
-     "mispricingS": "BF56BF5EAD18E0A4",
+     "mispricingS": "BF56BE321D97EBF2",
      "makerInventory": "40C4360000000000"
     },
     {
@@ -12964,7 +12964,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40BBB20000000000",
      "marketCap": "41B37DE647AE691B",
-     "mispricingS": "BF7A68C811268C9A",
+     "mispricingS": "BF7A68DF7EE049D1",
      "makerInventory": "C08F600000000000"
     },
     {
@@ -12974,8 +12974,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40DD63C000000000",
-     "marketCap": "41DAB98F33C9C9A5",
-     "mispricingS": "3F558F57BE2D1A32",
+     "marketCap": "41DAB98F33C9C9A6",
+     "mispricingS": "3F558F7A93D7855B",
      "makerInventory": "40A5E40000000000"
     },
     {
@@ -12984,9 +12984,9 @@
      "previousTickPrice": "4037570A3D70A3D7",
      "high": "40379C28F5C28F5C",
      "low": "40373AE147AE147B",
-     "volume": "40CC678000000000",
+     "volume": "40CC680000000000",
      "marketCap": "41BC56E8507608D7",
-     "mispricingS": "BF59A06F9F8FA40B",
+     "mispricingS": "BF599EE41B57512C",
      "makerInventory": "C042000000000000"
     },
     {
@@ -12996,8 +12996,8 @@
      "high": "4041251EB851EB85",
      "low": "40411C28F5C28F5C",
      "volume": "4160DBEF00000000",
-     "marketCap": "4257F94EC07A383F",
-     "mispricingS": "BF66FD44B3F97050",
+     "marketCap": "4257F94EC07A3841",
+     "mispricingS": "BF66FD44B3F97250",
      "makerInventory": "C12432CC00000000"
     },
     {
@@ -13006,10 +13006,10 @@
      "previousTickPrice": "40689AE147AE147B",
      "high": "4068AAE147AE147B",
      "low": "40689851EB851EB8",
-     "volume": "40F0A35000000000",
+     "volume": "40F0A37000000000",
      "marketCap": "421268397FA60B24",
-     "mispricingS": "BF46C7CF7C665628",
-     "makerInventory": "40C46B0000000000"
+     "mispricingS": "BF46D5FD425B52E9",
+     "makerInventory": "40C46C0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -13017,10 +13017,10 @@
      "previousTickPrice": "4055D28F5C28F5C3",
      "high": "4055E28F5C28F5C3",
      "low": "4055D28F5C28F5C3",
-     "volume": "411728C800000000",
-     "marketCap": "42220726E247E4F6",
-     "mispricingS": "BF80FA42A9B92BDF",
-     "makerInventory": "40F40CE000000000"
+     "volume": "4117289800000000",
+     "marketCap": "42220726E247E4F7",
+     "mispricingS": "BF80F99093ADCAEC",
+     "makerInventory": "40F40CC000000000"
     }
    ]
   },
@@ -13380,9 +13380,9 @@
      "previousTickPrice": "405535C28F5C28F6",
      "high": "4055433333333333",
      "low": "4055347AE147AE14",
-     "volume": "414D1E9D00000000",
+     "volume": "414D1E9C80000000",
      "marketCap": "42565B81FAD930CD",
-     "mispricingS": "BF71F0735FE4F1E2",
+     "mispricingS": "BF71F072B1DDB9F0",
      "makerInventory": "412453A800000000"
     },
     {
@@ -13391,10 +13391,10 @@
      "previousTickPrice": "4072FDEB851EB852",
      "high": "407324F5C28F5C29",
      "low": "4072FA147AE147AE",
-     "volume": "40E960A000000000",
-     "marketCap": "420EC6B34F7AC3ED",
-     "mispricingS": "BF8309F905BF0014",
-     "makerInventory": "40D4190000000000"
+     "volume": "40E960C000000000",
+     "marketCap": "420EC6B34F7AC3EC",
+     "mispricingS": "BF830A242EDC5CFF",
+     "makerInventory": "40D41A0000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -13404,8 +13404,8 @@
      "low": "4057C47AE147AE14",
      "volume": "4109F03000000000",
      "marketCap": "421838C1AAF90940",
-     "mispricingS": "BF5EED36FB4DE0C6",
-     "makerInventory": "40E4B68000000000"
+     "mispricingS": "BF5EEBC84E28B4A7",
+     "makerInventory": "40E4B6C000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -13437,7 +13437,7 @@
      "low": "40568CCCCCCCCCCD",
      "volume": "40E9720000000000",
      "marketCap": "41F66F480DC05421",
-     "mispricingS": "BF5D5D6A0D978C38",
+     "mispricingS": "BF5D5C26760E0E24",
      "makerInventory": "40C6060000000000"
     },
     {
@@ -13448,7 +13448,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40BCA80000000000",
      "marketCap": "41B37733A1455F00",
-     "mispricingS": "BF7484E8B3C54AF7",
+     "mispricingS": "BF7484F1F964C00F",
      "makerInventory": "C08B900000000000"
     },
     {
@@ -13458,8 +13458,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40DE79C000000000",
-     "marketCap": "41DAB60F18A61F98",
-     "mispricingS": "3F41217F34CCB8BA",
+     "marketCap": "41DAB60F18A61F99",
+     "mispricingS": "3F4121BE9B8F6596",
      "makerInventory": "40AE940000000000"
     },
     {
@@ -13468,9 +13468,9 @@
      "previousTickPrice": "40374CCCCCCCCCCD",
      "high": "40379C28F5C28F5C",
      "low": "40373AE147AE147B",
-     "volume": "40CD648000000000",
+     "volume": "40CD650000000000",
      "marketCap": "41BC635CBCB666E8",
-     "mispricingS": "BF60B9356322E767",
+     "mispricingS": "BF60B86894F344C6",
      "makerInventory": "C042000000000000"
     },
     {
@@ -13480,8 +13480,8 @@
      "high": "4041251EB851EB85",
      "low": "40411C28F5C28F5C",
      "volume": "41617B9BE0000000",
-     "marketCap": "4257FB1936DC1D12",
-     "mispricingS": "BF6AC8B743C8AC10",
+     "marketCap": "4257FB1936DC1D13",
+     "mispricingS": "BF6AC8B743C8AE10",
      "makerInventory": "C11E6AD000000000"
     },
     {
@@ -13490,10 +13490,10 @@
      "previousTickPrice": "40689C28F5C28F5C",
      "high": "4068AAE147AE147B",
      "low": "40689851EB851EB8",
-     "volume": "40F12CA000000000",
+     "volume": "40F12CC000000000",
      "marketCap": "4212670723132FAE",
-     "mispricingS": "BF4FBA8D7340A490",
-     "makerInventory": "40C46B0000000000"
+     "mispricingS": "BF4FC940D94C83F2",
+     "makerInventory": "40C46C0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -13501,10 +13501,10 @@
      "previousTickPrice": "4055D3D70A3D70A4",
      "high": "4055E28F5C28F5C3",
      "low": "4055D0A3D70A3D71",
-     "volume": "411818C800000000",
-     "marketCap": "4222048248AFA61D",
-     "mispricingS": "BF816330FC976B08",
-     "makerInventory": "40F7CCE000000000"
+     "volume": "4118189000000000",
+     "marketCap": "4222048248AFA61E",
+     "mispricingS": "BF816289D537CA64",
+     "makerInventory": "40F7CC8000000000"
     }
    ]
   },
@@ -13864,9 +13864,9 @@
      "previousTickPrice": "4055347AE147AE14",
      "high": "4055433333333333",
      "low": "4055333333333333",
-     "volume": "414E2B5680000000",
+     "volume": "414E2B5600000000",
      "marketCap": "42565A287DB78465",
-     "mispricingS": "BF7328A7CEFC71CE",
+     "mispricingS": "BF7328A74BFA91FE",
      "makerInventory": "4128868800000000"
     },
     {
@@ -13875,10 +13875,10 @@
      "previousTickPrice": "4072FA147AE147AE",
      "high": "407324F5C28F5C29",
      "low": "4072F63D70A3D70A",
-     "volume": "40EA5D6000000000",
-     "marketCap": "420EC0790B128EF5",
-     "mispricingS": "BF84200B0233FE1E",
-     "makerInventory": "40D4190000000000"
+     "volume": "40EA5D8000000000",
+     "marketCap": "420EC0790B128EF4",
+     "mispricingS": "BF84203646797302",
+     "makerInventory": "40D41A0000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -13888,8 +13888,8 @@
      "low": "4057C47AE147AE14",
      "volume": "410AE7D000000000",
      "marketCap": "42183A0F7830E2C3",
-     "mispricingS": "BF66419FE385B255",
-     "makerInventory": "40E4B68000000000"
+     "mispricingS": "BF664113DF002967",
+     "makerInventory": "40E4B6C000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -13920,8 +13920,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "40568CCCCCCCCCCD",
      "volume": "40EA2BA000000000",
-     "marketCap": "41F671D4100723EA",
-     "mispricingS": "BF5BB2F0701E9344",
+     "marketCap": "41F671D4100723EB",
+     "mispricingS": "BF5BB0FB37FFC8DE",
      "makerInventory": "40C4930000000000"
     },
     {
@@ -13932,7 +13932,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40BDDF0000000000",
      "marketCap": "41B381EB11ED6F2C",
-     "mispricingS": "BF795F3F52B2F16E",
+     "mispricingS": "BF795F4DAD37B2DC",
      "makerInventory": "C090300000000000"
     },
     {
@@ -13942,8 +13942,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40DF694000000000",
-     "marketCap": "41DAB98F33C9C9A5",
-     "mispricingS": "3F50AF466D6EB5D2",
+     "marketCap": "41DAB98F33C9C9A6",
+     "mispricingS": "3F50AF6E5E130944",
      "makerInventory": "40AE940000000000"
     },
     {
@@ -13952,9 +13952,9 @@
      "previousTickPrice": "4037570A3D70A3D7",
      "high": "40379C28F5C28F5C",
      "low": "40373AE147AE147B",
-     "volume": "40CE5C8000000000",
+     "volume": "40CE5D0000000000",
      "marketCap": "41BC56E8507608D7",
-     "mispricingS": "BF682215FC53BE94",
+     "mispricingS": "BF68216BD9D04123",
      "makerInventory": "406A800000000000"
     },
     {
@@ -13964,8 +13964,8 @@
      "high": "4041251EB851EB85",
      "low": "40411C28F5C28F5C",
      "volume": "4162101E00000000",
-     "marketCap": "4257F94EC07A383F",
-     "mispricingS": "BF6BC168ED033A54",
+     "marketCap": "4257F94EC07A3841",
+     "mispricingS": "BF6BC168ED033C54",
      "makerInventory": "C11E6AD000000000"
     },
     {
@@ -13974,10 +13974,10 @@
      "previousTickPrice": "40689A8F5C28F5C3",
      "high": "4068AAE147AE147B",
      "low": "40689851EB851EB8",
-     "volume": "40F1D5A000000000",
+     "volume": "40F1D5C000000000",
      "marketCap": "421267FC39EF1273",
-     "mispricingS": "BF533A09EE9F73A4",
-     "makerInventory": "40C1C70000000000"
+     "mispricingS": "BF53401148499BA3",
+     "makerInventory": "40C1C80000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -13985,10 +13985,10 @@
      "previousTickPrice": "4055D0A3D70A3D71",
      "high": "4055E28F5C28F5C3",
      "low": "4055CD70A3D70A3D",
-     "volume": "411933FC00000000",
-     "marketCap": "422201DDAF176743",
-     "mispricingS": "BF82BA85AAACC620",
-     "makerInventory": "40FC39A000000000"
+     "volume": "411933BC00000000",
+     "marketCap": "422201DDAF176744",
+     "mispricingS": "BF82B9CA321325D5",
+     "makerInventory": "40FC390000000000"
     }
    ]
   },
@@ -14348,9 +14348,9 @@
      "previousTickPrice": "4055333333333333",
      "high": "4055433333333333",
      "low": "405531EB851EB852",
-     "volume": "414F471380000000",
+     "volume": "414F471300000000",
      "marketCap": "425658CF0095D7FD",
-     "mispricingS": "BF715D1CA36F7998",
+     "mispricingS": "BF715D1C38E9487C",
      "makerInventory": "4128868800000000"
     },
     {
@@ -14359,10 +14359,10 @@
      "previousTickPrice": "4072F63D70A3D70A",
      "high": "407324F5C28F5C29",
      "low": "4072F26666666666",
-     "volume": "40EB6D0000000000",
-     "marketCap": "420EBA3EC6AA59FD",
-     "mispricingS": "BF83609FDB6B8EE4",
-     "makerInventory": "40D4190000000000"
+     "volume": "40EB6D2000000000",
+     "marketCap": "420EBA3EC6AA59FB",
+     "mispricingS": "BF8360CB66AE4900",
+     "makerInventory": "40D41A0000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -14372,8 +14372,8 @@
      "low": "4057C47AE147AE14",
      "volume": "410BCDA800000000",
      "marketCap": "4218381AC45D1C7E",
-     "mispricingS": "BF666D5C0F0AC3C5",
-     "makerInventory": "40E6820000000000"
+     "mispricingS": "BF666CF54D9D2405",
+     "makerInventory": "40E6824000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -14404,8 +14404,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "40568CCCCCCCCCCD",
      "volume": "40EAF92000000000",
-     "marketCap": "41F67460124DF3B4",
-     "mispricingS": "BF5EB37AF6F5B337",
+     "marketCap": "41F67460124DF3B5",
+     "mispricingS": "BF5EB207491E22D9",
      "makerInventory": "40C4930000000000"
     },
     {
@@ -14416,7 +14416,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40BF020000000000",
      "marketCap": "41B37B386B846510",
-     "mispricingS": "BF7849D3943DE868",
+     "mispricingS": "BF7849E2880EC250",
      "makerInventory": "C08BE00000000000"
     },
     {
@@ -14426,8 +14426,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40E0358000000000",
-     "marketCap": "41DAB60F18A61F98",
-     "mispricingS": "3F2105909C543464",
+     "marketCap": "41DAB60F18A61F99",
+     "mispricingS": "3F21067E63103DAC",
      "makerInventory": "40AA900000000000"
     },
     {
@@ -14436,9 +14436,9 @@
      "previousTickPrice": "40374CCCCCCCCCCD",
      "high": "40379C28F5C28F5C",
      "low": "40373AE147AE147B",
-     "volume": "40CF588000000000",
+     "volume": "40CF590000000000",
      "marketCap": "41BC4A73E435AAC7",
-     "mispricingS": "BF6114EAB9E4997A",
+     "mispricingS": "BF611417C5859A89",
      "makerInventory": "406A800000000000"
     },
     {
@@ -14448,8 +14448,8 @@
      "high": "4041251EB851EB85",
      "low": "40411C28F5C28F5C",
      "volume": "41629D21A0000000",
-     "marketCap": "4257FB1936DC1D12",
-     "mispricingS": "BF605D116E4AFC90",
+     "marketCap": "4257FB1936DC1D13",
+     "mispricingS": "BF605D116E4AFE90",
      "makerInventory": "C1239D8400000000"
     },
     {
@@ -14458,10 +14458,10 @@
      "previousTickPrice": "40689BD70A3D70A4",
      "high": "4068AAE147AE147B",
      "low": "40689851EB851EB8",
-     "volume": "40F27BD000000000",
+     "volume": "40F27BE000000000",
      "marketCap": "421266C9DD5C36FC",
-     "mispricingS": "3F56E1A2FFA4A190",
-     "makerInventory": "40C1C70000000000"
+     "mispricingS": "3F56D4174BD9C26E",
+     "makerInventory": "40C1C80000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -14469,10 +14469,10 @@
      "previousTickPrice": "4055CD70A3D70A3D",
      "high": "4055E28F5C28F5C3",
      "low": "4055CAE147AE147B",
-     "volume": "411A22D800000000",
-     "marketCap": "4221FFC0676A682F",
-     "mispricingS": "BF81176E242311DE",
-     "makerInventory": "40FA5C0000000000"
+     "volume": "411A229400000000",
+     "marketCap": "4221FFC0676A6830",
+     "mispricingS": "BF81169BF0B1BC51",
+     "makerInventory": "40FA5B6000000000"
     }
    ]
   },
@@ -14832,9 +14832,9 @@
      "previousTickPrice": "405531EB851EB852",
      "high": "4055433333333333",
      "low": "405531EB851EB852",
-     "volume": "415018E680000000",
+     "volume": "415018E640000000",
      "marketCap": "4256597BBF26AE32",
-     "mispricingS": "BF6F2CCA75E27DBE",
+     "mispricingS": "BF6F2CC90220D5AC",
      "makerInventory": "4128868800000000"
     },
     {
@@ -14843,10 +14843,10 @@
      "previousTickPrice": "4072F26666666666",
      "high": "407324F5C28F5C29",
      "low": "4072EE8F5C28F5C3",
-     "volume": "40EC778000000000",
-     "marketCap": "420EB40482422506",
-     "mispricingS": "BF8326E8123BD8F7",
-     "makerInventory": "40D4190000000000"
+     "volume": "40EC77A000000000",
+     "marketCap": "420EB40482422505",
+     "mispricingS": "BF8327195A28AD31",
+     "makerInventory": "40D41A0000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -14856,8 +14856,8 @@
      "low": "4057C3D70A3D70A4",
      "volume": "410CB61800000000",
      "marketCap": "4218357F29ED6979",
-     "mispricingS": "BF5A17FF1EFD5923",
-     "makerInventory": "40E852C000000000"
+     "mispricingS": "BF5A16D2CC87CED9",
+     "makerInventory": "40E8530000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -14888,8 +14888,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "40568CCCCCCCCCCD",
      "volume": "40EBC48000000000",
-     "marketCap": "41F6708E0EE3BC05",
-     "mispricingS": "BF5121F2615BA70C",
+     "marketCap": "41F6708E0EE3BC06",
+     "mispricingS": "BF51201B1E2E0027",
      "makerInventory": "40C6290000000000"
     },
     {
@@ -14900,7 +14900,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40C0070000000000",
      "marketCap": "41B385EFDC2C753C",
-     "mispricingS": "BF7599169714E6F7",
+     "mispricingS": "BF759926582D6F35",
      "makerInventory": "C092200000000000"
     },
     {
@@ -14910,8 +14910,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40E0AC4000000000",
-     "marketCap": "41DAB98F33C9C9A5",
-     "mispricingS": "BF1100DBF8879ED4",
+     "marketCap": "41DAB98F33C9C9A6",
+     "mispricingS": "BF10FF7DE9995C30",
      "makerInventory": "40AA900000000000"
     },
     {
@@ -14920,9 +14920,9 @@
      "previousTickPrice": "4037428F5C28F5C3",
      "high": "40379C28F5C28F5C",
      "low": "40373851EB851EB8",
-     "volume": "40D02D4000000000",
+     "volume": "40D02D8000000000",
      "marketCap": "41BC3DFF77F54CB5",
-     "mispricingS": "BF57AA40C0080929",
+     "mispricingS": "BF57A8C1F16B9D50",
      "makerInventory": "C047000000000000"
     },
     {
@@ -14932,8 +14932,8 @@
      "high": "4041251EB851EB85",
      "low": "40411C28F5C28F5C",
      "volume": "41632CCD80000000",
-     "marketCap": "4257FCE3AD3E01E5",
-     "mispricingS": "BF5218260717F2A8",
+     "marketCap": "4257FCE3AD3E01E6",
+     "mispricingS": "BF5218260717F6A8",
      "makerInventory": "C1239D8400000000"
     },
     {
@@ -14944,8 +14944,8 @@
      "low": "40689851EB851EB8",
      "volume": "40F31B2000000000",
      "marketCap": "421267BEF43819C2",
-     "mispricingS": "3F5E7A7B7119966B",
-     "makerInventory": "40B99A0000000000"
+     "mispricingS": "3F5E6DF8FB691BF0",
+     "makerInventory": "40B99C0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -14953,10 +14953,10 @@
      "previousTickPrice": "4055CAE147AE147B",
      "high": "4055E28F5C28F5C3",
      "low": "4055C7AE147AE148",
-     "volume": "411B1BE400000000",
-     "marketCap": "4221FD1BCDD22956",
-     "mispricingS": "BF7DB304CBC66626",
-     "makerInventory": "40FE400000000000"
+     "volume": "411B1B9C00000000",
+     "marketCap": "4221FD1BCDD22957",
+     "mispricingS": "BF7DB16649C52DF1",
+     "makerInventory": "40FE3F6000000000"
     }
    ]
   },
@@ -15316,9 +15316,9 @@
      "previousTickPrice": "4055328F5C28F5C3",
      "high": "4055433333333333",
      "low": "405531EB851EB852",
-     "volume": "4150888E80000000",
+     "volume": "4150888E40000000",
      "marketCap": "42565A287DB78465",
-     "mispricingS": "BF6BF4919967424D",
+     "mispricingS": "BF6BF48F7DCE54E6",
      "makerInventory": "4128868800000000"
     },
     {
@@ -15327,10 +15327,10 @@
      "previousTickPrice": "4072EE8F5C28F5C3",
      "high": "407324F5C28F5C29",
      "low": "4072EE8F5C28F5C3",
-     "volume": "40ED56A000000000",
-     "marketCap": "420EB4CBCACF2BA4",
-     "mispricingS": "BF807223DCCB8686",
-     "makerInventory": "40D33A0000000000"
+     "volume": "40ED56C000000000",
+     "marketCap": "420EB4CBCACF2BA3",
+     "mispricingS": "BF807250CF990738",
+     "makerInventory": "40D33B0000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -15340,8 +15340,8 @@
      "low": "4057C3D70A3D70A4",
      "volume": "410D5F9800000000",
      "marketCap": "421836CCF72542FC",
-     "mispricingS": "BF39B5F03C09B4D0",
-     "makerInventory": "40E6FFC000000000"
+     "mispricingS": "BF39AF7B8EBE2BC0",
+     "makerInventory": "40E7000000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -15373,7 +15373,7 @@
      "low": "40568CCCCCCCCCCD",
      "volume": "40EC976000000000",
      "marketCap": "41F6731A112A8BD0",
-     "mispricingS": "BF4A8A488523BB2A",
+     "mispricingS": "BF4A87A075BBCD46",
      "makerInventory": "40C4840000000000"
     },
     {
@@ -15384,7 +15384,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40C0930000000000",
      "marketCap": "41B37F3D35C36B20",
-     "mispricingS": "BF77DF8BD14D0647",
+     "mispricingS": "BF77DFA4F3B22133",
      "makerInventory": "C08B800000000000"
     },
     {
@@ -15394,8 +15394,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40E1190000000000",
-     "marketCap": "41DABD0F4EED73B1",
-     "mispricingS": "3F316E6704691CA1",
+     "marketCap": "41DABD0F4EED73B2",
+     "mispricingS": "3F316EB4AF77FB5F",
      "makerInventory": "40AA900000000000"
     },
     {
@@ -15404,9 +15404,9 @@
      "previousTickPrice": "40373851EB851EB8",
      "high": "40379C28F5C28F5C",
      "low": "40373851EB851EB8",
-     "volume": "40D0914000000000",
+     "volume": "40D0918000000000",
      "marketCap": "41BC4A73E435AAC7",
-     "mispricingS": "BF425ADF21E8C14F",
+     "mispricingS": "BF4257CAEBB99724",
      "makerInventory": "C07BE00000000000"
     },
     {
@@ -15416,8 +15416,8 @@
      "high": "4041251EB851EB85",
      "low": "40411C28F5C28F5C",
      "volume": "4163A87220000000",
-     "marketCap": "4257FB1936DC1D12",
-     "mispricingS": "BF2CD37D1CC40058",
+     "marketCap": "4257FB1936DC1D13",
+     "mispricingS": "BF2CD37D1CC42058",
      "makerInventory": "C1277AA800000000"
     },
     {
@@ -15428,8 +15428,8 @@
      "low": "40689851EB851EB8",
      "volume": "40F3C22000000000",
      "marketCap": "421268B40B13FC87",
-     "mispricingS": "3F601568FA737823",
-     "makerInventory": "40B4620000000000"
+     "mispricingS": "3F60100339A3748B",
+     "makerInventory": "40B4640000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -15437,10 +15437,10 @@
      "previousTickPrice": "4055C7AE147AE148",
      "high": "4055E28F5C28F5C3",
      "low": "4055C51EB851EB85",
-     "volume": "411BF44800000000",
-     "marketCap": "4221FAFE86252A42",
-     "mispricingS": "BF7CCD01931C51BA",
-     "makerInventory": "40FE400000000000"
+     "volume": "411BF3FC00000000",
+     "marketCap": "4221FAFE86252A43",
+     "mispricingS": "BF7CCB2D0622B4B3",
+     "makerInventory": "40FE3F6000000000"
     }
    ]
   },
@@ -15800,9 +15800,9 @@
      "previousTickPrice": "4055333333333333",
      "high": "4055433333333333",
      "low": "405531EB851EB852",
-     "volume": "4150FBC880000000",
+     "volume": "4150FBC840000000",
      "marketCap": "425658CF0095D7FD",
-     "mispricingS": "BF68AC8CEA37F240",
+     "mispricingS": "BF68AC8B2360BB0C",
      "makerInventory": "412A537000000000"
     },
     {
@@ -15811,10 +15811,10 @@
      "previousTickPrice": "4072EF0A3D70A3D7",
      "high": "407324F5C28F5C29",
      "low": "4072EB3333333333",
-     "volume": "40EE578000000000",
-     "marketCap": "420EAE918666F6AC",
-     "mispricingS": "BF8023A66FE9E9FE",
-     "makerInventory": "40D43A8000000000"
+     "volume": "40EE57C000000000",
+     "marketCap": "420EAE918666F6AB",
+     "mispricingS": "BF8023D3FE1DD29F",
+     "makerInventory": "40D43C0000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -15824,8 +15824,8 @@
      "low": "4057C28F5C28F5C3",
      "volume": "410E0BB000000000",
      "marketCap": "421834315CB58FF6",
-     "mispricingS": "BF348D16A13ADFAE",
-     "makerInventory": "40E857C000000000"
+     "mispricingS": "BF34872AC0B063B8",
+     "makerInventory": "40E8580000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -15857,7 +15857,7 @@
      "low": "40568CCCCCCCCCCD",
      "volume": "40ED48A000000000",
      "marketCap": "41F66F480DC05421",
-     "mispricingS": "BF4B1EA75FE12611",
+     "mispricingS": "BF4B1CCF2B8C59E2",
      "makerInventory": "40C7480000000000"
     },
     {
@@ -15868,7 +15868,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40C11B8000000000",
      "marketCap": "41B37733A1455F00",
-     "mispricingS": "BF7B919B2933A220",
+     "mispricingS": "BF7B91BC6F3ED298",
      "makerInventory": "C08B800000000000"
     },
     {
@@ -15878,8 +15878,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40E1A2C000000000",
-     "marketCap": "41DAB98F33C9C9A5",
-     "mispricingS": "3F358CC5A2B7030E",
+     "marketCap": "41DAB98F33C9C9A6",
+     "mispricingS": "3F358D0CAC76998E",
      "makerInventory": "40AA900000000000"
     },
     {
@@ -15888,9 +15888,9 @@
      "previousTickPrice": "4037428F5C28F5C3",
      "high": "40379C28F5C28F5C",
      "low": "40373851EB851EB8",
-     "volume": "40D116C000000000",
+     "volume": "40D1170000000000",
      "marketCap": "41BC56E8507608D7",
-     "mispricingS": "BF58DD6B4C00BE6E",
+     "mispricingS": "BF58DCC4CDD8879E",
      "makerInventory": "C086400000000000"
     },
     {
@@ -15900,8 +15900,8 @@
      "high": "4041251EB851EB85",
      "low": "40411C28F5C28F5C",
      "volume": "4164332400000000",
-     "marketCap": "4257FCE3AD3E01E5",
-     "mispricingS": "BEF2D5FB6349B6A0",
+     "marketCap": "4257FCE3AD3E01E6",
+     "mispricingS": "BEF2D5FB634AB6A0",
      "makerInventory": "C13012E000000000"
     },
     {
@@ -15912,8 +15912,8 @@
      "low": "40689851EB851EB8",
      "volume": "40F4663000000000",
      "marketCap": "421269A921EFDF4D",
-     "mispricingS": "3F60A8FF42571BB9",
-     "makerInventory": "40B4620000000000"
+     "mispricingS": "3F60A42520240924",
+     "makerInventory": "40B4640000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -15921,10 +15921,10 @@
      "previousTickPrice": "4055C51EB851EB85",
      "high": "4055E28F5C28F5C3",
      "low": "4055C28F5C28F5C3",
-     "volume": "411CDAC800000000",
-     "marketCap": "4221F8E13E782B2E",
-     "mispricingS": "BF7ADFC9ACF53063",
-     "makerInventory": "40FE400000000000"
+     "volume": "411CDA7800000000",
+     "marketCap": "4221F8E13E782B2F",
+     "mispricingS": "BF7ADE04BD7FD3EA",
+     "makerInventory": "40FE3F6000000000"
     }
    ]
   },
@@ -16284,9 +16284,9 @@
      "previousTickPrice": "405531EB851EB852",
      "high": "4055433333333333",
      "low": "405531EB851EB852",
-     "volume": "4151714500000000",
+     "volume": "41517144C0000000",
      "marketCap": "4256597BBF26AE32",
-     "mispricingS": "BF6155023F852A64",
+     "mispricingS": "BF61550097A13F23",
      "makerInventory": "41287D8000000000"
     },
     {
@@ -16295,10 +16295,10 @@
      "previousTickPrice": "4072EB3333333333",
      "high": "407324F5C28F5C29",
      "low": "4072E8CCCCCCCCCD",
-     "volume": "40EF35A000000000",
-     "marketCap": "420EAAAD1BA5D592",
-     "mispricingS": "BF79DDDB281B2157",
-     "makerInventory": "40D43A8000000000"
+     "volume": "40EF35E000000000",
+     "marketCap": "420EAAAD1BA5D590",
+     "mispricingS": "BF79DE2A89AE79BC",
+     "makerInventory": "40D43C0000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -16306,10 +16306,10 @@
      "previousTickPrice": "4057C28F5C28F5C3",
      "high": "4057CB851EB851EC",
      "low": "4057C28F5C28F5C3",
-     "volume": "410ECD5800000000",
+     "volume": "410ECD6000000000",
      "marketCap": "4218357F29ED6979",
-     "mispricingS": "3F4A54FD5266E114",
-     "makerInventory": "40E9DB0000000000"
+     "mispricingS": "3F4A5879E3DBF36C",
+     "makerInventory": "40E9DB4000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -16340,8 +16340,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "40568CCCCCCCCCCD",
      "volume": "40EE080000000000",
-     "marketCap": "41F671310F756FF8",
-     "mispricingS": "BF348EE77299C514",
+     "marketCap": "41F671310F756FF9",
+     "mispricingS": "BF348CE6F0CB97A0",
      "makerInventory": "40C7480000000000"
     },
     {
@@ -16352,7 +16352,7 @@
      "low": "40428CCCCCCCCCCD",
      "volume": "40C1A50000000000",
      "marketCap": "41B36F2A0CC752DF",
-     "mispricingS": "BF7D60A7CDCB7C61",
+     "mispricingS": "BF7D60D24DA140AC",
      "makerInventory": "C08B800000000000"
     },
     {
@@ -16362,8 +16362,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40E21DC000000000",
-     "marketCap": "41DABD0F4EED73B1",
-     "mispricingS": "3F217A81E025DC3E",
+     "marketCap": "41DABD0F4EED73B2",
+     "mispricingS": "3F217AC3D90DCA0A",
      "makerInventory": "40A6B80000000000"
     },
     {
@@ -16372,9 +16372,9 @@
      "previousTickPrice": "40374CCCCCCCCCCD",
      "high": "40379C28F5C28F5C",
      "low": "40373851EB851EB8",
-     "volume": "40D1830000000000",
+     "volume": "40D1834000000000",
      "marketCap": "41BC4A73E435AAC7",
-     "mispricingS": "BF4221D5C015DF5A",
+     "mispricingS": "BF4220607C6EAB41",
      "makerInventory": "C086400000000000"
     },
     {
@@ -16384,8 +16384,8 @@
      "high": "4041251EB851EB85",
      "low": "40411C28F5C28F5C",
      "volume": "4164B76680000000",
-     "marketCap": "4257FCE3AD3E01E5",
-     "mispricingS": "3F3B8AF1342B9CAC",
+     "marketCap": "4257FCE3AD3E01E6",
+     "mispricingS": "3F3B8AF1342B8CAC",
      "makerInventory": "C13012E000000000"
     },
     {
@@ -16396,8 +16396,8 @@
      "low": "40689851EB851EB8",
      "volume": "40F4F40000000000",
      "marketCap": "42126A9E38CBC212",
-     "mispricingS": "3F64A8256141A942",
-     "makerInventory": "40B4620000000000"
+     "mispricingS": "3F64A33354A8CB8E",
+     "makerInventory": "40B4640000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -16405,10 +16405,10 @@
      "previousTickPrice": "4055C28F5C28F5C3",
      "high": "4055E28F5C28F5C3",
      "low": "4055C28F5C28F5C3",
-     "volume": "411DAC3800000000",
+     "volume": "411DABE000000000",
      "marketCap": "4221F96890636AF3",
-     "mispricingS": "BF7667DC4BC6668D",
-     "makerInventory": "40FFE2E000000000"
+     "mispricingS": "BF7666468A5DE720",
+     "makerInventory": "40FFE22000000000"
     }
    ]
   },
@@ -16768,9 +16768,9 @@
      "previousTickPrice": "4055328F5C28F5C3",
      "high": "4055433333333333",
      "low": "405531EB851EB852",
-     "volume": "4151DE3080000000",
+     "volume": "4151DE3040000000",
      "marketCap": "42565A287DB78465",
-     "mispricingS": "BF62613A40616175",
+     "mispricingS": "BF62613863848FF9",
      "makerInventory": "412A312C00000000"
     },
     {
@@ -16779,10 +16779,10 @@
      "previousTickPrice": "4072E8CCCCCCCCCD",
      "high": "407324F5C28F5C29",
      "low": "4072E8CCCCCCCCCD",
-     "volume": "40F0067000000000",
-     "marketCap": "420EAB746432DC30",
-     "mispricingS": "BF780676CBF88076",
-     "makerInventory": "40D3638000000000"
+     "volume": "40F0069000000000",
+     "marketCap": "420EAB746432DC2F",
+     "mispricingS": "BF7806BE3926A78A",
+     "makerInventory": "40D3650000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -16790,10 +16790,10 @@
      "previousTickPrice": "4057C3D70A3D70A4",
      "high": "4057CB851EB851EC",
      "low": "4057C147AE147AE1",
-     "volume": "410F9BB000000000",
+     "volume": "410F9BB800000000",
      "marketCap": "421832E38F7DB672",
-     "mispricingS": "3F517815DDBD143A",
-     "makerInventory": "40EB778000000000"
+     "mispricingS": "3F517A12ABEE3B71",
+     "makerInventory": "40EB77C000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -16825,7 +16825,7 @@
      "low": "40568CCCCCCCCCCD",
      "volume": "40EECC0000000000",
      "marketCap": "41F6731A112A8BD0",
-     "mispricingS": "BF5CB5DBB250B779",
+     "mispricingS": "BF5CB7B9CE6C5A22",
      "makerInventory": "40C5C00000000000"
     },
     {
@@ -16836,7 +16836,7 @@
      "low": "40428A3D70A3D70A",
      "volume": "40C23C0000000000",
      "marketCap": "41B36720784946BF",
-     "mispricingS": "BF7C065247728F30",
+     "mispricingS": "BF7C067A3B110DC0",
      "makerInventory": "C08B800000000000"
     },
     {
@@ -16846,8 +16846,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40E2918000000000",
-     "marketCap": "41DAC08F6A111DBE",
-     "mispricingS": "3F3D08E21DA10FB2",
+     "marketCap": "41DAC08F6A111DBF",
+     "mispricingS": "3F3D090E07CE9478",
      "makerInventory": "409F000000000000"
     },
     {
@@ -16856,9 +16856,9 @@
      "previousTickPrice": "4037428F5C28F5C3",
      "high": "40379C28F5C28F5C",
      "low": "40373851EB851EB8",
-     "volume": "40D1EA4000000000",
+     "volume": "40D1EA8000000000",
      "marketCap": "41BC3DFF77F54CB5",
-     "mispricingS": "BF501377C1895DA4",
+     "mispricingS": "BF501306C60E9CAE",
      "makerInventory": "C08CB00000000000"
     },
     {
@@ -16868,8 +16868,8 @@
      "high": "4041266666666666",
      "low": "40411C28F5C28F5C",
      "volume": "4165376180000000",
-     "marketCap": "4257FEAE239FE6B8",
-     "mispricingS": "3F4442DD3339678E",
+     "marketCap": "4257FEAE239FE6B9",
+     "mispricingS": "3F4442DD33395F8E",
      "makerInventory": "C13412B800000000"
     },
     {
@@ -16880,8 +16880,8 @@
      "low": "40689851EB851EB8",
      "volume": "40F5A54000000000",
      "marketCap": "4212696BDC38E69B",
-     "mispricingS": "3F69D7A33E4E3784",
-     "makerInventory": "40BF760000000000"
+     "mispricingS": "3F69D1EDEF29CF8D",
+     "makerInventory": "40BF780000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -16889,10 +16889,10 @@
      "previousTickPrice": "4055C33333333333",
      "high": "4055E28F5C28F5C3",
      "low": "4055C0A3D70A3D71",
-     "volume": "411E8F4C00000000",
-     "marketCap": "4221F74B48B66BDF",
-     "mispricingS": "BF77423A450CAEF6",
-     "makerInventory": "40FE1CC000000000"
+     "volume": "411E8EF000000000",
+     "marketCap": "4221F74B48B66BE0",
+     "mispricingS": "BF7740817DFE0CDE",
+     "makerInventory": "40FE1C0000000000"
     }
    ]
   },
@@ -17252,9 +17252,9 @@
      "previousTickPrice": "4055333333333333",
      "high": "4055433333333333",
      "low": "405531EB851EB852",
-     "volume": "4152415340000000",
+     "volume": "4152415300000000",
      "marketCap": "425658CF0095D7FD",
-     "mispricingS": "BF64A2249CB8C89A",
+     "mispricingS": "BF64A2232F95A700",
      "makerInventory": "412BBDB400000000"
     },
     {
@@ -17263,10 +17263,10 @@
      "previousTickPrice": "4072E947AE147AE1",
      "high": "407324F5C28F5C29",
      "low": "4072E8CCCCCCCCCD",
-     "volume": "40F0819000000000",
-     "marketCap": "420EAC7E1A443A5A",
-     "mispricingS": "BF7DFEE2B4A6A1F7",
-     "makerInventory": "40D3638000000000"
+     "volume": "40F081B000000000",
+     "marketCap": "420EAC7E1A443A59",
+     "mispricingS": "BF7DFF3948F47445",
+     "makerInventory": "40D3650000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -17274,10 +17274,10 @@
      "previousTickPrice": "4057C147AE147AE1",
      "high": "4057CB851EB851EC",
      "low": "4057C147AE147AE1",
-     "volume": "4110271800000000",
+     "volume": "4110272000000000",
      "marketCap": "421834315CB58FF6",
-     "mispricingS": "3F52D87A59AAD068",
-     "makerInventory": "40EA128000000000"
+     "mispricingS": "3F52DAFA97D000B1",
+     "makerInventory": "40EA12C000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -17308,8 +17308,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "40568CCCCCCCCCCD",
      "volume": "40EF9A0000000000",
-     "marketCap": "41F675A613715B99",
-     "mispricingS": "BF61BAE430ED03C2",
+     "marketCap": "41F675A613715B9A",
+     "mispricingS": "BF61BBD3D47DE616",
      "makerInventory": "40C75C0000000000"
     },
     {
@@ -17320,7 +17320,7 @@
      "low": "40428A3D70A3D70A",
      "volume": "40C2D10000000000",
      "marketCap": "41B371D7E8F156EA",
-     "mispricingS": "BF7B425EE6C5C63F",
+     "mispricingS": "BF7B4281CF391315",
      "makerInventory": "C090100000000000"
     },
     {
@@ -17330,8 +17330,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40E3168000000000",
-     "marketCap": "41DAC40F8534C7CA",
-     "mispricingS": "BF3DE1E0DBD305F2",
+     "marketCap": "41DAC40F8534C7CB",
+     "mispricingS": "BF3DE1C752B01945",
      "makerInventory": "409F000000000000"
     },
     {
@@ -17340,9 +17340,9 @@
      "previousTickPrice": "40373851EB851EB8",
      "high": "40379C28F5C28F5C",
      "low": "40373851EB851EB8",
-     "volume": "40D25D4000000000",
+     "volume": "40D25D8000000000",
      "marketCap": "41BC4D90FF45C24A",
-     "mispricingS": "BF5B44BC22559A7C",
+     "mispricingS": "BF5B4464C4408740",
      "makerInventory": "C091F00000000000"
     },
     {
@@ -17352,8 +17352,8 @@
      "high": "4041266666666666",
      "low": "40411C28F5C28F5C",
      "volume": "4165A9C480000000",
-     "marketCap": "4257FEAE239FE6B8",
-     "mispricingS": "3F3DDFC61137F925",
+     "marketCap": "4257FEAE239FE6B9",
+     "mispricingS": "3F3DDFC61137E925",
      "makerInventory": "C1307FA000000000"
     },
     {
@@ -17362,10 +17362,10 @@
      "previousTickPrice": "40689DC28F5C28F6",
      "high": "4068AAE147AE147B",
      "low": "40689851EB851EB8",
-     "volume": "40F64B3000000000",
+     "volume": "40F64B2000000000",
      "marketCap": "421268397FA60B24",
-     "mispricingS": "3F6851D7278940F9",
-     "makerInventory": "40BF760000000000"
+     "mispricingS": "3F684CA8E3F22576",
+     "makerInventory": "40BF780000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -17373,10 +17373,10 @@
      "previousTickPrice": "4055C0A3D70A3D71",
      "high": "4055E28F5C28F5C3",
      "low": "4055BE147AE147AE",
-     "volume": "411F6B3800000000",
+     "volume": "411F6AD400000000",
      "marketCap": "4221F52E01096CCB",
-     "mispricingS": "BF77E3422F522E7B",
-     "makerInventory": "40FE1CC000000000"
+     "mispricingS": "BF77E18815190DB9",
+     "makerInventory": "40FE1C0000000000"
     }
    ]
   },
@@ -17736,9 +17736,9 @@
      "previousTickPrice": "405531EB851EB852",
      "high": "4055433333333333",
      "low": "405531EB851EB852",
-     "volume": "4152B3AB80000000",
+     "volume": "4152B3AB40000000",
      "marketCap": "4256597BBF26AE32",
-     "mispricingS": "BF64D4F66BD3E736",
+     "mispricingS": "BF64D4F51FF792F1",
      "makerInventory": "4129F45400000000"
     },
     {
@@ -17747,10 +17747,10 @@
      "previousTickPrice": "4072E9EB851EB852",
      "high": "407324F5C28F5C29",
      "low": "4072E8CCCCCCCCCD",
-     "volume": "40F0F8E000000000",
-     "marketCap": "420EAD87D0559884",
-     "mispricingS": "BF811E65AFEB6297",
-     "makerInventory": "40D3638000000000"
+     "volume": "40F0F90000000000",
+     "marketCap": "420EAD87D0559882",
+     "mispricingS": "BF811E9897BDD569",
+     "makerInventory": "40D3650000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -17758,10 +17758,10 @@
      "previousTickPrice": "4057C28F5C28F5C3",
      "high": "4057CB851EB851EC",
      "low": "4057C147AE147AE1",
-     "volume": "41107CE800000000",
+     "volume": "41107CF000000000",
      "marketCap": "4218357F29ED6979",
-     "mispricingS": "3F477DBFFB1D9A95",
-     "makerInventory": "40E7640000000000"
+     "mispricingS": "3F478220D1489FE0",
+     "makerInventory": "40E7644000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -17793,7 +17793,7 @@
      "low": "40568CCCCCCCCCCD",
      "volume": "40F0356000000000",
      "marketCap": "41F6778F15267771",
-     "mispricingS": "BF5BA5594F841977",
+     "mispricingS": "BF5BA661535775FA",
      "makerInventory": "40C5BB0000000000"
     },
     {
@@ -17804,7 +17804,7 @@
      "low": "40428A3D70A3D70A",
      "volume": "40C3600000000000",
      "marketCap": "41B37C8F59996716",
-     "mispricingS": "BF7DCFA17537A5CF",
+     "mispricingS": "BF7DCFC82FAAAF38",
      "makerInventory": "C090100000000000"
     },
     {
@@ -17814,8 +17814,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40E38E8000000000",
-     "marketCap": "41DAC08F6A111DBE",
-     "mispricingS": "BF4E1539A7D54014",
+     "marketCap": "41DAC08F6A111DBF",
+     "mispricingS": "BF4E1534C6ADE1D4",
      "makerInventory": "40A3400000000000"
     },
     {
@@ -17824,9 +17824,9 @@
      "previousTickPrice": "4037451EB851EB85",
      "high": "40379C28F5C28F5C",
      "low": "40373851EB851EB8",
-     "volume": "40D2F5C000000000",
+     "volume": "40D2F60000000000",
      "marketCap": "41BC5D22869637DF",
-     "mispricingS": "BF7123BBC35AC262",
+     "mispricingS": "BF712419EA2390AA",
      "makerInventory": "C091F00000000000"
     },
     {
@@ -17836,8 +17836,8 @@
      "high": "4041266666666666",
      "low": "40411C28F5C28F5C",
      "volume": "41662046E0000000",
-     "marketCap": "4257FEAE239FE6B8",
-     "mispricingS": "BF3BD81F519EA8CD",
+     "marketCap": "4257FEAE239FE6B9",
+     "mispricingS": "BF3BD81F519EB8CD",
      "makerInventory": "C12D4B3000000000"
     },
     {
@@ -17846,10 +17846,10 @@
      "previousTickPrice": "40689C28F5C28F5C",
      "high": "4068AAE147AE147B",
      "low": "40689851EB851EB8",
-     "volume": "40F6DDE000000000",
+     "volume": "40F6DDC000000000",
      "marketCap": "4212670723132FAE",
-     "mispricingS": "3F63635EAD387B52",
-     "makerInventory": "40BAE20000000000"
+     "mispricingS": "3F635DDEDFED06D7",
+     "makerInventory": "40BAE40000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -17857,10 +17857,10 @@
      "previousTickPrice": "4055BE147AE147AE",
      "high": "4055E28F5C28F5C3",
      "low": "4055BB851EB851EC",
-     "volume": "41202F5400000000",
-     "marketCap": "4221F310B95C6DB7",
-     "mispricingS": "BF7BF4FF8129E9EB",
-     "makerInventory": "40FE1CC000000000"
+     "volume": "41202F2000000000",
+     "marketCap": "4221F310B95C6DB8",
+     "mispricingS": "BF7BF336F570A59C",
+     "makerInventory": "40FE1C0000000000"
     }
    ]
   },
@@ -18220,9 +18220,9 @@
      "previousTickPrice": "4055328F5C28F5C3",
      "high": "4055433333333333",
      "low": "405531EB851EB852",
-     "volume": "4153235880000000",
+     "volume": "4153235840000000",
      "marketCap": "42565A287DB78465",
-     "mispricingS": "BF6A642D50C572F8",
+     "mispricingS": "BF6A642D61EBAA6F",
      "makerInventory": "4129F45400000000"
     },
     {
@@ -18231,10 +18231,10 @@
      "previousTickPrice": "4072EA8F5C28F5C3",
      "high": "407324F5C28F5C29",
      "low": "4072E8CCCCCCCCCD",
-     "volume": "40F177F000000000",
-     "marketCap": "420EAE918666F6AC",
-     "mispricingS": "BF8331CCF905E112",
-     "makerInventory": "40D2658000000000"
+     "volume": "40F1781000000000",
+     "marketCap": "420EAE918666F6AB",
+     "mispricingS": "BF8331FC636071FC",
+     "makerInventory": "40D2670000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -18242,10 +18242,10 @@
      "previousTickPrice": "4057C3D70A3D70A4",
      "high": "4057CB851EB851EC",
      "low": "4057C147AE147AE1",
-     "volume": "4110D12C00000000",
+     "volume": "4110D13400000000",
      "marketCap": "421832E38F7DB672",
-     "mispricingS": "BF549AF1B6F789FA",
-     "makerInventory": "40E6130000000000"
+     "mispricingS": "BF54994B9C2A9E36",
+     "makerInventory": "40E6134000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -18276,8 +18276,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "40568CCCCCCCCCCD",
      "volume": "40F0A10000000000",
-     "marketCap": "41F67A1B176D473B",
-     "mispricingS": "BF68F2B2C2E00F70",
+     "marketCap": "41F67A1B176D473C",
+     "mispricingS": "BF68F34D9D13A15C",
      "makerInventory": "40C25F0000000000"
     },
     {
@@ -18288,7 +18288,7 @@
      "low": "40428A3D70A3D70A",
      "volume": "40C3ED8000000000",
      "marketCap": "41B375DCB3305CFA",
-     "mispricingS": "BF81318ABF95DEDC",
+     "mispricingS": "BF81319D1541FD0C",
      "makerInventory": "C090100000000000"
     },
     {
@@ -18298,8 +18298,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40E429C000000000",
-     "marketCap": "41DABD0F4EED73B1",
-     "mispricingS": "BF655B2BBCB4EF36",
+     "marketCap": "41DABD0F4EED73B2",
+     "mispricingS": "BF655B2C8AB0EF4A",
      "makerInventory": "40A8180000000000"
     },
     {
@@ -18308,9 +18308,9 @@
      "previousTickPrice": "403751EB851EB852",
      "high": "40379C28F5C28F5C",
      "low": "40373851EB851EB8",
-     "volume": "40D3930000000000",
+     "volume": "40D3934000000000",
      "marketCap": "41BC6CB40DE6AD74",
-     "mispricingS": "BF75C6DE191EF6C6",
+     "mispricingS": "BF75C72C22BE015D",
      "makerInventory": "C08A100000000000"
     },
     {
@@ -18320,8 +18320,8 @@
      "high": "4041266666666666",
      "low": "40411C28F5C28F5C",
      "volume": "416695B440000000",
-     "marketCap": "4257FEAE239FE6B8",
-     "mispricingS": "BF4884005B9FF98E",
+     "marketCap": "4257FEAE239FE6B9",
+     "mispricingS": "BF4884005BA0018E",
      "makerInventory": "C1299FC800000000"
     },
     {
@@ -18330,10 +18330,10 @@
      "previousTickPrice": "40689A8F5C28F5C3",
      "high": "4068AAE147AE147B",
      "low": "40689851EB851EB8",
-     "volume": "40F78C5000000000",
+     "volume": "40F78C3000000000",
      "marketCap": "421267FC39EF1273",
-     "mispricingS": "3F692916988A6C50",
-     "makerInventory": "40BAE20000000000"
+     "mispricingS": "3F69219DE54D8484",
+     "makerInventory": "40BAE40000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -18341,10 +18341,10 @@
      "previousTickPrice": "4055BB851EB851EC",
      "high": "4055E28F5C28F5C3",
      "low": "4055B8F5C28F5C29",
-     "volume": "41209D3E00000000",
-     "marketCap": "4221F0F371AF6EA2",
-     "mispricingS": "BF7E05E0D5193DD5",
-     "makerInventory": "40FE1CC000000000"
+     "volume": "41209D0800000000",
+     "marketCap": "4221F0F371AF6EA3",
+     "mispricingS": "BF7E04137832CDA5",
+     "makerInventory": "40FE1C0000000000"
     }
    ]
   },
@@ -18704,9 +18704,9 @@
      "previousTickPrice": "4055333333333333",
      "high": "4055433333333333",
      "low": "405531EB851EB852",
-     "volume": "4153990A80000000",
+     "volume": "4153990A40000000",
      "marketCap": "42565AD53C485A9A",
-     "mispricingS": "BF6EC8FEBD3B2C48",
+     "mispricingS": "BF6EC8FED92F7986",
      "makerInventory": "41281D8C00000000"
     },
     {
@@ -18715,10 +18715,10 @@
      "previousTickPrice": "4072EB3333333333",
      "high": "407324F5C28F5C29",
      "low": "4072E7851EB851EC",
-     "volume": "40F1FB2000000000",
-     "marketCap": "420EA899AF83193F",
-     "mispricingS": "BF8560A8570FF3AE",
-     "makerInventory": "40D36B8000000000"
+     "volume": "40F1FB4000000000",
+     "marketCap": "420EA899AF83193E",
+     "mispricingS": "BF8560DBB54EB212",
+     "makerInventory": "40D36D0000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -18726,10 +18726,10 @@
      "previousTickPrice": "4057C147AE147AE1",
      "high": "4057CB851EB851EC",
      "low": "4057BEB851EB851F",
-     "volume": "41113F7C00000000",
+     "volume": "41113F8400000000",
      "marketCap": "42183047F50E036D",
-     "mispricingS": "BF670E17BCB69D12",
-     "makerInventory": "40E6130000000000"
+     "mispricingS": "BF670DB8B0F0C712",
+     "makerInventory": "40E6134000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -18760,8 +18760,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "40568CCCCCCCCCCD",
      "volume": "40F1177000000000",
-     "marketCap": "41F6764914030F8C",
-     "mispricingS": "BF70C5DC30F44AAA",
+     "marketCap": "41F6764914030F8D",
+     "mispricingS": "BF70C6648645A5FE",
      "makerInventory": "40C25F0000000000"
     },
     {
@@ -18772,7 +18772,7 @@
      "low": "40428A3D70A3D70A",
      "volume": "40C46B0000000000",
      "marketCap": "41B36F2A0CC752DF",
-     "mispricingS": "BF7A4D9AFCDB79F6",
+     "mispricingS": "BF7A4DAD545FB313",
      "makerInventory": "C090100000000000"
     },
     {
@@ -18782,8 +18782,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40E4B58000000000",
-     "marketCap": "41DAC08F6A111DBE",
-     "mispricingS": "BF6811F1B4C59C40",
+     "marketCap": "41DAC08F6A111DBF",
+     "mispricingS": "BF6811F1BF6A27ED",
      "makerInventory": "40A8180000000000"
     },
     {
@@ -18792,9 +18792,9 @@
      "previousTickPrice": "40375EB851EB851F",
      "high": "40379C28F5C28F5C",
      "low": "40373851EB851EB8",
-     "volume": "40D43A8000000000",
+     "volume": "40D43AC000000000",
      "marketCap": "41BC7C4595372309",
-     "mispricingS": "BF7750A48B17CAED",
+     "mispricingS": "BF7750E7DC971898",
      "makerInventory": "C08A100000000000"
     },
     {
@@ -18804,8 +18804,8 @@
      "high": "404127AE147AE148",
      "low": "40411C28F5C28F5C",
      "volume": "416710E700000000",
-     "marketCap": "425800789A01CB8C",
-     "mispricingS": "BF503AF43A8F53C8",
+     "marketCap": "425800789A01CB8D",
+     "mispricingS": "BF503AF43A8F57C8",
      "makerInventory": "C1299FC800000000"
     },
     {
@@ -18814,10 +18814,10 @@
      "previousTickPrice": "40689BD70A3D70A4",
      "high": "4068AAE147AE147B",
      "low": "40689851EB851EB8",
-     "volume": "40F8312000000000",
+     "volume": "40F830F000000000",
      "marketCap": "421268F150CAF538",
-     "mispricingS": "3F6CB12EEB65AA14",
-     "makerInventory": "40B5BC0000000000"
+     "mispricingS": "3F6CA8FEDC6F908B",
+     "makerInventory": "40B5BE0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -18825,10 +18825,10 @@
      "previousTickPrice": "4055B8F5C28F5C29",
      "high": "4055E28F5C28F5C3",
      "low": "4055B8F5C28F5C29",
-     "volume": "41210D3000000000",
+     "volume": "41210CF800000000",
      "marketCap": "4221F17AC39AAE68",
-     "mispricingS": "BF80311291CBFC1E",
-     "makerInventory": "40FC5D0000000000"
+     "mispricingS": "BF8030147B091368",
+     "makerInventory": "40FC5C4000000000"
     }
    ]
   },
@@ -19188,9 +19188,9 @@
      "previousTickPrice": "405533D70A3D70A4",
      "high": "4055433333333333",
      "low": "405531EB851EB852",
-     "volume": "415419FA00000000",
+     "volume": "415419F9C0000000",
      "marketCap": "42565B81FAD930CD",
-     "mispricingS": "BF6F0A21B20F57B6",
+     "mispricingS": "BF6F0A231340C2DB",
      "makerInventory": "412619D000000000"
     },
     {
@@ -19199,10 +19199,10 @@
      "previousTickPrice": "4072E7851EB851EC",
      "high": "407324F5C28F5C29",
      "low": "4072E7851EB851EC",
-     "volume": "40F286A000000000",
-     "marketCap": "420EA9A365947768",
-     "mispricingS": "BF85F3395387139A",
-     "makerInventory": "40D36B8000000000"
+     "volume": "40F286C000000000",
+     "marketCap": "420EA9A365947766",
+     "mispricingS": "BF85F3690C2F7E9F",
+     "makerInventory": "40D36D0000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -19210,10 +19210,10 @@
      "previousTickPrice": "4057BEB851EB851F",
      "high": "4057CB851EB851EC",
      "low": "4057BC28F5C28F5C",
-     "volume": "4111AD6C00000000",
+     "volume": "4111AD7400000000",
      "marketCap": "42182DAC5A9E5067",
-     "mispricingS": "BF683B3B21184A88",
-     "makerInventory": "40E7CAC000000000"
+     "mispricingS": "BF683A9DF4B0E2AC",
+     "makerInventory": "40E7CB0000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -19244,8 +19244,8 @@
      "high": "4056B28F5C28F5C3",
      "low": "40568CCCCCCCCCCD",
      "volume": "40F1810000000000",
-     "marketCap": "41F672771098D7DD",
-     "mispricingS": "BF68D70583502F63",
+     "marketCap": "41F672771098D7DE",
+     "mispricingS": "BF68D6BE10842C38",
      "makerInventory": "40C4050000000000"
     },
     {
@@ -19256,7 +19256,7 @@
      "low": "40428A3D70A3D70A",
      "volume": "40C4FB8000000000",
      "marketCap": "41B36877665E48C5",
-     "mispricingS": "BF7D551F11134F47",
+     "mispricingS": "BF7D5531AC1EB3C6",
      "makerInventory": "C090100000000000"
     },
     {
@@ -19266,8 +19266,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40E5326000000000",
-     "marketCap": "41DAC40F8534C7CA",
-     "mispricingS": "BF620B592F299680",
+     "marketCap": "41DAC40F8534C7CB",
+     "mispricingS": "BF620B529FF4B990",
      "makerInventory": "40A8180000000000"
     },
     {
@@ -19276,9 +19276,9 @@
      "previousTickPrice": "40376B851EB851EC",
      "high": "40379C28F5C28F5C",
      "low": "40373851EB851EB8",
-     "volume": "40D4DB8000000000",
+     "volume": "40D4DBC000000000",
      "marketCap": "41BC6FD128F6C4F8",
-     "mispricingS": "BF7F79E3A713B9B5",
+     "mispricingS": "BF7F7A62FC7B4C16",
      "makerInventory": "C080000000000000"
     },
     {
@@ -19288,8 +19288,8 @@
      "high": "404127AE147AE148",
      "low": "40411C28F5C28F5C",
      "volume": "41678B10C0000000",
-     "marketCap": "4257FEAE239FE6B8",
-     "mispricingS": "BF53FB5470954174",
+     "marketCap": "4257FEAE239FE6B9",
+     "mispricingS": "BF53FB5470954574",
      "makerInventory": "C125CE7C00000000"
     },
     {
@@ -19298,10 +19298,10 @@
      "previousTickPrice": "40689D1EB851EB85",
      "high": "4068AAE147AE147B",
      "low": "40689851EB851EB8",
-     "volume": "40F8CAC000000000",
+     "volume": "40F8CA8000000000",
      "marketCap": "421267BEF43819C2",
-     "mispricingS": "3F7119BE9B414CC5",
-     "makerInventory": "40BA880000000000"
+     "mispricingS": "3F7114F3E6196750",
+     "makerInventory": "40BA8A0000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -19309,10 +19309,10 @@
      "previousTickPrice": "4055B9999999999A",
      "high": "4055E28F5C28F5C3",
      "low": "4055B8F5C28F5C29",
-     "volume": "41218CF600000000",
-     "marketCap": "4221F2021585EE2C",
-     "mispricingS": "BF813F51E409FD41",
-     "makerInventory": "40FE5C0000000000"
+     "volume": "41218CBC00000000",
+     "marketCap": "4221F2021585EE2D",
+     "mispricingS": "BF813E41C8A5B26B",
+     "makerInventory": "40FE5B4000000000"
     }
    ]
   },
@@ -19672,9 +19672,9 @@
      "previousTickPrice": "4055347AE147AE14",
      "high": "4055433333333333",
      "low": "405531EB851EB852",
-     "volume": "4154935B80000000",
+     "volume": "4154935B40000000",
      "marketCap": "42565C2EB96A0702",
-     "mispricingS": "BF6D499DDCBB7960",
+     "mispricingS": "BF6D499ECC30E950",
      "makerInventory": "412619D000000000"
     },
     {
@@ -19683,10 +19683,10 @@
      "previousTickPrice": "4072E828F5C28F5C",
      "high": "407324F5C28F5C29",
      "low": "4072E451EB851EB8",
-     "volume": "40F3142000000000",
-     "marketCap": "420EA369212C426F",
-     "mispricingS": "BF87A1FA66C0579A",
-     "makerInventory": "40D36B8000000000"
+     "volume": "40F3144000000000",
+     "marketCap": "420EA369212C426E",
+     "mispricingS": "BF87A2347C0879B9",
+     "makerInventory": "40D36D0000000000"
     },
     {
      "id": "91c908a4-c57a-40e6-bb67-0fce8a1df7f3",
@@ -19694,10 +19694,10 @@
      "previousTickPrice": "4057BC28F5C28F5C",
      "high": "4057CB851EB851EC",
      "low": "4057BC28F5C28F5C",
-     "volume": "411219B800000000",
+     "volume": "411219C000000000",
      "marketCap": "42182EFA27D629E9",
-     "mispricingS": "BF5D1AD1DFBBE1E8",
-     "makerInventory": "40E619C000000000"
+     "mispricingS": "BF5D18EFA656ACA4",
+     "makerInventory": "40E61A0000000000"
     },
     {
      "id": "6e76ae15-baca-429d-8e4c-5de24c3759b9",
@@ -19729,7 +19729,7 @@
      "low": "40568C28F5C28F5C",
      "volume": "40F1E81000000000",
      "marketCap": "41F66EA50D2EA02E",
-     "mispricingS": "BF68F8BA6383AF99",
+     "mispricingS": "BF68F8D56BBC1B7C",
      "makerInventory": "40C4050000000000"
     },
     {
@@ -19740,7 +19740,7 @@
      "low": "40428A3D70A3D70A",
      "volume": "40C5868000000000",
      "marketCap": "41B3732ED70658F0",
-     "mispricingS": "BF7956B0831E5714",
+     "mispricingS": "BF7956BF4A3B31A7",
      "makerInventory": "C092380000000000"
     },
     {
@@ -19750,8 +19750,8 @@
      "high": "40439AE147AE147B",
      "low": "4043866666666666",
      "volume": "40E5B5E000000000",
-     "marketCap": "41DAC78FA05871D7",
-     "mispricingS": "BF33DF56306B3644",
+     "marketCap": "41DAC78FA05871D8",
+     "mispricingS": "BF33DEEA01205B14",
      "makerInventory": "40A8180000000000"
     },
     {
@@ -19760,9 +19760,9 @@
      "previousTickPrice": "40376147AE147AE1",
      "high": "40379C28F5C28F5C",
      "low": "40373851EB851EB8",
-     "volume": "40D5658000000000",
+     "volume": "40D565C000000000",
      "marketCap": "41BC7F62B0473A8D",
-     "mispricingS": "BF74D6B1AEDC25D0",
+     "mispricingS": "BF74D6C975F0242E",
      "makerInventory": "C080000000000000"
     },
     {
@@ -19772,8 +19772,8 @@
      "high": "404127AE147AE148",
      "low": "40411C28F5C28F5C",
      "volume": "41680E94E0000000",
-     "marketCap": "425800789A01CB8C",
-     "mispricingS": "BF5A94681BA02630",
+     "marketCap": "425800789A01CB8D",
+     "mispricingS": "BF5A94681BA02A30",
      "makerInventory": "C125CE7C00000000"
     },
     {
@@ -19782,10 +19782,10 @@
      "previousTickPrice": "40689B851EB851EC",
      "high": "4068AAE147AE147B",
      "low": "40689851EB851EB8",
-     "volume": "40F979B000000000",
+     "volume": "40F9796000000000",
      "marketCap": "421268B40B13FC87",
-     "mispricingS": "3F6E73D174F44780",
-     "makerInventory": "40B5120000000000"
+     "mispricingS": "3F6E6A26BCED2EBA",
+     "makerInventory": "40B5140000000000"
     },
     {
      "id": "3b906fbf-809a-4e7b-9b17-5fce5c1cffe8",
@@ -19793,10 +19793,10 @@
      "previousTickPrice": "4055BA3D70A3D70A",
      "high": "4055E28F5C28F5C3",
      "low": "4055B8F5C28F5C29",
-     "volume": "4122049200000000",
+     "volume": "4122045600000000",
      "marketCap": "4221F28967712DF2",
-     "mispricingS": "BF82218E10C51E7A",
-     "makerInventory": "40FE5C0000000000"
+     "mispricingS": "BF82208213696855",
+     "makerInventory": "40FE5B4000000000"
     }
    ]
   }
