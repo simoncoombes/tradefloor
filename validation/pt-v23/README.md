@@ -59,7 +59,39 @@ All were read under the old rule (*k* = 2). The base is the v23 working base unl
 | Oil forecast path law with both fixes, with a real-data floor | passed | The forecast error at 126 sessions fell from 1.52 to 0.13 (standard error 0.08). No bias test counted. |
 | The 10-year's lag to equities, alone | dropped | Its targets moved toward real (H3 -0.435 to -0.615, H4 -0.283 to -0.383), but R4m, the corporate yield's response to a sell-off, moved away: 0.222 to 0.195 against the real 0.241 (standard error 0.006). |
 | The 10-year's lag with the credit spread's lag | kept | No row counts. H3 moved from -0.435 to -0.600 (real -0.624) and H4 from -0.283 to -0.377 (real -0.473). The credit lag brings R4m to 0.267. |
-| The combination of the kept changes | *to be added when read* | |
+| The two-year path with the oil forecast law, combined | kept | No row counts. RF4, the two-year path's target row (a rate-futures row), moved from +17.9 to -17.6 bp (standard error 0.7) toward the real -44.8, and the oil forecast error at 126 sessions fell from 1.60 to 0.09 (standard error 0.08). This combination became the v23 candidate. |
+| The kept wave changes on that candidate (zero-bound gap, both lags, book depth) | dropped | R4m moved away from its real value: 0.240 to 0.287 against the real 0.241 (standard error 0.006). The zero-bound gap's own construction check also failed on one of its eight histories, whose opening already differed before the gap first bound. The candidate went to the final stage without them. |
+
+## The round's end: the candidate failed one test against v21
+The candidate (the v23 base with the two-year path and the oil forecast law) went through the final stage on held-out histories.
+It passed everything but one test. **No v23 preset is registered this round.**
+
+**What passed:**
+- every graded row on its reading, 152 of 152. One code-path check flagged a module new in this engine, the multi-agent
+  environment, which reads the order-shuffle switch. Nothing graded can reach it, and the graded outputs are identical with the
+  switch on and off. It was reviewed and passed;
+- the rows read in their ruled forms: the 10-year and corporate yields' response to sell-offs, the cycle-turn returns (the
+  recovery 0.03 above its floor) and the option premium in volatility units;
+- the 65-minute return autocorrelation on 128 histories (-0.044 against a floor of -0.05; bounce ratio 1.67 against a ceiling of 2.0);
+- the false-fail grade at 1,080 histories, and the chance of passing on a fresh draw (every graded row at least 0.96; joint 0.85);
+- the exploit search (none found) and the round-trip cost check.
+
+**What failed: the class test against v21, on R2.** The class test compares the candidate with v21, the last shipped preset, on
+270 shared histories. A row where the candidate is worse than v21 counts against it, unless the registered base is just as bad and
+the candidate is no more than 2 standard errors further from the real value than the base.
+
+| R2: the standard deviation of the 10-year Treasury yield's daily change, bp | value |
+|---|---|
+| real | 5.41 |
+| v21 | 5.36 |
+| the registered base | 5.97 |
+| the v23 candidate | 6.00 |
+
+- Both the base and the candidate are worse than v21 (+0.52 and +0.55 further from the real value, standard errors about 0.035).
+- The candidate is 0.034 further than the base (standard error 0.011): **3.1 standard errors, over the 2 allowed.** The row counts.
+- The previous round's candidate was 0.007 further than the base (standard error 0.004), inside the allowance.
+- A materiality floor of 5% of R2's band (0.087 bp) would not have counted a move of 0.034. The test is read without that floor,
+  and applying it after seeing this reading was declined. The result stands as read.
 
 ## Real values that don't reproduce
 Three bond-equity rows have registered real values that we can't reproduce from the public data with the registered method. The
@@ -120,3 +152,4 @@ large companies, and derived 1990-2014 bands with the same rule.
 - **The metaorder impact exponent Q1 stays high.** The kept book-depth change moves Q1 from 0.629 to 0.600, but the real value is
   0.47 to 0.51, so a gap remains.
 - **Three bond-equity real values don't reproduce** as registered (above).
+- **The 10-year yield is too volatile day to day.** R2 is 6.00 bp against the real 5.41, and it is what stopped v23 (above).
