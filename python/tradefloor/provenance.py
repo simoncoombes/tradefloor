@@ -4632,6 +4632,23 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
                   "reading at 0.049. The value was chosen in the project's "
                   "screens against the registered rows and is graded with "
                   "pt-v22's whole vector (validation/pt-v22/).",
+        "pt_v23": "pt-v23's 0.04764 is the dial's documented rule applied "
+                  "to pt-v23's vector: the noise solved to hold the "
+                  "10-year's daily change variance at the reference arm's "
+                  "when the term premium (`treasury_term_premium_sd` 0.0468) "
+                  "and the 2-year's expected path "
+                  "(`treasury_2y_expected_path`) add theirs. Fitted on 64 "
+                  "stored histories of the reference and of each step alone "
+                  "(daily sd 5.98 bp on the reference): the term premium "
+                  "adds 1.032 bp^2, the 2-year 0.391 bp^2 (standard error "
+                  "0.152), and the variance rises 1.081 bp^2 per unit of "
+                  "noise squared. The solve first reproduces the earlier "
+                  "re-solve without the 2-year (0.04802), then gives 0.04764 "
+                  "(delete-one-seed jackknife standard error 0.00020). On 16 "
+                  "held-out histories the paired daily variance against the "
+                  "reference differed by -0.117 bp^2 (standard error 0.359), "
+                  "within two standard errors of zero. Graded with pt-v23's "
+                  "whole vector (validation/pt-v23/).",
         "superseded": "0.025 (2026-09-24, desk rates script, seeds 204-209): "
                       "6.1 bp at 0.03 with the flight to quality on, against "
                       "5.41; 0.025 trimmed it",
@@ -6283,6 +6300,16 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         "inert_through_pt_v20": "unread while `impact_memory_coefficient` is "
                                 "0.0 as shipped, so inert: the memory's slow "
                                 "half-life in open ticks, 0.0 none",
+        "pt_v23": "pt-v23 ships 1560, twice pt-v22's 780. It was screened "
+                  "alone against pt-v22 on 24 fresh paired histories and "
+                  "kept: Q4, a half-day order's price displacement at the "
+                  "close over its peak, moved from 0.556 to 0.585 (paired "
+                  "standard error 0.002) toward the real 0.66, inside its "
+                  "band of 0.55 to 0.8, and no graded row counted against "
+                  "it. That is a screen's reading, not an estimate of the "
+                  "dial with an error bar, so what would determine it is "
+                  "unchanged. Graded with pt-v23's whole vector "
+                  "(validation/pt-v23/).",
     },
     "impact_memory_slow_weight": {
         "kind": "undetermined",
@@ -9957,6 +9984,16 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
                                 "premium and its key are neither stepped, "
                                 "snapshotted nor hashed; at 0.0 it is also "
                                 "left out of the model's digest",
+        "pt_v23": "pt-v23 ships 0.0468, with `treasury_10y_noise` "
+                  "re-solved by the rule above to keep the daily sd. It was "
+                  "screened against pt-v22 on 48 fresh paired histories and "
+                  "kept: the monthly stock-bond correlation H5 moved from "
+                  "-0.355 to -0.315 (paired standard error 0.006) toward the "
+                  "real -0.188. 0.0468 is the step a sensitivity map took "
+                  "from 0.03, not the solve's 0.060, so the solve re-run at "
+                  "pt-v23's vector with its tolerance and a standard error "
+                  "would still determine it. Graded with pt-v23's whole "
+                  "vector (validation/pt-v23/).",
     },
     "treasury_zlb_haven_gain": {
         "kind": "undetermined",
