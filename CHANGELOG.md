@@ -5,8 +5,18 @@ seeds, so several policies share one build of each market. No preset or
 known-answer digest moves. Every exported result now carries a `provenance`
 field that labels it synthetic and names its preset and seeds.
 
+`pt-v23` is registered beside pt-v22, which stays the default. It is pt-v22 with seven
+changes: no drift after news, slower-fading impact, a larger 10-year term
+premium, a tick-spaced maker ladder, the 2-year yield on the expected
+policy path, the oil forecast's path law and the 10-year noise re-solved
+to match. It passes the full grade on held-out histories, and no graded
+row is worse than v21 where pt-v22 was not. Older presets replay bit
+for bit. docs/REALISM.md, "What pt-v23 changes", has the rows
+that moved.
+
 <!-- release-note-ends -->
 
+- `pt-v23` is registered. It sets ten dials over pt-v22: `news_absorption_drift_share` and `news_absorption_drift_half_life` to 0, `impact_memory_slow_half_life` to 1560, `treasury_term_premium_sd` to 0.0468, `market_ladder_tick_spacing`, `treasury_2y_expected_path`, `oil_forecast_path_law`, `oil_path_law_belief_start` and `oil_path_law_zero_return` to 1, and `treasury_10y_noise` to 0.04764, re-solved by its documented rule to hold the 10-year's daily volatility at pt-v22's. On held-out histories every graded row passes (152 of 152), the joint chance of passing a fresh draw is 0.854, and against v21 no row is worse where pt-v22 was not. pt-v22 stays the default. Adding a preset adds a row to the known-answer table: no existing row, preset or digest moves.
 - The run report's replay tier: `ScoredManifest.report()` re-runs the manifest with a read-only harness observer and, once `reproduce()` has matched every recorded field, adds each agent's exposure, transaction costs (per name, totalling the card's `impact_bps`) and price attribution (the twelve factors and each close's dominant driver). A manifest that can't replay gets the file tier with the reason; `replay=False` / `--no-replay` give the file tier alone. The observer is a private context variable, unset in every other run, so no known-answer digest moves.
 - `tf.evaluate(..., record=path)` now records each hand-written agent's decisions: every step's observation digest and what `act()` returned or raised, its refusal lines and its `explain()` answers, losslessly tagged (`tradefloor.recorded`). `ScoredManifest.reproduce()` replays them with no agent code, refusing at the step where the market diverges, so the manifest is `complete`. The recording wrapper passes every call through, so a run with `record=` gives the cards it gives without it, and no known-answer digest moves. A manifest of StrategySpecs alone is unchanged. See docs/SCORED-MANIFEST.md, "Amended 12-01".
 - `validation/REPLICATE.md` is a guide for a first outside re-run of a grade (pt-v21's): a one-second check with no install, the full re-run with `run-box.sh`, measured times and disk on a laptop, and how to report the result. `validation/compare_verdict.py` (standard library) compares a re-run's verdict with the published one. A verdict file records the paths and date of its run, so it can't match byte for byte. The script hashes the decision instead (what was graded, and each row's pass or fail), which must match exactly, and matches the values to a relative 1e-9. The page publishes pt-v20's and pt-v21's decision digests, and a test holds them to the committed verdicts.
