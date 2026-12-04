@@ -483,27 +483,28 @@ agree`, and a run started with the default `unverified` never produces it.
 
 The seven steps above run on a release branch off `main`, not on `main` and
 not on `dev`. `main` is protected: a pull request is the only way in, it must
-pass the determinism gate on all five targets and the documentation build,
-and only the owner merges. `dev` is protected the same way, minus the docs
-build.
+pass the determinism gate on all five targets and the suite, and only the
+owner merges. `dev` is protected the same way.
 
 That changes the order this used to describe. The old sequence merged to
 `main` and then dispatched the gate against it, which cannot happen now: the
 gate has to be green BEFORE the merge, because it is what admits the merge.
 
-1. **Branch from `main`.** `release/X.Y.Z`. The version bump, the changelog
-   section and the rebuilt site all belong on it.
+1. **Branch from `main`.** `release/X.Y.Z`. The version bump and the
+   changelog section belong on it. The documentation site is released from
+   its own repository after the tag (step 5), not on this branch.
 2. **Push the branch.** A cloud remeasure clones by branch name, so anything
    the release needs must be on the remote before the run is launched.
 3. **Open the pull request into `main`.** Push fires the determinism gate at
    two targets; the required check is the five-target run, so dispatch it
    explicitly against the BRANCH:
    `gh workflow run determinism.yml --ref release/X.Y.Z -f targets=all`.
-4. **Wait for both required checks**, `all targets agree` and `build`. Read
+4. **Wait for both required checks**, `all targets agree` and `the suite is
+   green`. Read
    the run you started; the newest in the list is often a different one. See
    step 7.
-5. **Merge the pull request.** Pages serves from `main/docs`, so this is the
-   step that publishes the site. Nothing before it is visible to a reader.
+5. **Merge the pull request.** Nothing reaches a user yet: the tag (step 7)
+   is what publishes, to PyPI and crates.io.
 6. **Check the tag target is the merged commit.** `git rev-parse origin/main`
    against the merge commit, compared rather than assumed. A squash merge
    makes a NEW commit, so the SHA that passed the gate differs from the one
