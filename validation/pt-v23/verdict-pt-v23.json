@@ -1,0 +1,6277 @@
+{
+ "grade": "pt-v23, stage B: the registration's check on held-out histories, before its exam grade",
+ "arm": "V23C-R2H",
+ "criteria": "validation/pt-v21/programme/longrun/CRITERIA.md (adopted 2026-09-23; C4a and C4b added 2026-09-24; C5-C8 registered 2026-09-24); the pt-v22 rows registered in validation/pt-v22/programme/ptv22-registration-23-DRAFT.md (the twenty-third registration)",
+ "rows": [
+  {
+   "group": "registered",
+   "id": "A1",
+   "value": [
+    100.1,
+    98.0
+   ],
+   "pass": true,
+   "usage": 0.625,
+   "note": "2008 at +19%",
+   "value_text": "100 / 98",
+   "real_text": "84 / 95",
+   "real": [
+    84.3,
+    94.5
+   ],
+   "words": "worst month's volatility in the 2008 and 2020 replays within 30% of real",
+   "rule": "within 30%",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "A1:covid",
+     "value": 98.03698108658044,
+     "band": [
+      66.15068836931293,
+      122.8512784001526
+     ],
+     "se": 0.4236304000825871,
+     "distance_se": 58.575346124203044
+    },
+    {
+     "id": "A1:gfc",
+     "value": 100.05196807170364,
+     "band": [
+      58.97923195421554,
+      109.53285934354317
+     ],
+     "se": 0.43236599267401526,
+     "distance_se": 21.927930115881466
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 21.927930115881466,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "A2",
+   "value": [
+    0.442,
+    0.353
+   ],
+   "pass": true,
+   "usage": 0.739,
+   "note": "2008 at -22%",
+   "value_text": "0.44 / 0.35",
+   "real_text": "0.57 / 0.34",
+   "real": [
+    0.568,
+    0.339
+   ],
+   "words": "maximum drawdown in the 2008 and 2020 replays within 30% of real",
+   "rule": "within 30%",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "A2:covid",
+     "value": 0.35329893237600096,
+     "band": [
+      0.23747472001857287,
+      0.4410244800344925
+     ],
+     "se": 0.002853443588868713,
+     "distance_se": 30.743746959186094
+    },
+    {
+     "id": "A2:gfc",
+     "value": 0.44181625255097196,
+     "band": [
+      0.3974277141994097,
+      0.7380800406560467
+     ],
+     "se": 0.004073863599893443,
+     "distance_se": 10.895931408386696
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 10.895931408386696,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "A3",
+   "value": [
+    0.813,
+    0.863
+   ],
+   "pass": true,
+   "usage": 0.433,
+   "note": "2008 at +0.06",
+   "value_text": "0.81 / 0.86",
+   "real_text": "0.75 / 0.87",
+   "real": [
+    0.748,
+    0.872
+   ],
+   "words": "peak stock correlation in the 2008 and 2020 replays within 0.15 of real",
+   "rule": "within 0.15",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "A3:covid",
+     "value": 0.8630709738727546,
+     "band": [
+      0.7222461043400027,
+      1.0222461043400026
+     ],
+     "se": 0.0010801752917319201,
+     "distance_se": 130.37223736802716
+    },
+    {
+     "id": "A3:gfc",
+     "value": 0.8131148532058734,
+     "band": [
+      0.5981756463175977,
+      0.8981756463175977
+     ],
+     "se": 0.0010784357844263633,
+     "distance_se": 78.87423093714335
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 78.87423093714335,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "B1",
+   "value": 0.072,
+   "pass": true,
+   "usage": 0.176,
+   "note": "0.88x",
+   "value_text": "7.2%",
+   "real_text": "8.2%",
+   "real": 0.082,
+   "words": "share of sessions with the VIX above 30",
+   "rule": "1/2x to 2x",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0012615103381793322,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 24.92041038148758,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "registered",
+   "id": "B2",
+   "value": 25,
+   "pass": true,
+   "usage": 0.179,
+   "note": "1.13x",
+   "value_text": "25",
+   "real_text": "22",
+   "real": 22,
+   "words": "mean length of a fear spell above VIX 30, sessions",
+   "rule": "1/2x to 2x",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.2834789821721062,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 48.969086584046124,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "registered",
+   "id": "B3",
+   "value": 1.72,
+   "pass": true,
+   "usage": 0.577,
+   "note": "1.49x",
+   "value_text": "1.72",
+   "real_text": "1.16",
+   "real": 1.16,
+   "words": "20% bear markets per decade",
+   "rule": "1/2x to 2x",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.024046638711747913,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 21.804343638910378,
+   "pass_chance": 0.9999999999938602,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "registered",
+   "id": "B4",
+   "value": 4.57,
+   "pass": true,
+   "usage": 0.683,
+   "note": "1.61x",
+   "value_text": "4.57",
+   "real_text": "2.84",
+   "real": 2.84,
+   "words": "10% corrections per decade",
+   "rule": "1/2x to 2x",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.04734272207354931,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 57.84672826621892,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "registered",
+   "id": "B5",
+   "value": 7.6,
+   "pass": true,
+   "usage": 0.288,
+   "note": "1.22x",
+   "value_text": "7.6",
+   "real_text": "6.2",
+   "real": 6.2,
+   "words": "sessions down more than 5% per decade",
+   "rule": "1/2x to 2x",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.17147302994931884,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 26.006914310380555,
+   "pass_chance": 0.9999999999999656,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "registered",
+   "id": "B6",
+   "value": 0.308,
+   "pass": true,
+   "usage": 0.084,
+   "note": "0.94x",
+   "value_text": "30.8%",
+   "real_text": "32.6%",
+   "real": 0.326,
+   "words": "share of sessions with the VIX under 15",
+   "rule": "1/2x to 2x",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.002557661692510042,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 56.53853704867154,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "registered",
+   "id": "B7",
+   "value": 18.7,
+   "pass": true,
+   "usage": 0.149,
+   "note": "+3%",
+   "value_text": "18.7",
+   "real_text": "18.1",
+   "real": 18.1,
+   "words": "index annual volatility, %",
+   "rule": "within 20%",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.09237604307034011,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 33.36863973009795,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "registered",
+   "id": "B8",
+   "value": 6.8,
+   "pass": true,
+   "usage": 0.272,
+   "note": "+0.5 points",
+   "value_text": "6.8",
+   "real_text": "6.25",
+   "real": 6.25,
+   "words": "long-run index return, % a year",
+   "rule": "within 2 points of the honest target",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.15646192295038858,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 9.301736376236235,
+   "pass_chance": 0.9987490696124497,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "registered",
+   "id": "C1",
+   "value": 1.02,
+   "pass": true,
+   "usage": 0.046,
+   "note": "1.02x",
+   "value_text": "1.02x",
+   "real_text": "1.0x",
+   "real": 1.0,
+   "words": "crash rate in years 3-21 against years 1-2",
+   "rule": "2/3x to 1.5x",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.045955166670481225,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 7.658745772082657,
+   "pass_chance": 0.9999998285403783,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "registered",
+   "id": "C2",
+   "value": 8,
+   "pass": true,
+   "usage": 0.889,
+   "note": "8 of 270",
+   "value_text": "8 of 270",
+   "real_text": "0",
+   "real": 0,
+   "words": "histories touching the VIX ceiling, of 30",
+   "rule": "at most 1",
+   "rule_applied": "at most 9 of 270 (1 per 30)",
+   "words_applied": "histories touching the VIX ceiling, of 270",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "C2",
+     "value": 8.0,
+     "band": [
+      null,
+      9.0
+     ],
+     "se": 5.733503338297199,
+     "distance_se": 0.17441343293906433
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 0.17441343293906433,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "C3",
+   "value": 0.2,
+   "pass": true,
+   "usage": 0.011,
+   "note": "+0.2 bp",
+   "value_text": "+0bp",
+   "real_text": "~0",
+   "real": 0.0,
+   "words": "edge from reading a headline 5 ticks late, bp",
+   "rule": "under 20 bp",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "C3",
+     "value": 0.21493616001423624,
+     "band": [
+      -20.0,
+      20.0
+     ],
+     "se": 1.4969169016618857,
+     "distance_se": 13.21720919713063
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (box-se.json), 1 sub-reading(s)"
+   },
+   "distance_se": 13.21720919713063,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "C4a",
+   "value": [
+    -0.048,
+    2.01
+   ],
+   "pass": true,
+   "usage": 0.962,
+   "note": "-0.048, Roll 2.0x",
+   "value_text": "-0.048 / 2.0x",
+   "real_text": "~0 (Roll)",
+   "real": [
+    0.0,
+    1.0
+   ],
+   "words": "65-minute lag-1 autocorrelation of print returns, median name; Roll spread over quoted",
+   "rule": "at or above -0.05, or Roll at most 2x quoted",
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "registered stop, no margin (C4a)",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "C4b",
+   "value": [
+    -2.8,
+    8
+   ],
+   "pass": true,
+   "usage": 0.571,
+   "note": "momentum_5day_daily -2.8 pts, 8 of 20",
+   "value_text": "-2.8 pts, 8/20",
+   "real_text": "~0",
+   "real": [
+    0.0,
+    10
+   ],
+   "words": "the price-only rule furthest over its line on tf-suite-2026.1 (named in `worst`): median points over buy-and-hold, markets beaten of 20",
+   "rule": "every rule at most +5 points and 14 of 20",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "C4b:mean_reversion_1day:median_excess",
+     "value": -20.038432259093568,
+     "band": [
+      null,
+      5.0
+     ],
+     "se": 2.9500732364415656,
+     "distance_se": 8.487393448338727
+    },
+    {
+     "id": "C4b:mean_reversion_1day:wins",
+     "value": 1.0,
+     "band": [
+      null,
+      14.0
+     ],
+     "se": 0.9417613589591656,
+     "distance_se": 13.803921637183752
+    },
+    {
+     "id": "C4b:mean_reversion_1step:median_excess",
+     "value": -33.96877222890545,
+     "band": [
+      null,
+      5.0
+     ],
+     "se": 4.216409990675844,
+     "distance_se": 9.24216864941523
+    },
+    {
+     "id": "C4b:mean_reversion_1step:wins",
+     "value": 1.0,
+     "band": [
+      null,
+      14.0
+     ],
+     "se": 0.9417613589591656,
+     "distance_se": 13.803921637183752
+    },
+    {
+     "id": "C4b:mean_reversion_5day_daily:median_excess",
+     "value": -5.663653396139893,
+     "band": [
+      null,
+      5.0
+     ],
+     "se": 1.712245109557149,
+     "distance_se": 6.227877852662061
+    },
+    {
+     "id": "C4b:mean_reversion_5day_daily:wins",
+     "value": 5.0,
+     "band": [
+      null,
+      14.0
+     ],
+     "se": 1.8844666638875978,
+     "distance_se": 4.775887083846457
+    },
+    {
+     "id": "C4b:momentum_1day:median_excess",
+     "value": -19.794931546343967,
+     "band": [
+      null,
+      5.0
+     ],
+     "se": 2.755798081008111,
+     "distance_se": 8.997368753981286
+    },
+    {
+     "id": "C4b:momentum_1day:wins",
+     "value": 0.0,
+     "band": [
+      null,
+      14.0
+     ],
+     "se": 0.0,
+     "distance_se": null
+    },
+    {
+     "id": "C4b:momentum_1step:median_excess",
+     "value": -43.71851938655823,
+     "band": [
+      null,
+      5.0
+     ],
+     "se": 4.820204553614958,
+     "distance_se": 10.107147703933293
+    },
+    {
+     "id": "C4b:momentum_1step:wins",
+     "value": 0.0,
+     "band": [
+      null,
+      14.0
+     ],
+     "se": 0.0,
+     "distance_se": null
+    },
+    {
+     "id": "C4b:momentum_5day_daily:median_excess",
+     "value": -2.7557011948374566,
+     "band": [
+      null,
+      5.0
+     ],
+     "se": 3.559507737485376,
+     "distance_se": 2.1788690366259726
+    },
+    {
+     "id": "C4b:momentum_5day_daily:wins",
+     "value": 8.0,
+     "band": [
+      null,
+      14.0
+     ],
+     "se": 2.1703792924594008,
+     "distance_se": 2.7644937550067583
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 12 sub-reading(s)"
+   },
+   "distance_se": 2.1788690366259726,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "C5",
+   "value": [
+    0.9578
+   ],
+   "band": [
+    [
+     0.8,
+     1.05
+    ]
+   ],
+   "pass": true,
+   "usage": 0.262,
+   "note": "0.958",
+   "value_text": "0.958",
+   "real": [
+    0.9242
+   ],
+   "words": "stock-level (idiosyncratic) variance ratio at 60 sessions, median name, 30 histories of 2,660 sessions",
+   "rule": "in 0.80 to 1.05",
+   "words_applied": "stock-level (idiosyncratic) variance ratio at 60 sessions, median name, 90 histories of 2,660 sessions (three seed sets of 30; the median over the histories)",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.002332495087526088,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 39.44274116245962,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "registered",
+   "id": "C6",
+   "value": [
+    0.0045,
+    -0.0006
+   ],
+   "band": [
+    [
+     -0.03,
+     0.05
+    ],
+    [
+     -0.03,
+     0.05
+    ]
+   ],
+   "pass": true,
+   "usage": 0.265,
+   "note": "+0.005 / -0.001",
+   "value_text": "+0.005 / -0.001",
+   "real": [
+    0.0093,
+    0.0093
+   ],
+   "words": "rank IC of the value signal on published fundamentals against the next 20 sessions: whole history, first 60 sessions",
+   "rule": "both in -0.03 to +0.05",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "C6:0",
+     "value": 0.004522635747760758,
+     "band": [
+      -0.03,
+      0.05
+     ],
+     "se": 0.0015222962134173498,
+     "distance_se": 22.678001458245827
+    },
+    {
+     "id": "C6:1",
+     "value": -0.0006070534087222152,
+     "band": [
+      -0.03,
+      0.05
+     ],
+     "se": 0.004209227038334243,
+     "distance_se": 6.9829796120737955
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 6.9829796120737955,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "C7",
+   "value": [
+    -0.0028,
+    -0.0015
+   ],
+   "band": [
+    [
+     -0.04,
+     0.095
+    ],
+    [
+     -0.02,
+     0.1
+    ]
+   ],
+   "pass": true,
+   "usage": 0.692,
+   "note": "-0.003 / -0.001",
+   "value_text": "-0.003 / -0.001",
+   "real": [
+    0.0267,
+    0.0413
+   ],
+   "words": "rank IC of 12-1 and 6-1 month momentum against the next 20 sessions",
+   "rule": "12-1 in -0.04 to +0.095, 6-1 in -0.02 to +0.10",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "C7:0",
+     "value": -0.0027780520720186988,
+     "band": [
+      -0.04,
+      0.095
+     ],
+     "se": 0.0020545948432807086,
+     "distance_se": 18.116441813192978
+    },
+    {
+     "id": "C7:1",
+     "value": -0.0014984694381356771,
+     "band": [
+      -0.02,
+      0.1
+     ],
+     "se": 0.001200351882389894,
+     "distance_se": 15.413422374968814
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 15.413422374968814,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "C8",
+   "value": [
+    -1.0278
+   ],
+   "band": [
+    [
+     -6.4,
+     2.9
+    ]
+   ],
+   "pass": true,
+   "usage": 0.155,
+   "note": "-1.0",
+   "value_text": "-1.0",
+   "real": [
+    -1.7388
+   ],
+   "words": "Lo-MacKinlay one-day loser-minus-winner book, bp a day",
+   "rule": "in -6.4 to +2.9",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0516728490924715,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 75.47483965942594,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "registered",
+   "id": "D2",
+   "value": [
+    0.3866,
+    146.5
+   ],
+   "band": [
+    [
+     0.237,
+     0.441
+    ],
+    [
+     63,
+     252
+    ]
+   ],
+   "pass": true,
+   "usage": 0.467,
+   "note": "0.387 / 146.500",
+   "value_text": "0.387 / 146.5",
+   "real": [
+    0.339,
+    126
+   ],
+   "words": "the driven 2020-21 market: the index's maximum drawdown and the sessions from the pre-crash high back to it, medians over histories (driven2020.py)",
+   "rule": "drawdown in 0.237 to 0.441 and sessions in 63 to 252",
+   "words_applied": "the driven 2020-21 market: the index's maximum drawdown and the sessions from the pre-crash high back to it, medians over histories",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "D2:0",
+     "value": 0.386596908104751,
+     "band": [
+      0.237,
+      0.441
+     ],
+     "se": 0.004145906466155992,
+     "distance_se": 13.12212234872017
+    },
+    {
+     "id": "D2:1",
+     "value": 146.5,
+     "band": [
+      63,
+      252
+     ],
+     "se": 15.066188768962474,
+     "distance_se": 5.542211190929488
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 5.542211190929488,
+   "pass_chance": 0.9966666666666667,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "F1",
+   "value": [
+    0.3846,
+    29.5
+   ],
+   "band": [
+    [
+     0.237,
+     0.441
+    ],
+    [
+     12,
+     46
+    ]
+   ],
+   "pass": true,
+   "usage": 0.447,
+   "note": "0.385 / 29.500",
+   "value_text": "0.385 / 29.5",
+   "real": [
+    0.339,
+    23
+   ],
+   "words": "the driven 2020 path's fast crash: the high to the lowest close within 60 sessions, and the sessions it took (driven2020.py)",
+   "rule": "drop in 0.237 to 0.441 within 12 to 46 sessions",
+   "words_applied": "the driven 2020 path's fast crash: the high to the lowest close within 60 sessions, and the sessions it took",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "F1:0",
+     "value": 0.3846091945733714,
+     "band": [
+      0.237,
+      0.441
+     ],
+     "se": 0.004021013461142079,
+     "distance_se": 14.024028014721459
+    },
+    {
+     "id": "F1:1",
+     "value": 29.5,
+     "band": [
+      12,
+      46
+     ],
+     "se": 1.7145475922522677,
+     "distance_se": 9.623529888910948
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 9.623529888910948,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "L1",
+   "value": [
+    71.5
+   ],
+   "band": [
+    [
+     1,
+     136
+    ]
+   ],
+   "pass": true,
+   "usage": 0.044,
+   "note": "+72",
+   "value_text": "+72",
+   "real": [
+    68
+   ],
+   "words": "look-through: sessions from the index's trough to the aggregate earnings level's trough on the driven 2020 path (driven2020.py)",
+   "rule": "lead in 1 to 136 sessions",
+   "words_applied": "look-through: sessions from the index's trough to the aggregate earnings level's trough on the driven 2020 path",
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "C10",
+   "value": [
+    0.2803,
+    0.5778,
+    1.2332,
+    0.765
+   ],
+   "pass": true,
+   "usage": 0.867,
+   "note": "worst rule out63_after_gdp_growth_p95_down",
+   "value_text": "+0.28, 0.58 / +1.2, +0.8",
+   "real_text": "-2.0 / -5.9, +4.3",
+   "real": [
+    -2.0,
+    0.324,
+    -5.9,
+    4.3
+   ],
+   "words": "timing rules on published macro data against buy-and-hold, and the drift after a published turn (c10.py)",
+   "rule": "every rule at most +1.0 point a year and ahead in at most 2/3; drifts no larger than the S&P's after NBER turns",
+   "words_applied": "timing rules on published macro data against buy-and-hold, and the drift after a published turn",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "C10:drift_contraction",
+     "value": 1.233220498414004,
+     "band": [
+      -5.9,
+      null
+     ],
+     "se": 0.49123658942625886,
+     "distance_se": 14.520947038463216
+    },
+    {
+     "id": "C10:drift_recovery",
+     "value": 0.7649668867190422,
+     "band": [
+      null,
+      4.3
+     ],
+     "se": 0.18568699990645127,
+     "distance_se": 19.037590757898506
+    },
+    {
+     "id": "C10:median_excess",
+     "value": 0.2802925376019965,
+     "band": [
+      null,
+      1.0
+     ],
+     "se": 0.059739609151479356,
+     "distance_se": 12.047408287742055
+    },
+    {
+     "id": "C10:share_ahead",
+     "value": 0.5777777777777777,
+     "band": [
+      null,
+      0.6666666666666666
+     ],
+     "se": 0.02243984771933145,
+     "distance_se": 3.961207313020802
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (cluster-ga.json), 4 sub-reading(s)"
+   },
+   "distance_se": 3.961207313020802,
+   "pass_chance": 0.998,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "R5",
+   "value": [
+    0.2191
+   ],
+   "band": [
+    [
+     0.178,
+     0.33
+    ]
+   ],
+   "pass": true,
+   "usage": 0.46,
+   "note": "0.219",
+   "value_text": "0.219",
+   "real": [
+    0.254
+   ],
+   "words": "the driven 2022 market: the index's maximum drawdown (driven2022.py)",
+   "rule": "drawdown in 0.178 to 0.330",
+   "words_applied": "the driven 2022 market: the index's maximum drawdown",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "R5",
+     "value": 0.21907695480889694,
+     "band": [
+      0.178,
+      0.33
+     ],
+     "se": 0.0037305571077310097,
+     "distance_se": 11.010943841007348
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 11.010943841007348,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "R7a",
+   "value": [
+    1.7074,
+    2.7831
+   ],
+   "pass": true,
+   "usage": 0.557,
+   "note": "hike +1.7 of 5.0, cut +2.8 of 5.0",
+   "value_text": "+1.7 / +2.8",
+   "real_text": "0 / 0",
+   "real": [
+    0.0,
+    0.0
+   ],
+   "words": "the equal-weight index's mean log move from the first price readable after a changed policy rate to the end of the first 65-minute bar, less the mean first bar of all days, bp: after a hike, after a cut (r7_event.py)",
+   "rule": "each within 5 bp, or 2 se where wider",
+   "words_applied": "the equal-weight index's mean log move from the first price readable after a changed policy rate to the end of the first 65-minute bar, less the mean first bar of all days, bp: after a hike, after a cut",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "R7a:cut",
+     "value": 2.7830861473876762,
+     "band": [
+      -5.0,
+      5.0
+     ],
+     "se": 0.7334750000672569,
+     "distance_se": 3.022480455924253
+    },
+    {
+     "id": "R7a:hike",
+     "value": 1.7073656936144341,
+     "band": [
+      -5.0,
+      5.0
+     ],
+     "se": 0.4159923687575354,
+     "distance_se": 7.915131511233815
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (box-se.json), 2 sub-reading(s)"
+   },
+   "distance_se": 3.022480455924253,
+   "pass_chance": null,
+   "pass_chance_basis": "no stage-B row: outside the joint"
+  },
+  {
+   "group": "registered",
+   "id": "R7b",
+   "value": [
+    -0.8303,
+    2.0
+   ],
+   "pass": true,
+   "usage": 0.1,
+   "note": "-0.83 pts, 2 of 30",
+   "value_text": "-0.83, 2/30",
+   "real_text": "0, <=20/30",
+   "real": [
+    0.0,
+    15
+   ],
+   "words": "the audit's rate-news agent through tf.evaluate: mean annual excess over holding in points, histories ahead (r7_eval.py)",
+   "rule": "at most 0 points a year, ahead in at most 20 of 30",
+   "words_applied": "the audit's rate-news agent through tf.evaluate: mean annual excess over holding in points, histories ahead",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "R7b:ahead",
+     "value": 2.0,
+     "band": [
+      null,
+      20.0
+     ],
+     "se": 2.7611930561890765,
+     "distance_se": 6.518921217643184
+    },
+    {
+     "id": "R7b:mean",
+     "value": -0.8302930005260218,
+     "band": [
+      null,
+      0.0
+     ],
+     "se": 0.06319585589489796,
+     "distance_se": 13.138408979014311
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 6.518921217643184,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "S1a",
+   "value": [
+    0.8221
+   ],
+   "band": [
+    [
+     0.45,
+     1.0
+    ]
+   ],
+   "pass": true,
+   "usage": 0.353,
+   "note": "0.82",
+   "value_text": "0.82",
+   "real": [
+    0.62
+   ],
+   "words": "the packaged recession: share of the index's paired log fall, at its lowest, won back 252 sessions later, mean over seeds (recession_rows.py)",
+   "rule": "in 45% to 100%",
+   "words_applied": "the packaged recession: share of the index's paired log fall, at its lowest, won back 252 sessions later, mean over seeds",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "S1a",
+     "value": 0.8221208901099705,
+     "band": [
+      0.45,
+      1.0
+     ],
+     "se": 0.020360904872064555,
+     "distance_se": 8.736306711696402
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 8.736306711696402,
+   "pass_chance": 0.994,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "S2",
+   "value": [
+    68.3825
+   ],
+   "band": [
+    [
+     25.0,
+     80.0
+    ]
+   ],
+   "pass": true,
+   "usage": 0.578,
+   "note": "+68.4",
+   "value_text": "+68.4",
+   "real": [
+    69.0
+   ],
+   "words": "the packaged recession: the index's own rise in the 252 sessions after its low, per cent, mean over seeds (recession_rows.py)",
+   "rule": "in +25% to +80%",
+   "words_applied": "the packaged recession: the index's own rise in the 252 sessions after its low, per cent, mean over seeds",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "S2",
+     "value": 68.38249810579141,
+     "band": [
+      25.0,
+      80.0
+     ],
+     "se": 1.8853065262263045,
+     "distance_se": 6.162128933729724
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 6.162128933729724,
+   "pass_chance": 0.9953333333333333,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "S1b",
+   "value": [
+    180.0
+   ],
+   "pass": true,
+   "usage": 0.0,
+   "note": "180 of 180",
+   "value_text": "180/180",
+   "real_text": "all seeds",
+   "real": [
+    180
+   ],
+   "words": "the packaged recession: seeds whose cycle has left contraction and trough within 24 months of the onset (recession_rows.py)",
+   "rule": "every seed",
+   "words_applied": "the packaged recession: seeds whose cycle has left contraction and trough within 24 months of the onset",
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "V1",
+   "value": [
+    0.9023,
+    0.878
+   ],
+   "band": [
+    [
+     0.75,
+     1.15
+    ],
+    [
+     0.55,
+     1.2
+    ]
+   ],
+   "pass": true,
+   "usage": 0.238,
+   "note": "0.90 / 0.88",
+   "value_text": "0.90 / 0.88",
+   "real": [
+    0.93,
+    0.87
+   ],
+   "words": "the index's variance ratio at two and five years relative to one, years 2-21 of the pooled free histories (v1.py)",
+   "rule": "2y/1y in 0.75 to 1.15 and 5y/1y in 0.55 to 1.20",
+   "words_applied": "the index's variance ratio at two and five years relative to one, years 2-21 of the pooled free histories",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "V1:0",
+     "value": 0.9023391461698316,
+     "band": [
+      0.75,
+      1.15
+     ],
+     "se": 0.006586395282045046,
+     "distance_se": 23.12936585891197
+    },
+    {
+     "id": "V1:1",
+     "value": 0.8780436616677522,
+     "band": [
+      0.55,
+      1.2
+     ],
+     "se": 0.016463550766892692,
+     "distance_se": 19.5557047741903
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 19.5557047741903,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "C9",
+   "value": [
+    0.4835,
+    0.4376
+   ],
+   "pass": true,
+   "usage": 0.443,
+   "note": "0.484 / 0.438",
+   "value_text": "0.484 / 0.438",
+   "real_text": "0.5 / 0.5",
+   "real": [
+    0.5,
+    0.5
+   ],
+   "words": "the cost of size in the agent-facing book: exponent and coefficient of the average cost against Q/V, in sigma units (impact_curve.py)",
+   "rule": "exponent in 0.4 to 0.7 and coefficient in 0.33 to 0.67",
+   "words_applied": "the cost of size in the agent-facing book: exponent and coefficient of the average cost against Q/V, in sigma units",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "C9:0",
+     "value": 0.4835233011494004,
+     "band": [
+      0.4,
+      0.7
+     ],
+     "se": 0.020221091355798176,
+     "distance_se": 4.130504119672601
+    },
+    {
+     "id": "C9:1",
+     "value": 0.4376272424274306,
+     "band": [
+      0.33,
+      0.67
+     ],
+     "se": 0.026739963853418057,
+     "distance_se": 4.024958411216142
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (se-c9.json), 2 sub-reading(s)"
+   },
+   "distance_se": 4.024958411216142,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "R1",
+   "value": [
+    5.3813
+   ],
+   "band": [
+    [
+     3.65,
+     6.8
+    ]
+   ],
+   "pass": true,
+   "usage": 0.099,
+   "note": "5.38",
+   "value_text": "5.38",
+   "real": [
+    5.226
+   ],
+   "words": "sd of the 2-year Treasury yield's daily change, bp (FRED DGS2 2015-2025)",
+   "rule": "in 3.65 to 6.80",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.012846043489469171,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 110.53987176394634,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "registered",
+   "id": "R2",
+   "value": [
+    5.8935
+   ],
+   "band": [
+    [
+     4.54,
+     6.27
+    ]
+   ],
+   "pass": true,
+   "usage": 0.565,
+   "note": "5.89",
+   "value_text": "5.89",
+   "real": [
+    5.406
+   ],
+   "words": "sd of the 10-year Treasury yield's daily change, bp (FRED DGS10)",
+   "rule": "in 4.54 to 6.27",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.01911029391017661,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 19.884571204718224,
+   "pass_chance": 0.9999999999395932,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "registered",
+   "id": "R4",
+   "value": [
+    0.284
+   ],
+   "band": [
+    [
+     0.15,
+     0.39
+    ]
+   ],
+   "pass": true,
+   "usage": 0.117,
+   "note": "graded on the held close; last print reported",
+   "value_text": "+0.284",
+   "real": [
+    0.272
+   ],
+   "words": "daily correlation of the roster index with an IG bond's return (minus the corporate yield's change; SPY against LQD)",
+   "rule": "in +0.15 to +0.39",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.004267362006704405,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (text) (the grade reads 1080)"
+   },
+   "distance_se": 24.83970186580483,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "registered",
+   "id": "B9",
+   "value": [
+    16.5418,
+    1.3614
+   ],
+   "band": [
+    [
+     13.9,
+     20.9
+    ],
+    [
+     0.6667,
+     1.5
+    ]
+   ],
+   "pass": true,
+   "usage": 0.667,
+   "note": "16.54 / 1.36",
+   "value_text": "16.54 / 1.36",
+   "real": [
+    17.4,
+    1.0
+   ],
+   "words": "sd of annual index log returns, years 2-21, per cent; the start-up drift: sd of the first 60 sessions' index return over the steady state's, across 50 markets",
+   "rule": "annual within 20% of 17.4; start-up 2/3x to 1.5x",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "B9:0",
+     "value": 16.541837348203927,
+     "band": [
+      13.9,
+      20.9
+     ],
+     "se": 0.10764351184791261,
+     "distance_se": 24.54246710137557
+    },
+    {
+     "id": "B9:1",
+     "value": 1.3613632636981015,
+     "band": [
+      0.6667,
+      1.5
+     ],
+     "se": 0.1122785008498561,
+     "distance_se": 1.234757636168387
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 1.234757636168387,
+   "pass_chance": 0.9835,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "registered",
+   "id": "D1",
+   "value": "all",
+   "pass": true,
+   "usage": 0.0,
+   "value_text": "in",
+   "real_text": "--",
+   "real": "all",
+   "words": "ruled bands of the one-year realism table in, on all four cells",
+   "rule": "every band in",
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 0.9900355034033116,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "DV3",
+   "value": 1.8934853508598182,
+   "band": [
+    1.3,
+    2.5
+   ],
+   "pass": true,
+   "usage": 0.011,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.009578823833596794,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 61.95806094462515,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "DV4",
+   "value": 2.366199865947838,
+   "band": [
+    1.8,
+    3.4
+   ],
+   "pass": true,
+   "usage": 0.292,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.007732838324701667,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 73.22018671193177,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "DV5",
+   "value": 0.8517096066970702,
+   "band": [
+    0.56,
+    1.04
+   ],
+   "pass": true,
+   "usage": 0.215,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0011107606927144018,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 169.51481497134952,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "DV6",
+   "value": 3.4971511437096963,
+   "band": [
+    -2.1,
+    3.9
+   ],
+   "pass": true,
+   "usage": 0.866,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.13000911032728893,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (jack-ga48.json), 1 sub-reading(s)"
+   },
+   "distance_se": 3.0986202065082944,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "DV7sd",
+   "value": 5.714823895045646,
+   "band": [
+    3.6,
+    14.2
+   ],
+   "pass": true,
+   "usage": 0.601,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.04628010048227943,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 45.69618200927217,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "DV7cut",
+   "value": 0.15750487329434698,
+   "band": [
+    0.045,
+    0.18
+   ],
+   "pass": true,
+   "usage": 0.667,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.003029640864684812,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (jack-ga48.json), 1 sub-reading(s)"
+   },
+   "distance_se": 7.425014287293516,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "DV8",
+   "value": 0.9691722533588507,
+   "band": [
+    0.8,
+    1.05
+   ],
+   "pass": true,
+   "usage": 0.353,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0006052063650419895,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 133.55402604786133,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "CV1",
+   "value": -0.9264200270311076,
+   "band": [
+    -1.75,
+    -0.8
+   ],
+   "pass": true,
+   "usage": 0.734,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.009080001645400043,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 13.922907942990554,
+   "pass_chance": 0.9999999999999989,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "CV3",
+   "value": -0.7870404899634219,
+   "band": [
+    -1.3,
+    -0.35
+   ],
+   "pass": true,
+   "usage": 0.08,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.026130474463677177,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 16.72531781123732,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "V2",
+   "value": 0.7910528616694306,
+   "band": [
+    0.74,
+    0.92
+   ],
+   "pass": true,
+   "usage": 0.433,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0021787894897531386,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 23.431755068368247,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "V3",
+   "value": 1.0630511463844796,
+   "band": [
+    0.42,
+    1.67
+   ],
+   "pass": true,
+   "usage": 0.029,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.03410004760687855,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 17.7990617670894,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "B10",
+   "value": 1.6800335423535127,
+   "band": [
+    1.45,
+    2.3
+   ],
+   "pass": true,
+   "usage": 0.459,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.013715762734303052,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 16.77147285277836,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "B11",
+   "value": 1.5029208997933556,
+   "band": [
+    1.25,
+    2.0
+   ],
+   "pass": true,
+   "usage": 0.326,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.004937726024885018,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 51.222141228308686,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "B12",
+   "value": 0.6074866310160428,
+   "band": [
+    0.45,
+    0.85
+   ],
+   "pass": true,
+   "usage": 0.213,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.00734812975446863,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 21.43220605491761,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "H1",
+   "value": -0.5041146187058577,
+   "band": [
+    -0.69,
+    -0.13
+   ],
+   "pass": true,
+   "usage": 0.336,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0053238689495710935,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 34.915469004757846,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "H2",
+   "value": 0.00565843621399177,
+   "band": [
+    null,
+    0.2
+   ],
+   "pass": true,
+   "usage": 0.028,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0009630089794617569,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 201.80659571277232,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "H3",
+   "value": -0.4393165975481111,
+   "band": [
+    -0.84,
+    -0.4
+   ],
+   "pass": true,
+   "usage": 0.821,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.00569899915929149,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 6.898860036504897,
+   "pass_chance": 0.9999983048979098,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "H4",
+   "value": -0.27395461365376456,
+   "band": [
+    -0.94,
+    -0.24
+   ],
+   "pass": true,
+   "usage": 0.903,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.00274520325943457,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 12.368706592880194,
+   "pass_chance": 0.999999999999339,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "H5",
+   "value": -0.295492997050623,
+   "band": [
+    -0.35,
+    -0.02
+   ],
+   "pass": true,
+   "usage": 0.67,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.004180240547770581,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 13.039202487628815,
+   "pass_chance": 0.9999999999999328,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "VC1",
+   "value": 0.09689382006946909,
+   "band": [
+    0.065,
+    0.11
+   ],
+   "pass": true,
+   "usage": 0.418,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.000330550505224913,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (cluster-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 39.649553467217395,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "VC2",
+   "value": 1.2689356901416475,
+   "band": [
+    1.16,
+    1.42
+   ],
+   "pass": true,
+   "usage": 0.162,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0017308744138803658,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (cluster-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 62.936796146538335,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "VC3",
+   "value": 0.11651369856836657,
+   "band": [
+    0.039,
+    0.17
+   ],
+   "pass": true,
+   "usage": 0.183,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.004771442000429749,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 11.209672343668034,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "VC4a",
+   "value": 0.268997947643248,
+   "band": [
+    0.158,
+    0.305
+   ],
+   "pass": true,
+   "usage": 0.51,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0035667693014846203,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 10.09374291232309,
+   "pass_chance": 0.9999999996095683,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "VC4b",
+   "value": 0.24981236549067753,
+   "band": [
+    0.152,
+    0.346
+   ],
+   "pass": true,
+   "usage": 0.008,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0035608944725164043,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 27.012211468695615,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "VC4c",
+   "value": 0.20452149313054707,
+   "band": [
+    0.077,
+    0.245
+   ],
+   "pass": true,
+   "usage": 0.518,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0034893380306972154,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 11.600626397713835,
+   "pass_chance": 0.9999999999924051,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "VC4d",
+   "value": 0.07108368367009861,
+   "band": [
+    0.025,
+    0.126
+   ],
+   "pass": true,
+   "usage": 0.087,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0015809539601518731,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 29.14928886712907,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "VC4e",
+   "value": -0.3612544881757933,
+   "band": [
+    -0.687,
+    -0.13
+   ],
+   "pass": true,
+   "usage": 0.17,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.004182670589878502,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 55.288716432845064,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "VC4f",
+   "value": 0.6816284062702592,
+   "band": [
+    0.489,
+    0.74
+   ],
+   "pass": true,
+   "usage": 0.535,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.003188932572206867,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 18.30443021545147,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "G1",
+   "value": 0.3673627415679074,
+   "band": [
+    0.3,
+    0.48
+   ],
+   "pass": true,
+   "usage": 0.252,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0007633195065496597,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 88.24973158671,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "G1c",
+   "value": 0.473425210040039,
+   "band": [
+    0.3,
+    0.6
+   ],
+   "pass": true,
+   "usage": 0.156,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0010010993628985203,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 126.43579114213424,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "G2",
+   "value": 10.69810463534802,
+   "band": [
+    6.5,
+    14.0
+   ],
+   "pass": true,
+   "usage": 0.119,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.028414815613358846,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 116.20330075623076,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "G2b",
+   "value": 0.1469881636649124,
+   "band": [
+    0.09,
+    0.2
+   ],
+   "pass": true,
+   "usage": 0.036,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.00037660958780082714,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 140.76071893082903,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "G3",
+   "value": 0.7290045164245609,
+   "band": [
+    0.65,
+    0.85
+   ],
+   "pass": true,
+   "usage": 0.21,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0004954395934436903,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 159.46346935136543,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "G3b",
+   "value": 1.6875280297037327,
+   "band": [
+    1.2,
+    2.4
+   ],
+   "pass": true,
+   "usage": 0.187,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.004395724499972,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 110.90959629222402,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "G4",
+   "value": 9.32578647209875,
+   "band": [
+    4.7,
+    14.1
+   ],
+   "pass": true,
+   "usage": 0.016,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.03894145856799977,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 118.78821806381953,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "G7",
+   "value": 31.164094916153005,
+   "band": [
+    26,
+    50
+   ],
+   "pass": true,
+   "usage": 0.57,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.12103593202485835,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 42.66580039299737,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "G7b",
+   "value": 1.9744264761188415,
+   "band": [
+    0.8,
+    4.0
+   ],
+   "pass": true,
+   "usage": 0.266,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.01673237411103564,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 70.18887268031273,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "G8",
+   "value": 3.0594208349003384,
+   "band": [
+    2.0,
+    5.0
+   ],
+   "pass": true,
+   "usage": 0.294,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0295110060583737,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 35.89917716816467,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "G9",
+   "value": 2.0844177458084268,
+   "band": [
+    1.6,
+    3.0
+   ],
+   "pass": true,
+   "usage": 0.308,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0029817210999671293,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 162.46246029307267,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "G10",
+   "value": 0.027349001923296333,
+   "band": [
+    -0.04,
+    0.09
+   ],
+   "pass": true,
+   "usage": 0.036,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.002014497868417353,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (jack-ga48.json), 1 sub-reading(s)"
+   },
+   "distance_se": 31.100056772918837,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "C10e-cal",
+   "value": -0.23639042760259144,
+   "band": [
+    null,
+    1.0
+   ],
+   "pass": true,
+   "usage": 0.685,
+   "note": "ahead 0.457",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "C10e-cal:ahead",
+     "value": 0.457,
+     "band": [
+      null,
+      0.6666666666666666
+     ],
+     "se": 0.0024498183385273384,
+     "distance_se": 85.58457717836488
+    },
+    {
+     "id": "C10e-cal:median",
+     "value": -0.23639042760259144,
+     "band": [
+      null,
+      1.0
+     ],
+     "se": 0.013271267181292502,
+     "distance_se": 93.1629520160243
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (cluster-ga.json, jack-extra.json), 2 sub-reading(s)"
+   },
+   "distance_se": 85.58457717836488,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "PH1",
+   "value": 1.0,
+   "band": [
+    1,
+    1
+   ],
+   "pass": true,
+   "usage": 0.0,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "PH3",
+   "value": 1.0,
+   "band": [
+    1.0,
+    1.0
+   ],
+   "pass": true,
+   "usage": 0.0,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "PH5",
+   "value": 1.0,
+   "band": [
+    1,
+    1
+   ],
+   "pass": true,
+   "usage": 0.38,
+   "note": "vol clause worst year 3: gap 0.007 against 0.017; return d -0.0019 se 0.0148; 270 histories (90 alone: PH5 1.0, vol use 0.6190163754675743)",
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "its own registered clause, judged as written",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "Q1",
+   "value": 0.6092383520026836,
+   "band": [
+    0.4,
+    0.7
+   ],
+   "pass": true,
+   "usage": 0.395,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0046609220573043,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 19.472895466054936,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "Q2",
+   "value": 0.35915238639097274,
+   "band": [
+    0.3,
+    1.0
+   ],
+   "pass": true,
+   "usage": 0.831,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.00769216976389242,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 7.689948116932906,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "Q3",
+   "value": 0.7030631580916832,
+   "band": [
+    0.62,
+    0.82
+   ],
+   "pass": true,
+   "usage": 0.169,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0003136393778262022,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 264.836509584301,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "Q4",
+   "value": 0.579741584065613,
+   "band": [
+    0.55,
+    0.8
+   ],
+   "pass": true,
+   "usage": 0.762,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0018117811955080817,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 16.415659981100813,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "Q5",
+   "value": 0.5331912345424097,
+   "band": [
+    0.4,
+    0.7
+   ],
+   "pass": true,
+   "usage": 0.112,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0022706860290351745,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 58.656825663829565,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "Q6",
+   "value": 0.12694492180150868,
+   "band": [
+    0.1,
+    0.21
+   ],
+   "pass": true,
+   "usage": 0.51,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0022623225488716614,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 11.910291843639854,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "Q7",
+   "value": 0.7782477122970031,
+   "band": [
+    0.5,
+    0.9
+   ],
+   "pass": true,
+   "usage": 0.391,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.002636403757020778,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 46.18119943835196,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "Q8",
+   "value": 0.6261356307121403,
+   "band": [
+    0.5,
+    0.8
+   ],
+   "pass": true,
+   "usage": 0.159,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.00212262974388233,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 59.42422651697881,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "Q9",
+   "value": 0.6628480346178943,
+   "band": [
+    0.5,
+    0.8
+   ],
+   "pass": true,
+   "usage": 0.086,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.008651811777524807,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (boot-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 15.852398192294407,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "G-rt",
+   "value": -1.1,
+   "band": [
+    null,
+    0.0
+   ],
+   "pass": true,
+   "usage": null,
+   "note": "wash0.02 V23C-R2H_2534.txt",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.08,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/1"
+   },
+   "distance_se": 13.75,
+   "pass_chance": 0.9999999999999936,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "proposed",
+   "id": "AO1",
+   "value": 0.4992906746031746,
+   "band": [
+    0.498,
+    0.502
+   ],
+   "pass": true,
+   "usage": null,
+   "note": "keys 1008000, se 0.0004980119205559973",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0004878845060931526,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 2.6454510997079757,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "AO2",
+   "value": 15.49300501864315,
+   "band": [
+    10,
+    40
+   ],
+   "pass": true,
+   "usage": 0.634,
+   "note": "positive on 30/30",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "AO2:mean",
+     "value": 15.49300501864315,
+     "band": [
+      10,
+      40
+     ],
+     "se": 0.47984796475964964,
+     "distance_se": 11.447386301606036
+    },
+    {
+     "id": "AO2:pos",
+     "value": 30.0,
+     "band": [
+      28.0,
+      null
+     ],
+     "se": 0.0,
+     "distance_se": null
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 11.447386301606036,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "AO3",
+   "value": -2.009129758919348,
+   "band": [
+    -3.0,
+    3.0
+   ],
+   "pass": true,
+   "usage": null,
+   "note": "intercept -2.282869179671546 se 1.1362477557942472 n 400 ",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.9734637943144173,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 1.0178809390425183,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "AO4",
+   "value": -0.9926142152563838,
+   "band": [
+    -3.0,
+    3.0
+   ],
+   "pass": true,
+   "usage": null,
+   "note": "intercept -0.019711508646144023 se 0.019858176865876043 n 400 ",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 1.0010460007723698,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 2.005288251683531,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "proposed",
+   "id": "AO5",
+   "value": 1,
+   "band": [
+    0,
+    0
+   ],
+   "pass": true,
+   "usage": null,
+   "note": "{'engine': True, 'readers': False, 'scripts': True, 'paired': True, 'live': True}",
+   "gated": true,
+   "in_band": false,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)",
+   "pass_as_read": false,
+   "ruled": {
+    "basis": "failed as read; passes as reviewed",
+    "decision": "passes as reviewed: the multi-agent module reads the order-shuffle switch outside the two allowed readers, nothing graded reaches it, and the paired run is identical with the switch on and off",
+    "reference": "validation/pt-v23/README.md, the final check (reviewed 2026-12-03)"
+   }
+  },
+  {
+   "group": "leak",
+   "id": "T1 median bp",
+   "value": 18.143555693554376,
+   "band": [
+    null,
+    50
+   ],
+   "pass": true,
+   "usage": 0.363,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.15868557727303936,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (cluster-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 200.75198297090623,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "T1 share over 1.7%",
+   "value": 0.0022502250225022503,
+   "band": [
+    null,
+    0.1
+   ],
+   "pass": true,
+   "usage": 0.023,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.00032880696797242667,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (jack-extra.json), 1 sub-reading(s)"
+   },
+   "distance_se": 297.28620284499243,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "T2 sd bp",
+   "value": 4.056779305232238,
+   "band": [
+    1.5,
+    6.2
+   ],
+   "pass": true,
+   "usage": 0.088,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.013217462500368362,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (jack-extra.json), 1 sub-reading(s)"
+   },
+   "distance_se": 162.15069229120428,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "T2 days a decade over 50 bp",
+   "value": 0.016666666666666666,
+   "band": [
+    null,
+    1.0
+   ],
+   "pass": true,
+   "usage": 0.017,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0016620879034365745,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (jack-extra.json), 1 sub-reading(s)"
+   },
+   "distance_se": 591.6253474320876,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "T3 bp",
+   "value": 1.572117696519289,
+   "band": [
+    null,
+    25
+   ],
+   "pass": true,
+   "usage": 0.063,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.024767453394820282,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (jack-extra.json), 1 sub-reading(s)"
+   },
+   "distance_se": 945.9140562420632,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "C10c",
+   "value": 0,
+   "band": "0 of 384 (270 pooled histories)",
+   "pass": true,
+   "usage": null,
+   "note": "270 histories; worst ; 90 alone 0 (); 270 histories: longrun 201-230,501-530,801-830 + pool 50201-50230,50501-50530,50801-50830,60201-60230,60501-60530,60801-60830",
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "C10d",
+   "value": 0,
+   "band": "0 cells",
+   "pass": true,
+   "usage": null,
+   "note": "[]",
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "C10e",
+   "value": 1.2481342186819082,
+   "band": [
+    -13.5,
+    15.7
+   ],
+   "pass": true,
+   "usage": 0.01,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.23866257764471657,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (jack-ga48.json), 1 sub-reading(s)"
+   },
+   "distance_se": 60.55354770713892,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "I-rate",
+   "value": 4.440892098500626e-12,
+   "band": "< 0.01",
+   "pass": true,
+   "usage": null,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "R3 held",
+   "value": -0.17114616818280487,
+   "band": [
+    -0.36,
+    0.03
+   ],
+   "pass": true,
+   "usage": 0.032,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.004998260916526963,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 37.78390823751155,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "R3m",
+   "value": -0.22912260062812534,
+   "band": [
+    -0.4,
+    0.1
+   ],
+   "pass": true,
+   "usage": 0.316,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.00494995034975929,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 34.52103299989347,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "R4m",
+   "value": 0.2112611608727096,
+   "band": [
+    0.2,
+    0.65
+   ],
+   "pass": true,
+   "usage": 0.95,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.004721769122243911,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 2.3849452569925713,
+   "pass_chance": 0.9999672550566299,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "R4-lag",
+   "value": -0.009369311796232346,
+   "band": [
+    -0.1,
+    0.1
+   ],
+   "pass": true,
+   "usage": 0.094,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0006183160975283141,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 146.57662733682503,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "L-rate:IGCORP-4-sign",
+   "value": [
+    -4.0,
+    "7/36"
+   ],
+   "band": "mean <= +3, ahead <= 2/3",
+   "pass": true,
+   "usage": 0.292,
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "L-rate:IGCORP-4-sign:ahead",
+     "value": 0.19444444444444445,
+     "band": [
+      null,
+      0.6666666666666666
+     ],
+     "se": 0.033828885911192534,
+     "distance_se": 13.959142002544755
+    },
+    {
+     "id": "L-rate:IGCORP-4-sign:mean",
+     "value": -4.0,
+     "band": [
+      null,
+      3.0
+     ],
+     "se": 0.6126467957103323,
+     "distance_se": 11.425833039547463
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (cluster-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 11.425833039547463,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "L-rate:IGCORP-5-sign",
+   "value": [
+    -3.0,
+    "10/36"
+   ],
+   "band": "mean <= +3, ahead <= 2/3",
+   "pass": true,
+   "usage": 0.417,
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "L-rate:IGCORP-5-sign:ahead",
+     "value": 0.2777777777777778,
+     "band": [
+      null,
+      0.6666666666666666
+     ],
+     "se": 0.03738554171616379,
+     "distance_se": 10.40211993827419
+    },
+    {
+     "id": "L-rate:IGCORP-5-sign:mean",
+     "value": -3.0,
+     "band": [
+      null,
+      3.0
+     ],
+     "se": 0.6436749360547772,
+     "distance_se": 9.321475272558066
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (cluster-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 9.321475272558066,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "L-rate:UST10Y-4-sign",
+   "value": [
+    -4.0,
+    "6/36"
+   ],
+   "band": "mean <= +3, ahead <= 2/3",
+   "pass": true,
+   "usage": 0.25,
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "L-rate:UST10Y-4-sign:ahead",
+     "value": 0.16666666666666666,
+     "band": [
+      null,
+      0.6666666666666666
+     ],
+     "se": 0.03126389969350199,
+     "distance_se": 15.992886520932702
+    },
+    {
+     "id": "L-rate:UST10Y-4-sign:mean",
+     "value": -4.0,
+     "band": [
+      null,
+      3.0
+     ],
+     "se": 0.6431349239507735,
+     "distance_se": 10.88418578950595
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (cluster-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 10.88418578950595,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "L-rate:UST10Y-5-sign",
+   "value": [
+    -2.9,
+    "9/36"
+   ],
+   "band": "mean <= +3, ahead <= 2/3",
+   "pass": true,
+   "usage": 0.375,
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "L-rate:UST10Y-5-sign:ahead",
+     "value": 0.25,
+     "band": [
+      null,
+      0.6666666666666666
+     ],
+     "se": 0.03643974274638371,
+     "distance_se": 11.434401981556709
+    },
+    {
+     "id": "L-rate:UST10Y-5-sign:mean",
+     "value": -2.9,
+     "band": [
+      null,
+      3.0
+     ],
+     "se": 0.5529097962541677,
+     "distance_se": 10.670818350427314
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (cluster-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 10.670818350427314,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "F-stress cut (rate > 0.25)",
+   "value": 0.9036149206715071,
+   "band": [
+    0.5,
+    1.0
+   ],
+   "pass": true,
+   "usage": 0.614,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.008999082047689556,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (text) (the grade reads 1080)"
+   },
+   "distance_se": 10.710545677627094,
+   "pass_chance": 0.99999999999982,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "F-stress hike",
+   "value": 0.009848644349311063,
+   "band": [
+    null,
+    0.1
+   ],
+   "pass": true,
+   "usage": 0.098,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0009261858620191691,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 97.33613883303164,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "F-bear",
+   "value": -0.5,
+   "band": [
+    null,
+    -0.5
+   ],
+   "pass": true,
+   "usage": 1.0,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.03241504943432245,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 0.0,
+   "pass_chance": 0.9994412112296326,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "SF2:curve",
+   "value": [
+    -1.1353627067815208,
+    "10/216"
+   ],
+   "band": "<= +8, <= 2/3",
+   "pass": true,
+   "usage": 0.069,
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "SF2:curve:mean",
+     "value": -1.1353627067815208,
+     "band": [
+      null,
+      8.0
+     ],
+     "se": 0.27932209949161857,
+     "distance_se": 32.70547773845456
+    },
+    {
+     "id": "SF2:curve:share",
+     "value": 0.046296296296296294,
+     "band": [
+      null,
+      0.6666666666666666
+     ],
+     "se": 0.0070379590994829495,
+     "distance_se": 88.14634492774283
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 32.70547773845456,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "SF2:geo",
+   "value": [
+    -0.6875537809890349,
+    "33/216"
+   ],
+   "band": "<= +8, <= 2/3",
+   "pass": true,
+   "usage": 0.229,
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "SF2:geo:mean",
+     "value": -0.6875537809890349,
+     "band": [
+      null,
+      8.0
+     ],
+     "se": 0.48114171551479473,
+     "distance_se": 18.056122553609466
+    },
+    {
+     "id": "SF2:geo:share",
+     "value": 0.1527777777777778,
+     "band": [
+      null,
+      0.6666666666666666
+     ],
+     "se": 0.011958253484009139,
+     "distance_se": 42.97357382297284
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 18.056122553609466,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "SF2:lc",
+   "value": [
+    -2.3962432685131665,
+    "81/216"
+   ],
+   "band": "<= +8, <= 2/3",
+   "pass": true,
+   "usage": 0.562,
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "SF2:lc:mean",
+     "value": -2.3962432685131665,
+     "band": [
+      null,
+      8.0
+     ],
+     "se": 0.6821670044249714,
+     "distance_se": 15.24002656398871
+    },
+    {
+     "id": "SF2:lc:share",
+     "value": 0.375,
+     "band": [
+      null,
+      0.6666666666666666
+     ],
+     "se": 0.015966624768657192,
+     "distance_se": 18.267271317054696
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 15.24002656398871,
+   "pass_chance": 0.996,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "SF2:oil",
+   "value": [
+    -0.6005679285088398,
+    "10/216"
+   ],
+   "band": "<= +8, <= 2/3",
+   "pass": true,
+   "usage": 0.069,
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "SF2:oil:mean",
+     "value": -0.6005679285088398,
+     "band": [
+      null,
+      8.0
+     ],
+     "se": 0.2362214722096429,
+     "distance_se": 36.40891680192378
+    },
+    {
+     "id": "SF2:oil:share",
+     "value": 0.046296296296296294,
+     "band": [
+      null,
+      0.6666666666666666
+     ],
+     "se": 0.0070379590994829495,
+     "distance_se": 88.14634492774283
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 36.40891680192378,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "SF2:prs",
+   "value": [
+    -0.2933383788842246,
+    "14/216"
+   ],
+   "band": "<= +8, <= 2/3",
+   "pass": true,
+   "usage": 0.097,
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "SF2:prs:mean",
+     "value": -0.2933383788842246,
+     "band": [
+      null,
+      8.0
+     ],
+     "se": 0.2488885153958149,
+     "distance_se": 33.32149884736577
+    },
+    {
+     "id": "SF2:prs:share",
+     "value": 0.06481481481481481,
+     "band": [
+      null,
+      0.6666666666666666
+     ],
+     "se": 0.008284854026007248,
+     "distance_se": 72.6448347747057
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 33.32149884736577,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "SF2:rate",
+   "value": [
+    -1.1353627067815208,
+    "10/216"
+   ],
+   "band": "<= +8, <= 2/3",
+   "pass": true,
+   "usage": 0.069,
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "SF2:rate:mean",
+     "value": -1.1353627067815208,
+     "band": [
+      null,
+      8.0
+     ],
+     "se": 0.27932209949161857,
+     "distance_se": 32.70547773845456
+    },
+    {
+     "id": "SF2:rate:share",
+     "value": 0.046296296296296294,
+     "band": [
+      null,
+      0.6666666666666666
+     ],
+     "se": 0.0070379590994829495,
+     "distance_se": 88.14634492774283
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 32.70547773845456,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "SF2:rec_pkg",
+   "value": [
+    2.0339774035222056,
+    "4/30"
+   ],
+   "band": "<= +8, <= 2/3",
+   "pass": true,
+   "usage": 0.254,
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "SF2:rec_pkg:mean",
+     "value": 2.0339774035222056,
+     "band": [
+      null,
+      8.0
+     ],
+     "se": 1.0150107477009942,
+     "distance_se": 5.877792535685827
+    },
+    {
+     "id": "SF2:rec_pkg:share",
+     "value": 0.13333333333333333,
+     "band": [
+      null,
+      0.6666666666666666
+     ],
+     "se": 0.03062262095451218,
+     "distance_se": 17.4163189403534
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 2 sub-reading(s)"
+   },
+   "distance_se": 5.877792535685827,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "SF3:curve",
+   "value": -7.887691253950102,
+   "band": ">= -13",
+   "pass": true,
+   "usage": 0.607,
+   "note": "min -15.8, reported",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.019456704071690388,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 262.7530709832985,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "SF3:geo",
+   "value": -5.1296741971885496,
+   "band": ">= -13",
+   "pass": true,
+   "usage": 0.395,
+   "note": "min -21.3, reported",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0877572409168231,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 89.68292212230097,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "SF3:lc",
+   "value": -8.400632554193344,
+   "band": ">= -13",
+   "pass": true,
+   "usage": 0.646,
+   "note": "min -20.2, reported",
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "SF3:lc",
+     "value": -8.400632554193344,
+     "band": [
+      -13.0,
+      null
+     ],
+     "se": 0.1587954416766059,
+     "distance_se": 28.96410247829076
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 28.96410247829076,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "SF3:oil",
+   "value": -3.3849854790863887,
+   "band": ">= -13",
+   "pass": true,
+   "usage": 0.26,
+   "note": "min -13.2, reported",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.031465589670834605,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 305.5723608391725,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "SF3:prs",
+   "value": -3.5023261916920845,
+   "band": ">= -13",
+   "pass": true,
+   "usage": 0.269,
+   "note": "min -11.7, reported",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.03117691453623979,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 304.63802943899077,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "SF3:rate",
+   "value": -7.887691253950102,
+   "band": ">= -13",
+   "pass": true,
+   "usage": 0.607,
+   "note": "min -15.8, reported",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.019456704071690388,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 262.7530709832985,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "SF3:rec_pkg",
+   "value": -9.47770516975801,
+   "band": ">= -13",
+   "pass": true,
+   "usage": 0.729,
+   "note": "min -20.5, reported",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.41,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/1"
+   },
+   "distance_se": 8.590963000590218,
+   "pass_chance": 0.999999966806742,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "SF4:rec_pkg",
+   "value": 0,
+   "band": "0",
+   "pass": true,
+   "usage": null,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "SF5:curve",
+   "value": 6.225076468658935,
+   "band": [
+    3,
+    13
+   ],
+   "pass": true,
+   "usage": 0.355,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.018330871046770617,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 175.93689140195565,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "SF5:geo",
+   "value": 8.216208763035297,
+   "band": [
+    3,
+    13
+   ],
+   "pass": true,
+   "usage": 0.043,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.018937088829419725,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 252.61492302517172,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "SF5:lc",
+   "value": 7.810829020275179,
+   "band": [
+    3,
+    13
+   ],
+   "pass": true,
+   "usage": 0.038,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.053946941874825974,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 89.17704791196189,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "SF5:oil",
+   "value": 5.90805663774603,
+   "band": [
+    3,
+    13
+   ],
+   "pass": true,
+   "usage": 0.418,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.014549226783578569,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 199.87705745492246,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "SF5:prs",
+   "value": 5.7355572749435595,
+   "band": [
+    3,
+    13
+   ],
+   "pass": true,
+   "usage": 0.453,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.015386384673903526,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 177.790776255794,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "SF5:rate",
+   "value": 6.191901627637151,
+   "band": [
+    3,
+    13
+   ],
+   "pass": true,
+   "usage": 0.362,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.01795559337179736,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 177.7664241745769,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "SF5:rec_pkg",
+   "value": 6.92905545606547,
+   "band": [
+    3,
+    13
+   ],
+   "pass": true,
+   "usage": 0.214,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.1305,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/1"
+   },
+   "distance_se": 30.107704644179844,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "leak",
+   "id": "H1-100y",
+   "value": "H1 pass",
+   "band": "every decade in",
+   "pass": true,
+   "usage": null,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 0.995950234995974,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "leak",
+   "id": "R7a-pre",
+   "value": [
+    [
+     1.7073656936144341,
+     0.8319847375150708
+    ],
+    [
+     2.7830861473876762,
+     1.4669500001345137
+    ]
+   ],
+   "band": "within 5 bp or 2 se",
+   "pass": true,
+   "usage": null,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "its own registered clause, judged as written"
+  },
+  {
+   "group": "exploit",
+   "id": "exploit gate",
+   "value": {
+    "outputs": 25,
+    "rules_gated": 509,
+    "exploits": 0
+   },
+   "band": "0 exploits",
+   "pass": true,
+   "usage": null,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin"
+  },
+  {
+   "group": "pt-v21",
+   "id": "ON1",
+   "value": 0.35275761420398954,
+   "band": [
+    0.24492113232476248,
+    0.41454247239018177
+   ],
+   "pass": true,
+   "usage": 0.271,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0015011106998930267,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, se on stage B's 90"
+   },
+   "distance_se": 41.15942827573955,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v21",
+   "id": "U1",
+   "value": 0.18333333333333332,
+   "band": [
+    -0.020492390372391478,
+    0.28715905703905814
+   ],
+   "pass": true,
+   "usage": 0.325,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0029156188594076098,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 35.555630439202695,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v21",
+   "id": "U2",
+   "value": 2.3517586809497493,
+   "band": [
+    -0.21221609106116368,
+    6.012216091061164
+   ],
+   "pass": true,
+   "usage": 0.176,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.007678758580222021,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 333.87671381584465,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v21",
+   "id": "U3",
+   "value": 0.14328371616860908,
+   "band": [
+    -0.14651662260929504,
+    0.6816694291815899
+   ],
+   "pass": true,
+   "usage": 0.3,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0049363448015713,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 58.805397077653105,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v21",
+   "id": "U4",
+   "value": 0.8972106333575961,
+   "band": [
+    -0.4941315933074144,
+    2.2216261920406444
+   ],
+   "pass": true,
+   "usage": 0.025,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.006581793068761734,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 201.28092038172255,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v21",
+   "id": "O1",
+   "value": 0.9447407008204254,
+   "band": [
+    0.4403173230552676,
+    1.8243453792967075
+   ],
+   "pass": true,
+   "usage": 0.271,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0048208747477333745,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 104.69898664298192,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v21",
+   "id": "O2",
+   "value": 0.05,
+   "band": [
+    0.03521997860573309,
+    0.09811335472760024
+   ],
+   "pass": true,
+   "usage": 0.53,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": null,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v21",
+   "id": "O3",
+   "value": 0.044683396568541,
+   "band": [
+    -0.43322704734909895,
+    0.7145876491109622
+   ],
+   "pass": true,
+   "usage": 0.167,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.004532199613138561,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 105.39769589666061,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v21",
+   "id": "O4",
+   "value": 0.2895477335291723,
+   "band": [
+    -0.018254899950916614,
+    0.5361323385715968
+   ],
+   "pass": true,
+   "usage": 0.11,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0016569952725742259,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 148.73444152194332,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v21",
+   "id": "SK1",
+   "value": -0.17777246611188896,
+   "band": [
+    -0.28680126847222165,
+    -0.013914093882596706
+   ],
+   "pass": true,
+   "usage": 0.201,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0040125843708678985,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 27.221242917936635,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v21",
+   "id": "SK2",
+   "value": 1.2223467862481316,
+   "band": [
+    0.998018092925739,
+    1.501981907074261
+   ],
+   "pass": true,
+   "usage": 0.11,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.006639528095680696,
+    "at": 1080,
+    "units": "natural",
+    "source": "normal, stage B 270/3"
+   },
+   "distance_se": 33.789568025787716,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "amended (registration 19)",
+   "id": "R3",
+   "value": -0.17114616818280487,
+   "band": [
+    -0.36,
+    0.03
+   ],
+   "pass": true,
+   "note": "R3 held (restated 2026-10-14)",
+   "words": "daily correlation of the roster index with a Treasury bond's return (minus the 10-year's change; SPY against IEF)",
+   "rule": "in -0.36 to +0.03",
+   "real": [
+    -0.161
+   ],
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.004998260916526963,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (text) (the grade reads 1080)"
+   },
+   "distance_se": 37.78390823751155,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "amended (registration 19)",
+   "id": "SF1",
+   "value": 1.022567757254018,
+   "band": [
+    0.75,
+    null
+   ],
+   "pass": true,
+   "note": "ratio of medians (gate amended 2026-10-14)",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.010742025937440442,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 25.37396193617496,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "amended (registration 19)",
+   "id": "DV1c",
+   "value": 6.096569609344176,
+   "band": [
+    3.7,
+    7.7
+   ],
+   "pass": true,
+   "note": "median over the gen histories of DV1 less rho_rep, the change in ln(index / TTM reported EPS with v) (item 25, amendments A and E)",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.1095,
+    "at": 1080,
+    "units": "natural",
+    "source": "DV1c, se on stage B's 270"
+   },
+   "distance_se": 14.643199914665065,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "amended (registration 19)",
+   "id": "E1",
+   "value": -0.07882305906725195,
+   "band": [
+    -0.4,
+    -0.046
+   ],
+   "pass": true,
+   "note": "pooled median over the gen histories' contractions of the TTM reported EPS's fall (item 25, amendments A and E)",
+   "words": "the aggregate earnings fall around a contraction, median over the 30 histories' contractions (Shiller 1953-2020)",
+   "rule": "in -0.40 to -0.046",
+   "words_applied": "the aggregate earnings fall around a contraction, pooled median over the 270 histories' 879 contractions (Shiller 1953-2020)",
+   "real": [
+    -0.17
+   ],
+   "gated": true,
+   "in_band": true,
+   "sub": [
+    {
+     "id": "E1",
+     "value": -0.11466163472791757,
+     "band": [
+      -0.4,
+      -0.046
+     ],
+     "se": 0.0008490442093798787,
+     "distance_se": 80.86932808606794
+    }
+   ],
+   "se": {
+    "value": null,
+    "at": 1080,
+    "units": "natural",
+    "source": "supplied (direct-ga.json), 1 sub-reading(s)"
+   },
+   "distance_se": 80.86932808606794,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "amended (registration 19)",
+   "id": "PH4",
+   "value": 0.6733312011196629,
+   "band": [
+    0.574,
+    0.79
+   ],
+   "pass": true,
+   "note": "every seam offset averaged (item 20), on the long run's 270 (grade_all.load_pool)",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0022531114118530047,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 44.086235859047456,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "amended (registration 19)",
+   "id": "PH4b",
+   "value": 0.6085105389706449,
+   "band": [
+    0.514,
+    0.781
+   ],
+   "pass": true,
+   "note": "every seam offset averaged (item 20), on the long run's 270 (grade_all.load_pool)",
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0025847973304264082,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 36.56400362927243,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "IF1",
+   "value": 3.7160799959847743,
+   "band": [
+    1.209256369040696,
+    6.267280393713019
+   ],
+   "rule": "fixed",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0019443208405153605,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 1289.3055378039467,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "IF2",
+   "value": 0.4175476445989332,
+   "band": [
+    0.12666979481012236,
+    0.7158637407060751
+   ],
+   "rule": "fixed",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0005032251705003323,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 578.0272268567272,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "IF3",
+   "value": 0.0,
+   "band": [
+    0.0,
+    1e-12
+   ],
+   "rule": "construction",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "pt-v22",
+   "id": "NS1",
+   "value": 0.4741148186116696,
+   "band": [
+    0.3,
+    0.6
+   ],
+   "rule": "adopted G1c",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0006701834877545016,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 187.8368889841166,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "NS2",
+   "value": 3.645235437951219,
+   "band": [
+    0.0,
+    6.267280393713019
+   ],
+   "rule": "construction, IF1's ceiling",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.001632416516014474,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 1606.2352530979608,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "RF1_m1",
+   "value": 1.4775683067566838,
+   "band": [
+    -0.06952594939365819,
+    2.623654510985814
+   ],
+   "rule": "2se",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.015233858640294173,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 75.23282388860335,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "RF1_m3",
+   "value": 11.500601823853865,
+   "band": [
+    3.5,
+    17.5
+   ],
+   "rule": "literature",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0840370479303554,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 71.38992056358356,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "RF1_m6",
+   "value": 31.803220185305747,
+   "band": [
+    7.959259259259259,
+    53.440740740740736
+   ],
+   "rule": "literature",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.18329262569670934,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 118.04905119990022,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "RF2",
+   "value": 1.4297969857703294,
+   "band": [
+    1.0640643500043467,
+    3.3203847393738597
+   ],
+   "rule": "2se",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.01880792753952768,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 19.44566380306074,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "RF3",
+   "value": 0.0,
+   "band": [
+    0.0,
+    1e-09
+   ],
+   "rule": "construction",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "pt-v22",
+   "id": "RF4",
+   "value": -17.764126769077038,
+   "band": [
+    -160.28077163006793,
+    70.61151080236596
+   ],
+   "rule": "fixed",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.1182825541981395,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 747.1569934430202,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "RF5",
+   "value": 1.214174189077693,
+   "band": [
+    0.0,
+    2.0
+   ],
+   "rule": "construction",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 0.9606540623403168,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OF1",
+   "value": 0.44876837154614935,
+   "band": [
+    0.3959271859672713,
+    0.6384679881252253
+   ],
+   "rule": "2se",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.004342003127432916,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 12.169771423015739,
+   "pass_chance": 0.9999999999987828,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OF2",
+   "value": 0.5693917217980986,
+   "band": [
+    0.4429930694932701,
+    0.6647925684296406
+   ],
+   "rule": "2se",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.004122441713938287,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 23.141830315995627,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OF3",
+   "value": 0.8520629658937566,
+   "band": [
+    0.4846874482893982,
+    1.0629803280985424
+   ],
+   "rule": "fixed",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0010762783863606103,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 195.96915154822892,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "MG1",
+   "value": 0.009890839804756591,
+   "band": [
+    0.005,
+    0.015
+   ],
+   "rule": "construction (99% scan)",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "pt-v22",
+   "id": "MG2",
+   "value": 0.0,
+   "band": [
+    0,
+    0
+   ],
+   "rule": "construction, traded stage",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "pt-v22",
+   "id": "XD1",
+   "value": 0.0,
+   "band": [
+    null,
+    null
+   ],
+   "rule": "C10a bound, traded stage",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "pt-v22",
+   "id": "XD2",
+   "value": 0.0,
+   "band": [
+    null,
+    null
+   ],
+   "rule": "C10a bound, traded stage",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "pt-v22",
+   "id": "IF4",
+   "value": 0.15636513834720236,
+   "band": [
+    0.1,
+    0.21
+   ],
+   "rule": "adopted Q6",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.003187606910651011,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 30 -> 30 (the grade reads 120)"
+   },
+   "distance_se": 16.826058907572037,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "XD3",
+   "value": -525297.9507488026,
+   "band": [
+    null,
+    0.0
+   ],
+   "rule": "construction, traded stage",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 44036.497174301825,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 30 -> 30 (the grade reads 120)"
+   },
+   "distance_se": 11.92869516096181,
+   "pass_chance": 0.9999999999972486,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SS1",
+   "value": 1.3499247881546173,
+   "band": [
+    1.083418788426055,
+    1.4069293836624692
+   ],
+   "rule": "fixed",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SS2",
+   "value": 41.61461842097337,
+   "band": [
+    34.124028035683935,
+    47.655971964316066
+   ],
+   "rule": "2se",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.1934117596919521,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 31.235709519239105,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SS3",
+   "value": 0.10652457384675237,
+   "band": [
+    -0.07829733333649955,
+    0.18472002168112248
+   ],
+   "rule": "fixed",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.0022034580994753994,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 35.48760371390176,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SS4",
+   "value": 8.250144376199813,
+   "band": [
+    null,
+    null
+   ],
+   "rule": "directional",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "pt-v22",
+   "id": "EV1",
+   "value": -0.1511605476110008,
+   "band": [
+    -0.39041655541266046,
+    -0.1365739935011931
+   ],
+   "rule": "fixed",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 8.905689626176887e-05,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 163.78915864003184,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "EV2",
+   "value": -0.011832255278317261,
+   "band": [
+    -0.062229742638824824,
+    0.16406715982413414
+   ],
+   "rule": "fixed",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.00021694318602300298,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 232.30730720053037,
+   "pass_chance": 1.0,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "EV3",
+   "value": 1.288911882839697,
+   "band": [
+    0.7192153275039348,
+    1.3053076865826405
+   ],
+   "rule": "fixed",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": {
+    "value": 0.001572443617390702,
+    "at": 1080,
+    "units": "natural",
+    "source": "predictive 270 -> 270 (the grade reads 1080)"
+   },
+   "distance_se": 10.426958118950244,
+   "pass_chance": 0.9999999988042659,
+   "pass_chance_basis": "widened by z se"
+  },
+  {
+   "group": "pt-v22",
+   "id": "MG3",
+   "value": 5.0223118076049796e-05,
+   "band": [
+    0.0,
+    0.00112
+   ],
+   "rule": "2se (tape: the forty, 2015-2025, moves past +-15%), traded stage",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "pt-v22",
+   "id": "XD5",
+   "value": 0,
+   "band": [
+    null,
+    null
+   ],
+   "rule": "as XD4, traded stage",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "pt-v22",
+   "id": "AX1",
+   "value": 0,
+   "band": [
+    0,
+    0
+   ],
+   "rule": "construction",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "pt-v22",
+   "id": "AX2",
+   "value": 3.725290298461914e-09,
+   "band": [
+    0.0,
+    0.005
+   ],
+   "rule": "construction, traded stage",
+   "pass": true,
+   "gated": true,
+   "in_band": true,
+   "se": null,
+   "se_reason": "zero tolerance: the registration reads it with no margin",
+   "pass_chance": 1.0,
+   "pass_chance_basis": "raw band (no row-level se)"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OF4",
+   "value": 0.27181532394572683,
+   "band": [
+    0.0,
+    2.0
+   ],
+   "rule": "construction",
+   "pass": true,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SV1",
+   "value": 1.5774048733874224e-11,
+   "band": [
+    0.0,
+    0.1
+   ],
+   "rule": "construction",
+   "pass": true,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SV2",
+   "value": 0,
+   "band": [
+    0,
+    0
+   ],
+   "rule": "construction",
+   "pass": true,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SV3",
+   "value": 1.1212503329655554,
+   "band": [
+    1.1119349770509113,
+    1.150042679222002
+   ],
+   "rule": "2se",
+   "pass": true,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SV4",
+   "value": 0.11005952380952382,
+   "band": [
+    0.04223044458060209,
+    0.10888895840447252
+   ],
+   "rule": "2se",
+   "pass": false,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SV5_9D",
+   "value": 0.9363725207598934,
+   "band": [
+    0.9237664912825676,
+    0.9592299607452444
+   ],
+   "rule": "2se",
+   "pass": true,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SV5_6M",
+   "value": 1.2344485354503316,
+   "band": [
+    1.1804219104501739,
+    1.2646628485427227
+   ],
+   "rule": "2se",
+   "pass": true,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SV5_1Y",
+   "value": 1.3492924829872486,
+   "band": [
+    1.2219767534914145,
+    1.3657479830243948
+   ],
+   "rule": "2se",
+   "pass": true,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SV6_median",
+   "value": 118.99588897190563,
+   "band": [
+    117.23878262484884,
+    122.63121737515117
+   ],
+   "rule": "2se",
+   "pass": true,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SV6_sd",
+   "value": 10.134472737798339,
+   "band": [
+    9.256971596248516,
+    14.212814682229347
+   ],
+   "rule": "2se",
+   "pass": true,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SV7",
+   "value": -0.3594554701026268,
+   "band": [
+    -0.7702911492240678,
+    0.3735378224974626
+   ],
+   "rule": "fixed",
+   "pass": true,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SV8",
+   "value": 1.2916998475131218,
+   "band": [
+    1.3264348387868303,
+    1.4286622382624687
+   ],
+   "rule": "2se",
+   "pass": false,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "SV9",
+   "value": -4.484112593964232,
+   "band": [
+    -5.091868014695722,
+    -3.5101361025506717
+   ],
+   "rule": "2se",
+   "pass": true,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OB1r",
+   "value": null,
+   "band": [
+    -0.17983131540525282,
+    0.0891628439374808
+   ],
+   "rule": "fixed",
+   "pass": null,
+   "gated": false,
+   "note": "not read: the grade's chain histories carry no option quotes (the index option stage, ptv22idx, is off), so no rule opened a position",
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OB1v",
+   "value": null,
+   "band": [
+    0.4798484845340991,
+    0.8941669756973236
+   ],
+   "rule": "fixed",
+   "pass": null,
+   "gated": false,
+   "note": "not read: the grade's chain histories carry no option quotes (the index option stage, ptv22idx, is off), so no rule opened a position",
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OB1d",
+   "value": null,
+   "band": [
+    0.42634167322491323,
+    0.9778033434218769
+   ],
+   "rule": "fixed",
+   "pass": null,
+   "gated": false,
+   "note": "not read: the grade's chain histories carry no option quotes (the index option stage, ptv22idx, is off), so no rule opened a position",
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OB2r",
+   "value": null,
+   "band": [
+    -0.17457578540378393,
+    0.08351267761015645
+   ],
+   "rule": "fixed",
+   "pass": null,
+   "gated": false,
+   "note": "not read: the grade's chain histories carry no option quotes (the index option stage, ptv22idx, is off), so no rule opened a position",
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OB2v",
+   "value": null,
+   "band": [
+    0.5465682086013922,
+    0.8608621114053846
+   ],
+   "rule": "fixed",
+   "pass": null,
+   "gated": false,
+   "note": "not read: the grade's chain histories carry no option quotes (the index option stage, ptv22idx, is off), so no rule opened a position",
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OB2d",
+   "value": null,
+   "band": [
+    0.4664910803222973,
+    0.973090040154942
+   ],
+   "rule": "fixed",
+   "pass": null,
+   "gated": false,
+   "note": "not read: the grade's chain histories carry no option quotes (the index option stage, ptv22idx, is off), so no rule opened a position",
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OB3r",
+   "value": null,
+   "band": [
+    -0.3366083001877864,
+    0.17504257612260388
+   ],
+   "rule": "fixed",
+   "pass": null,
+   "gated": false,
+   "note": "not read: the grade's chain histories carry no option quotes (the index option stage, ptv22idx, is off), so no rule opened a position",
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OB3v",
+   "value": null,
+   "band": [
+    0.1926536179129349,
+    0.7478503846665557
+   ],
+   "rule": "fixed",
+   "pass": null,
+   "gated": false,
+   "note": "not read: the grade's chain histories carry no option quotes (the index option stage, ptv22idx, is off), so no rule opened a position",
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OB3d",
+   "value": null,
+   "band": [
+    0.041722565330268524,
+    0.9504196336863853
+   ],
+   "rule": "fixed",
+   "pass": null,
+   "gated": false,
+   "note": "not read: the grade's chain histories carry no option quotes (the index option stage, ptv22idx, is off), so no rule opened a position",
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OB4r",
+   "value": null,
+   "band": [
+    -0.38764913328945516,
+    0.2574463002571552
+   ],
+   "rule": "fixed",
+   "pass": null,
+   "gated": false,
+   "note": "not read: the grade's chain histories carry no option quotes (the index option stage, ptv22idx, is off), so no rule opened a position",
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OB4v",
+   "value": null,
+   "band": [
+    0.3897115766958382,
+    1.1508675812896705
+   ],
+   "rule": "fixed",
+   "pass": null,
+   "gated": false,
+   "note": "not read: the grade's chain histories carry no option quotes (the index option stage, ptv22idx, is off), so no rule opened a position",
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OB4d",
+   "value": null,
+   "band": [
+    0.058342549173640124,
+    1.694050609892213
+   ],
+   "rule": "fixed",
+   "pass": null,
+   "gated": false,
+   "note": "not read: the grade's chain histories carry no option quotes (the index option stage, ptv22idx, is off), so no rule opened a position",
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OB5",
+   "value": null,
+   "band": [
+    -0.06,
+    -0.015
+   ],
+   "rule": "literature",
+   "pass": null,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "OB6",
+   "value": null,
+   "band": [
+    null,
+    0.0
+   ],
+   "rule": "signed",
+   "pass": null,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "XD4",
+   "value": null,
+   "band": [
+    null,
+    null
+   ],
+   "rule": "C10a bound and construction, traded stage",
+   "pass": null,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "VF1",
+   "value": null,
+   "band": [
+    0.7787583552861578,
+    0.8882714195867544
+   ],
+   "rule": "2se",
+   "pass": null,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "VF2",
+   "value": null,
+   "band": [
+    0.6007153456452341,
+    0.8683928008272288
+   ],
+   "rule": "2se",
+   "pass": null,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "VF3",
+   "value": null,
+   "band": [
+    0.6763555505172418,
+    0.9049362089482371
+   ],
+   "rule": "2se",
+   "pass": null,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "VF4_F1",
+   "value": null,
+   "band": [
+    0.5822703853045272,
+    0.6466837515125627
+   ],
+   "rule": "2se",
+   "pass": null,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "VF4_F2",
+   "value": null,
+   "band": [
+    0.36799804516984624,
+    0.4576279055712781
+   ],
+   "rule": "2se",
+   "pass": null,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "VF4_F4",
+   "value": null,
+   "band": [
+    0.23406197833938408,
+    0.27167832244195217
+   ],
+   "rule": "2se",
+   "pass": null,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "VF5",
+   "value": null,
+   "band": [
+    -1.6320541510052942,
+    0.5775469501961309
+   ],
+   "rule": "fixed",
+   "pass": null,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "VF6_h21",
+   "value": null,
+   "band": [
+    0.31759253807354126,
+    1.797961249805247
+   ],
+   "rule": "2se",
+   "pass": null,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "VF6_h63",
+   "value": null,
+   "band": [
+    0.5255408449043948,
+    3.6624454454181867
+   ],
+   "rule": "2se",
+   "pass": null,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "VF6_h126",
+   "value": null,
+   "band": [
+    0.8783175386027171,
+    4.912345122341488
+   ],
+   "rule": "2se",
+   "pass": null,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "VF7",
+   "value": null,
+   "band": [
+    0.0,
+    1e-12
+   ],
+   "rule": "construction",
+   "pass": null,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  },
+  {
+   "group": "pt-v22",
+   "id": "VF8",
+   "value": 6.16807242680881,
+   "band": [
+    0.0,
+    2.0
+   ],
+   "rule": "construction",
+   "pass": false,
+   "gated": false,
+   "reported_because": "reported, not gated: the grade reads it and R1H does not gate it"
+  }
+ ],
+ "superseded": [
+  {
+   "group": "registered",
+   "id": "E1",
+   "value": "-0.115",
+   "band": [
+    [
+     -0.4,
+     -0.046
+    ]
+   ],
+   "pass": true,
+   "usage": 0.612,
+   "note": "-0.115",
+   "superseded_by": "draft item 25: E1 on the TTM reported EPS with v (amend19.py)"
+  },
+  {
+   "group": "registered",
+   "id": "R6",
+   "value": "-2.02",
+   "band": [
+    [
+     -10.86,
+     -2.72
+    ]
+   ],
+   "pass": false,
+   "usage": 1.171,
+   "note": "-2.02",
+   "superseded_by": "draft item 25(i): reported, not gated (read on amendments D and E)"
+  },
+  {
+   "group": "registered",
+   "id": "R3",
+   "value": "-0.358",
+   "band": [
+    [
+     -0.36,
+     0.03
+    ]
+   ],
+   "pass": true,
+   "usage": 0.988,
+   "note": "-0.358",
+   "superseded_by": "draft item 4: R3 on the held close (amend19.py), not the last print"
+  },
+  {
+   "group": "proposed",
+   "id": "DV1",
+   "value": 5.8705593771359466,
+   "band": [
+    4.6,
+    8.6
+   ],
+   "pass": true,
+   "usage": 0.365,
+   "superseded_by": "draft item 7: DV1c (amend19.py)"
+  },
+  {
+   "group": "proposed",
+   "id": "PH4",
+   "value": 0.6711305624389576,
+   "band": [
+    0.575,
+    0.743
+   ],
+   "pass": true,
+   "usage": 0.144,
+   "superseded_by": "draft item 20: PH4 at every seam offset (amend19.py)"
+  },
+  {
+   "group": "proposed",
+   "id": "PH4b",
+   "value": 0.6068122479574284,
+   "band": [
+    0.586,
+    0.838
+   ],
+   "pass": true,
+   "usage": 0.835,
+   "superseded_by": "draft item 20: PH4b at every seam offset (amend19.py)"
+  },
+  {
+   "group": "leak",
+   "id": "SF1",
+   "value": 1.0031022157246219,
+   "band": ">= 0.75",
+   "pass": true,
+   "usage": null,
+   "note": "sf.json (12 seeds), as grade_all reads it",
+   "superseded_by": "draft item 3: SF1 as a ratio of medians (amend19.py), not the median of per-seed ratios"
+  },
+  {
+   "value": 5.8705593771359466,
+   "superseded_by": "DV1c (item 7)",
+   "pass": null,
+   "id": "DV1"
+  },
+  {
+   "value": -0.11466163472791757,
+   "superseded_by": "E1 (item 25)",
+   "pass": null,
+   "id": "E1 registered"
+  }
+ ],
+ "replaced_by_amendments": [],
+ "measured": {
+  "fingerprint": "pt-v23",
+  "graded_fingerprint": "pt-v23",
+  "box": "v23cb-V23C-R2H",
+  "engine_commit": "16f03e2c0078fe6cfbe11a522b5e35e0e2f43cce",
+  "desk": "validation/pt-v23/",
+  "seeds": 270,
+  "years": 21,
+  "date": "2026-12-04",
+  "histories": {
+   "ptv22fut": 270,
+   "ptv22traded": 270,
+   "ptv22mp metaorder": 30,
+   "ptv22mp push": 30,
+   "ptv22chain": 270,
+   "ptv22names": 270
+  }
+ },
+ "passed": 190,
+ "of": 190,
+ "verdict": "pass",
+ "all_rows": {
+  "passed": 201,
+  "of": 230
+ },
+ "verdict_as_read": "fail",
+ "ruled": [
+  "AO5"
+ ],
+ "rule": "R1H",
+ "se_rule": {
+  "z": 3.486057253746897,
+  "family": 204,
+  "alpha": 0.1,
+  "grade_histories": 1080,
+  "se_table": "se.json"
+ },
+ "pass_chance_joint": 0.9114296145360232,
+ "coefficients": {
+  "basis_night_share": 0.761,
+  "basis_persistence": 0.429,
+  "basis_sd": 3.753,
+  "book_arrival_shuffle": 1.0,
+  "book_cross_at_limit": 1.0,
+  "book_depth_coefficient": 0.75,
+  "book_depth_exponent": 0.5,
+  "book_depth_nesting": 1.0,
+  "book_depth_reach": 1.0,
+  "book_levels": 10.0,
+  "book_refill_half_life": 27.0,
+  "book_resting": 1.0,
+  "book_shared": 1.0,
+  "buyback_accrual": 1.0,
+  "buyback_payout_share": 0.9,
+  "buyback_yield_cap": 0.15,
+  "cascade_gain": 0.1,
+  "cascade_symmetry": 1.0,
+  "closing_auction": 1.0,
+  "core_trend_persistence": 0.993,
+  "core_trend_sd": 0.17,
+  "corporate_spread_cycle": 0.75,
+  "corporate_spread_equity_gain": 1.8,
+  "corporate_spread_equity_half_life": 126.0,
+  "corporate_spread_noise_half_life": 16.0,
+  "corporate_spread_noise_sd": 0.0209,
+  "corporate_spread_vix_cut": 1.0,
+  "corporate_yield_daily": 1.0,
+  "crash_amplifier_conditional_sigma": 1.0,
+  "crash_amplifier_slope": 0.2,
+  "crash_amplifier_threshold": 2.0,
+  "crisis_blend_cap": 0.98,
+  "crisis_blend_gain": 0.0,
+  "crisis_blend_ramp": 1.4,
+  "crisis_blend_source": 1.0,
+  "crisis_blend_variance_damp": 0.0,
+  "crisis_epicentre_end_sessions": 21.0,
+  "crisis_epicentre_extra": 1.93,
+  "crisis_vix_threshold": 30.88325108,
+  "crowd_lean_cap": 0.02,
+  "crowd_momentum_gain": 0.02,
+  "crowd_valuation_gain": 0.006,
+  "cycle_equity_hazard": 5.0,
+  "cycle_equity_hazard_knee": 0.1,
+  "cycle_equity_hazard_opening": 0.011,
+  "cycle_hazard_per_month": 1.0,
+  "cycle_inflation_hazard": 0.0219,
+  "cycle_nowcast_accuracy": 0.4,
+  "cycle_publication_lag": 252.0,
+  "cycle_publication_lag_draw": 1.0,
+  "cycle_rate_hazard": 0.0013,
+  "cycle_stationary_opening": 1.0,
+  "cycle_us_calibration": 1.0,
+  "daily_credit_floor_gain": 1.0,
+  "daily_shock_cap": 0.15,
+  "default_sector_anchor_pe": 18.0,
+  "dividend_buyback_substitution": 1.0,
+  "dividend_payout_share": 1.2,
+  "earnings_anticipation_drift_half_life": 252.0,
+  "earnings_anticipation_drift_share": 0.9,
+  "earnings_anticipation_half_life": 126.0,
+  "earnings_cycle_depth": 0.2,
+  "earnings_cycle_half_life": 150.0,
+  "earnings_cycle_sigma": 0.0,
+  "earnings_cycle_upside": 0.09,
+  "earnings_followthrough_sigma": 1.1,
+  "earnings_lookthrough_discount_half_life": 5267.0,
+  "earnings_lookthrough_gain": 0.1605,
+  "earnings_lookthrough_half_life": 598.0,
+  "earnings_nominal_growth": 1.0,
+  "earnings_session_sigma": 1.9,
+  "earnings_surprise_sigma": 3.5,
+  "earnings_volume_multiple": 1.2,
+  "endogenous_news_intensity": 0.05,
+  "endogenous_news_sigma": 0.01751004376,
+  "fair_value_aggregate_expected": 1.0,
+  "fair_value_aggregate_jensen": 1.0,
+  "fair_value_aggregate_remark": 1.0,
+  "fair_value_book_floor": 0.0,
+  "fair_value_floor": 0.01,
+  "fair_value_market_excess_share": 0.5,
+  "fair_value_market_linear": 1.0,
+  "fair_value_market_share": 1.0,
+  "fair_value_market_vol_cap": 1.5,
+  "fair_value_news_share": 1.0,
+  "fair_value_relative_half_life": 63.0,
+  "fair_value_relative_knee": 4.0,
+  "fair_value_vix_discount": 0.3,
+  "fair_value_vix_half_life": 5.0,
+  "fair_value_vix_knee": 40.0,
+  "fair_value_vix_release_half_life": 504.0,
+  "fear_greed_published_inputs": 1.0,
+  "fed_core_inflation": 1.0,
+  "fed_drawdown_hold": 0.12,
+  "fed_eve_decision": 1.0,
+  "fed_growth_cut": 2.0,
+  "fed_liftoff_rule": 1.0,
+  "fed_neutral_real_rate": 1.25,
+  "fed_put_carry": 1.0,
+  "fed_put_emergency_vix": 50.0,
+  "fed_put_gain": 2.5,
+  "fed_put_half_life": 126.0,
+  "fed_stress_cut": 0.1,
+  "fed_stress_hold": 42.0,
+  "fed_stress_inflation_gap": 2.0,
+  "fill_impact_coefficient": 0.15,
+  "fiscal_multiplier": 0.3,
+  "flight_to_quality_day": 1.0,
+  "flight_to_quality_gain": 0.0245,
+  "flight_to_quality_reversal_cut": 0.8,
+  "forced_flow_beta_exponent": 0.0,
+  "forced_flow_gain": 0.0,
+  "forced_flow_replenish": 0.0,
+  "forced_flow_reservoir": 0.0,
+  "forced_flow_threshold": 40.0,
+  "forecast_horizon_sessions": 130.0,
+  "forecast_policy_neutral": 2.84,
+  "forecast_policy_persistence": 0.7,
+  "forecast_policy_reversion": 0.015,
+  "forecast_policy_shadow_discount": 0.2,
+  "forecast_vix_dispersion": 0.285,
+  "forecast_vix_dispersion_half_life": 28.0,
+  "forecast_vix_dispersion_skew": 0.99,
+  "futures_impact_memory": 1.4,
+  "futures_impact_memory_half_life": 780.0,
+  "futures_index_listed": 1.0,
+  "futures_oil_listed": 1.0,
+  "futures_rates_listed": 1.0,
+  "garch_alpha": 0.059507211981547736,
+  "garch_beta": 0.7905,
+  "garch_beta_dispersion": 0.0,
+  "garch_cascade_components": 0.0,
+  "garch_cascade_ratio": 3.0,
+  "garch_cascade_weight": 1.0,
+  "garch_ceiling_multiple": 5.0,
+  "garch_floor_multiple": 0.25,
+  "garch_gamma": 0.18318536187800277,
+  "garch_innovation_commensurate": 0.0,
+  "garch_omega": 2e-06,
+  "garch_omega_sector_scaled": 0.0,
+  "garch_vix_coupling": 0.14219611,
+  "garch_vix_exponent": 2.0,
+  "gdp_publication_lag": 21.0,
+  "gold_equilibrium_base": 2200.0,
+  "gold_mean_reversion": 0.002,
+  "growth_duration_scale": 2.0,
+  "idio_sigma_beta_exponent": 0.0,
+  "idio_sigma_floor": 0.0001,
+  "idio_sigma_scale": 0.52,
+  "idio_vol_alpha": 0.25,
+  "idio_vol_beta": 0.5,
+  "idio_vol_jump_bump": 1.0,
+  "impact_memory_coefficient": 0.65,
+  "impact_memory_crossover": 0.001,
+  "impact_memory_half_life": 12.0,
+  "impact_memory_refill": 1.0,
+  "impact_memory_slow_half_life": 1560.0,
+  "impact_memory_slow_weight": 0.1,
+  "index_level_listed": 1.0,
+  "inflation_ceiling": 6.0,
+  "inflation_floor": -1.0,
+  "inflation_reversion": 0.55,
+  "inflation_target": 2.0,
+  "informed_flow_fraction": 0.35,
+  "inventory_limit_levels": 12.0,
+  "jump_idio_excitation": 0.0,
+  "jump_idio_excitation_decay": 0.0,
+  "jump_idio_vix_decoupled": 0.0,
+  "jump_intensity_idio": 0.009,
+  "jump_intensity_market": 0.005,
+  "jump_market_variance_share": 0.0,
+  "jump_mean_compensated": 1.0,
+  "jump_mean_market": -0.03,
+  "jump_momentum_share": 0.0,
+  "jump_sigma_idio": 0.0318,
+  "jump_sigma_market": 0.01,
+  "jump_vix_coupling": 0.2626,
+  "loss_making_price_to_book": 1.2,
+  "macro_burn_in_days": 755.0,
+  "macro_calendar_days_per_year": 252.0,
+  "macro_compound_days_per_year": 252.0,
+  "macro_pins_hold": 1.0,
+  "macro_publication_repricing": 1.0,
+  "margin_deficit_liquidates": 1.0,
+  "margin_liquidation_worked": 1.0,
+  "margin_option_minimum": 0.375,
+  "margin_option_scan_range": 0.15,
+  "margin_pretrade_check": 1.0,
+  "margin_scan_coverage": 0.99,
+  "margin_scan_option_tail": 0.8,
+  "margin_scan_tail": 1.258,
+  "market_beta_down_asym": 0.025,
+  "market_beta_down_asym_lag": 0.46,
+  "market_beta_down_asym_lag_live": 1.0,
+  "market_beta_down_asym_lag_recentre": 0.0,
+  "market_beta_down_asym_recentre": 1.0,
+  "market_beta_normalise": 1.0,
+  "market_burn_in_sessions": 0.0,
+  "market_factor_sigma": 0.0067,
+  "market_idio_down_suppress": 0.0,
+  "market_ladder_tick_spacing": 1.0,
+  "market_pe_buybacks": 1.0,
+  "market_prehistory_sessions": 504.0,
+  "market_prehistory_valuation": 1.0,
+  "market_vol_alpha": 0.0066,
+  "market_vol_alpha_excursion": 0.0,
+  "market_vol_beta": 0.9446,
+  "market_vol_ceiling_multiple": 32.0,
+  "market_vol_cycle_cap_relative": 1.0,
+  "market_vol_cycle_expansion": 0.82,
+  "market_vol_cycle_half_life": 10.0,
+  "market_vol_cycle_hold_fade": 0.335,
+  "market_vol_cycle_hold_half_life": 295.0,
+  "market_vol_cycle_hold_onset": 0.9,
+  "market_vol_cycle_pin_neutral": 1.0,
+  "market_vol_cycle_pin_phase": 1.0,
+  "market_vol_cycle_ratio": 2.4705882352941178,
+  "market_vol_cycle_recovery_release": 0.45,
+  "market_vol_cycle_recovery_scale": 0.1,
+  "market_vol_cycle_relative": 0.75,
+  "market_vol_floor_multiple": 0.05,
+  "market_vol_gamma": 0.06,
+  "market_vol_level_persistence": 0.0,
+  "market_vol_level_sigma": 0.0,
+  "market_vol_leverage": 2.25,
+  "market_vol_leverage_half_life": 15.0,
+  "market_vol_leverage_standardise": 1.0,
+  "market_vol_slow_gain": 0.05,
+  "market_vol_slow_gamma": 0.05,
+  "market_vol_slow_persistence": 0.9913,
+  "market_vol_slow_vix_damp": 0.374,
+  "market_vol_slow_weight": 0.35,
+  "market_vol_vix_anchor": 15.98426471,
+  "market_vol_vix_coupling": 0.75,
+  "market_vol_vix_excursion": 0.0,
+  "market_vol_vix_exponent": 4.0,
+  "market_vol_vix_exponent_below": 2.5,
+  "market_vol_vix_hold_half_life": 198.0,
+  "market_vol_vix_smooth": 3.0,
+  "mispricing_cap": 0.9,
+  "mispricing_half_life_days": 60.0,
+  "mispricing_phi": 0.9885140203528962,
+  "momentum_theta": 0.018551562499999993,
+  "name": "pt-v23",
+  "neutral_discount_rate": 0.0482,
+  "news_absorption_drift_half_life": 0.0,
+  "news_absorption_drift_share": 0.0,
+  "news_absorption_half_life": 0.6,
+  "news_market_weight": 0.3,
+  "news_peer_vix_coupling": 8.0,
+  "news_peer_weight": 0.05,
+  "news_peer_weight_down": 0.05,
+  "news_preopen_share": 0.259,
+  "news_quote_revision": 1.0,
+  "news_sector_weight": 0.5,
+  "night_session_steps": 10.0,
+  "oil_baseline": 75.0,
+  "oil_convenience_yield": 2.65,
+  "oil_dollar_elasticity": 0.69,
+  "oil_forecast_clamp": 1.0,
+  "oil_forecast_opec_spread": 1.0,
+  "oil_forecast_path_law": 1.0,
+  "oil_inflation_passthrough": 1.0,
+  "oil_inventory_level_gain": 1.0,
+  "oil_inventory_noise_sd": 0.35,
+  "oil_inventory_reversion": 0.002,
+  "oil_mean_reversion": 0.006,
+  "oil_noise_log_sd": 0.006,
+  "oil_opec_symmetry": 1.0,
+  "oil_path_law_belief_start": 1.0,
+  "oil_path_law_zero_return": 1.0,
+  "oil_price_ceiling": 279.0,
+  "oil_price_floor": 16.4,
+  "oil_pushes_in_target": 1.0,
+  "oil_seasonality_target": 1.0,
+  "oil_supply_response": 1.0,
+  "oil_target_drift_sd": 0.012,
+  "opening_market_sigma": 0.001,
+  "opening_mispricing_sigma": 0.016,
+  "option_dealer_spread": 0.02,
+  "option_name_inventory_half_life": 11.4,
+  "option_name_inventory_slope": 0.000138,
+  "option_name_spread_itm": 0.724,
+  "option_name_spread_otm": 1.431,
+  "option_name_spread_tenor_exponent": -0.167,
+  "option_position_limit": 100.0,
+  "options_names_listed": 1.0,
+  "order_flow_coefficient": 800.0,
+  "order_flow_depth_law": 1.0,
+  "order_flow_impact_law": 1.0,
+  "overnight_idio_df": 4.0,
+  "overnight_idio_share": 0.1,
+  "overnight_market_share": 0.55,
+  "overnight_variance_ratio": 0.0,
+  "phase_target_range_draw": 0.0,
+  "phillips_curve_coeff": 0.2,
+  "pinned_vix_calm_knee": 17.6,
+  "pinned_vix_calm_share": 0.2,
+  "pinned_vix_feedback": 0.8,
+  "pinned_vix_priced_cap": 1.0,
+  "pinned_vix_return": 0.005375,
+  "pinned_vix_sets_variance": 1.0,
+  "pinned_vix_variance_share": 0.7,
+  "policy_anticipation": 0.75,
+  "policy_anticipation_cut_share": 0.42,
+  "policy_anticipation_guidance": 1.0,
+  "policy_anticipation_half_life": 0.625,
+  "policy_guidance_signal_sd": 6.4759,
+  "price_breaker_fraction": 0.25,
+  "price_hard_cap": 1000000000.0,
+  "qe_pe_gain": 0.0,
+  "qe_pe_stock_gain": 0.0,
+  "quote_model_weight": 1.0,
+  "rate_adjustment_floor": 0.5,
+  "rate_close_remark": 1.0,
+  "rate_intraday_live": 1.0,
+  "rate_pe_sensitivity": 3.0,
+  "rate_premium_per_fixing": 1.0,
+  "regime_stress_points": 0.0,
+  "s_phi_tick": 0.9999703787643346,
+  "sector_daily_sigma_consumer_discretionary": 0.018,
+  "sector_daily_sigma_consumer_staples": 0.008,
+  "sector_daily_sigma_energy": 0.015,
+  "sector_daily_sigma_financial_services": 0.015,
+  "sector_daily_sigma_healthcare": 0.018,
+  "sector_daily_sigma_industrials": 0.015,
+  "sector_daily_sigma_materials": 0.015,
+  "sector_daily_sigma_real_estate": 0.008,
+  "sector_daily_sigma_technology": 0.025,
+  "sector_daily_sigma_telecommunications": 0.01,
+  "sector_daily_sigma_transportation": 0.015,
+  "sector_daily_sigma_utilities": 0.008,
+  "sector_factor_sigma": 0.008583053614,
+  "sector_loading": 0.6,
+  "sector_loading_beta_slope": 0.7,
+  "sector_vix_coupling": 1.0,
+  "sector_vol_alpha": 0.067,
+  "sector_vol_beta": 0.837,
+  "size_effect_exponent": 0.15,
+  "size_effect_smoothness": 0.0,
+  "spread_size_exponent": 0.455,
+  "spread_size_smoothness": 0.0,
+  "surface_curvature": 1.0,
+  "surface_curvature_exponent": 0.5,
+  "surface_earnings_weight": 0.9,
+  "surface_name_premium": 0.22,
+  "surface_name_skew": 0.5,
+  "surface_skew_noise_half_life": 346.0,
+  "surface_skew_noise_sd": 1.155,
+  "surface_skew_physical": -0.698,
+  "surface_skew_physical_slope": -0.51,
+  "surface_skew_premium": -1.15,
+  "surface_skew_premium_slope": 1.12,
+  "surface_ssvi": 1.0,
+  "surface_term_premium_long": 0.35,
+  "surface_term_premium_short": -0.08,
+  "treasury_10y_noise": 0.04764,
+  "treasury_2y_expected_path": 1.0,
+  "treasury_2y_meeting_carry": 1.0,
+  "treasury_2y_noise": 0.044,
+  "treasury_core_inflation": 1.0,
+  "treasury_haven_gain": 0.0147,
+  "treasury_path_anticipated": 1.0,
+  "treasury_path_half_life": 63.0,
+  "treasury_path_owed_excluded": 1.0,
+  "treasury_path_pricing": 1.0,
+  "treasury_policy_damping": 0.5,
+  "treasury_put_pricing": 1.0,
+  "treasury_term_premium_half_life": 49.0,
+  "treasury_term_premium_sd": 0.0468,
+  "treasury_zlb_haven_gain": 0.0595,
+  "treasury_zlb_path": 0.972,
+  "trough_growth_floor": 0.0,
+  "unemployment_adjustment_half_life": 84.0,
+  "unemployment_okun_coefficient": 0.75,
+  "universe_stress_decay": 0.0,
+  "universe_stress_weight": 0.0,
+  "usd_crisis_vix_threshold": 25.5,
+  "usd_mean_reversion": 0.00095,
+  "usd_noise_sd": 0.43,
+  "usd_safe_haven_gain": 0.001,
+  "vix_anchor_centre": 0.1515,
+  "vix_anchor_memory": 0.035,
+  "vix_anchor_reversion": 0.0,
+  "vix_anchor_weight": 0.6,
+  "vix_anchor_weight_level": 1.0,
+  "vix_anchor_weight_level_below": 0.0,
+  "vix_anchor_weight_level_cap": 2.2159,
+  "vix_anchor_weight_level_knee": 0.3888,
+  "vix_anchor_weight_level_knee_fixed": 0.0,
+  "vix_ceiling": 181.3295,
+  "vix_cycle_amplitude": 0.85,
+  "vix_decay_ratio": 1.0,
+  "vix_innovation_return_sigma": 0.0175,
+  "vix_innovation_sigma": 0.0,
+  "vix_intraday_live": 1.0,
+  "vix_jump_intensity": 0.0,
+  "vix_jump_level_scale": 1.7,
+  "vix_jump_return_intensity": 6.199,
+  "vix_jump_scale": 0.0,
+  "vix_level_identity": 1.0,
+  "vix_level_loop_gain": 1.79,
+  "vix_level_persistence": 0.9979,
+  "vix_level_sigma": 0.009,
+  "vix_mean_reversion": 0.27,
+  "vix_realised_vol_weight": 0.3,
+  "vix_return_clamp": 15.0,
+  "vix_return_exponent": 1.4483,
+  "vix_return_exponent_up": 0.5433,
+  "vix_return_gain": 8.83,
+  "vix_return_gain_up": 0.049,
+  "vix_return_level_exponent": 0.4483,
+  "vix_return_level_exponent_up": -1.0,
+  "vix_return_source": 1.0,
+  "vix_stress_premium": 3.0,
+  "vix_stress_premium_cap": 0.25,
+  "vix_stress_premium_knee": 0.4,
+  "vix_stress_premium_undo": 1.0,
+  "vix_target_offset": 0.0,
+  "vix_target_shock_cap": 158.8524,
+  "vix_variance_premium": 0.252,
+  "volume_idio_persistence": 0.0,
+  "volume_idio_sigma": 0.0,
+  "volume_idio_variance_gain": 0.65,
+  "volume_innovation_sigma": 0.21,
+  "volume_move_cap": 12.0,
+  "volume_move_floor": 0.6,
+  "volume_move_jump_share": 1.0,
+  "volume_move_noise": 0.2,
+  "volume_move_response": 0.6,
+  "volume_persistence": 0.7,
+  "volume_variance_gain": 0.028403829887593345
+ }
+}

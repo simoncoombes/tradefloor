@@ -104,6 +104,48 @@ REPORTED_ROWS = {
                "about 0.5% of the price",
         "R6": "reported, not gated (draft item 25(i))",
     },
+    "pt-v23": {
+        "OB1d": "reported, not gated: the grade reads it and R1H does not gate it",
+        "OB1r": "reported, not gated: the grade reads it and R1H does not gate it",
+        "OB1v": "reported, not gated: the grade reads it and R1H does not gate it",
+        "OB2d": "reported, not gated: the grade reads it and R1H does not gate it",
+        "OB2r": "reported, not gated: the grade reads it and R1H does not gate it",
+        "OB2v": "reported, not gated: the grade reads it and R1H does not gate it",
+        "OB3d": "reported, not gated: the grade reads it and R1H does not gate it",
+        "OB3r": "reported, not gated: the grade reads it and R1H does not gate it",
+        "OB3v": "reported, not gated: the grade reads it and R1H does not gate it",
+        "OB4d": "reported, not gated: the grade reads it and R1H does not gate it",
+        "OB4r": "reported, not gated: the grade reads it and R1H does not gate it",
+        "OB4v": "reported, not gated: the grade reads it and R1H does not gate it",
+        "OB5": "reported, not gated: the grade reads it and R1H does not gate it",
+        "OB6": "reported, not gated: the grade reads it and R1H does not gate it",
+        "OF4": "reported, not gated: the grade reads it and R1H does not gate it",
+        "SV1": "reported, not gated: the grade reads it and R1H does not gate it",
+        "SV2": "reported, not gated: the grade reads it and R1H does not gate it",
+        "SV3": "reported, not gated: the grade reads it and R1H does not gate it",
+        "SV4": "reported, not gated: the grade reads it and R1H does not gate it",
+        "SV5_1Y": "reported, not gated: the grade reads it and R1H does not gate it",
+        "SV5_6M": "reported, not gated: the grade reads it and R1H does not gate it",
+        "SV5_9D": "reported, not gated: the grade reads it and R1H does not gate it",
+        "SV6_median": "reported, not gated: the grade reads it and R1H does not gate it",
+        "SV6_sd": "reported, not gated: the grade reads it and R1H does not gate it",
+        "SV7": "reported, not gated: the grade reads it and R1H does not gate it",
+        "SV8": "reported, not gated: the grade reads it and R1H does not gate it",
+        "SV9": "reported, not gated: the grade reads it and R1H does not gate it",
+        "VF1": "reported, not gated: the grade reads it and R1H does not gate it",
+        "VF2": "reported, not gated: the grade reads it and R1H does not gate it",
+        "VF3": "reported, not gated: the grade reads it and R1H does not gate it",
+        "VF4_F1": "reported, not gated: the grade reads it and R1H does not gate it",
+        "VF4_F2": "reported, not gated: the grade reads it and R1H does not gate it",
+        "VF4_F4": "reported, not gated: the grade reads it and R1H does not gate it",
+        "VF5": "reported, not gated: the grade reads it and R1H does not gate it",
+        "VF6_h126": "reported, not gated: the grade reads it and R1H does not gate it",
+        "VF6_h21": "reported, not gated: the grade reads it and R1H does not gate it",
+        "VF6_h63": "reported, not gated: the grade reads it and R1H does not gate it",
+        "VF7": "reported, not gated: the grade reads it and R1H does not gate it",
+        "VF8": "reported, not gated: the grade reads it and R1H does not gate it",
+        "XD4": "reported, not gated: the grade reads it and R1H does not gate it",
+    }
 }
 
 #: The reason a row carries when the grade itself reports it without gating
@@ -142,7 +184,16 @@ ROW_EXCEPTIONS = {
 #: (`attach_r1h`). The row stays gated and keeps the reading: `pass_as_read`
 #: false, `pass` true, and `ruled` saying why. The block also records
 #: `verdict_as_read`, so the record never hides that the grade failed it.
-RULED_ROWS: dict[str, dict[str, dict[str, str]]] = {}
+RULED_ROWS: dict[str, dict[str, dict[str, str]]] = {
+    "pt-v23": {
+        "AO5": {
+            "decision": "passes as reviewed: the multi-agent module reads the order-shuffle switch outside the two "
+                        "allowed readers, nothing graded reaches it, and the paired run is identical with the "
+                        "switch on and off",
+            "reference": "validation/pt-v23/README.md, the final check (reviewed 2026-12-03)",
+        },
+    },
+}
 
 
 def _shown(path: pathlib.Path) -> pathlib.Path:
