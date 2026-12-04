@@ -133,7 +133,7 @@
       "file": "market-tick-closed-weekend.json",
       "kind": "market.tick",
       "bytes": 33447,
-      "sha256": "b4a60494d96c588d17d156651aad8e03cbb5f8d4860394300cc32ddb64218a2d",
+      "sha256": "97d735163e41dbc7b41b5df5664923465f11e6e78b1e9b592db6076cbc2e04fd",
       "assertions": null
     },
     {
@@ -154,7 +154,7 @@
       "file": "market-tick-open-session.json",
       "kind": "market.tick",
       "bytes": 407733,
-      "sha256": "d9cb9267110d57526f87510d7f8e475f816426e9d50f813d4fff5fe5e31a847a",
+      "sha256": "8a425a2a68ced04ff3d6ed3521f282bb6cb6f8df2316872a7393a517ce6609c5",
       "assertions": null
     },
     {
