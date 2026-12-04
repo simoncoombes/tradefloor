@@ -136,6 +136,15 @@ ROW_EXCEPTIONS = {
 }
 
 
+#: Gated rows that FAILED as the grade read them and that a registration
+#: passes on review, by preset: row id -> {"decision": what was decided,
+#: "reference": where it is written down}. Applied only under R1H
+#: (`attach_r1h`). The row stays gated and keeps the reading: `pass_as_read`
+#: false, `pass` true, and `ruled` saying why. The block also records
+#: `verdict_as_read`, so the record never hides that the grade failed it.
+RULED_ROWS: dict[str, dict[str, dict[str, str]]] = {}
+
+
 def _shown(path: pathlib.Path) -> pathlib.Path:
     """A written file as the messages show it: from the repository's root,
     or whole when it is outside it (`fill_grade22.py --dry` writes a copy)."""
@@ -233,6 +242,7 @@ BASIS_OUTSIDE = "no stage-B row: outside the joint"
 REASON_ZERO = "zero tolerance: the registration reads it with no margin"
 REASON_STOP = "registered stop, no margin (C4a)"
 REASON_SPECIAL = "its own registered clause, judged as written"
+RULED_BASIS = "failed as read; passes as reviewed"
 
 
 def _distance(value, band, se):
@@ -256,7 +266,7 @@ def public_se_path(path: str | None) -> str | None:
 
 
 def attach_r1h(block: dict, r1h: dict, se: dict, alias: dict,
-               se_table: str | None = None) -> tuple[dict, list[str]]:
+               se_table: str | None = None, ruled: dict | None = None) -> tuple[dict, list[str]]:
     """The long-run block gated by R1H, with each row's se, distance in se
     and pass chance (backlog 94's design, sections 2 and 5).
 
@@ -273,10 +283,17 @@ def attach_r1h(block: dict, r1h: dict, se: dict, alias: dict,
     - a pass chance outside [0, 1], or a `joint_r1h` that isn't the product
       of the rows' pass chances in it (the non-null ones);
     - an R1H verdict that is "not decidable", or a block whose verdict and
-      failing gated rows aren't R1H's own ("passes", or exactly the rows its
-      "fails (...)" names).
+      failing gated rows AS READ aren't R1H's own ("passes", or exactly the
+      rows its "fails (...)" names);
+    - a `ruled` row (RULED_ROWS) the record doesn't gate, that R1H doesn't
+      fail, or that names no decision or reference.
+
+    A `ruled` row R1H fails passes on review: `pass_as_read` false, `pass`
+    true, `ruled` its basis, decision and reference. The block's `verdict`
+    counts it as passing; `verdict_as_read` and `ruled` say that it did not.
     """
     problems: list[str] = []
+    ruled = ruled or {}
     rows = [dict(r) for r in block["rows"]]
     detail = r1h.get("detail")
     if not isinstance(detail, dict):
@@ -345,6 +362,22 @@ def attach_r1h(block: dict, r1h: dict, se: dict, alias: dict,
                                       else BASIS_RAW)
         if r.get("gated") and r.get("se") is None and "se_reason" not in r:
             problems.append(f"{rid}: a gated row with neither an se nor a reason")
+        rule = next((ruled[n] for n in names if n in ruled), None)
+        if rule is not None:
+            if not r.get("gated"):
+                problems.append(f"{rid}: ruled to pass on review, but the record doesn't gate it")
+            elif status != "fail":
+                problems.append(f"{rid}: ruled to pass on review, but R1H's status is {status!r}, not 'fail'")
+            elif not (str(rule.get("decision") or "").strip() and str(rule.get("reference") or "").strip()):
+                problems.append(f"{rid}: ruled to pass on review with no decision or no reference")
+            else:
+                r["pass_as_read"] = False
+                r["pass"] = True
+                r["ruled"] = {"basis": RULED_BASIS, "decision": rule["decision"], "reference": rule["reference"]}
+    placed = {n for r in rows for n in (r.get("id"), alias.get(r.get("id")), back.get(r.get("id"))) if n}
+    unplaced = sorted(k for k in ruled if k not in placed)
+    if unplaced:
+        problems.append(f"ruled rows that no record row carries: {unplaced}")
     # The joint is the product of the joint's own factors (r1h.py's se_table multiplies every joined row's p_r1h, in the table's
     # order; a gated reading with no joined row, p_r1h null, is outside it).
     product = 1.0
@@ -361,17 +394,21 @@ def attach_r1h(block: dict, r1h: dict, se: dict, alias: dict,
     out["of"] = len(gated)
     out["all_rows"] = {"passed": sum(1 for r in rows if r.get("pass") is True), "of": len(rows)}
     out["verdict"] = "pass" if gated and out["passed"] == len(gated) else "fail"
-    # The record and the grade it cites must agree: R1H's own verdict, and the rows it fails, by name.
+    as_read_failing = [r for r in gated if r.get("pass") is not True or r.get("pass_as_read") is False]
+    out["verdict_as_read"] = "pass" if gated and not as_read_failing else "fail"
+    if any("ruled" in r for r in rows):
+        out["ruled"] = sorted(r.get("id") for r in rows if "ruled" in r)
+    # The record and the grade it cites must agree, AS READ: R1H's own verdict, and the rows it fails, by name.
     said = str(r1h.get("verdict", ""))
     if "not decidable" in said:
         problems.append(f"R1H's verdict is {said!r}: a record isn't written from an undecided grade")
     else:
         want = said == "passes"
-        if (out["verdict"] == "pass") != want:
-            problems.append(f"the block's verdict {out['verdict']!r} isn't R1H's {said!r}")
+        if (out["verdict_as_read"] == "pass") != want:
+            problems.append(f"the block's verdict as read {out['verdict_as_read']!r} isn't R1H's {said!r}")
         def graded(rid):
             return next((n for n in (rid, alias.get(rid), back.get(rid)) if n and n in (r1h.get("rows") or {})), rid)
-        ours = sorted(graded(r.get("id")) for r in gated if r.get("pass") is not True)
+        ours = sorted(graded(r.get("id")) for r in as_read_failing)
         if ours != sorted(r1h.get("failed") or []):
             problems.append(f"the record's failing gated rows {ours} aren't R1H's {sorted(r1h.get('failed') or [])}")
     out["rule"] = "R1H"
@@ -1718,8 +1755,12 @@ def write_long_run(verdict_path: str, r1h_path: str | None = None,
         r1h = json.loads(pathlib.Path(r1h_path).read_text(encoding="utf-8"))
         se = json.loads(pathlib.Path(se_path).read_text(encoding="utf-8"))
         marked, refused = attach_r1h(marked, r1h, se, alias or {},
-                                     se_table=public_se_path(se_path))
+                                     se_table=public_se_path(se_path),
+                                     ruled=RULED_ROWS.get(name or "", {}))
         problems += refused
+    elif RULED_ROWS.get(name or ""):
+        problems.append(f"{name}'s registration rules rows {sorted(RULED_ROWS[name])} on review, "
+                        "which only an R1H grade (--r1h) applies")
     every = "pass" if rows and passed == len(rows) else "fail"
     if r1h_path:
         pass   # the gate is R1H's; attach_r1h set the block's verdict from its statuses

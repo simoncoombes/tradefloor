@@ -140,7 +140,7 @@ def test_a_record_written_without_r1h_is_what_it_was(out):
     (lambda v, s: s.update(joint_r1h=0.5), "is not the product of its rows' pass chances"),
     (lambda v, s: s["rows"]["N1"].update(p_r1h=1.2), "N1: pass chance 1.2 is outside [0, 1]"),
     (lambda v, s: v.update(verdict="not decidable: rows without a registered se"), "a record isn't written from an undecided grade"),
-    (lambda v, s: v.update(verdict="fails (N2)", failed=["N2"]), "the block's verdict 'pass' isn't R1H's 'fails (N2)'"),
+    (lambda v, s: v.update(verdict="fails (N2)", failed=["N2"]), "the block's verdict as read 'pass' isn't R1H's 'fails (N2)'"),
     (lambda v, s: (v["rows"].update(N2="fail"), v.update(verdict="fails (N1)", failed=["N1"])), "aren't R1H's ['N1']"),
 ])
 def test_the_writer_refuses(out, capsys, change, says):
@@ -178,3 +178,54 @@ def test_the_public_strings_are_fixed():
     for s in (rec_tool.BASIS_WIDENED, rec_tool.BASIS_RAW, rec_tool.BASIS_OUTSIDE, rec_tool.REASON_ZERO,
               rec_tool.REASON_STOP, rec_tool.REASON_SPECIAL):
         assert s and "owner" not in s and "ruling" not in s and "/" not in s
+
+
+RULE = {"decision": "passes as reviewed (a test decision)", "reference": "decision log, test entry"}
+
+
+def failing_n2():
+    v = r1h_verdict(verdict="fails (N2)", failed=["N2"]); v["rows"]["N2"] = "fail"; v["detail"]["N2"]["status"] = "fail"
+    return v
+
+
+def test_a_ruled_row_passes_on_review_and_the_record_says_it_failed_as_read(out, monkeypatch):
+    monkeypatch.setitem(rec_tool.RULED_ROWS, "pt-v19", {"N2": RULE})
+    assert write(out, failing_n2()) == 0
+    b = block(out)
+    assert b["verdict"] == "pass" and b["verdict_as_read"] == "fail" and b["ruled"] == ["N2"]
+    assert b["passed"] == b["of"] == 6
+    n2 = {x["id"]: x for x in b["rows"]}["N2"]
+    assert n2["pass"] is True and n2["pass_as_read"] is False and n2["gated"] is True
+    assert n2["ruled"] == {"basis": rec_tool.RULED_BASIS, **RULE}
+    # The other rows carry no ruling.
+    assert all("ruled" not in x and "pass_as_read" not in x for x in b["rows"] if x["id"] != "N2")
+
+
+def test_without_a_ruling_the_same_grade_writes_a_failing_block(out):
+    assert write(out, failing_n2()) == 0
+    b = block(out)
+    assert b["verdict"] == b["verdict_as_read"] == "fail" and "ruled" not in b
+
+
+@pytest.mark.parametrize("ruled, v, says", [
+    ({"N1": RULE}, None, "N1: ruled to pass on review, but R1H's status is 'pass', not 'fail'"),
+    ({"N2": {"decision": "passes", "reference": " "}}, "fail", "N2: ruled to pass on review with no decision or no reference"),
+    ({"N2": RULE, "X9": RULE}, "fail", "ruled rows that no record row carries: ['X9']"),
+])
+def test_a_ruling_is_refused(out, capsys, monkeypatch, ruled, v, says):
+    monkeypatch.setitem(rec_tool.RULED_ROWS, "pt-v19", ruled)
+    before = (out / "pt-v19.json").read_text()
+    assert write(out, failing_n2() if v else r1h_verdict()) == 1
+    assert says in capsys.readouterr().err
+    assert (out / "pt-v19.json").read_text() == before
+
+
+def test_a_ruling_needs_r1h(out, capsys, monkeypatch):
+    monkeypatch.setitem(rec_tool.RULED_ROWS, "pt-v19", {"N2": RULE})
+    assert rec_tool.write_long_run(_write(out, "verdict.json", criteria_verdict())) == 1
+    assert "which only an R1H grade (--r1h) applies" in capsys.readouterr().err
+
+
+def test_the_ruled_basis_is_a_fixed_public_string():
+    s = rec_tool.RULED_BASIS
+    assert s and "owner" not in s and "ruling" not in s and "/" not in s
