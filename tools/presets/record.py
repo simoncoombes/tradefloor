@@ -284,7 +284,7 @@ def _panel_version(panel: dict) -> str:
     return panel.get("tradefloor_version", panel.get("pretium_version"))
 
 
-#: The R1H se rule's fixed public strings (backlog 94's design, section 5):
+#: The R1H se rule's fixed public strings (the per-row se design, section 5):
 #: every `pass_chance_basis` and `se_reason` the record can carry. Fixed here
 #: so the public record says nothing a prose check hasn't read.
 BASIS_WIDENED = "widened by z se"
@@ -319,7 +319,7 @@ def public_se_path(path: str | None) -> str | None:
 def attach_r1h(block: dict, r1h: dict, se: dict, alias: dict,
                se_table: str | None = None, ruled: dict | None = None) -> tuple[dict, list[str]]:
     """The long-run block gated by R1H, with each row's se, distance in se
-    and pass chance (backlog 94's design, sections 2 and 5).
+    and pass chance (the per-row se design, sections 2 and 5).
 
     Every number comes from the grade's own outputs: the status and the
     readings R1H compared from `r1h.py verdict` (its `rows` and `detail`),
