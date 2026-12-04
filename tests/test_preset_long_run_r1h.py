@@ -229,3 +229,12 @@ def test_a_ruling_needs_r1h(out, capsys, monkeypatch):
 def test_the_ruled_basis_is_a_fixed_public_string():
     s = rec_tool.RULED_BASIS
     assert s and "owner" not in s and "ruling" not in s and "/" not in s
+
+
+def test_a_ruling_on_a_row_the_record_does_not_gate_is_refused(out, capsys, monkeypatch):
+    monkeypatch.setitem(rec_tool.REPORTED_ROWS, "pt-v19", {"N1": "reported, not gated (a test)"})
+    monkeypatch.setitem(rec_tool.RULED_ROWS, "pt-v19", {"N1": RULE})
+    before = (out / "pt-v19.json").read_text()
+    assert write(out) == 1
+    assert "N1: ruled to pass on review, but the record doesn't gate it" in capsys.readouterr().err
+    assert (out / "pt-v19.json").read_text() == before
