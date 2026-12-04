@@ -177,7 +177,7 @@ BASELINE = "pt-v1"
 #: pt-v22 joined on 2026-10-27, before its grade, with an entry for each of
 #: the dials it moves off pt-v1; its values come from the arm in
 #: tools/presets/arms/pt-v22.txt.
-REQUIRED_PRESETS = ("pt-v16", "pt-v18", "pt-v19", "pt-v20", "pt-v21", "pt-v22")
+REQUIRED_PRESETS = ("pt-v16", "pt-v18", "pt-v19", "pt-v20", "pt-v21", "pt-v22", "pt-v23")
 
 KINDS = ("derived", "measured", "undetermined")
 
@@ -388,13 +388,6 @@ OUT_OF_SCOPE = {
         "the touch sit one tick (one cent) apart; there is no width to set. "
         "At 0.0 it is also left out of the model's digest",
     # v23 round 1's fix 1 and fix 2 (2026-11-06), inert on every shipped preset.
-    "market_ladder_tick_spacing":
-        "inert at 0.0: the tick's settlement passes the legacy `level_step` "
-        "0.5 unless `maker_ladder_tick_spacing` is on (a branch on "
-        "`SettleOptions::ladder_tick_spacing`, which the tick sets from either "
-        "switch), and the agent book never reads it. On, the levels behind the "
-        "touch sit one tick apart in the market's own settlement only. At 0.0 "
-        "it is also left out of the model's digest",
     "fed_liftoff_gap":
         "inert at 0.0: `liftoff_unemployment_gap` returns the shipped 1.0 at "
         "every rate (a branch), so every meeting is bit-identical. Off zero, "
@@ -576,10 +569,6 @@ OUT_OF_SCOPE = {
         "refused without `treasury_equity_lag`: the 10-year's anchor is the "
         "expression that stood; no draw; at 0.0 it is also left out of the "
         "model's digest",
-    "treasury_2y_expected_path":
-        "inert at 0.0: `close_yields` takes the 2-year's target as the blend "
-        "that stood (`two_year_target` returns it with no path); at 0.0 it is "
-        "also left out of the model's digest",
     "market_vol_leverage_fast":
         "inert at 0.0: the fast return memory never moves and the variance is "
         "the arithmetic that stood (a branch in the close); its state is carried "
@@ -617,25 +606,6 @@ OUT_OF_SCOPE = {
         "to oil's block); it reads the forecast only, so the law moves no "
         "price at any value, and at 0.0 it is also left out of the model's "
         "digest",
-    "oil_forecast_path_law":
-        "inert at 0.0: oil's forecast reads growth as "
-        "`oil_forecast_cycle_growth` sets (a branch on `== 0.0`, and no path "
-        "is simulated); the paths draw from a generator of their own and "
-        "the switch reads the forecast only, so the law moves no price at any "
-        "value, and at 0.0 it is also left out of the model's digest",
-    "oil_path_law_zero_return":
-        "inert at 0.0: the start law's long-run copy keeps its companies as "
-        "taken (a branch on `!= 0.0`); refused without "
-        "`oil_forecast_path_law`, it changes only the start law the forecast's "
-        "paths draw on, so it moves no price at any value, and at 0.0 it is "
-        "also left out of the model's digest",
-    "oil_path_law_belief_start":
-        "inert at 0.0: the path law's start takes its phase from the belief "
-        "and its age and growth from that phase's law (a branch on "
-        "`!= 0.0`, and no belief law is worked out); refused without "
-        "`oil_forecast_path_law`, it changes only how the forecast's paths "
-        "start, so it moves no price at any value, and at 0.0 it is also left "
-        "out of the model's digest",
     "oil_target_drift_reversion":
         "inert at 0.0: no pull on the oil target's long factor (a branch on "
         "the dial), the arithmetic that stood. Read only with "
@@ -1040,7 +1010,7 @@ OUT_OF_SCOPE = {
 DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     "margin_deficit_liquidates": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: a margin call a close "
                     "makes while the account's equity is below zero is unmet whatever "
                     "the next open shows, so the open liquidates, as a broker "
@@ -1056,7 +1026,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "margin_liquidation_worked": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: a margin call's "
                     "liquidation sends each contract's sale again for what is left "
                     "while its book still takes some, as a broker works a market "
@@ -1071,7 +1041,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "margin_option_scan_range": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.15},
+        "presets": {"pt-v22": 0.15, "pt-v23": 0.15},
         "what_would_determine_it": "pt-v22 ships 0.15. FINRA Rule 4210(g)(2)(F) takes a "
                                    "portfolio-margin account's theoretical gains and losses at ten "
                                    "equidistant valuation points over plus and minus 15% for any "
@@ -1087,9 +1057,90 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
                                 "`margin_scan_coverage` on; at 0.0 it is also left out of the "
                                 "model's digest",
     },
+    "market_ladder_tick_spacing": {
+        "kind": "derived",
+        "presets": {"pt-v23": 1.0},
+        "identity": "a switch whose identity is the value: the market maker's quote "
+                    "ladder in the stock settlement is spaced on the price tick, so a "
+                    "step's walk no longer leaves the price a few basis points off "
+                    "the model price to snap back on the next re-quote (the 65-minute "
+                    "bounce); an agent's order walks the agent book as before, so the "
+                    "cost an agent pays for size is unchanged",
+        "terms": {"1.0": "on, as pt-v23 ships it"},
+        "source": "rust/src/params.rs, `ModelParams::market_ladder_tick_spacing`; "
+                  "validation/pt-v23/ (screened on the v23 working base, 128 paired "
+                  "histories: the 65-minute return autocorrelation -0.0478 to "
+                  "-0.0424, paired standard error 0.0009, and the bounce ratio "
+                  "1.716 to 1.589, standard error 0.027, both further inside their "
+                  "limits (a floor of -0.05 and a ceiling of 2.0); no graded row "
+                  "counted)",
+        "date": "2026-11-23",
+        "inert_through_pt_v22": "inert at 0.0 as shipped through pt-v22: the maker's ladder is "
+                                "spaced as it stood; read by the stock settlement; at 0.0 it is "
+                                "also left out of the model's digest",
+    },
+    "oil_forecast_path_law": {
+        "kind": "derived",
+        "presets": {"pt-v23": 1.0},
+        "identity": "a switch whose identity is the value: the published oil forecast "
+                    "averages simulated paths of the economy (the cycle, the "
+                    "volatility feedback, the central bank's meeting and the earnings "
+                    "anticipation), oil's target's mean over them, in place of one "
+                    "cycle growth figure; the paths draw from a generator of their "
+                    "own, so the law moves nothing but what the forecast publishes; a "
+                    "construction with no free parameter (the number of paths and the "
+                    "hold are cost)",
+        "terms": {"1.0": "on, as pt-v23 ships it"},
+        "source": "rust/src/params.rs, `ModelParams::oil_forecast_path_law`; "
+                  "validation/pt-v23/ (screened with both start switches on the v23 "
+                  "working base, 96 paired histories: the forecast's error at 126 "
+                  "sessions fell from 1.519 to 0.131, paired standard error 0.076; "
+                  "no forecast-bias test counted against its real-data floor)",
+        "date": "2026-12-01",
+        "inert_through_pt_v22": "inert at 0.0 as shipped through pt-v22: the forecast reads "
+                                "`oil_forecast_cycle_growth`, as it stood; at 0.0 it is also left "
+                                "out of the model's digest",
+    },
+    "oil_path_law_belief_start": {
+        "kind": "derived",
+        "presets": {"pt-v23": 1.0},
+        "identity": "a switch whose identity is the value: each simulated path's "
+                    "start (its true phase, its age and its growth less the published "
+                    "figure) is drawn jointly from the long run's closes whose "
+                    "believed phase is the close's own, instead of a phase drawn from "
+                    "the belief with an age from that phase's stationary law; it "
+                    "moves only what the forecast publishes",
+        "terms": {"1.0": "on, as pt-v23 ships it"},
+        "source": "rust/src/params.rs, `ModelParams::oil_path_law_belief_start`; "
+                  "validation/pt-v23/ (one of the oil forecast path law's two start "
+                  "fixes, screened with it: the entry for `oil_forecast_path_law` "
+                  "has the reading)",
+        "date": "2026-12-01",
+        "inert_through_pt_v22": "inert at 0.0 as shipped through pt-v22; refused without "
+                                "`oil_forecast_path_law`; at 0.0 it is also left out of the "
+                                "model's digest",
+    },
+    "oil_path_law_zero_return": {
+        "kind": "derived",
+        "presets": {"pt-v23": 1.0},
+        "identity": "a switch whose identity is the value: the forecast's copy of the "
+                    "market stands its companies at their close, so the long run "
+                    "reads a market day return of zero, the economy alone as before "
+                    "day zero, instead of every close of the long run reading the "
+                    "first forecast close's day return; it moves only what the "
+                    "forecast publishes",
+        "terms": {"1.0": "on, as pt-v23 ships it"},
+        "source": "rust/src/params.rs, `ModelParams::oil_path_law_zero_return`; "
+                  "validation/pt-v23/ (the other start fix, screened with the law: "
+                  "the entry for `oil_forecast_path_law` has the reading)",
+        "date": "2026-12-01",
+        "inert_through_pt_v22": "inert at 0.0 as shipped through pt-v22; refused without "
+                                "`oil_forecast_path_law`; at 0.0 it is also left out of the "
+                                "model's digest",
+    },
     "pinned_vix_return": {
         "kind": "measured",
-        "presets": {"pt-v22": 0.005375},
+        "presets": {"pt-v22": 0.005375, "pt-v23": 0.005375},
         "estimate": 0.005375,
         "standard_error": 0.000249,
         "estimator": "least squares of the S&P 500's daily log return on the VIX's "
@@ -1109,10 +1160,35 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
                                 "session whose VIX a caller pins; at 0.0 it is also left out of "
                                 "the model's digest",
     },
+    "treasury_2y_expected_path": {
+        "kind": "derived",
+        "presets": {"pt-v23": 1.0},
+        "identity": "a switch whose identity is the value: the 2-year yield's target "
+                    "is the expected path of the policy rate plus a term premium, the "
+                    "measured mean of ACM's monthly TP02 (43.3 bp, standard error "
+                    "15.2) plus its measured slope on TP10 (0.452, standard error "
+                    "0.012) times the 10-year's own term-premium state; only the "
+                    "target moves, and it takes no draw",
+        "terms": {"1.0": "on, as pt-v23 ships it"},
+        "source": "rust/src/params.rs, `ModelParams::treasury_2y_expected_path`, "
+                  "and `economy::daily::TWO_YEAR_TERM_PREMIUM_BETA`; "
+                  "validation/pt-v23/ (screened on the v23 working base: the "
+                  "rate-futures row RF4 moved from +18.0 to -17.7 bp, jackknife "
+                  "standard error 0.85, toward the real -44.8; that first reading "
+                  "was dropped on a cycle-turn row read at each arm's own entry "
+                  "dates, and read again with the row's shared-entry reader, on the "
+                  "same entries for both arms, it was kept; with the oil forecast "
+                  "path law on the same base, RF4 moved from +17.9 to -17.6 bp, "
+                  "standard error 0.7)",
+        "date": "2026-11-29",
+        "inert_through_pt_v22": "inert at 0.0 as shipped through pt-v22: the 2-year is the "
+                                "formula of the policy rate and the 10-year, as it stood; at 0.0 "
+                                "it is also left out of the model's digest",
+    },
     "vix_ceiling": {
         "kind": "derived",
         "presets": {"pt-v19": 181.3295, "pt-v20": 181.3295,
-                    "pt-v21": 181.3295, "pt-v22": 181.3295},
+                    "pt-v21": 181.3295, "pt-v22": 181.3295, "pt-v23": 181.3295},
         "identity": "a VIX already at C must come off it on a session at "
                     "the top of the graded range: `C - implied(C) >= F(C)`, "
                     "where `implied(C)` is the settled read-back the map "
@@ -1316,7 +1392,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "vix_level_persistence": {
         "kind": "derived",
-        "presets": {"pt-v19": 0.9979, "pt-v20": 0.9979, "pt-v21": 0.9979, "pt-v22": 0.9979},
+        "presets": {"pt-v19": 0.9979, "pt-v20": 0.9979, "pt-v21": 0.9979, "pt-v22": 0.9979, "pt-v23": 0.9979},
         "identity": "the year-to-year persistence of the tape's VIX regime, "
                     "as a daily AR(1): the lag-one autocorrelation of the 35 "
                     "yearly medians of log VIX (1990-2024) is 0.590, and "
@@ -1337,7 +1413,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "vix_level_sigma": {
         "kind": "derived",
-        "presets": {"pt-v19": 0.0181, "pt-v20": 0.0181, "pt-v21": 0.009, "pt-v22": 0.009},
+        "presets": {"pt-v19": 0.0181, "pt-v20": 0.0181, "pt-v21": 0.009, "pt-v22": 0.009, "pt-v23": 0.009},
         "pt_v21": "pt-v21 halves the VIX's slow level (0.0181 to 0.009) so the "
                   "leverage memory replaces return-blind volatility of "
                   "volatility instead of adding to it (docs/MODEL.md). The "
@@ -1375,7 +1451,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "garch_vix_exponent": {
         "kind": "undetermined",
-        "presets": {"pt-v16": 2.0, "pt-v18": 2.0, "pt-v19": 2.0, "pt-v20": 2.0, "pt-v21": 2.0, "pt-v22": 2.0},
+        "presets": {"pt-v16": 2.0, "pt-v18": 2.0, "pt-v19": 2.0, "pt-v20": 2.0, "pt-v21": 2.0, "pt-v22": 2.0, "pt-v23": 2.0},
         "what_would_determine_it": "a box on the PAIR this dial belongs "
                                    "to, because the shipped 2.0 is the "
                                    "market factor's exponent borrowed for "
@@ -1427,7 +1503,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
 
     "jump_idio_vix_decoupled": {
         "kind": "undetermined",
-        "presets": {"pt-v16": 0.0, "pt-v18": 0.0, "pt-v19": 0.0, "pt-v20": 0.0, "pt-v21": 0.0, "pt-v22": 0.0},
+        "presets": {"pt-v16": 0.0, "pt-v18": 0.0, "pt-v19": 0.0, "pt-v20": 0.0, "pt-v21": 0.0, "pt-v22": 0.0, "pt-v23": 0.0},
         "what_would_determine_it": "a derivation of how the idiosyncratic "
                                    "jump arrival rate should couple to the "
                                    "VIX. The 2026-09-20 factorial's idio "
@@ -1505,7 +1581,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
                                      "corr(gamma, beta) -0.21, "
                                      "corr(alpha, beta) -0.48",
         },
-        "presets": {"pt-v19": 0.1556, "pt-v20": 0.1556, "pt-v21": 0.06, "pt-v22": 0.06},
+        "presets": {"pt-v19": 0.1556, "pt-v20": 0.1556, "pt-v21": 0.06, "pt-v22": 0.06, "pt-v23": 0.06},
         "pt_v21": "pt-v21's 0.06 moves the fast component's shock loading into "
                   "its carry at unchanged persistence (this 0.1556 to 0.06, "
                   "`market_vol_beta` 0.8946 to 0.9446, so alpha + beta + "
@@ -1564,7 +1640,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         # describes anything that ships, so it is kept in `superseded` and
         # the entry records what 4.0 is: a ladder reading, not a derivation.
         "kind": "undetermined",
-        "presets": {"pt-v19": 4.0, "pt-v20": 4.0, "pt-v21": 4.0, "pt-v22": 4.0},
+        "presets": {"pt-v19": 4.0, "pt-v20": 4.0, "pt-v21": 4.0, "pt-v22": 4.0, "pt-v23": 4.0},
         "what_would_determine_it": (
             "the anchor form's own identity against the tape's crisis lever, "
             "the analogue of the excursion form's `e = 2 s / (2 - s)` below. "
@@ -1595,7 +1671,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "vix_level_loop_gain": {
         "kind": "derived",
-        "presets": {"pt-v19": 1.79, "pt-v20": 1.79, "pt-v21": 1.79, "pt-v22": 1.79},
+        "presets": {"pt-v19": 1.79, "pt-v20": 1.79, "pt-v21": 1.79, "pt-v22": 1.79, "pt-v23": 1.79},
         "identity": "the running loop's transmission of the level into the "
                     "VIX at the derived spread. The transmission rises with "
                     "the spread, so the gain is the self-consistent solution "
@@ -1626,7 +1702,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "crisis_epicentre_extra": {
         "kind": "derived",
-        "presets": {"pt-v19": 1.93, "pt-v20": 1.93, "pt-v21": 1.93, "pt-v22": 1.93},
+        "presets": {"pt-v19": 1.93, "pt-v20": 1.93, "pt-v21": 1.93, "pt-v22": 1.93, "pt-v23": 1.93},
         "identity": "the median of the tape's three epicentre episodes: the "
                     "epicentre sector's episode volatility over the median "
                     "sector's, per-sector volatility being the median over the "
@@ -1719,7 +1795,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
                         "target would put it, and nothing checks the two "
                         "against each other",
         "presets": {"pt-v16": 0.28035004, "pt-v18": 0.28035004,
-                    "pt-v19": 0.0066, "pt-v20": 0.0066, "pt-v21": 0.0066, "pt-v22": 0.0066},
+                    "pt-v19": 0.0066, "pt-v20": 0.0066, "pt-v21": 0.0066, "pt-v22": 0.0066, "pt-v23": 0.0066},
         "identity": "GJR(1,1) by Gaussian QMLE on the tape's index over "
                     "the whole span: omega 0.0202, alpha 0.0066 "
                     "(sandwich se 0.0082), gamma 0.1556 (0.0236), beta "
@@ -1795,7 +1871,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
                         "is the reason this is recorded rather than "
                         "adopted",
         "presets": {"pt-v16": 0.69244622, "pt-v18": 0.69244622,
-                    "pt-v19": 0.8946, "pt-v20": 0.8946, "pt-v21": 0.9446, "pt-v22": 0.9446},
+                    "pt-v19": 0.8946, "pt-v20": 0.8946, "pt-v21": 0.9446, "pt-v22": 0.9446, "pt-v23": 0.9446},
         "pt_v21": "pt-v21's 0.9446 moves the fast component's shock loading "
                   "into its carry at unchanged persistence (`market_vol_gamma` "
                   "0.1556 to 0.06, this 0.8946 to 0.9446, so alpha + beta + "
@@ -1827,7 +1903,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "crash_amplifier_conditional_sigma": {
         "kind": "derived",
-        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "the VIX loop's stability condition. Under "
                     "`vix_level_identity` the deterministic map is "
                     "`v -> implied(v)`, the state lives on "
@@ -1918,7 +1994,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     "crisis_blend_gain": {
         "kind": "derived",
         "presets": {"pt-v16": 0.8275881, "pt-v18": 0.8275881, "pt-v19": 0.0, "pt-v20": 0.0,
-                    "pt-v21": 0.0, "pt-v22": 0.0},
+                    "pt-v21": 0.0, "pt-v22": 0.0, "pt-v23": 0.0},
         "identity": "zero, the identity: the tape supports no loading lift. "
                     "Three measured facts, none needing the model. (1) The "
                     "tape's VIX has no crisis attractor: its conditional "
@@ -1989,7 +2065,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     "vix_target_shock_cap": {
         "kind": "derived",
         "presets": {"pt-v16": 45.0, "pt-v18": 45.0, "pt-v19": 158.8524, "pt-v20": 158.8524,
-                    "pt-v21": 158.8524, "pt-v22": 158.8524},
+                    "pt-v21": 158.8524, "pt-v22": 158.8524, "pt-v23": 158.8524},
         "identity": "the SUPREMUM of the return spike over the domain the "
                     "update admits, which is the image of `vix_return_clamp` "
                     "evaluated at the VIX floor: `vix_return_gain * clamp ** "
@@ -2101,7 +2177,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     "oil_supply_response": {
         "kind": "derived",
         "presets": {"pt-v18": 1.0, "pt-v19": 1.0, "pt-v20": 1.0,
-                    "pt-v21": 1.0, "pt-v22": 1.0},
+                    "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "the value at which supply equals demand in expectation, "
                     "so inventory_change is the noise term alone and "
                     "inventory is driftless",
@@ -2124,7 +2200,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         # refusing to call a point estimate a measurement.
         "kind": "undetermined",
         "presets": {"pt-v18": 1.0 / 3.0, "pt-v19": 1.0 / 3.0, "pt-v20": 0.75,
-                    "pt-v21": 0.9, "pt-v22": 0.9},
+                    "pt-v21": 0.9, "pt-v22": 0.9, "pt-v23": 0.9},
         "pt_v21": "pt-v21's 0.9 is the TOTAL payout: pt-v21 pays dividends "
                   "(`dividend_payout_share`) and sets "
                   "`dividend_buyback_substitution`, so a name's buyback share "
@@ -2178,7 +2254,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         # whether any value is needed is itself open.
         "kind": "undetermined",
         "presets": {"pt-v16": 0.008583053614, "pt-v18": 0.008583053614, "pt-v19": 0.008583053614, "pt-v20": 0.008583053614,
-                    "pt-v21": 0.008583053614, "pt-v22": 0.008583053614},
+                    "pt-v21": 0.008583053614, "pt-v22": 0.008583053614, "pt-v23": 0.008583053614},
         "what_would_determine_it": "the same inversion run against the "
                                    "SHIPPED value, or the shipped value "
                                    "replaced by the derived one. A residual "
@@ -2203,7 +2279,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         "kind": "undetermined",
         "presets": {"pt-v16": 0.18318536187800277,
                     "pt-v18": 0.18318536187800277,
-                    "pt-v21": 0.18318536187800277, "pt-v22": 0.18318536187800277},
+                    "pt-v21": 0.18318536187800277, "pt-v22": 0.18318536187800277, "pt-v23": 0.18318536187800277},
         "what_would_determine_it": "a mechanism change that lets a "
                                    "STATIONARY asymmetry reach the real "
                                    "leverage effect of -0.042. Today the "
@@ -2227,7 +2303,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         # argument for reading the record and the table against each other
         # rather than either alone.
         "kind": "derived",
-        "presets": {"pt-v19": 0.7905, "pt-v20": 0.7905, "pt-v21": 0.7905, "pt-v22": 0.7905},
+        "presets": {"pt-v19": 0.7905, "pt-v20": 0.7905, "pt-v21": 0.7905, "pt-v22": 0.7905, "pt-v23": 0.7905},
         "identity": "`beta = rho - alpha - gamma / 2`: the GJR first-moment "
                     "persistence identity solved for beta at the SHIPPED "
                     "alpha and gamma, with rho the tape's own per-name "
@@ -2331,7 +2407,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         # one.
         "kind": "undetermined",
         "presets": {"pt-v16": 17.0, "pt-v18": 17.0, "pt-v19": 0.049, "pt-v20": 0.049,
-                    "pt-v21": 0.049, "pt-v22": 0.049},
+                    "pt-v21": 0.049, "pt-v22": 0.049, "pt-v23": 0.049},
         "what_would_determine_it": "the shipped pair's RESPONSE ratio at 2 "
                                    "per cent, measured the way the tape's "
                                    "0.848 was, and a value for this dial "
@@ -2348,7 +2424,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     "market_vol_slow_gain": {
         "kind": "undetermined",
         "presets": {"pt-v16": 0.05, "pt-v18": 0.05, "pt-v19": 0.05, "pt-v20": 0.05,
-                    "pt-v21": 0.05, "pt-v22": 0.05},
+                    "pt-v21": 0.05, "pt-v22": 0.05, "pt-v23": 0.05},
         "what_would_determine_it": "a measured slow-component gain. ws-b "
                                    "withdrew this dial as undetermined "
                                    "rather than deriving it; 0.05 is a "
@@ -2362,7 +2438,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         # this table could not see. Found by the same audit as `garch_beta`
         # above and added on the same day.
         "kind": "derived",
-        "presets": {"pt-v19": 0.9913, "pt-v20": 0.9913, "pt-v21": 0.9913, "pt-v22": 0.9913},
+        "presets": {"pt-v19": 0.9913, "pt-v20": 0.9913, "pt-v21": 0.9913, "pt-v22": 0.9913, "pt-v23": 0.9913},
         "identity": "the SLOW POLE of the tape's own variance impulse "
                     "response, read off a two-component fit and carried "
                     "into the mixture as its persistence. One exponential "
@@ -2462,7 +2538,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         # this quantity reads 1.076 pooled over one history and 1.252 per
         # calendar year, and the panel's own statistic is a per-window one.
         "kind": "measured",
-        "presets": {"pt-v16": 0.252, "pt-v18": 0.252, "pt-v19": 0.252, "pt-v20": 0.252, "pt-v21": 0.252, "pt-v22": 0.252},
+        "presets": {"pt-v16": 0.252, "pt-v18": 0.252, "pt-v19": 0.252, "pt-v20": 0.252, "pt-v21": 0.252, "pt-v22": 0.252, "pt-v23": 0.252},
         "source": "^GSPC and ^VIX adjusted closes, 1990-01-03 to "
                   "2025-07-30, 8,959 aligned sessions with a return; "
                   "per-calendar-year estimator over 35 years",
@@ -2530,7 +2606,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
             "note": "the level-blind form is REFUSED at F = 118, so the "
                     "level exponent is not an optional refinement of it",
         },
-        "presets": {"pt-v19": 1.4483, "pt-v20": 1.4483, "pt-v21": 1.4483, "pt-v22": 1.4483},
+        "presets": {"pt-v19": 1.4483, "pt-v20": 1.4483, "pt-v21": 1.4483, "pt-v22": 1.4483, "pt-v23": 1.4483},
         "identity": "the down-side response is `gain * |r|^p * V^-g` with "
                     "`g = p - 1`, the one-parameter-fewer standardised "
                     "form; the free fit's g of 0.49 +/- 0.12 contains "
@@ -2565,7 +2641,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     # ======================================================================
     "vix_return_level_exponent": {
         "kind": "derived",
-        "presets": {"pt-v19": 0.4483, "pt-v20": 0.4483, "pt-v21": 0.4483, "pt-v22": 0.4483},
+        "presets": {"pt-v19": 0.4483, "pt-v20": 0.4483, "pt-v21": 0.4483, "pt-v22": 0.4483, "pt-v23": 0.4483},
         "identity": "`p - 1` where p is `vix_return_exponent` 1.4483. The "
                     "engine runs the standardised form of the down-side "
                     "law, in which the level exponent is not free: fixing "
@@ -2593,12 +2669,12 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
             "note": "CONCAVE in the move, against the down side's convex "
                     "1.4483: the two sides are not one law with a sign",
         },
-        "presets": {"pt-v19": 0.5433, "pt-v20": 0.5433, "pt-v21": 0.5433, "pt-v22": 0.5433},
+        "presets": {"pt-v19": 0.5433, "pt-v20": 0.5433, "pt-v21": 0.5433, "pt-v22": 0.5433, "pt-v23": 0.5433},
         "identity": "the up-side response is `gain * |r|^p_up * V^-g_up`",
     },
     "vix_return_level_exponent_up": {
         "kind": "derived",
-        "presets": {"pt-v19": -1.0, "pt-v20": -1.0, "pt-v21": -1.0, "pt-v22": -1.0},
+        "presets": {"pt-v19": -1.0, "pt-v20": -1.0, "pt-v21": -1.0, "pt-v22": -1.0, "pt-v23": -1.0},
         "identity": "the RATIO form in the level: an up-side response "
                     "proportional to the VIX is `V^-g_up` with g_up = -1. "
                     "The free fit reads -0.85 +/- 0.12, which is 1.2 "
@@ -2629,7 +2705,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
                     "VIX's own innovation is the variance forecast's, "
                     "which is why the tape's residual persists",
         },
-        "presets": {"pt-v19": 0.0175, "pt-v20": 0.0175, "pt-v21": 0.0175, "pt-v22": 0.0175},
+        "presets": {"pt-v19": 0.0175, "pt-v20": 0.0175, "pt-v21": 0.0175, "pt-v22": 0.0175, "pt-v23": 0.0175},
         "identity": "the residual a level-aware law leaves, which a "
                     "level-blind law books as innovation and which the "
                     "`vix_dlog_innovation_sd` row reads",
@@ -2655,14 +2731,14 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
                     "caps the VIX fourth moment below it. The dial is not "
                     "what is short",
         },
-        "presets": {"pt-v19": 1.700, "pt-v20": 1.7, "pt-v21": 1.7, "pt-v22": 1.7},
+        "presets": {"pt-v19": 1.700, "pt-v20": 1.7, "pt-v21": 1.7, "pt-v22": 1.7, "pt-v23": 1.7},
         "identity": "the jump size in LEVEL units, which is what makes the "
                     "response scale-free; 0.0 selects the points of "
                     "`vix_jump_scale` instead",
     },
     "vix_jump_return_intensity": {
         "kind": "derived",
-        "presets": {"pt-v19": 6.199, "pt-v20": 6.199, "pt-v21": 6.199, "pt-v22": 6.199},
+        "presets": {"pt-v19": 6.199, "pt-v20": 6.199, "pt-v21": 6.199, "pt-v22": 6.199, "pt-v23": 6.199},
         "identity": "the derived 2.24 arrivals a year spread over the "
                     "down-return distribution as `max(0, -r)`: a rate per "
                     "year per percentage point of down move, which "
@@ -2698,7 +2774,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
                     "same state was measured on vixdyn8 and is worse at "
                     "504 by 2.68 against a paired error bar of 1.60",
         },
-        "presets": {"pt-v19": 0.067, "pt-v20": 0.067, "pt-v21": 0.067, "pt-v22": 0.067},
+        "presets": {"pt-v19": 0.067, "pt-v20": 0.067, "pt-v21": 0.067, "pt-v22": 0.067, "pt-v23": 0.067},
         "identity": "the shock share of the sector variance state",
     },
     "sector_vol_beta": {
@@ -2716,7 +2792,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
             "estimate": 0.904,
             "standard_error": 0.069,
         },
-        "presets": {"pt-v19": 0.837, "pt-v20": 0.837, "pt-v21": 0.837, "pt-v22": 0.837},
+        "presets": {"pt-v19": 0.837, "pt-v20": 0.837, "pt-v21": 0.837, "pt-v22": 0.837, "pt-v23": 0.837},
         "identity": "the carry-over of the sector variance state. The "
                     "state is a ratio with fixed point 1.0, so beta alone "
                     "with alpha at 0.0 leaves it there forever, which is "
@@ -2738,7 +2814,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         # length.
         "kind": "undetermined",
         "presets": {"pt-v18": 755.0, "pt-v19": 755.0, "pt-v20": 755.0,
-                    "pt-v21": 755.0, "pt-v22": 755.0},
+                    "pt-v21": 755.0, "pt-v22": 755.0, "pt-v23": 755.0},
         "what_would_determine_it": "the burn-in table re-run across the "
                                    "certified seed cohort, reporting the "
                                    "dispersion of the day each field "
@@ -2760,7 +2836,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         # a value the default does not use.
         "kind": "undetermined",
         "presets": {"pt-v16": 0.025, "pt-v18": 0.025, "pt-v19": 0.025, "pt-v20": 0.025,
-                    "pt-v21": 0.025, "pt-v22": 0.025},
+                    "pt-v21": 0.025, "pt-v22": 0.025, "pt-v23": 0.025},
         "what_would_determine_it": "a daily-scale measurement of what 0.025 "
                                    "does. The recorded argument for this "
                                    "dial says a per-tick tilt is CLT-washed "
@@ -2785,7 +2861,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     "market_beta_down_asym_lag": {
         "kind": "measured",
         "presets": {"pt-v18": 0.375, "pt-v19": 0.46, "pt-v20": 0.46,
-                    "pt-v21": 0.46, "pt-v22": 0.46},
+                    "pt-v21": 0.46, "pt-v22": 0.46, "pt-v23": 0.46},
         "source": "the certified panel plus index drift, the fear gauge and "
                   "the VIX's own persistence, scored by `loss.rule_table` at "
                   "nineteen rows, on thirty seeds over roster 40 @ seed 111 "
@@ -2883,7 +2959,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         # ARGUMENT, not in the choice.
         "kind": "undetermined",
         "presets": {"pt-v16": 0.06, "pt-v18": 0.10, "pt-v19": 0.27, "pt-v20": 0.27,
-                    "pt-v21": 0.27, "pt-v22": 0.27},
+                    "pt-v21": 0.27, "pt-v22": 0.27, "pt-v23": 0.27},
         "what_would_determine_it": "a JOINT re-solve of the three "
                                    "constraints of the VIX-dynamics derivation "
                                    "with the read-back constant c_d "
@@ -2988,7 +3064,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         # the paragraph already written.
         "kind": "undetermined",
         "presets": {"pt-v16": 17.0, "pt-v18": 17.0, "pt-v19": 8.83, "pt-v20": 8.83,
-                    "pt-v21": 8.83, "pt-v22": 8.83},
+                    "pt-v21": 8.83, "pt-v22": 8.83, "pt-v23": 8.83},
         "what_would_determine_it": "the same joint re-solve "
                                    "`vix_mean_reversion` names -- this dial "
                                    "is the other unknown in it. A tape "
@@ -3047,7 +3123,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     # such.
     "vix_level_identity": {
         "kind": "measured",
-        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "source": "the nineteen-row scoring rule over ONE HUNDRED AND TWENTY "
                   "seeds (101-220) on roster 40 @ seed 111 at both certified "
                   "horizons, pt-v18 as the paired control in the same run; "
@@ -3190,7 +3266,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         # sentence this module opens with.
         "kind": "measured",
         "presets": {"pt-v16": 0.58821442, "pt-v18": 0.58821442, "pt-v19": 0.60, "pt-v20": 0.6,
-                    "pt-v21": 0.6, "pt-v22": 0.6},
+                    "pt-v21": 0.6, "pt-v22": 0.6, "pt-v23": 0.6},
         "source": "MEASURED ON THE COMPOSED BASE. transmit1 varied the "
                   "level and the loading in ONE box for the first time: two "
                   "ladders over `sector_loading` 0.55, 0.60, 0.65 and 0.70, "
@@ -3327,7 +3403,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "volume_idio_variance_gain": {
         "kind": "measured",
-        "presets": {"pt-v19": 0.20, "pt-v20": 0.2, "pt-v21": 0.65, "pt-v22": 0.65},
+        "presets": {"pt-v19": 0.20, "pt-v20": 0.2, "pt-v21": 0.65, "pt-v22": 0.65, "pt-v23": 0.65},
         "pt_v21": "pt-v21's 0.65 reads the name's own clustering variance "
                   "(`idio_vol_alpha`, `idio_vol_beta`), which pt-v20 does not "
                   "run, so the measurement above at 0.2 does not carry over. "
@@ -3413,7 +3489,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     "market_beta_down_asym_recentre": {
         "kind": "derived",
         "presets": {"pt-v18": 1.0, "pt-v19": 1.0, "pt-v20": 1.0,
-                    "pt-v21": 1.0, "pt-v22": 1.0},
+                    "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "`E[f 1{f<0}] = -s / sqrt(2 pi)` for `f ~ N(0, s^2)`. "
                     "Scaling one side of a zero-mean draw moves its mean, so "
                     "the tilt adds `a * beta * -s / sqrt(2 pi)` to every name "
@@ -3471,7 +3547,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     "oil_opec_symmetry": {
         "kind": "derived",
         "presets": {"pt-v18": 1.0, "pt-v19": 1.0, "pt-v20": 1.0,
-                    "pt-v21": 1.0, "pt-v22": 1.0},
+                    "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "at 1.0 both branches of the OPEC rule use one "
                     "probability and one magnitude range, so the expected "
                     "impact is equal and opposite either side of the 80 "
@@ -3519,7 +3595,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     "oil_seasonality_target": {
         "kind": "derived",
         "presets": {"pt-v18": 1.0, "pt-v19": 1.0, "pt-v20": 1.0,
-                    "pt-v21": 1.0, "pt-v22": 1.0},
+                    "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "the amplitude is SPLIT, `1 + g*a` on the reversion "
                     "target against `1 + (1-g)*a` on the price level, so the "
                     "total is conserved at every `g` and the level carries "
@@ -3564,7 +3640,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     "cycle_hazard_per_month": {
         "kind": "derived",
         "presets": {"pt-v18": 1.0, "pt-v19": 1.0, "pt-v20": 1.0,
-                    "pt-v21": 1.0, "pt-v22": 1.0},
+                    "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "`weibull_hazard` returns `(shape/scale) * "
                     "pow(months/scale, shape-1)` and every scale in "
                     "`cycle_hazard_params` is in MONTHS -- 36 for an "
@@ -3632,7 +3708,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     "jump_mean_compensated": {
         "kind": "derived",
         "presets": {"pt-v18": 1.0, "pt-v19": 1.0, "pt-v20": 1.0,
-                    "pt-v21": 1.0, "pt-v22": 1.0},
+                    "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a jump arriving with probability `lambda` and mean `m` "
                     "contributes `lambda * m` to the expected return every "
                     "day whether it fires or not. Subtracting `lambda * m` is "
@@ -3678,7 +3754,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     "earnings_nominal_growth": {
         "kind": "derived",
         "presets": {"pt-v18": 1.0, "pt-v19": 1.0, "pt-v20": 1.0,
-                    "pt-v21": 1.0, "pt-v22": 1.0},
+                    "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "price is `fair_value * exp(s)` with `s` a stationary "
                     "AR(2) around zero and `eps` fixed when an instrument is "
                     "built, so the only time variation in fair value is the "
@@ -3749,7 +3825,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     "neutral_discount_rate": {
         "kind": "derived",
         "presets": {"pt-v18": 0.0482, "pt-v19": 0.0482, "pt-v20": 0.0482,
-                    "pt-v21": 0.0482, "pt-v22": 0.0482},
+                    "pt-v21": 0.0482, "pt-v22": 0.0482, "pt-v23": 0.0482},
         "identity": "`compute_target_pe` compresses the multiple by "
                     "`(discount - neutral) * RATE_PE_SENSITIVITY * duration` "
                     "(fair_value.rs:189), so a name is valued exactly on its "
@@ -3822,7 +3898,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         # inherited authority this module exists to refuse.
         "kind": "undetermined",
         "presets": {"pt-v18": 1.0, "pt-v19": 1.0, "pt-v20": 1.0,
-                    "pt-v21": 1.0, "pt-v22": 1.0},
+                    "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "what_would_determine_it": "the ladder's expected contribution "
                                    "measured at 1.0 over the returns this "
                                    "engine actually produces. The drift "
@@ -3882,7 +3958,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
             "pt-v19": 0.375,
             "pt-v20": 0.375,
             "pt-v21": 0.375,
-            "pt-v22": 0.6,
+            "pt-v22": 0.6, "pt-v23": 0.6,
         },
         "identity": "theta = (1 - a) k: the VIX's elasticity to realised "
                     "volatility is the anchor weight's complement times the "
@@ -3938,7 +4014,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
             "pt-v19": 0.05555555555555555,
             "pt-v20": 0.05555555555555555,
             "pt-v21": 0.05555555555555555,
-            "pt-v22": 0.035,
+            "pt-v22": 0.035, "pt-v23": 0.035,
         },
         "what_would_determine_it": "a tape reading of how long a deviation of "
                                    "the VIX from the level realised variance "
@@ -3960,7 +4036,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "vix_anchor_centre": {
         "kind": "derived",
-        "presets": {"pt-v19": 0.1515, "pt-v20": 0.1515, "pt-v21": 0.1515, "pt-v22": 0.1515},
+        "presets": {"pt-v19": 0.1515, "pt-v20": 0.1515, "pt-v21": 0.1515, "pt-v22": 0.1515, "pt-v23": 0.1515},
         "identity": "c = ln(1.252 / 1.076): the anchor pulls to `L * anchor "
                     "* exp(-c)`, the VIX's MEAN level (the pooled premium on "
                     "the pooled variance) rather than the per-window premium "
@@ -3978,7 +4054,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "vix_anchor_weight_level": {
         "kind": "derived",
-        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "eta in `1 - a(x) = (1 - a) (K / clamp(x, K, r K))^eta`: "
                     "the log-slope of the held read-back's gain g(x) between "
                     "VIX 18.5 and 30, so the loop's local gain `(1 - a(x)) "
@@ -3995,7 +4071,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "vix_anchor_weight_level_knee": {
         "kind": "derived",
-        "presets": {"pt-v19": 0.3888, "pt-v20": 0.3888, "pt-v21": 0.3888, "pt-v22": 0.3888},
+        "presets": {"pt-v19": 0.3888, "pt-v20": 0.3888, "pt-v21": 0.3888, "pt-v22": 0.3888, "pt-v23": 0.3888},
         "identity": "k' = k + ln((1 - a') / (1 - a)) / eta: the crisis side "
                     "of the weight, (1 - a)(K / x)^eta, held while the base "
                     "weight moves from 0.45 to a' = 0.375: 0.2609 + "
@@ -4013,7 +4089,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "vix_anchor_weight_level_cap": {
         "kind": "derived",
-        "presets": {"pt-v19": 2.2159, "pt-v20": 2.2159, "pt-v21": 2.2159, "pt-v22": 2.2159},
+        "presets": {"pt-v19": 2.2159, "pt-v20": 2.2159, "pt-v21": 2.2159, "pt-v22": 2.2159, "pt-v23": 2.2159},
         "identity": "r' = r (1 - a') / (1 - a): the cap held at the same VIX "
                     "as the knee moves, 1.95 * 0.625 / 0.55 = 2.2159",
         "terms": {"r 1.95": "36 / 18.5, where the held map's gain reaches 95 "
@@ -4026,7 +4102,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_vix_exponent_below": {
         "kind": "undetermined",
-        "presets": {"pt-v19": 2.5, "pt-v20": 2.5, "pt-v21": 2.5, "pt-v22": 2.5},
+        "presets": {"pt-v19": 2.5, "pt-v20": 2.5, "pt-v21": 2.5, "pt-v22": 2.5, "pt-v23": 2.5},
         "what_would_determine_it": "a single tape target where today there "
             "is a window. CHOSEN, not derived: below the anchor the tape's "
             "shared variance scales as VIX^2.25 [1.95, 2.57] and its calm "
@@ -4039,7 +4115,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_beta_down_asym_lag_live": {
         "kind": "undetermined",
-        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "what_would_determine_it": "the diagnostic registered in the "
             "correlation-asymmetry repair (the project's unpublished design "
             "notes), which would rule on the form and is unrun. A FORM "
@@ -4052,7 +4128,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "macro_compound_days_per_year": {
         "kind": "derived",
-        "presets": {"pt-v19": 252.0, "pt-v20": 252.0, "pt-v21": 252.0, "pt-v22": 252.0},
+        "presets": {"pt-v19": 252.0, "pt-v20": 252.0, "pt-v21": 252.0, "pt-v22": 252.0, "pt-v23": 252.0},
         "identity": "the economy steps once per trading session, so a year "
                     "of compounding is 252 steps; at 365 a trading year "
                     "received 252/365 of its annual GDP and CPI growth",
@@ -4065,7 +4141,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "macro_calendar_days_per_year": {
         "kind": "derived",
-        "presets": {"pt-v19": 252.0, "pt-v20": 252.0, "pt-v21": 252.0, "pt-v22": 252.0},
+        "presets": {"pt-v19": 252.0, "pt-v20": 252.0, "pt-v21": 252.0, "pt-v22": 252.0, "pt-v23": 252.0},
         "identity": "the session calendar: a 21-step month, a 63-step "
                     "quarter and every calendar-day span scaled by 252 / 365 "
                     "and rounded, because the economy steps once per session",
@@ -4077,7 +4153,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "cycle_us_calibration": {
         "kind": "derived",
-        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: 1.0 reads the "
                     "phase table derived from NBER recession dates and BEA "
                     "real GDP, 1990-2025, with the Weibull scales solved "
@@ -4096,7 +4172,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fed_liftoff_rule": {
         "kind": "derived",
-        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the ladder's own "
                     "cut branch mirrored (its 50 bp trigger and 25 bp steps), "
                     "so the rate lifts off zero on its Taylor rule instead "
@@ -4109,7 +4185,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_pe_buybacks": {
         "kind": "derived",
-        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: market_pe divides "
                     "by the same buyback-scaled earnings the valuation "
                     "already applies, so the multiple no longer rises by the "
@@ -4122,7 +4198,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "cycle_stationary_opening": {
         "kind": "derived",
-        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: 1.0 draws day "
                     "zero's phase AND age from the cycle's own stationary "
                     "law, `P(i, a) = S_i(a + 1) / sum_j E[T_j]`, every term "
@@ -4141,7 +4217,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "news_absorption_half_life": {
         "kind": "derived",
-        "presets": {"pt-v19": 0.6, "pt-v20": 0.6, "pt-v21": 0.6, "pt-v22": 0.6},
+        "presets": {"pt-v19": 0.6, "pt-v20": 0.6, "pt-v21": 0.6, "pt-v22": 0.6, "pt-v23": 0.6},
         "identity": "h solving A(1) = the share of an earnings move priced "
                     "one minute after the release, with A(n) = (1 - d)(1 - "
                     "2^(-n/h)) / (1 - 2^(-390/h)) + d (1 - 2^(-n/h_d)) / (1 "
@@ -4186,7 +4262,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "news_quote_revision": {
         "kind": "derived",
-        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v19": 1.0, "pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the maker "
                     "re-quotes by the tick's news term, so the traded tape "
                     "carries the absorption profile. With it the tape holds "
@@ -4209,7 +4285,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     # validation/pt-v20/programme/results/ptv20/desk.py.
     "quote_model_weight": {
         "kind": "derived",
-        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a weight whose identity is the value: at 1.0 the "
                     "maker's book is centred on the efficient price (the "
                     "model price) every tick, which is what quotes that "
@@ -4228,7 +4304,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "closing_auction": {
         "kind": "derived",
-        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: a closing cross "
                     "clears at the efficient price, so the session's close "
                     "is the model price and the close-to-close return "
@@ -4247,7 +4323,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fair_value_news_share": {
         "kind": "derived",
-        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "every stock- and sector-specific shock -- the "
                     "idiosyncratic and sector noise draws, the company's "
                     "own, peer and sector news, its own jump -- is news "
@@ -4270,7 +4346,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "opening_mispricing_sigma": {
         "kind": "measured",
-        "presets": {"pt-v20": 0.016, "pt-v21": 0.016, "pt-v22": 0.016},
+        "presets": {"pt-v20": 0.016, "pt-v21": 0.016, "pt-v22": 0.016, "pt-v23": 0.016},
         "source": "two desk runs of the shipped vector, in the project's "
                   "unpublished design notes",
         "date": "2026-09-24",
@@ -4287,7 +4363,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fair_value_market_share": {
         "kind": "undetermined",
-        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "what_would_determine_it": "a tape estimate of the permanent share "
             "of a market-wide shock, with its error: the long-horizon "
             "variance ratio V1 reads it only jointly with the volatility "
@@ -4306,7 +4382,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "opening_market_sigma": {
         "kind": "undetermined",
-        "presets": {"pt-v20": 0.001, "pt-v21": 0.001, "pt-v22": 0.001},
+        "presets": {"pt-v20": 0.001, "pt-v21": 0.001, "pt-v22": 0.001, "pt-v23": 0.001},
         "what_would_determine_it": "the estimator that set 0.1 (below), "
             "re-run on the graded arm's vector: the sd over sessions "
             "250-2660 of the cap-weighted s, certified roster, untraded. "
@@ -4336,7 +4412,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     # of them; tools/calibration/impact_curve.py measures what they buy.
     "book_depth_coefficient": {
         "kind": "measured",
-        "presets": {"pt-v20": 0.75, "pt-v21": 0.75, "pt-v22": 0.75},
+        "presets": {"pt-v20": 0.75, "pt-v21": 0.75, "pt-v22": 0.75, "pt-v23": 0.75},
         "source": "tools/calibration/impact_curve.py (feature/order-book-depth; "
                   "pt-v20's run is recorded in the project's unpublished "
                   "design notes)",
@@ -4353,7 +4429,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "book_depth_exponent": {
         "kind": "derived",
-        "presets": {"pt-v20": 0.5, "pt-v21": 0.5, "pt-v22": 0.5},
+        "presets": {"pt-v20": 0.5, "pt-v21": 0.5, "pt-v22": 0.5, "pt-v23": 0.5},
         "identity": "the square-root law's exponent: latent depth growing "
                     "linearly with distance gives a cost in sqrt(Q/V)",
         "terms": {"0.495": "fitted exponent of the average cost, pt-v20"},
@@ -4363,7 +4439,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "book_depth_reach": {
         "kind": "derived",
-        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "the latent book reaches a whole day's volume, so an order "
                     "up to 100 per cent of V walks it rather than being cut off",
         "terms": {"1.0": "one day's volume"},
@@ -4372,7 +4448,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "book_shared": {
         "kind": "derived",
-        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: agents consume one "
                     "book, so one agent's fill is liquidity the next does not get",
         "terms": {"1.0": "on"},
@@ -4381,7 +4457,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "book_resting": {
         "kind": "derived",
-        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: an agent's limit "
                     "order rests in the book with queue priority",
         "terms": {"1.0": "on"},
@@ -4393,7 +4469,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         # resilience range and the refill arm then measured what it gives,
         # which is a consequence of the value rather than an estimate of it.
         "kind": "derived",
-        "presets": {"pt-v20": 27.0, "pt-v21": 27.0, "pt-v22": 27.0},
+        "presets": {"pt-v20": 27.0, "pt-v21": 27.0, "pt-v22": 27.0, "pt-v23": 27.0},
         "identity": "a refill half-life inside the resilience the literature "
                     "reports for large-cap US equities, minutes to an hour; "
                     "27 one-minute ticks. The refill arm of "
@@ -4407,7 +4483,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fill_impact_coefficient": {
         "kind": "derived",
-        "presets": {"pt-v20": 0.314, "pt-v21": 0.15, "pt-v22": 0.15},
+        "presets": {"pt-v20": 0.314, "pt-v21": 0.15, "pt-v22": 0.15, "pt-v23": 0.15},
         "pt_v21": "pt-v21's 0.15 sits beside the metaorder memory "
                   "(`impact_memory_coefficient` 0.65). Almgren et al.'s 0.314 "
                   "is a permanent term fitted beside its own temporary term, "
@@ -4439,7 +4515,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
             "pt-v19": 0.007593024924589399,
             "pt-v20": 0.006454071,
             "pt-v21": 0.007099478,
-            "pt-v22": 0.0067,
+            "pt-v22": 0.0067, "pt-v23": 0.0067,
         },
         "source": "validation/pt-v20/programme/ptv20-registration.md, the "
                   "co-tune grid; the grid's result is in the project's "
@@ -4475,7 +4551,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         "kind": "measured",
         "presets": {"pt-v16": 0.0565753337, "pt-v18": 0.0565753337,
                     "pt-v19": 0.0565753337, "pt-v20": 0.02828766685,
-                    "pt-v21": 0.005, "pt-v22": 0.005},
+                    "pt-v21": 0.005, "pt-v22": 0.005, "pt-v23": 0.005},
         "pt_v21": "pt-v21's 0.005 a day is the rarer, larger market jump (with "
                   "`jump_mean_market` -0.03 and `jump_sigma_market` 0.01), "
                   "chosen in the project's screens and graded with pt-v21's "
@@ -4496,7 +4572,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "treasury_2y_noise": {
         "kind": "measured",
-        "presets": {"pt-v20": 0.022, "pt-v21": 0.008, "pt-v22": 0.044},
+        "presets": {"pt-v20": 0.022, "pt-v21": 0.008, "pt-v22": 0.044, "pt-v23": 0.044},
         "source": "the tape's Treasury yields (FRED) and the desk curve runs, "
                   "in the project's unpublished design notes",
         "date": "2026-09-24",
@@ -4526,7 +4602,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "treasury_10y_noise": {
         "kind": "measured",
-        "presets": {"pt-v20": 0.038, "pt-v21": 0.038, "pt-v22": 0.049},
+        "presets": {"pt-v20": 0.038, "pt-v21": 0.038, "pt-v22": 0.049, "pt-v23": 0.04764},
         "source": "the tape (FRED DGS10) and the grading boxes ptv20vr4-vr9, "
                   "recorded in the project's unpublished design notes",
         "date": "2026-09-26",
@@ -4562,7 +4638,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "flight_to_quality_gain": {
         "kind": "measured",
-        "presets": {"pt-v20": 0.008, "pt-v21": 0.013, "pt-v22": 0.0245},
+        "presets": {"pt-v20": 0.008, "pt-v21": 0.013, "pt-v22": 0.0245, "pt-v23": 0.0245},
         "source": "the tape's yields and the desk curve runs, in the project's"
                   " unpublished design notes",
         "date": "2026-09-24",
@@ -4599,7 +4675,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "flight_to_quality_day": {
         "kind": "derived",
-        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the yield the "
                     "step writes after the close is that session's close, so "
                     "the move it answers is that session's return. The "
@@ -4613,7 +4689,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "corporate_yield_daily": {
         "kind": "derived",
-        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the meeting "
                     "formula's own terms (the 10-year plus a spread of 2 bp a "
                     "VIX point times the cycle multiplier) applied to each "
@@ -4627,7 +4703,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "earnings_cycle_depth": {
         "kind": "measured",
-        "presets": {"pt-v20": 0.2, "pt-v21": 0.2, "pt-v22": 0.2},
+        "presets": {"pt-v20": 0.2, "pt-v21": 0.2, "pt-v22": 0.2, "pt-v23": 0.2},
         "source": "the grading boxes ptv20vr3b, vr4 and vr9 (the "
                   "project's unpublished design notes); the twelfth registration and "
                   "'The graded arm' in "
@@ -4659,7 +4735,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "earnings_cycle_upside": {
         "kind": "derived",
-        "presets": {"pt-v20": 0.09, "pt-v21": 0.09, "pt-v22": 0.09},
+        "presets": {"pt-v20": 0.09, "pt-v21": 0.09, "pt-v22": 0.09, "pt-v23": 0.09},
         "identity": "upside = q / (1 - q), where q is the share of the cycle "
                     "spent in contraction and trough, so the pull toward "
                     "-depth there and +depth * upside elsewhere averages to "
@@ -4676,7 +4752,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
         # In scope from pt-v21, which moves it off pt-v1's 60; pt-v20 ships
         # pt-v1's value, so it is not listed. It sat in POST_BASELINE until then.
         "kind": "undetermined",
-        "presets": {"pt-v21": 150.0, "pt-v22": 150.0},
+        "presets": {"pt-v21": 150.0, "pt-v22": 150.0, "pt-v23": 150.0},
         "pt_v21": "pt-v21's 150 sessions was chosen in the project's screens "
                   "beside the earnings anticipation's drift "
                   "(`earnings_anticipation_drift_share` 0.9, half-life 252) "
@@ -4697,7 +4773,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     "earnings_cycle_sigma": {
         "kind": "undetermined",
         "presets": {"pt-v16": 0.0, "pt-v18": 0.0, "pt-v19": 0.0,
-                    "pt-v20": 0.0, "pt-v21": 0.0, "pt-v22": 0.0},
+                    "pt-v20": 0.0, "pt-v21": 0.0, "pt-v22": 0.0, "pt-v23": 0.0},
         "what_would_determine_it": "the within-phase sd of twelve-month "
                                    "earnings growth in Shiller's series "
                                    "once the phase means are taken out. "
@@ -4707,7 +4783,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "cascade_gain": {
         "kind": "measured",
-        "presets": {"pt-v20": 0.1, "pt-v21": 0.1, "pt-v22": 0.1},
+        "presets": {"pt-v20": 0.1, "pt-v21": 0.1, "pt-v22": 0.1, "pt-v23": 0.1},
         "source": "two desk runs in the project's unpublished design notes",
         "date": "2026-09-24",
         "script": "validation/pt-v20/programme/results/ptv20/desk.py, row "
@@ -4735,7 +4811,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     # these were written.
     "cycle_publication_lag": {
         "kind": "undetermined",
-        "presets": {"pt-v20": 252.0, "pt-v21": 252.0, "pt-v22": 252.0},
+        "presets": {"pt-v20": 252.0, "pt-v21": 252.0, "pt-v22": 252.0, "pt-v23": 252.0},
         "what_would_determine_it": "the NBER's announcement delays over the "
             "post-war turns, as a distribution the one lag stands for; it "
             "announced the December 2007 peak on 1 December 2008 and the "
@@ -4749,7 +4825,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "gdp_publication_lag": {
         "kind": "undetermined",
-        "presets": {"pt-v20": 21.0, "pt-v21": 21.0, "pt-v22": 21.0},
+        "presets": {"pt-v20": 21.0, "pt-v21": 21.0, "pt-v22": 21.0, "pt-v23": 21.0},
         "what_would_determine_it": "the BEA's release calendar read as "
             "sessions after each quarter's end. CHOSEN "
             "(2026-09-25): a quarterly figure, the quarter's mean, released "
@@ -4763,7 +4839,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "unemployment_adjustment_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v20": 84.0, "pt-v21": 84.0, "pt-v22": 84.0},
+        "presets": {"pt-v20": 84.0, "pt-v21": 84.0, "pt-v22": 84.0, "pt-v23": 84.0},
         "what_would_determine_it": "a fit of the partial adjustment's "
             "half-life to FRED UNRATE's monthly path over the NBER "
             "recessions, with its error. FITTED to two recessions, "
@@ -4778,7 +4854,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fear_greed_published_inputs": {
         "kind": "derived",
-        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the real index is "
                     "built from market data and knows no recession dating, "
                     "so what it may read of the economy is what has been "
@@ -4797,7 +4873,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "macro_publication_repricing": {
         "kind": "derived",
-        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: a decision "
                     "readable after the close is priced when it is "
                     "published, as event studies find the S&P 500's whole "
@@ -4816,7 +4892,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "earnings_anticipation_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v20": 126.0, "pt-v21": 126.0, "pt-v22": 126.0},
+        "presets": {"pt-v20": 126.0, "pt-v21": 126.0, "pt-v22": 126.0, "pt-v23": 126.0},
         "what_would_determine_it": "a tape estimate of the horizon over "
             "which the market prices the earnings cycle's expected path. "
             "FITTED on grids ptv20e6 to e8 over 0, 42, 63, 84, 126, 168, "
@@ -4831,7 +4907,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "rate_pe_sensitivity": {
         "kind": "undetermined",
-        "presets": {"pt-v20": 3.0, "pt-v21": 3.0, "pt-v22": 3.0},
+        "presets": {"pt-v20": 3.0, "pt-v21": 3.0, "pt-v22": 3.0, "pt-v23": 3.0},
         "what_would_determine_it": "a regression of the market P/E on the "
             "corporate yield with its error. The one reading is 2022: the "
             "S&P 500's trailing P/E fell 4.9 to 5.5 per cent per 100 bp of "
@@ -4851,7 +4927,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fair_value_market_linear": {
         "kind": "derived",
-        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v20": 1.0, "pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the plain loading "
                     "on the market draw, beta F, has zero mean in every "
                     "regime and is news about value, so it is the part made "
@@ -4872,7 +4948,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fair_value_market_vol_cap": {
         "kind": "undetermined",
-        "presets": {"pt-v20": 1.5, "pt-v21": 1.5, "pt-v22": 1.5},
+        "presets": {"pt-v20": 1.5, "pt-v21": 1.5, "pt-v22": 1.5, "pt-v23": 1.5},
         "what_would_determine_it": "the market volatility above which real "
             "index shocks stop being permanent, from a regime-switching "
             "estimate of the variance ratio with its error. The form follows "
@@ -4887,7 +4963,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fair_value_vix_discount": {
         "kind": "undetermined",
-        "presets": {"pt-v20": 0.35, "pt-v21": 0.35, "pt-v22": 0.3},
+        "presets": {"pt-v20": 0.35, "pt-v21": 0.35, "pt-v22": 0.3, "pt-v23": 0.3},
         "what_would_determine_it": "a tape estimate of the volatility "
                                    "feedback's elasticity, the price response "
                                    "to expected volatility above the knee "
@@ -4910,7 +4986,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fair_value_vix_knee": {
         "kind": "undetermined",
-        "presets": {"pt-v20": 40.0, "pt-v21": 40.0, "pt-v22": 40.0},
+        "presets": {"pt-v20": 40.0, "pt-v21": 40.0, "pt-v22": 40.0, "pt-v23": 40.0},
         "what_would_determine_it": "the VIX level at which the feedback "
             "starts, from the same estimate. FITTED: at a knee of 30 or 35 "
             "every smoothed arm tried put the sessions under -5 per cent past twice "
@@ -4919,7 +4995,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fair_value_vix_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v20": 5.0, "pt-v21": 5.0, "pt-v22": 5.0},
+        "presets": {"pt-v20": 5.0, "pt-v21": 5.0, "pt-v22": 5.0, "pt-v23": 5.0},
         "what_would_determine_it": "how fast the market prices a change "
             "in the volatility regime, from a tape estimate. FITTED: read "
             "unsmoothed, the discount's whole daily change landed with the "
@@ -4931,7 +5007,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "buyback_yield_cap": {
         "kind": "undetermined",
-        "presets": {"pt-v20": 0.15, "pt-v21": 0.15, "pt-v22": 0.15},
+        "presets": {"pt-v20": 0.15, "pt-v21": 0.15, "pt-v22": 0.15, "pt-v23": 0.15},
         "what_would_determine_it": "nothing on the tape: a GUARD, not a "
             "claim about markets. The buyback term compounds the yield at "
             "today's price over every elapsed year, so a name near the "
@@ -4949,7 +5025,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     # moved it; `inert_through_pt_v20` keeps the reason it was.
     "book_arrival_shuffle": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: each step's "
                     "arrival order at the shared book is a seeded shuffle, so "
                     "no label buys priority: exchanges rank orders by price "
@@ -4974,7 +5050,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "book_cross_at_limit": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: a resting order "
                     "the book leaves crossed trades at its own limit, as a "
                     "continuous book fills a standing order at its price and "
@@ -5001,7 +5077,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "book_depth_nesting": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "1.0 is the identity: the maker's ladder is the displayed "
                     "front of the latent book (Toth et al. 2011; Bouchaud, "
                     "Bonart, Donier and Gould 2018, ch. 19), so the depth "
@@ -5037,7 +5113,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "buyback_accrual": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the buyback term "
                     "is accrued state, a running log share-count reduction "
                     "fixed within a session, so fair value's elasticity to "
@@ -5069,7 +5145,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "corporate_spread_cycle": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.75, "pt-v22": 0.75},
+        "presets": {"pt-v21": 0.75, "pt-v22": 0.75, "pt-v23": 0.75},
         "what_would_determine_it": "pt-v21 ships 0.75. Off zero the spread "
                                    "prices a blend toward the multiplier's "
                                    "occupancy mean and the daily move carries "
@@ -5104,7 +5180,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "corporate_spread_equity_gain": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 1.8, "pt-v22": 1.8},
+        "presets": {"pt-v21": 1.8, "pt-v22": 1.8, "pt-v23": 1.8},
         "what_would_determine_it": "pt-v21 ships 1.8. Target: the monthly "
                                    "stock-IG correlation, +0.47 for SPY and "
                                    "LQD 2015-2025, against 0.15 on the r14 "
@@ -5137,7 +5213,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "corporate_spread_equity_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 126.0, "pt-v22": 126.0},
+        "presets": {"pt-v21": 126.0, "pt-v22": 126.0, "pt-v23": 126.0},
         "what_would_determine_it": "set with `corporate_spread_equity_gain`, "
                                    "whose entry gives the target; pt-v21 "
                                    "ships 126, chosen in the project's "
@@ -5158,7 +5234,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "corporate_spread_vix_cut": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "what_would_determine_it": "pt-v21 ships 1. Target: the stock-IG "
                                    "correlation, +0.27 daily and +0.47 "
                                    "monthly for SPY and LQD 2015-2025, and "
@@ -5198,7 +5274,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "cycle_equity_hazard": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 5.0, "pt-v22": 5.0},
+        "presets": {"pt-v21": 5.0, "pt-v22": 5.0, "pt-v23": 5.0},
         "what_would_determine_it": "pt-v21 ships 5. Target: B12, the share of "
                                    "20 per cent bears with a true contraction "
                                    "between the peak and the trough plus 63 "
@@ -5240,7 +5316,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "cycle_equity_hazard_knee": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.1, "pt-v22": 0.1},
+        "presets": {"pt-v21": 0.1, "pt-v22": 0.1, "pt-v23": 0.1},
         "what_would_determine_it": "set with `cycle_equity_hazard`, whose "
                                    "entry gives the target; pt-v21 ships 0.1, "
                                    "chosen in the project's screens against "
@@ -5262,7 +5338,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "cycle_equity_hazard_opening": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.011, "pt-v22": 0.011},
+        "presets": {"pt-v21": 0.011, "pt-v22": 0.011, "pt-v23": 0.011},
         "what_would_determine_it": "pt-v21 ships 0.011. Target: PH5's "
                                    "volatility clause, year 0 against years "
                                    "1-7, which the extra recessions of "
@@ -5300,7 +5376,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "cycle_nowcast_accuracy": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.4, "pt-v22": 0.4},
+        "presets": {"pt-v21": 0.4, "pt-v22": 0.4, "pt-v23": 0.4},
         "what_would_determine_it": "pt-v21 ships 0.4. Off zero the market "
                                    "prices a filtered belief over the phase "
                                    "in place of the true phase (0.8.5, r13 "
@@ -5333,7 +5409,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "cycle_publication_lag_draw": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: each turn draws "
                     "its own publication lag, as the NBER announced peaks 4 "
                     "to 12 months after them, 1980-2020, so the published "
@@ -5357,7 +5433,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "dividend_buyback_substitution": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: a dividend "
                     "substitutes for buybacks within one total payout "
                     "(Grullon and Michaely 2002), so `buyback_payout_share` "
@@ -5381,7 +5457,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "dividend_payout_share": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 1.2, "pt-v22": 1.2},
+        "presets": {"pt-v21": 1.2, "pt-v22": 1.2, "pt-v23": 1.2},
         "what_would_determine_it": "pt-v21 ships 1.2. Off zero it scales "
                                    "`Sector::dividend_payout` (payers' yield "
                                    "times the anchor P/E, measured on the "
@@ -5427,7 +5503,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "earnings_anticipation_drift_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 252.0, "pt-v22": 252.0},
+        "presets": {"pt-v21": 252.0, "pt-v22": 252.0, "pt-v23": 252.0},
         "what_would_determine_it": "set with "
                                    "`earnings_anticipation_drift_share`, "
                                    "whose entry gives the target; pt-v21 "
@@ -5451,7 +5527,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "earnings_anticipation_drift_share": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.9, "pt-v22": 0.9},
+        "presets": {"pt-v21": 0.9, "pt-v22": 0.9, "pt-v23": 0.9},
         "what_would_determine_it": "pt-v21 ships 0.9. Off zero the valuation "
                                    "leaves out that share of the anticipated "
                                    "level's expected drift `rho (A - e)`, "
@@ -5489,7 +5565,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "earnings_followthrough_sigma": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 1.1, "pt-v22": 1.1},
+        "presets": {"pt-v21": 1.1, "pt-v22": 1.1, "pt-v23": 1.1},
         "what_would_determine_it": "set with `earnings_surprise_sigma`, whose "
                                    "entry gives the target; pt-v21 ships 1.1, "
                                    "chosen in the project's screens against "
@@ -5510,7 +5586,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "earnings_session_sigma": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 1.9, "pt-v22": 1.9},
+        "presets": {"pt-v21": 1.9, "pt-v22": 1.9, "pt-v23": 1.9},
         "what_would_determine_it": "set with `earnings_surprise_sigma`, whose "
                                    "entry gives the target; pt-v21 ships 1.9, "
                                    "chosen in the project's screens against "
@@ -5530,7 +5606,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "earnings_surprise_sigma": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 3.5, "pt-v22": 3.5},
+        "presets": {"pt-v21": 3.5, "pt-v22": 3.5, "pt-v23": 3.5},
         "what_would_determine_it": "pt-v21 ships 3.5, chosen in the project's "
                                    "screens against the registered rows and "
                                    "graded with pt-v21's whole vector (grade "
@@ -5555,7 +5631,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "earnings_volume_multiple": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 1.2, "pt-v22": 1.2},
+        "presets": {"pt-v21": 1.2, "pt-v22": 1.2, "pt-v23": 1.2},
         "what_would_determine_it": "set with `earnings_surprise_sigma`, whose "
                                    "entry gives the target; pt-v21 ships 1.2, "
                                    "chosen in the project's screens against "
@@ -5578,7 +5654,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fair_value_market_excess_share": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.5, "pt-v22": 0.5},
+        "presets": {"pt-v21": 0.5, "pt-v22": 0.5, "pt-v23": 0.5},
         "what_would_determine_it": "pt-v21 ships 0.5. Target: the index's "
                                    "path after a VIX spike, +1.96/+4.81/+7.61 "
                                    "per cent at 21/63/126 sessions over the "
@@ -5620,7 +5696,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fair_value_relative_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 63.0, "pt-v22": 63.0},
+        "presets": {"pt-v21": 63.0, "pt-v22": 63.0, "pt-v23": 63.0},
         "what_would_determine_it": "set with `fair_value_relative_knee`, "
                                    "whose entry gives the target; pt-v21 "
                                    "ships 63, chosen in the project's screens "
@@ -5644,7 +5720,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fair_value_relative_knee": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 4.0, "pt-v22": 4.0},
+        "presets": {"pt-v21": 4.0, "pt-v22": 4.0, "pt-v23": 4.0},
         "what_would_determine_it": "pt-v21 ships 4. Target: H1-100y's floor "
                                    "clause (0 floor share per decade; the "
                                    "thirteenth grade had one name at the "
@@ -5683,7 +5759,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fair_value_vix_release_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 504.0, "pt-v22": 504.0},
+        "presets": {"pt-v21": 504.0, "pt-v22": 504.0, "pt-v23": 504.0},
         "what_would_determine_it": "pt-v21 ships 504. Target: the discount's "
                                    "give-back after a VIX spike, +2.5/+3.8 "
                                    "per cent at 63/126 sessions on the r15 "
@@ -5724,7 +5800,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fed_drawdown_hold": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.12, "pt-v22": 0.12},
+        "presets": {"pt-v21": 0.12, "pt-v22": 0.12, "pt-v23": 0.12},
         "what_would_determine_it": "pt-v21 ships 0.12. Target: F-bear, as "
                                    "0.43 to 0.47 of R19V's held-out 20 per "
                                    "cent bears saw a rise between peak and "
@@ -5757,7 +5833,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fed_growth_cut": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 2.0, "pt-v22": 2.0},
+        "presets": {"pt-v21": 2.0, "pt-v22": 2.0, "pt-v23": 2.0},
         "what_would_determine_it": "pt-v21 ships 2. Off zero the bank cuts 25 "
                                    "bp when true growth is under the dial "
                                    "(0.8.5, r13 macro-clock audit: the first "
@@ -5786,7 +5862,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fed_put_carry": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "what_would_determine_it": "pt-v21 ships 1. Target: F-bear, whose "
                                    "median policy change from peak to trough "
                                    "sat on the -0.50 atom on R19V's held-out "
@@ -5819,7 +5895,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fed_put_emergency_vix": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 50.0, "pt-v22": 50.0},
+        "presets": {"pt-v21": 50.0, "pt-v22": 50.0, "pt-v23": 50.0},
         "what_would_determine_it": "set with `fed_put_gain`, whose entry "
                                    "gives the target; pt-v21 ships 50, chosen "
                                    "in the project's screens against the "
@@ -5839,7 +5915,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fed_put_gain": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 3.0, "pt-v22": 2.5},
+        "presets": {"pt-v21": 3.0, "pt-v22": 2.5, "pt-v23": 2.5},
         "what_would_determine_it": "pt-v21 ships 3. Target: the policy rate's "
                                    "change over the 63 sessions after a VIX "
                                    "close at or above 30 (rate at least 0.5, "
@@ -5899,7 +5975,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fed_put_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 126.0, "pt-v22": 126.0},
+        "presets": {"pt-v21": 126.0, "pt-v22": 126.0, "pt-v23": 126.0},
         "what_would_determine_it": "set with `fed_put_gain`, whose entry "
                                    "gives the target; pt-v21 ships 126, "
                                    "chosen in the project's screens against "
@@ -5919,7 +5995,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fed_stress_cut": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.1, "pt-v22": 0.1},
+        "presets": {"pt-v21": 0.1, "pt-v22": 0.1, "pt-v23": 0.1},
         "what_would_determine_it": "pt-v21 ships 0.1. Off zero a meeting "
                                    "after a VIX at or over `fed_stress_vix` "
                                    "cuts (0.8.5, r13 audit: P(cut within 42 "
@@ -5951,7 +6027,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fed_stress_hold": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 42.0, "pt-v22": 42.0},
+        "presets": {"pt-v21": 42.0, "pt-v22": 42.0, "pt-v23": 42.0},
         "what_would_determine_it": "pt-v21 ships 42. Target: P(a hike within "
                                    "42 sessions | VIX 30+) 0.07 on FRED "
                                    "DFEDTAR/DFEDTARU against VIXCLS 1990-2025 "
@@ -5983,7 +6059,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fed_stress_inflation_gap": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 2.0, "pt-v22": 2.0},
+        "presets": {"pt-v21": 2.0, "pt-v22": 2.0, "pt-v23": 2.0},
         "what_would_determine_it": "set with `fed_stress_cut`, whose entry "
                                    "gives the target; pt-v21 ships 2, chosen "
                                    "in the project's screens against the "
@@ -6005,7 +6081,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "idio_vol_alpha": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.25, "pt-v22": 0.25},
+        "presets": {"pt-v21": 0.25, "pt-v22": 0.25, "pt-v23": 0.25},
         "what_would_determine_it": "pt-v21 ships 0.25, chosen in the "
                                    "project's screens against the registered "
                                    "rows and graded with pt-v21's whole "
@@ -6031,7 +6107,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "idio_vol_beta": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.5, "pt-v22": 0.5},
+        "presets": {"pt-v21": 0.5, "pt-v22": 0.5, "pt-v23": 0.5},
         "what_would_determine_it": "pt-v21 ships 0.5, chosen in the project's "
                                    "screens against the registered rows and "
                                    "graded with pt-v21's whole vector (grade "
@@ -6054,7 +6130,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "idio_vol_jump_bump": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "what_would_determine_it": "pt-v21 ships 1, chosen in the project's "
                                    "screens against the registered rows and "
                                    "graded with pt-v21's whole vector (grade "
@@ -6075,7 +6151,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "impact_memory_coefficient": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.65, "pt-v22": 0.65},
+        "presets": {"pt-v21": 0.65, "pt-v22": 0.65, "pt-v23": 0.65},
         "what_would_determine_it": "pt-v21 ships 0.65, chosen in the "
                                    "project's screens against the registered "
                                    "rows and graded with pt-v21's whole "
@@ -6112,7 +6188,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "impact_memory_crossover": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.001, "pt-v22": 0.001},
+        "presets": {"pt-v21": 0.001, "pt-v22": 0.001, "pt-v23": 0.001},
         "what_would_determine_it": "set with `impact_memory_coefficient`, "
                                    "whose entry gives the target; pt-v21 "
                                    "ships 0.001, chosen in the project's "
@@ -6135,7 +6211,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "impact_memory_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 12.0, "pt-v22": 12.0},
+        "presets": {"pt-v21": 12.0, "pt-v22": 12.0, "pt-v23": 12.0},
         "what_would_determine_it": "set with `impact_memory_coefficient`, "
                                    "whose entry gives the target; pt-v21 "
                                    "ships 12, chosen in the project's screens "
@@ -6157,7 +6233,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "impact_memory_refill": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: a resting order "
                     "filled against the metaorder memory's lean is new depth "
                     "on the side the lean consumed and takes its size off the "
@@ -6188,7 +6264,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "impact_memory_slow_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 780.0, "pt-v22": 780.0},
+        "presets": {"pt-v21": 780.0, "pt-v22": 780.0, "pt-v23": 1560.0},
         "what_would_determine_it": "set with `impact_memory_coefficient`, "
                                    "whose entry gives the target; pt-v21 "
                                    "ships 780, chosen in the project's "
@@ -6210,7 +6286,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "impact_memory_slow_weight": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.1, "pt-v22": 0.1},
+        "presets": {"pt-v21": 0.1, "pt-v22": 0.1, "pt-v23": 0.1},
         "what_would_determine_it": "set with `impact_memory_coefficient`, "
                                    "whose entry gives the target; pt-v21 "
                                    "ships 0.1, chosen in the project's "
@@ -6233,7 +6309,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "macro_pins_hold": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: a field a caller "
                     "pins holds at its pinned value through that night's "
                     "close, so a held field is never moved by the close's own "
@@ -6259,7 +6335,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_beta_normalise": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "1.0 is the identity: the roster's cap-weighted beta is "
                     "one, as a real index's constituents' betas measured "
                     "against it average one by definition, so the market "
@@ -6289,7 +6365,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_prehistory_sessions": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 504.0, "pt-v22": 504.0},
+        "presets": {"pt-v21": 504.0, "pt-v22": 504.0, "pt-v23": 504.0},
         "what_would_determine_it": "pt-v21 ships 504. Target: PH5's "
                                    "volatility clause, whose year 0 read "
                                    "about 0.004 hotter than years 1-7 over "
@@ -6334,7 +6410,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_prehistory_valuation": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the run opens with "
                     "the valuation state the market's prehistory left, beside "
                     "its volatility state, booked into the fair-value levels "
@@ -6368,7 +6444,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_cycle_cap_relative": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "1.0 is the identity: at 1 the fair-value cap's ceiling "
                     "scales with the cycle multiplier, so only volatility "
                     "above the phase's own normal counts as turbulence",
@@ -6382,7 +6458,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_cycle_expansion": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.82, "pt-v22": 0.82},
+        "presets": {"pt-v21": 0.82, "pt-v22": 0.82, "pt-v23": 0.82},
         "what_would_determine_it": "set with `market_vol_cycle_ratio`, whose "
                                    "entry gives the target; pt-v21 ships "
                                    "0.82, chosen in the project's screens "
@@ -6402,7 +6478,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_cycle_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 10.0, "pt-v22": 10.0},
+        "presets": {"pt-v21": 10.0, "pt-v22": 10.0, "pt-v23": 10.0},
         "what_would_determine_it": "set with `market_vol_cycle_ratio`, whose "
                                    "entry gives the target; pt-v21 ships 10, "
                                    "chosen in the project's screens against "
@@ -6422,7 +6498,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_cycle_pin_neutral": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: a session whose "
                     "VIX a caller pinned already carries the regime the pin "
                     "states, so the cycle multiplier is not applied on top of "
@@ -6437,7 +6513,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_cycle_pin_phase": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: a session whose "
                     "cycle phase a caller pinned brings its own transmission, "
                     "so the cycle multiplier is not applied on top of it",
@@ -6451,7 +6527,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_cycle_ratio": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 2.4705882352941178, "pt-v22": 2.4705882352941178},
+        "presets": {"pt-v21": 2.4705882352941178, "pt-v22": 2.4705882352941178, "pt-v23": 2.4705882352941178},
         "what_would_determine_it": "pt-v21 ships 2.47059, chosen in the "
                                    "project's screens against the registered "
                                    "rows and graded with pt-v21's whole "
@@ -6478,7 +6554,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_cycle_recovery_release": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.45, "pt-v22": 0.45},
+        "presets": {"pt-v21": 0.45, "pt-v22": 0.45, "pt-v23": 0.45},
         "what_would_determine_it": "pt-v21 ships 0.45. Target: VC4f (ACF1 of "
                                    "log monthly realised vol) without C10c's "
                                    "published contraction-and-trough lever "
@@ -6513,7 +6589,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_cycle_recovery_scale": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.1, "pt-v22": 0.1},
+        "presets": {"pt-v21": 0.1, "pt-v22": 0.1, "pt-v23": 0.1},
         "what_would_determine_it": "set with "
                                    "`market_vol_cycle_recovery_release`, "
                                    "whose entry gives the target; pt-v21 "
@@ -6535,7 +6611,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_cycle_relative": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.75, "pt-v22": 0.75},
+        "presets": {"pt-v21": 0.75, "pt-v22": 0.75, "pt-v23": 0.75},
         "what_would_determine_it": "set with `market_vol_cycle_ratio`, whose "
                                    "entry gives the target; pt-v21 ships "
                                    "0.75, chosen in the project's screens "
@@ -6555,7 +6631,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_leverage": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 2.5, "pt-v22": 2.25},
+        "presets": {"pt-v21": 2.5, "pt-v22": 2.25, "pt-v23": 2.25},
         "what_would_determine_it": "pt-v21 ships 2.5, chosen in the project's "
                                    "screens against the registered rows and "
                                    "graded with pt-v21's whole vector (grade "
@@ -6589,7 +6665,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_leverage_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 15.0, "pt-v22": 15.0},
+        "presets": {"pt-v21": 15.0, "pt-v22": 15.0, "pt-v23": 15.0},
         "what_would_determine_it": "set with `market_vol_leverage`, whose "
                                    "entry gives the target; pt-v21 ships 15, "
                                    "chosen in the project's screens against "
@@ -6609,7 +6685,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_leverage_standardise": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "1.0 is the identity: the return memory counts a day in "
                     "its own z-score, so the multiplier's mean is one in a "
                     "storm as in a calm and a fall raises the next session's "
@@ -6628,7 +6704,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_slow_gamma": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.05, "pt-v22": 0.05},
+        "presets": {"pt-v21": 0.05, "pt-v22": 0.05, "pt-v23": 0.05},
         "what_would_determine_it": "pt-v21 ships 0.05, chosen in the "
                                    "project's screens against the registered "
                                    "rows and graded with pt-v21's whole "
@@ -6653,7 +6729,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_vix_smooth": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 3.0, "pt-v22": 3.0},
+        "presets": {"pt-v21": 3.0, "pt-v22": 3.0, "pt-v23": 3.0},
         "what_would_determine_it": "pt-v21 ships 3, chosen in the project's "
                                    "screens against the registered rows and "
                                    "graded with pt-v21's whole vector (grade "
@@ -6671,7 +6747,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "oil_inflation_passthrough": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "what_would_determine_it": "pt-v21 ships 1, chosen in the project's "
                                    "screens against the registered rows and "
                                    "graded with pt-v21's whole vector (grade "
@@ -6693,7 +6769,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "oil_inventory_reversion": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.002, "pt-v22": 0.002},
+        "presets": {"pt-v21": 0.002, "pt-v22": 0.002, "pt-v23": 0.002},
         "what_would_determine_it": "pt-v21 ships 0.002, chosen in the "
                                    "project's screens against the registered "
                                    "rows and graded with pt-v21's whole "
@@ -6716,7 +6792,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "order_flow_depth_law": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: injected flow "
                     "divides by a name's depth once: Cont, Kukanov and "
                     "Stoikov (2014) find price change linear in order-flow "
@@ -6735,7 +6811,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "order_flow_impact_law": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the impact "
                     "multiplier is linear in a tick's participation up to a "
                     "knee at ten times the name's minute volume and a square "
@@ -6751,7 +6827,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "overnight_idio_df": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 4.0, "pt-v22": 4.0},
+        "presets": {"pt-v21": 4.0, "pt-v22": 4.0, "pt-v23": 4.0},
         "what_would_determine_it": "pt-v21 ships 4, chosen in the project's "
                                    "screens against the registered rows and "
                                    "graded with pt-v21's whole vector (grade "
@@ -6771,7 +6847,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "overnight_idio_share": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.1, "pt-v22": 0.1},
+        "presets": {"pt-v21": 0.1, "pt-v22": 0.1, "pt-v23": 0.1},
         "what_would_determine_it": "pt-v21 ships 0.1, chosen in the project's "
                                    "screens against the registered rows and "
                                    "graded with pt-v21's whole vector (grade "
@@ -6793,7 +6869,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "overnight_market_share": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.55, "pt-v22": 0.55},
+        "presets": {"pt-v21": 0.55, "pt-v22": 0.55, "pt-v23": 0.55},
         "what_would_determine_it": "pt-v21 ships 0.55, chosen in the "
                                    "project's screens against the registered "
                                    "rows and graded with pt-v21's whole "
@@ -6820,7 +6896,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "pinned_vix_calm_knee": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 17.6, "pt-v22": 17.6},
+        "presets": {"pt-v21": 17.6, "pt-v22": 17.6, "pt-v23": 17.6},
         "what_would_determine_it": "pt-v21 ships 17.6. Target: the real "
                                    "median VIX 17.6 (1990-2025). The value "
                                    "was chosen in the project's screens "
@@ -6851,7 +6927,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "pinned_vix_calm_share": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.2, "pt-v22": 0.2},
+        "presets": {"pt-v21": 0.2, "pt-v22": 0.2, "pt-v23": 0.2},
         "what_would_determine_it": "pt-v21 ships 0.2. Target: the S&P 500's "
                                    "same-day log return on a one-day VIX "
                                    "spike from under 20, -0.05 per log point "
@@ -6880,7 +6956,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "pinned_vix_feedback": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.8, "pt-v22": 0.8},
+        "presets": {"pt-v21": 0.8, "pt-v22": 0.8, "pt-v23": 0.8},
         "what_would_determine_it": "pt-v21 ships 0.8, chosen in the project's "
                                    "screens against the registered rows and "
                                    "graded with pt-v21's whole vector (grade "
@@ -6909,7 +6985,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "pinned_vix_priced_cap": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: a held pin prices "
                     "once: the feedback's exposure is capped at the share of "
                     "its target the pin prices on the day it lands, so a VIX "
@@ -6933,7 +7009,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "pinned_vix_variance_share": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.7, "pt-v22": 0.7},
+        "presets": {"pt-v21": 0.7, "pt-v22": 0.7, "pt-v23": 0.7},
         "what_would_determine_it": "pt-v21 ships 0.7, chosen in the project's "
                                    "screens against the registered rows and "
                                    "graded with pt-v21's whole vector (grade "
@@ -6960,7 +7036,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "policy_anticipation": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 1.8, "pt-v22": 0.75},
+        "presets": {"pt-v21": 1.8, "pt-v22": 0.75, "pt-v23": 0.75},
         "what_would_determine_it": "pt-v21 ships 1.8. Target: the index's "
                                    "drift after a published hike (C10c's "
                                    "out_federal_funds_rate_up21 levered 2x, "
@@ -7026,7 +7102,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "rate_close_remark": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the rate indices "
                     "re-mark to the curve the close publishes at that close, "
                     "beside the equities' re-mark, so each close's curve is "
@@ -7052,7 +7128,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "rate_intraday_live": {
         "kind": "derived",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the rate indices "
                     "mark intraday to the curve the session so far implies "
                     "for tonight's close, so the close's move is not readable "
@@ -7076,7 +7152,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "treasury_haven_gain": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.014, "pt-v22": 0.0147},
+        "presets": {"pt-v21": 0.014, "pt-v22": 0.0147, "pt-v23": 0.0147},
         "what_would_determine_it": "pt-v21 ships 0.014. Target: the 10-year's "
                                    "change over 63-session windows with the "
                                    "index down more than 10 per cent and CPI "
@@ -7128,7 +7204,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "treasury_path_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 63.0, "pt-v22": 63.0},
+        "presets": {"pt-v21": 63.0, "pt-v22": 63.0, "pt-v23": 63.0},
         "what_would_determine_it": "set with `treasury_path_pricing`, whose "
                                    "entry gives the target; pt-v21 ships 63, "
                                    "chosen in the project's screens against "
@@ -7149,7 +7225,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "treasury_path_pricing": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "what_would_determine_it": "pt-v21 ships 1. Target: no drift in the "
                                    "corporate yield or the index after a "
                                    "published cut (r14's N4 arm: the "
@@ -7185,7 +7261,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "treasury_policy_damping": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.5, "pt-v22": 0.5},
+        "presets": {"pt-v21": 0.5, "pt-v22": 0.5, "pt-v23": 0.5},
         "what_would_determine_it": "pt-v21 ships 0.5. Off zero its anchor and "
                                    "a meeting's target read the priced rate "
                                    "pulled toward a neutral 2.5 by this "
@@ -7221,7 +7297,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "treasury_put_pricing": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 1.0, "pt-v22": 1.0},
+        "presets": {"pt-v21": 1.0, "pt-v22": 1.0, "pt-v23": 1.0},
         "what_would_determine_it": "set with `fed_put_gain`, whose entry "
                                    "gives the target; pt-v21 ships 1, chosen "
                                    "in the project's screens against the "
@@ -7241,7 +7317,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "unemployment_okun_coefficient": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.75, "pt-v22": 0.75},
+        "presets": {"pt-v21": 0.75, "pt-v22": 0.75, "pt-v23": 0.75},
         "what_would_determine_it": "pt-v21 ships 0.75, chosen in the "
                                    "project's screens against the registered "
                                    "rows and graded with pt-v21's whole "
@@ -7265,7 +7341,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "vix_stress_premium": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 3.0, "pt-v22": 3.0},
+        "presets": {"pt-v21": 3.0, "pt-v22": 3.0, "pt-v23": 3.0},
         "what_would_determine_it": "pt-v21 ships 3. Target: the median VIX "
                                    "over trailing 21-session realised "
                                    "volatility on sessions with it at 40 or "
@@ -7304,7 +7380,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "vix_stress_premium_cap": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.35, "pt-v22": 0.25},
+        "presets": {"pt-v21": 0.35, "pt-v22": 0.25, "pt-v23": 0.25},
         "what_would_determine_it": "set with `vix_stress_premium`, whose entry"
                                    " gives the target; pt-v21 ships 0.35, "
                                    "chosen in the project's screens against "
@@ -7333,7 +7409,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "vix_stress_premium_knee": {
         "kind": "undetermined",
-        "presets": {"pt-v21": 0.6, "pt-v22": 0.4},
+        "presets": {"pt-v21": 0.6, "pt-v22": 0.4, "pt-v23": 0.4},
         "what_would_determine_it": "set with `vix_stress_premium`, whose entry"
                                    " gives the target; pt-v21 ships 0.6, "
                                    "chosen in the project's screens against "
@@ -7370,7 +7446,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     # pt-v22's grade (validation/pt-v22/) grades each with the whole vector.
     "basis_night_share": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.761},
+        "presets": {"pt-v22": 0.761, "pt-v23": 0.761},
         "what_would_determine_it": "pt-v22 ships 0.761. On the tape most of a "
                                    "close's basis deviation is gone by the "
                                    "next 09:45: on ES against the S&P 500 at "
@@ -7405,7 +7481,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "basis_persistence": {
         "kind": "measured",
-        "presets": {"pt-v22": 0.429},
+        "presets": {"pt-v22": 0.429, "pt-v23": 0.429},
         "source": "the closing basis of ES against its carry fair value on the"
                   " S&P 500, 2020-10-26 to 2026-09-09, per window of 252 "
                   "sessions after a regression on time to expiry (row IF2): "
@@ -7438,7 +7514,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "basis_sd": {
         "kind": "measured",
-        "presets": {"pt-v22": 3.753},
+        "presets": {"pt-v22": 3.753, "pt-v23": 3.753},
         "source": "the closing basis of ES against its carry fair value on the"
                   " S&P 500, 2020-10-26 to 2026-09-09, read per window of 252 "
                   "sessions as the residual of a regression on time to expiry,"
@@ -7472,7 +7548,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "core_trend_persistence": {
         "kind": "measured",
-        "presets": {"pt-v22": 0.993},
+        "presets": {"pt-v22": 0.993, "pt-v23": 0.993},
         "source": "FRED CPILFESL year on year, monthly 1990-2025: an exact "
                   "maximum-likelihood AR(1) fit about 2.0 of core inflation's "
                   "slow trend, jointly with `core_trend_sd`. phi 0.993 a "
@@ -7498,7 +7574,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "core_trend_sd": {
         "kind": "measured",
-        "presets": {"pt-v22": 0.17},
+        "presets": {"pt-v22": 0.17, "pt-v23": 0.17},
         "source": "FRED CPILFESL year on year, monthly 1990-2025: an exact "
                   "maximum-likelihood AR(1) fit about 2.0 of core inflation's "
                   "slow trend, jointly with `core_trend_persistence`. sigma "
@@ -7528,7 +7604,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "corporate_spread_noise_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 16.0},
+        "presets": {"pt-v22": 16.0, "pt-v23": 16.0},
         "what_would_determine_it": "pt-v22 ships 16. rust/src/params.rs states"
                                    " the target: off the zero bound, the part "
                                    "of the corporate spread's change the index"
@@ -7562,7 +7638,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "corporate_spread_noise_sd": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.0209},
+        "presets": {"pt-v22": 0.0209, "pt-v23": 0.0209},
         "what_would_determine_it": "pt-v22 ships 0.0209. rust/src/params.rs "
                                    "states the target: off the zero bound, the"
                                    " part of the corporate spread's change the"
@@ -7602,7 +7678,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "cycle_inflation_hazard": {
         "kind": "measured",
-        "presets": {"pt-v22": 0.0219},
+        "presets": {"pt-v22": 0.0219, "pt-v23": 0.0219},
         "source": "NBER peaks (FRED USREC) in expansion months 1962-2025, 8 "
                   "peaks: the inflation term of a linear probability model on "
                   "1{headline CPI > 4}, 1{funds rate > 5} and the ladder's "
@@ -7630,7 +7706,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "cycle_rate_hazard": {
         "kind": "measured",
-        "presets": {"pt-v22": 0.0013},
+        "presets": {"pt-v22": 0.0013, "pt-v23": 0.0013},
         "source": "the same fit as `cycle_inflation_hazard`: NBER peaks (FRED "
                   "USREC) in expansion months 1962-2025, 8 peaks; the "
                   "funds-rate term is +0.0013 a month. On 1976-2025 with the "
@@ -7658,7 +7734,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "earnings_lookthrough_discount_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 5267.0},
+        "presets": {"pt-v22": 5267.0, "pt-v23": 5267.0},
         "what_would_determine_it": "pt-v22 ships 5267. rust/src/params.rs "
                                    "gives the source: the look-through's "
                                    "discount is ln 2 over the Gordon model's r"
@@ -7688,7 +7764,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "earnings_lookthrough_gain": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.1605},
+        "presets": {"pt-v22": 0.1605, "pt-v23": 0.1605},
         "what_would_determine_it": "pt-v22 ships 0.1605. rust/src/params.rs "
                                    "gives the source: the tape's steady-state "
                                    "filter gain on the permanent part of S&P "
@@ -7717,7 +7793,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "earnings_lookthrough_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 598.0},
+        "presets": {"pt-v22": 598.0, "pt-v23": 598.0},
         "what_would_determine_it": "pt-v22 ships 598. rust/src/params.rs gives"
                                    " the source: the reverting part's "
                                    "half-life in an unobserved-components fit "
@@ -7750,7 +7826,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fair_value_aggregate_expected": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the aggregate "
                     "earnings level's close step is half the session's "
                     "expected variance of its move, computed at the open from "
@@ -7771,7 +7847,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fair_value_aggregate_jensen": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: each close adds "
                     "half the square of the aggregate earnings level's change "
                     "to every name's level, so the aggregate's log innovations"
@@ -7791,7 +7867,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fair_value_aggregate_remark": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the aggregate "
                     "level's close step is priced at the close by re-marking "
                     "each name it moves, so the move lands between the close "
@@ -7810,7 +7886,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fed_core_inflation": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the central bank "
                     "reads core inflation (headline less the oil "
                     "pass-through's accumulated part) where it read headline, "
@@ -7829,7 +7905,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fed_eve_decision": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: a scheduled meeting"
                     " delivers the decision the Fed's own reading implied at "
                     "the eve's close, the decision the market priced, instead "
@@ -7846,7 +7922,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "fed_neutral_real_rate": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 1.25},
+        "presets": {"pt-v22": 1.25, "pt-v23": 1.25},
         "what_would_determine_it": "pt-v22 ships 1.25. rust/src/params.rs "
                                    "gives the anchor: the "
                                    "Holston-Laubach-Williams US natural rate "
@@ -7874,7 +7950,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "flight_to_quality_reversal_cut": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.8},
+        "presets": {"pt-v22": 0.8, "pt-v23": 0.8},
         "what_would_determine_it": "pt-v22 ships 0.8. rust/src/params.rs gives"
                                    " the anchor: FRED DGS10 against the S&P "
                                    "500, 1990-2025, sessions off the zero "
@@ -7905,7 +7981,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "forecast_horizon_sessions": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 130.0},
+        "presets": {"pt-v22": 130.0, "pt-v23": 130.0},
         "what_would_determine_it": "pt-v22 ships 130. A whole number of "
                                    "sessions in [0, 252]. The repo's fitting "
                                    "and measuring tools run the forecast at "
@@ -7938,7 +8014,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "forecast_policy_neutral": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 2.84},
+        "presets": {"pt-v22": 2.84, "pt-v23": 2.84},
         "what_would_determine_it": "pt-v22 ships 2.84. "
                                    "`tools/calibration/forecast_dials.py "
                                    "derive` fits the forecast's seven dials on"
@@ -7973,7 +8049,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "forecast_policy_persistence": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.7},
+        "presets": {"pt-v22": 0.7, "pt-v23": 0.7},
         "what_would_determine_it": "pt-v22 ships 0.7. "
                                    "`tools/calibration/forecast_dials.py "
                                    "derive` fits the forecast's seven dials on"
@@ -8004,7 +8080,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "forecast_policy_reversion": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.015},
+        "presets": {"pt-v22": 0.015, "pt-v23": 0.015},
         "what_would_determine_it": "pt-v22 ships 0.015. "
                                    "`tools/calibration/forecast_dials.py "
                                    "derive` fits the forecast's seven dials on"
@@ -8036,7 +8112,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "forecast_policy_shadow_discount": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.2},
+        "presets": {"pt-v22": 0.2, "pt-v23": 0.2},
         "what_would_determine_it": "pt-v22 ships 0.2. "
                                    "`tools/calibration/forecast_dials.py "
                                    "derive` fits the forecast's seven dials on"
@@ -8071,7 +8147,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "forecast_vix_dispersion": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.285},
+        "presets": {"pt-v22": 0.285, "pt-v23": 0.285},
         "what_would_determine_it": "pt-v22 ships 0.285. "
                                    "`tools/calibration/forecast_dials.py "
                                    "derive` fits the forecast's seven dials on"
@@ -8104,7 +8180,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "forecast_vix_dispersion_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 28.0},
+        "presets": {"pt-v22": 28.0, "pt-v23": 28.0},
         "what_would_determine_it": "pt-v22 ships 28. "
                                    "`tools/calibration/forecast_dials.py "
                                    "derive` fits the forecast's seven dials on"
@@ -8135,7 +8211,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "forecast_vix_dispersion_skew": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.99},
+        "presets": {"pt-v22": 0.99, "pt-v23": 0.99},
         "what_would_determine_it": "pt-v22 ships 0.99. "
                                    "`tools/calibration/forecast_dials.py "
                                    "derive` fits the forecast's seven dials on"
@@ -8172,7 +8248,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "futures_impact_memory": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 1.4},
+        "presets": {"pt-v22": 1.4, "pt-v23": 1.4},
         "what_would_determine_it": "pt-v22 ships 1.4. It is the coefficient Y "
                                    "of the square-root law of metaorder "
                                    "impact, which Toth et al. (Physical Review"
@@ -8207,7 +8283,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "futures_impact_memory_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 780.0},
+        "presets": {"pt-v22": 780.0, "pt-v23": 780.0},
         "what_would_determine_it": "pt-v22 ships 780. In open ticks: 780 is "
                                    "two sessions of 390 ticks, and the value "
                                    "`impact_memory_slow_half_life` ships on "
@@ -8245,7 +8321,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "futures_index_listed": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the engine lists "
                     "the front two quarterly futures on its price index, each "
                     "priced at its carry fair value plus a basis, with an "
@@ -8267,7 +8343,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "futures_oil_listed": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the engine lists "
                     "the next twelve monthly oil futures, each priced at the "
                     "forecast's expected oil price at settlement with no "
@@ -8288,7 +8364,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "futures_rates_listed": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the engine lists "
                     "thirteen monthly policy-rate futures and eight quarterly "
                     "term-rate futures, each priced at 100 less the period's "
@@ -8310,7 +8386,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "index_level_listed": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the engine keeps a "
                     "price index of its roster, opening at 1000, whose divisor"
                     " resets at each listing, delisting, bankruptcy or name "
@@ -8329,7 +8405,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "margin_option_minimum": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.375},
+        "presets": {"pt-v22": 0.375, "pt-v23": 0.375},
         "what_would_determine_it": "pt-v22 ships 0.375. FINRA Rule 4210(g)(7) "
                                    "margins a portfolio-margin account at the "
                                    "greater of the largest theoretical loss "
@@ -8356,7 +8432,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "margin_pretrade_check": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: an account's order "
                     "is refused when its equity after the order would be under"
                     " the initial margin it then asks, as FINRA Rule 4210(b) "
@@ -8373,7 +8449,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "margin_scan_coverage": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.99},
+        "presets": {"pt-v22": 0.99, "pt-v23": 0.99},
         "what_would_determine_it": "pt-v22 ships 0.99. 0.99 is the confidence "
                                    "level 17 CFR 39.13(g)(2)(iii) asks of a "
                                    "clearing house over a one-day liquidation "
@@ -8399,7 +8475,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "margin_scan_option_tail": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.8},
+        "presets": {"pt-v22": 0.8, "pt-v23": 0.8},
         "what_would_determine_it": "pt-v22 ships 0.8. The doc describes it as "
                                    "a projection fitted on the model's own "
                                    "held-out histories, as `margin_scan_tail` "
@@ -8435,7 +8511,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "margin_scan_tail": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 1.258},
+        "presets": {"pt-v22": 1.258, "pt-v23": 1.258},
         "what_would_determine_it": "pt-v22 ships 1.258. "
                                    "`tools/calibration/margin_dials.py derive`"
                                    " fits the allowance at 1.762 on 24 "
@@ -8470,7 +8546,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_cycle_hold_fade": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.335},
+        "presets": {"pt-v22": 0.335, "pt-v23": 0.335},
         "what_would_determine_it": "pt-v22 ships 0.335. docs/MODEL.md lists it"
                                    " among the measured values: in the tape's "
                                    "year-long stress the median sd of "
@@ -8497,7 +8573,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_cycle_hold_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 295.0},
+        "presets": {"pt-v22": 295.0, "pt-v23": 295.0},
         "what_would_determine_it": "pt-v22 ships 295. docs/MODEL.md takes it "
                                    "from `market_vol_level_persistence`'s "
                                    "derivation: the slow level of ^GSPC's log "
@@ -8525,7 +8601,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_cycle_hold_onset": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.9},
+        "presets": {"pt-v22": 0.9, "pt-v23": 0.9},
         "what_would_determine_it": "pt-v22 ships 0.9, set by construction at "
                                    "the edge of the model's own range: at 0.9 "
                                    "on the US table the onset is 158 sessions "
@@ -8562,7 +8638,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "market_vol_vix_hold_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 198.0},
+        "presets": {"pt-v22": 198.0, "pt-v23": 198.0},
         "what_would_determine_it": "pt-v22 ships 198, the slow pole of the log"
                                    " VIX: a two-pole fit to the ACF of log VIX"
                                    " over 1990-2025 at lags 1 to 504 reads a "
@@ -8592,7 +8668,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "news_preopen_share": {
         "kind": "measured",
-        "presets": {"pt-v22": 0.259},
+        "presets": {"pt-v22": 0.259, "pt-v23": 0.259},
         "source": "the forty names, 2015-07 to 2025-07, daily bars with the "
                   "open: with each name's four largest idiosyncratic days a "
                   "year set aside as the event proxy, the night carries 0.259 "
@@ -8619,7 +8695,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "night_session_steps": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 10.0},
+        "presets": {"pt-v22": 10.0, "pt-v23": 10.0},
         "what_would_determine_it": "pt-v22 ships 10. A whole number of steps "
                                    "in [0, 390]. The basis fit and the futures"
                                    " rows run at ten night steps "
@@ -8650,7 +8726,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "oil_convenience_yield": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 2.65},
+        "presets": {"pt-v22": 2.65, "pt-v23": 2.65},
         "what_would_determine_it": "pt-v22 ships 2.65. The premium is the "
                                    "theory of storage (Working 1949; Brennan "
                                    "1958). Its target is row OF2: on EIA's US "
@@ -8678,7 +8754,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "oil_dollar_elasticity": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.69},
+        "presets": {"pt-v22": 0.69, "pt-v23": 0.69},
         "what_would_determine_it": "pt-v22 ships 0.69. EIA's contracts 1 and 4"
                                    " against FRED's trade-weighted dollar "
                                    "(DTWEXM), daily changes 1987 to 2019: the "
@@ -8707,7 +8783,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "oil_forecast_clamp": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the forecast "
                     "publishes oil's expectation truncated at the price's "
                     "bounds, over the spread the short factor and the level "
@@ -8724,7 +8800,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "oil_forecast_opec_spread": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the forecast's "
                     "expected OPEC decision reads the oil price's whole "
                     "spread, lognormal, in place of the short factor's alone, "
@@ -8742,7 +8818,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "oil_inventory_level_gain": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "what_would_determine_it": "pt-v22 ships 1. A gain in [0, 2520]: at "
                                    "1.0 a shortage raises the price at once by"
                                    " the pressure the standing step adds in "
@@ -8772,7 +8848,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "oil_inventory_noise_sd": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.35},
+        "presets": {"pt-v22": 0.35, "pt-v23": 0.35},
         "what_would_determine_it": "pt-v22 ships 0.35. Set to a tape target: "
                                    "0.35 gives EIA's 0.087 sd of the log "
                                    "deviation of US crude stocks (WCESTUS1, "
@@ -8801,7 +8877,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "oil_mean_reversion": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.006},
+        "presets": {"pt-v22": 0.006, "pt-v23": 0.006},
         "what_would_determine_it": "pt-v22 ships 0.006. Futures curves put "
                                    "oil's reversion far slower than the "
                                    "standing 0.03: Bessembinder, Coughenour, "
@@ -8833,7 +8909,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "oil_noise_log_sd": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.006},
+        "presets": {"pt-v22": 0.006, "pt-v23": 0.006},
         "what_would_determine_it": "pt-v22 ships 0.006. EIA's contracts 1 and "
                                    "4 give the short factor a daily sd of "
                                    "0.017 (the median of seven five-year "
@@ -8861,7 +8937,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "oil_price_ceiling": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 279.0},
+        "presets": {"pt-v22": 279.0, "pt-v23": 279.0},
         "what_would_determine_it": "pt-v22 ships 279. EIA's front month, 1987 "
                                    "to 2024, deflated by FRED's CPIAUCSL, ran "
                                    "from 0.203 to 3.44 times its median; at "
@@ -8888,7 +8964,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "oil_price_floor": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 16.4},
+        "presets": {"pt-v22": 16.4, "pt-v23": 16.4},
         "what_would_determine_it": "pt-v22 ships 16.4. EIA's front month, 1987"
                                    " to 2024, deflated by FRED's CPIAUCSL, ran"
                                    " from 0.203 to 3.44 times its median; at "
@@ -8915,7 +8991,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "oil_pushes_in_target": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the oil price is "
                     "the sum of a part that reverts at `oil_mean_reversion` "
                     "and a part that collects the daily pushes and decays at "
@@ -8933,7 +9009,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "oil_target_drift_sd": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.012},
+        "presets": {"pt-v22": 0.012, "pt-v23": 0.012},
         "what_would_determine_it": "pt-v22 ships 0.012. EIA's contracts 1 and "
                                    "4 give the long factor of Schwartz and "
                                    "Smith (2000) a daily sd of 0.018, the "
@@ -8961,7 +9037,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "option_dealer_spread": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.02},
+        "presets": {"pt-v22": 0.02, "pt-v23": 0.02},
         "what_would_determine_it": "pt-v22 ships 0.02. docs/MODEL.md (Index "
                                    "options) records that none of the "
                                    "surface's dials has been fitted: the "
@@ -8994,7 +9070,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "option_name_inventory_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 11.4},
+        "presets": {"pt-v22": 11.4, "pt-v23": 11.4},
         "what_would_determine_it": "pt-v22 ships 11.4. It is the half-life of "
                                    "the dealer's pressure, in sessions of open"
                                    " ticks; off, 15 ticks. CHANGELOG.md heads "
@@ -9021,7 +9097,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "option_name_inventory_slope": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.000138},
+        "presets": {"pt-v22": 0.000138, "pt-v23": 0.000138},
         "what_would_determine_it": "pt-v22 ships 0.000138. It is the dealer's "
                                    "volatility response per "
                                    "at-the-money-equivalent contract, as a "
@@ -9051,7 +9127,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "option_name_spread_itm": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.724},
+        "presets": {"pt-v22": 0.724, "pt-v23": 0.724},
         "what_would_determine_it": "pt-v22 ships 0.724. It is the half-spread "
                                    "as a share of the price at a delta of 0.75"
                                    " over the at-the-money share; off, a "
@@ -9078,7 +9154,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "option_name_spread_otm": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 1.431},
+        "presets": {"pt-v22": 1.431, "pt-v23": 1.431},
         "what_would_determine_it": "pt-v22 ships 1.431. It is the half-spread "
                                    "as a share of the price at a delta of 0.25"
                                    " over the at-the-money share; off, a "
@@ -9105,7 +9181,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "option_name_spread_tenor_exponent": {
         "kind": "undetermined",
-        "presets": {"pt-v22": -0.167},
+        "presets": {"pt-v22": -0.167, "pt-v23": -0.167},
         "what_would_determine_it": "pt-v22 ships -0.167. It is the power of "
                                    "sessions over 21 that scales the "
                                    "half-spread; off, flat in tenor. "
@@ -9132,7 +9208,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "option_position_limit": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 100.0},
+        "presets": {"pt-v22": 100.0, "pt-v23": 100.0},
         "what_would_determine_it": "pt-v22 ships 100. A stated simplification "
                                    "of an exchange's position limits, sized to"
                                    " the dealer's displayed depth (500 "
@@ -9163,7 +9239,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "options_names_listed": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the engine lists "
                     "physically settled American calls and puts on every "
                     "public name, quoted by a dealer from each name's surface,"
@@ -9184,7 +9260,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "pinned_vix_sets_variance": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: every VIX a caller "
                     "pins sets the market factor's variance to the law's fixed"
                     " point at the pinned VIX, as a scenario's "
@@ -9208,7 +9284,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "policy_anticipation_cut_share": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.42},
+        "presets": {"pt-v22": 0.42, "pt-v23": 0.42},
         "what_would_determine_it": "pt-v22 ships 0.42. The repo records no "
                                    "estimate for this value. "
                                    "rust/src/params.rs gives the reason for "
@@ -9235,7 +9311,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "policy_anticipation_guidance": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "what_would_determine_it": "pt-v22 ships 1.0, the top of the range: "
                                    "the market takes the anticipated meeting's"
                                    " priced change wholly from the decision "
@@ -9268,7 +9344,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "policy_anticipation_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.625},
+        "presets": {"pt-v22": 0.625, "pt-v23": 0.625},
         "what_would_determine_it": "pt-v22 ships 0.625 sessions. "
                                    "rust/src/params.rs gives the anchor: FRED "
                                    "DGS2, 1994-2025 off the zero bound, the "
@@ -9298,7 +9374,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "policy_guidance_signal_sd": {
         "kind": "measured",
-        "presets": {"pt-v22": 6.4759},
+        "presets": {"pt-v22": 6.4759, "pt-v23": 6.4759},
         "source": "the Kuttner (2001) surprise: the CME 30-day fed funds "
                   "futures' front-month change (Yahoo ZQ=F) on scheduled FOMC "
                   "decision days scaled by D / (D - d), meetings in a month's "
@@ -9330,7 +9406,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "rate_premium_per_fixing": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: each rate future "
                     "takes the premium at each close of its period at that "
                     "close's distance, inside the mean (FF) or the compounding"
@@ -9348,7 +9424,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "surface_curvature": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "what_would_determine_it": "pt-v22 ships 1. docs/MODEL.md (Index "
                                    "options) records that none of the "
                                    "surface's dials has been fitted: the "
@@ -9378,7 +9454,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "surface_curvature_exponent": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.5},
+        "presets": {"pt-v22": 0.5, "pt-v23": 0.5},
         "what_would_determine_it": "pt-v22 ships 0.5. docs/MODEL.md (Index "
                                    "options) records that none of the "
                                    "surface's dials has been fitted: the "
@@ -9410,7 +9486,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "surface_earnings_weight": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.9},
+        "presets": {"pt-v22": 0.9, "pt-v23": 0.9},
         "what_would_determine_it": "pt-v22 ships 0.9. docs/MODEL.md (Index "
                                    "options) records that none of the "
                                    "surface's dials has been fitted: the "
@@ -9438,7 +9514,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "surface_name_premium": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.22},
+        "presets": {"pt-v22": 0.22, "pt-v23": 0.22},
         "what_would_determine_it": "pt-v22 ships 0.22. docs/MODEL.md "
                                    "(Single-name options) records that none of"
                                    " the single-name dials is fitted: the "
@@ -9463,7 +9539,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "surface_name_skew": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.5},
+        "presets": {"pt-v22": 0.5, "pt-v23": 0.5},
         "what_would_determine_it": "pt-v22 ships 0.5. docs/MODEL.md "
                                    "(Single-name options) records that none of"
                                    " the single-name dials is fitted: the "
@@ -9488,7 +9564,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "surface_skew_noise_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 346.0},
+        "presets": {"pt-v22": 346.0, "pt-v23": 346.0},
         "what_would_determine_it": "pt-v22 ships 346. The doc says the skew "
                                    "noise's sd and persistence are those of "
                                    "the residual of the tape's SKEW on "
@@ -9511,7 +9587,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "surface_skew_noise_sd": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 1.155},
+        "presets": {"pt-v22": 1.155, "pt-v23": 1.155},
         "what_would_determine_it": "pt-v22 ships 1.155. The doc calls it a "
                                    "measured dial: the residual of the tape's "
                                    "Cboe SKEW on ln(VIX/20), whose sd is 1.16 "
@@ -9536,7 +9612,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "surface_skew_physical": {
         "kind": "undetermined",
-        "presets": {"pt-v22": -0.698},
+        "presets": {"pt-v22": -0.698, "pt-v23": -0.698},
         "what_would_determine_it": "pt-v22 ships -0.698. docs/MODEL.md (Index "
                                    "options) records that none of the "
                                    "surface's dials has been fitted: the "
@@ -9569,7 +9645,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "surface_skew_physical_slope": {
         "kind": "undetermined",
-        "presets": {"pt-v22": -0.51},
+        "presets": {"pt-v22": -0.51, "pt-v23": -0.51},
         "what_would_determine_it": "pt-v22 ships -0.51. docs/MODEL.md (Index "
                                    "options) records that none of the "
                                    "surface's dials has been fitted: the "
@@ -9599,7 +9675,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "surface_skew_premium": {
         "kind": "undetermined",
-        "presets": {"pt-v22": -1.15},
+        "presets": {"pt-v22": -1.15, "pt-v23": -1.15},
         "what_would_determine_it": "pt-v22 ships -1.15. docs/MODEL.md (Index "
                                    "options) records that none of the "
                                    "surface's dials has been fitted: the "
@@ -9625,7 +9701,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "surface_skew_premium_slope": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 1.12},
+        "presets": {"pt-v22": 1.12, "pt-v23": 1.12},
         "what_would_determine_it": "pt-v22 ships 1.12. docs/MODEL.md (Index "
                                    "options) records that none of the "
                                    "surface's dials has been fitted: the "
@@ -9656,7 +9732,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "surface_ssvi": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the engine keeps an"
                     " SSVI implied-volatility surface on its price index, "
                     "whose 21-session strip returns the VIX by construction "
@@ -9675,7 +9751,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "surface_term_premium_long": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.35},
+        "presets": {"pt-v22": 0.35, "pt-v23": 0.35},
         "what_would_determine_it": "pt-v22 ships 0.35. docs/MODEL.md (Index "
                                    "options) records that none of the "
                                    "surface's dials has been fitted: the "
@@ -9703,7 +9779,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "surface_term_premium_short": {
         "kind": "undetermined",
-        "presets": {"pt-v22": -0.08},
+        "presets": {"pt-v22": -0.08, "pt-v23": -0.08},
         "what_would_determine_it": "pt-v22 ships -0.08. docs/MODEL.md (Index "
                                    "options) records that none of the "
                                    "surface's dials has been fitted: the "
@@ -9731,7 +9807,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "treasury_2y_meeting_carry": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "what_would_determine_it": "pt-v22 ships 1.0, the top of the range: a "
                                    "meeting keeps the 2-year's whole standing "
                                    "gap to the meeting's formula and moves it "
@@ -9764,7 +9840,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "treasury_core_inflation": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the Treasury curve "
                     "(the 10-year's term premium, the haven's inflation gate "
                     "and the flight to quality's sign, at the close and at a "
@@ -9783,7 +9859,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "treasury_path_anticipated": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: a meeting moves the"
                     " priced policy path by the further move the anticipated "
                     "meeting priced, not by the rate's change, so a rate "
@@ -9801,7 +9877,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "treasury_path_owed_excluded": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: with "
                     "`treasury_path_anticipated` on, the meeting's path step "
                     "leaves out the Fed put's owed step, so the path moves by "
@@ -9818,7 +9894,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "treasury_term_premium_half_life": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 49.0},
+        "presets": {"pt-v22": 49.0, "pt-v23": 49.0},
         "what_would_determine_it": "pt-v22 ships 49. rust/src/params.rs gives "
                                    "the solve: DGS10's variance ratio "
                                    "(1990-2025) is 0.974 at 21 sessions and "
@@ -9851,7 +9927,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "treasury_term_premium_sd": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.03},
+        "presets": {"pt-v22": 0.03, "pt-v23": 0.0468},
         "what_would_determine_it": "pt-v22 ships 0.03. rust/src/params.rs "
                                    "gives the solve: DGS10's variance ratio "
                                    "(1990-2025) is 0.974 at 21 sessions and "
@@ -9884,7 +9960,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "treasury_zlb_haven_gain": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.0595},
+        "presets": {"pt-v22": 0.0595, "pt-v23": 0.0595},
         "what_would_determine_it": "pt-v22 ships 0.0595. rust/src/params.rs "
                                    "gives the anchor: Kim and Wright's term "
                                    "premium (FRED THREEFYTP10) fell 0.36 (se "
@@ -9915,7 +9991,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "treasury_zlb_path": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.972},
+        "presets": {"pt-v22": 0.972, "pt-v23": 0.972},
         "what_would_determine_it": "pt-v22 ships 0.972. rust/src/params.rs "
                                    "gives the anchor: Kim and Wright's "
                                    "decomposition of the 10-year (FRED "
@@ -9949,7 +10025,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "usd_mean_reversion": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.00095},
+        "presets": {"pt-v22": 0.00095, "pt-v23": 0.00095},
         "what_would_determine_it": "pt-v22 ships 0.00095. FRED's "
                                    "trade-weighted dollar (DTWEXM, 1987 to "
                                    "2019) has an AR(1) half-life of its log "
@@ -9976,7 +10052,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "usd_noise_sd": {
         "kind": "undetermined",
-        "presets": {"pt-v22": 0.43},
+        "presets": {"pt-v22": 0.43, "pt-v23": 0.43},
         "what_would_determine_it": "pt-v22 ships 0.43. DTWEXM's daily log "
                                    "change has an sd of 0.0043, 0.43 points at"
                                    " 100; with `usd_mean_reversion` at 0.00095"
@@ -10002,7 +10078,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "usd_safe_haven_gain": {
         "kind": "measured",
-        "presets": {"pt-v22": 0.001},
+        "presets": {"pt-v22": 0.001, "pt-v23": 0.001},
         "source": "FRED's trade-weighted dollar (DTWEXM) against CBOE's VIX, "
                   "1990 to 2019: the dollar drifts 0.0010 per cent a session "
                   "per VIX point above 25.5, 0.001 points at a dollar of 100, "
@@ -10027,7 +10103,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "vix_intraday_live": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the VIX is "
                     "published live within the session as the projection of "
                     "the VIX tonight's close will publish, given the session "
@@ -10045,7 +10121,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
     },
     "vix_stress_premium_undo": {
         "kind": "derived",
-        "presets": {"pt-v22": 1.0},
+        "presets": {"pt-v22": 1.0, "pt-v23": 1.0},
         "identity": "a switch whose identity is the value: the published VIX's"
                     " stress premium is the anchor's pull undone above the "
                     "knee, `vix_anchor_weight * max(0, m - knee)`, uncapped, "

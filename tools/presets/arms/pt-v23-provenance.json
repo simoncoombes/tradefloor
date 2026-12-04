@@ -1,0 +1,67 @@
+{
+ "market_ladder_tick_spacing": {
+  "kind": "derived",
+  "presets": {
+   "pt-v23": 1.0
+  },
+  "identity": "a switch whose identity is the value: the market maker's quote ladder in the stock settlement is spaced on the price tick, so a step's walk no longer leaves the price a few basis points off the model price to snap back on the next re-quote (the 65-minute bounce); an agent's order walks the agent book as before, so the cost an agent pays for size is unchanged",
+  "terms": {
+   "1.0": "on, as pt-v23 ships it"
+  },
+  "source": "rust/src/params.rs, `ModelParams::market_ladder_tick_spacing`; validation/pt-v23/ (screened on the v23 working base, 128 paired histories: the 65-minute return autocorrelation -0.0478 to -0.0424, paired standard error 0.0009, and the bounce ratio 1.716 to 1.589, standard error 0.027, both further inside their limits (a floor of -0.05 and a ceiling of 2.0); no graded row counted)",
+  "date": "2026-11-23",
+  "inert_through_pt_v22": "inert at 0.0 as shipped through pt-v22: the maker's ladder is spaced as it stood; read by the stock settlement; at 0.0 it is also left out of the model's digest"
+ },
+ "treasury_2y_expected_path": {
+  "kind": "derived",
+  "presets": {
+   "pt-v23": 1.0
+  },
+  "identity": "a switch whose identity is the value: the 2-year yield's target is the expected path of the policy rate plus a term premium, the measured mean of ACM's monthly TP02 (43.3 bp, standard error 15.2) plus its measured slope on TP10 (0.452, standard error 0.012) times the 10-year's own term-premium state; only the target moves, and it takes no draw",
+  "terms": {
+   "1.0": "on, as pt-v23 ships it"
+  },
+  "source": "rust/src/params.rs, `ModelParams::treasury_2y_expected_path`, and `economy::daily::TWO_YEAR_TERM_PREMIUM_BETA`; validation/pt-v23/ (screened on the v23 working base: the rate-futures row RF4 moved from +18.0 to -17.7 bp, jackknife standard error 0.85, toward the real -44.8; that first reading was dropped on a cycle-turn row read at each arm's own entry dates, and read again with the row's shared-entry reader, on the same entries for both arms, it was kept; with the oil forecast path law on the same base, RF4 moved from +17.9 to -17.6 bp, standard error 0.7)",
+  "date": "2026-11-29",
+  "inert_through_pt_v22": "inert at 0.0 as shipped through pt-v22: the 2-year is the formula of the policy rate and the 10-year, as it stood; at 0.0 it is also left out of the model's digest"
+ },
+ "oil_forecast_path_law": {
+  "kind": "derived",
+  "presets": {
+   "pt-v23": 1.0
+  },
+  "identity": "a switch whose identity is the value: the published oil forecast averages simulated paths of the economy (the cycle, the volatility feedback, the central bank's meeting and the earnings anticipation), oil's target's mean over them, in place of one cycle growth figure; the paths draw from a generator of their own, so the law moves nothing but what the forecast publishes; a construction with no free parameter (the number of paths and the hold are cost)",
+  "terms": {
+   "1.0": "on, as pt-v23 ships it"
+  },
+  "source": "rust/src/params.rs, `ModelParams::oil_forecast_path_law`; validation/pt-v23/ (screened with both start switches on the v23 working base, 96 paired histories: the forecast's error at 126 sessions fell from 1.519 to 0.131, paired standard error 0.076; no forecast-bias test counted against its real-data floor)",
+  "date": "2026-12-01",
+  "inert_through_pt_v22": "inert at 0.0 as shipped through pt-v22: the forecast reads `oil_forecast_cycle_growth`, as it stood; at 0.0 it is also left out of the model's digest"
+ },
+ "oil_path_law_belief_start": {
+  "kind": "derived",
+  "presets": {
+   "pt-v23": 1.0
+  },
+  "identity": "a switch whose identity is the value: each simulated path's start (its true phase, its age and its growth less the published figure) is drawn jointly from the long run's closes whose believed phase is the close's own, instead of a phase drawn from the belief with an age from that phase's stationary law; it moves only what the forecast publishes",
+  "terms": {
+   "1.0": "on, as pt-v23 ships it"
+  },
+  "source": "rust/src/params.rs, `ModelParams::oil_path_law_belief_start`; validation/pt-v23/ (one of the oil forecast path law's two start fixes, screened with it: the entry for `oil_forecast_path_law` has the reading)",
+  "date": "2026-12-01",
+  "inert_through_pt_v22": "inert at 0.0 as shipped through pt-v22; refused without `oil_forecast_path_law`; at 0.0 it is also left out of the model's digest"
+ },
+ "oil_path_law_zero_return": {
+  "kind": "derived",
+  "presets": {
+   "pt-v23": 1.0
+  },
+  "identity": "a switch whose identity is the value: the forecast's copy of the market stands its companies at their close, so the long run reads a market day return of zero, the economy alone as before day zero, instead of every close of the long run reading the first forecast close's day return; it moves only what the forecast publishes",
+  "terms": {
+   "1.0": "on, as pt-v23 ships it"
+  },
+  "source": "rust/src/params.rs, `ModelParams::oil_path_law_zero_return`; validation/pt-v23/ (the other start fix, screened with the law: the entry for `oil_forecast_path_law` has the reading)",
+  "date": "2026-12-01",
+  "inert_through_pt_v22": "inert at 0.0 as shipped through pt-v22; refused without `oil_forecast_path_law`; at 0.0 it is also left out of the model's digest"
+ }
+}
