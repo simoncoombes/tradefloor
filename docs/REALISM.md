@@ -153,7 +153,7 @@ Older presets don't change. A pt-v22 run replays bit for bit.
 - no exploit was found, and no round trip makes money (the best loses 1.1 bp).
 
 **Against v21.** The last check compares pt-v23 with v21 on 270 shared histories. A row counts against pt-v23 if it is worse than
-v21 and further from the real value than pt-v22 by more than two standard errors. No row does. One row is worse than v21: R2, the 10-year yield's daily volatility.
+v21, unless pt-v22 is worse there too and pt-v23 is no more than two standard errors further from the real value than pt-v22. No row counts. One row is worse than v21: R2, the 10-year yield's daily volatility.
 pt-v22 is worse than v21 there by the same amount (below).
 
 **The rows that moved**, pt-v23 against pt-v22 on those 270 histories:
@@ -326,7 +326,7 @@ a shipped preset never changes, so those wait for a new one.
 | Treasury curve and stocks | on pt-v22 a stock's discount rate is the corporate yield, or the policy rate without one. No Treasury yield enters a valuation, so a term-premium or long-end shock alone moves no stock: `curve_shock`'s 2-year and 10-year legs move the Treasury indices, and its stocks trade exactly as under `rate_shock`. A rate shock also leaves the VIX where it was (+0.002 points 21 sessions after `rate_shock`, 20 seeds), and its index move is a one-off repricing (-7.9% at 21 sessions, -7.8% at 63) | the next preset |
 | agent interaction | in isolated mode, the default, no other trader reacts to an agent: volume, depth and the background flow ignore it, so no liquidity spiral or predatory trading can arise. Populated mode (`population=`) adds background traders that trade its signals and front-run predictable flow. An edge decays as they trade it: on the crowded population over 30 seeds, the one-day reversal's frictionless return over 60 sessions falls from 5.7% isolated to 1.8% populated (`tf.population.MEASURED`). But a predictable programme pays only about 2.4% more there than in isolated mode, against the 169% van Kervel and Menkveld (2019) report, because impact here is mostly transient | the next preset |
 | 10-year daily volatility | on pt-v23 the 10-year yield's daily change has a standard deviation of 5.97 bp against a real 5.41 and v21's 5.36. It passes its band, 4.54 to 6.27, but sits in its top third | the next preset |
-| cycle-turn recoveries | the index's log return over the 63 sessions after a recovery begins, less its average 63-session return, reads 3.20 points on pt-v23 against a floor of 3.2 and a range of 3.2 to 8.4. It passes by 0.001 | the next preset |
+| cycle-turn recoveries | the index's return over the three months after a recovery begins, above its usual three-month return (in percent), reads 3.20 on pt-v23 against a band of 3.2 to 8.4 drawn from the twelve post-war turns. It passes by 0.001 | the next preset |
 
 `tf.envelope.check(horizon_days=...)` refuses a question that falls outside
 a limit, and [the realism envelope](https://docs.tradefloor.dev/how-its-measured.html)
