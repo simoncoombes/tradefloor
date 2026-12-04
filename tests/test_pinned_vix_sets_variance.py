@@ -44,7 +44,7 @@ def same(a, b):
 
 
 # pt-v22 ships its arm's values, which tests/test_validation.py holds.
-@pytest.mark.parametrize("preset", [p for p in tf.preset_names() if p != "pt-v22"])
+@pytest.mark.parametrize("preset", [p for p in tf.preset_names() if p not in ("pt-v22", "pt-v23")])
 def test_off_on_every_shipped_preset(preset):
     assert tf.ModelParams.from_preset(preset).to_dict()["pinned_vix_sets_variance"] == 0.0
 

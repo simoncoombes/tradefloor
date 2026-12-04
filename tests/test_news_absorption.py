@@ -164,6 +164,10 @@ NEWS_PRICED["pt-v20"] = dict(NEWS_PRICED["pt-v19"])
 NEWS_PRICED["pt-v21"] = dict(NEWS_PRICED["pt-v19"])
 # pt-v22 is built on pt-v20 and its arm sets none of them.
 NEWS_PRICED["pt-v22"] = dict(NEWS_PRICED["pt-v19"])
+# pt-v23 is pt-v22's arm with the drift after news set off (both drift dials 0);
+# the half-life and the re-quote stay pt-v19's.
+NEWS_PRICED["pt-v23"] = dict(NEWS_PRICED["pt-v19"], news_absorption_drift_share=0.0,
+                             news_absorption_drift_half_life=0.0)
 
 
 def test_it_ships_inert_on_every_preset_but_pt_v19():

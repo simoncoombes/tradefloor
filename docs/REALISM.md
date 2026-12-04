@@ -127,6 +127,50 @@ companies. The one-year table helped choose many of the coefficients pt-v22
 keeps, so the held-out checks are the fresh seeds and the fresh set of
 companies the panel is repeated on.
 
+### The changes in pt-v23
+
+pt-v23 is pt-v22 with seven changes, ten dials in all. Each was screened alone against the preset before it, on fresh simulated
+histories, and kept only if no graded row moved the wrong way.
+
+| change | dials | why |
+|---|---|---|
+| No drift after news | `news_absorption_drift_share` 0.12 to 0, `news_absorption_drift_half_life` 42 to 0 | pt-v22 delivered 12% of a news event's move as drift afterwards. The engine's momentum already carries about 5% of a news day's move into the next day. |
+| Slower-fading impact | `impact_memory_slow_half_life` 780 to 1560 open ticks | The long-lived part of a trade's price impact now fades half as fast. Published estimates put it at 0.3 to 0.4 of the peak after weeks. |
+| A larger 10-year term premium | `treasury_term_premium_sd` 0.03 to 0.0468, with `treasury_10y_noise` re-solved | A month now holds more of the 10-year's variance that stocks don't explain. The monthly stock-bond correlation moves toward the real one. The noise is re-solved so the daily volatility stays where it was. |
+| A tick-spaced maker ladder | `market_ladder_tick_spacing` 0 to 1 | The market maker's quote ladder sits on ticks. This removes most of the bounce the 65-minute returns showed. An agent's order walks the book as before. Trading size costs what it did. |
+| The 2-year on the expected policy path | `treasury_2y_expected_path` 0 to 1 | The 2-year yield targets the expected path of the policy rate plus a term premium. Both constants come from the ACM term-premium series, 1961-2026. Rate futures now price cuts and hikes in roughly the right direction. |
+| The oil forecast's path law | `oil_forecast_path_law`, `oil_path_law_belief_start`, `oil_path_law_zero_return` 0 to 1 | The oil forecast averages simulated paths of the economy instead of one cycle figure. The two other switches fix how each path starts. The forecast's error at 126 sessions falls from 1.60 to 0.09. |
+| The 10-year noise re-solved for the 2-year | `treasury_10y_noise` to 0.04764 | The new 2-year adds a little daily variance to the 10-year. The noise is re-solved by the same rule as above. The 10-year's daily volatility stays at pt-v22's. |
+
+Older presets don't change. A pt-v22 run replays bit for bit.
+
+**The final check.** Before registering, pt-v23 was graded on held-out histories, the same check every preset passes:
+- every graded row passes, 152 of 152. One code-path check flagged the multi-agent environment, a module newer than the check. It
+  reads an order-shuffle switch that nothing graded reaches, and the graded outputs are identical with the switch on and off. It
+  was reviewed and passed.
+- the chance of passing on a fresh draw is at least 0.95 for every graded row, and 0.854 for all of them together;
+- the 65-minute return autocorrelation, on 128 histories, reads -0.044 against a floor of -0.05;
+- no exploit was found, and no round trip makes money (the best loses 1.1 bp).
+
+**Against v21.** The last check compares pt-v23 with v21 on 270 shared histories. A row counts against pt-v23 if it is worse than
+v21, unless pt-v22 is worse there too and pt-v23 is no more than two standard errors further from the real value than pt-v22. No row counts. One row is worse than v21: R2, the 10-year yield's daily volatility.
+pt-v22 is worse than v21 there by the same amount (below).
+
+**The rows that moved**, pt-v23 against pt-v22 on those 270 histories:
+
+| row | real | v21 | pt-v22 | pt-v23 | |
+|---|---|---|---|---|---|
+| H5, monthly stock-bond correlation | -0.188 | -0.321 | -0.341 | -0.306 | toward real |
+| R3m, stock-Treasury correlation (monthly) | -0.13 | -0.308 | -0.237 | -0.211 | toward real |
+| B1, time with the VIX above 30 (%) | 8.17 | 4.99 | 5.22 | 5.48 | toward real |
+| R1, 2-year yield daily volatility (bp) | 5.23 | 5.88 | 5.30 | 5.43 | away, still nearer than v21 |
+| B6, time with the VIX under 15 (%) | 32.6 | 37.0 | 31.5 | 31.3 | away |
+| B7, index volatility (%) | 18.1 | 17.8 | 18.3 | 18.5 | away |
+| R2, 10-year yield daily volatility (bp) | 5.41 | 5.36 | 5.97 | 5.97 | no move |
+
+Every other row moved by less than two standard errors. The away moves are small against their bands: B7, for example, passes a
+band of 20% either side.
+
 ### The shock flow behind every figure
 
 Every figure on this page was measured with the engine making its own shocks
@@ -281,6 +325,8 @@ a shipped preset never changes, so those wait for a new one.
 | slicing a large order | one sweep of the book follows the square-root law. On pt-v21 the metaorder memory makes a sliced order pay for the volume it has already taken: buying 10% of a day's volume in 36 slices over a day costs a median 0.13 of a daily standard deviation (0.06 to 0.35 over 40 programmes), against 0.15 to 0.3 from published studies | the next preset |
 | Treasury curve and stocks | on pt-v22 a stock's discount rate is the corporate yield, or the policy rate without one. No Treasury yield enters a valuation, so a term-premium or long-end shock alone moves no stock: `curve_shock`'s 2-year and 10-year legs move the Treasury indices, and its stocks trade exactly as under `rate_shock`. A rate shock also leaves the VIX where it was (+0.002 points 21 sessions after `rate_shock`, 20 seeds), and its index move is a one-off repricing (-7.9% at 21 sessions, -7.8% at 63) | the next preset |
 | agent interaction | in isolated mode, the default, no other trader reacts to an agent: volume, depth and the background flow ignore it, so no liquidity spiral or predatory trading can arise. Populated mode (`population=`) adds background traders that trade its signals and front-run predictable flow. An edge decays as they trade it: on the crowded population over 30 seeds, the one-day reversal's frictionless return over 60 sessions falls from 5.7% isolated to 1.8% populated (`tf.population.MEASURED`). But a predictable programme pays only about 2.4% more there than in isolated mode, against the 169% van Kervel and Menkveld (2019) report, because impact here is mostly transient | the next preset |
+| 10-year daily volatility | on pt-v23 the 10-year yield's daily change has a standard deviation of 5.97 bp against a real 5.41 and v21's 5.36. It passes its band, 4.54 to 6.27, but sits in its top third | the next preset |
+| cycle-turn recoveries | the index's return over the three months after a recovery begins, above its usual three-month return (in percent), reads 3.20 on pt-v23 against a band of 3.2 to 8.4 drawn from the twelve post-war turns. It passes by 0.001 | the next preset |
 
 `tf.envelope.check(horizon_days=...)` refuses a question that falls outside
 a limit, and [the realism envelope](https://docs.tradefloor.dev/how-its-measured.html)

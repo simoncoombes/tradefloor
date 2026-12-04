@@ -42,7 +42,7 @@ def prices(model, days=20):
 # pt-v21, the default from 0.10.0, sets these; the test after this one
 # holds its values.
 # pt-v22 ships its arm's values, which tests/test_validation.py holds.
-@pytest.mark.parametrize("preset", [p for p in tf.preset_names() if p not in ("pt-v21", "pt-v22")])
+@pytest.mark.parametrize("preset", [p for p in tf.preset_names() if p not in ("pt-v21", "pt-v22", "pt-v23")])
 def test_off_on_every_shipped_preset(preset):
     values = tf.ModelParams.from_preset(preset).to_dict()
     assert [values[d] for d in DIALS] == [0.0, 0.0, 0.0]

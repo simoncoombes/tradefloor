@@ -112,7 +112,8 @@ def test_describe_simulator_lists_the_instrument_kinds():
         if any(getattr(tf.ModelParams.from_preset(name), dial) != 0.0
                for dial in set(tf.contracts.FUTURE_ROOTS.values()))]
     assert PLAIN not in futures["on_shipped_presets"]
-    assert ("lists them." if futures["on_shipped_presets"] else "No shipped preset") \
+    on = futures["on_shipped_presets"]
+    assert (("lists them." if len(on) == 1 else "list them.") if on else "No shipped preset") \
         in futures["how"]
     assert "yet" not in futures["how"]
     assert {"equities", "rate_indices"} <= set(d["instruments"])

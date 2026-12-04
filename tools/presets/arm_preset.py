@@ -1,4 +1,8 @@
-"""Write pt-v22 from an arm: the preset, its record's identity, its known answer.
+"""Write a preset from an arm: the preset, its record's identity, its known answer.
+
+`--preset` names it (default pt-v22). pt-v22's text below holds for any preset the tool writes, with
+its own name: `tools/presets/arms/<name>.txt`, `ModelParams::<name>` and `<NAME>_DIGEST_PREFIX` in params.rs, and
+`python/tradefloor/presets/<name>.json`. `--default` stays pt-v22's alone.
 
     python tools/presets/arm_preset.py --arm ARM [--graded] [--default --version X.Y.Z]
     python tools/presets/arm_preset.py --check
@@ -53,6 +57,7 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+#: The preset the tool writes. pt-v22 unless `--preset` names another; `configure()` sets every name below from it.
 NAME = "pt-v22"
 ARM_FILE = ROOT / "tools" / "presets" / "arms" / f"{NAME}.txt"
 PARAMS = ROOT / "rust" / "src" / "params.rs"
@@ -66,15 +71,32 @@ PENDING = ROOT / "tools" / "presets" / "arms" / f"{NAME}-provenance.json"
 
 BEGIN = "        // ARM BEGIN: written by tools/presets/arm_preset.py from tools/presets/arms/pt-v22.txt."
 END = "        // ARM END"
+#: `ModelParams::<FN>` and `<CONST>_DIGEST_PREFIX` in params.rs.
+FN = "pt_v22"
+CONST = "PT_V22"
 STATUSES = ("stand-in", "graded")
 
-ARM_HEADER = """\
-# pt-v22's arm: the dials pt-v22 sets on its base preset, one `name value`
+ARM_HEADER_TEMPLATE = """\
+# {name}'s arm: the dials {name} sets on its base preset, one `name value`
 # line each. tools/presets/arm_preset.py writes this file, and writes
-# `ModelParams::pt_v22`, the record's identity and the preset's known answer
+# `ModelParams::{fn}`, the record's identity and the preset's known answer
 # from it. `@status stand-in` means the grade has not run and these are not
-# the values pt-v22 will ship.
+# the values {name} will ship.
 """
+ARM_HEADER = ARM_HEADER_TEMPLATE.format(name=NAME, fn=FN)
+
+
+def configure(name: str) -> None:
+    """Point every name-derived path, marker and Rust name at preset `name` (`--preset`)."""
+    global NAME, ARM_FILE, RECORD, PENDING, BEGIN, FN, CONST, ARM_HEADER
+    if not re.fullmatch(r"pt-v\d+", name):
+        raise SystemExit(f"--preset {name!r}: a preset is named pt-vN")
+    NAME, FN, CONST = name, name.replace("-", "_"), name.replace("-", "_").upper()
+    ARM_FILE = ROOT / "tools" / "presets" / "arms" / f"{NAME}.txt"
+    RECORD = ROOT / "python" / "tradefloor" / "presets" / f"{NAME}.json"
+    PENDING = ROOT / "tools" / "presets" / "arms" / f"{NAME}-provenance.json"
+    BEGIN = f"        // ARM BEGIN: written by tools/presets/arm_preset.py from tools/presets/arms/{NAME}.txt."
+    ARM_HEADER = ARM_HEADER_TEMPLATE.format(name=NAME, fn=FN)
 
 
 class Arm:
@@ -131,7 +153,7 @@ def committed_arm() -> Arm:
 
 
 def rust_block(arm: Arm) -> str:
-    """The lines between the markers in `ModelParams::pt_v22`."""
+    """The lines between the markers in `ModelParams::<FN>`."""
     note = ("a STAND-IN until the graded arm replaces it" if arm.status == "stand-in"
             else "the graded arm")
     lines = [BEGIN, f"        // Arm {arm.label} on {arm.base}, {note}."]
@@ -148,17 +170,17 @@ def write_rust(arm: Arm, prefix: str) -> None:
     src = PARAMS.read_text(encoding="utf-8")
     block = re.compile(re.escape(BEGIN) + r".*?" + re.escape(END), re.S)
     if len(block.findall(src)) != 1:
-        raise SystemExit(f"{PARAMS}: expected one pt-v22 arm block between the markers")
+        raise SystemExit(f"{PARAMS}: expected one {NAME} arm block between the markers")
     src = block.sub(lambda _: rust_block(arm), src)
-    src, n = re.subn(r"(pub const fn pt_v22\(\) -> ModelParams \{\n        let mut p = )"
+    src, n = re.subn(rf"(pub const fn {FN}\(\) -> ModelParams \{{\n        let mut p = )"
                      r"ModelParams::\w+\(\);",
                      lambda m: m.group(1) + _base_fn(arm.base) + ";", src)
     if n != 1:
-        raise SystemExit(f"{PARAMS}: no `pt_v22` constructor to set the base in")
-    src, n = re.subn(r'(const PT_V22_DIGEST_PREFIX: &str = ")[0-9a-f]{8}(";)',
+        raise SystemExit(f"{PARAMS}: no `{FN}` constructor to set the base in")
+    src, n = re.subn(rf'(const {CONST}_DIGEST_PREFIX: &str = ")[0-9a-f]{{8}}(";)',
                      lambda m: m.group(1) + prefix + m.group(2), src)
     if n != 1:
-        raise SystemExit(f"{PARAMS}: no PT_V22_DIGEST_PREFIX to write")
+        raise SystemExit(f"{PARAMS}: no {CONST}_DIGEST_PREFIX to write")
     PARAMS.write_text(src, encoding="utf-8")
 
 
@@ -179,7 +201,7 @@ def digest_prefix(arm: Arm) -> str:
         return fp[len("custom-"):]
     # The build already ships this vector under a name: read the prefix back
     # from the source, which is what the build was made from.
-    m = re.search(r'const PT_V22_DIGEST_PREFIX: &str = "([0-9a-f]{8})"',
+    m = re.search(rf'const {CONST}_DIGEST_PREFIX: &str = "([0-9a-f]{{8}})"',
                   PARAMS.read_text(encoding="utf-8"))
     if fp == NAME and m:
         return m.group(1)
@@ -195,7 +217,7 @@ def build() -> None:
 
 
 # ---------------------------------------------------------------------------
-# After the build: what the new engine says pt-v22 is.
+# After the build: what the new engine says the preset is.
 # ---------------------------------------------------------------------------
 
 def preset_is_arm(arm: Arm) -> list[str]:
@@ -203,11 +225,11 @@ def preset_is_arm(arm: Arm) -> list[str]:
 
     want = tradefloor.ModelParams.from_preset(arm.base, **arm.values).to_dict()
     have = tradefloor.ModelParams.from_preset(NAME).to_dict()
-    diffs = [f"{k}: pt-v22 ships {have.get(k)!r}, the arm {want[k]!r}"
+    diffs = [f"{k}: {NAME} ships {have.get(k)!r}, the arm {want[k]!r}"
              for k in want if k != "name" and have.get(k) != want[k]]
     fp = tradefloor.ModelParams.from_preset(NAME).fingerprint
     if fp != NAME:
-        diffs.append(f"pt-v22 fingerprints as {fp!r}")
+        diffs.append(f"{NAME} fingerprints as {fp!r}")
     return diffs
 
 
@@ -222,7 +244,7 @@ def identity(arm: Arm) -> dict:
         "preset": NAME,
         "fingerprint": NAME,
         "arm": {"name": arm.label, "base": arm.base, "status": arm.status,
-                "dials": len(arm.values), "file": "tools/presets/arms/pt-v22.txt"},
+                "dials": len(arm.values), "file": f"tools/presets/arms/{NAME}.txt"},
         "coefficient_digest": record.coefficient_digest(values),
         "coefficients": dict(sorted(record.recorded_values(values).items())),
         "mechanisms": record.mechanism_set(values),
@@ -262,11 +284,11 @@ def write_kat() -> None:
     kat["presets"][NAME] = row
     kat["sha256"] = combined
     KAT.write_text(json.dumps(kat, indent=1) + "\n", encoding="utf-8")
-    print(f"  wrote {KAT.relative_to(ROOT)}: pt-v22 {row[:8]}, all {combined[:8]}")
+    print(f"  wrote {KAT.relative_to(ROOT)}: {NAME} {row[:8]}, all {combined[:8]}")
 
 
 def provenance_values(arm: Arm, write: bool) -> list[str]:
-    """Bring the pt-v22 values `DIAL_PROVENANCE` records in line with the build.
+    """Bring the preset's values `DIAL_PROVENANCE` records in line with the build.
 
     Returns the dials that need a person rather than a rewrite.
     """
@@ -281,7 +303,7 @@ def provenance_values(arm: Arm, write: bool) -> list[str]:
         if rec is None or dial not in have or rec == have[dial]:
             continue
         if entry.get("kind") == "measured":
-            todo.append(f"{dial}: measured entry records {rec!r}, pt-v22 ships {have[dial]!r}")
+            todo.append(f"{dial}: measured entry records {rec!r}, {NAME} ships {have[dial]!r}")
             continue
         if write:
             src = _rewrite_value(src, dial, rec, have[dial])
@@ -290,18 +312,18 @@ def provenance_values(arm: Arm, write: bool) -> list[str]:
     for dial in sorted(moved - set(P.DIAL_PROVENANCE) - set(P.UNPROVENANCED)):
         entry = pending.get(dial)
         if entry is None:
-            todo.append(f"{dial}: pt-v22 now moves it and it has no entry")
+            todo.append(f"{dial}: {NAME} now moves it and it has no entry")
             continue
         recorded = (entry.get("presets") or {}).get(NAME)
         if recorded != have[dial]:
-            todo.append(f"{dial}: {PENDING.name} records {recorded!r}, pt-v22 ships {have[dial]!r}")
+            todo.append(f"{dial}: {PENDING.name} records {recorded!r}, {NAME} ships {have[dial]!r}")
             continue
         if write:
             src = _insert_entry(_drop_out_of_scope(src, dial), dial, entry)
     for dial in sorted(d for d, e in P.DIAL_PROVENANCE.items()
                        if NAME in (e.get("presets") or {}) and d not in moved
                        and d not in P.POST_BASELINE):
-        todo.append(f"{dial}: its entry names pt-v22, which no longer moves it")
+        todo.append(f"{dial}: its entry names {NAME}, which no longer moves it")
     if write:
         PROVENANCE.write_text(src, encoding="utf-8")
     return todo
@@ -539,13 +561,13 @@ def after_build() -> int:
     arm = committed_arm()
     diffs = preset_is_arm(arm)
     if diffs:
-        print("pt-v22 is NOT the arm on this build:\n  " + "\n  ".join(diffs))
+        print(f"{NAME} is NOT the arm on this build:\n  " + "\n  ".join(diffs))
         return 1
-    print(f"pt-v22 is {arm.label} ({arm.status}): {len(arm.values)} dials on {arm.base}")
+    print(f"{NAME} is {arm.label} ({arm.status}): {len(arm.values)} dials on {arm.base}")
     write_record(arm)
     write_kat()
     todo = provenance_values(arm, write=True)
-    print("  provenance.py: pt-v22 values brought in line"
+    print(f"  provenance.py: {NAME} values brought in line"
           + ("; needs a person:\n    " + "\n    ".join(todo) if todo else ""))
     return 0
 
@@ -559,11 +581,11 @@ def check() -> int:
     rec = json.loads(RECORD.read_text(encoding="utf-8"))
     for key, value in identity(arm).items():
         if rec.get(key) != value:
-            problems.append(f"pt-v22.json: {key} is not what the arm gives")
+            problems.append(f"{NAME}.json: {key} is not what the arm gives")
     row, combined = kat_row()
     kat = json.loads(KAT.read_text(encoding="utf-8"))
     if kat["presets"].get(NAME) != row or kat["sha256"] != combined:
-        problems.append("known_answer_presets.json: pt-v22's row or `all` is stale")
+        problems.append(f"known_answer_presets.json: {NAME}'s row or `all` is stale")
     problems += provenance_values(arm, write=False)
     for p in problems:
         print(f"  {p}")
@@ -574,7 +596,9 @@ def check() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--arm", help="the arm to write pt-v22 from")
+    ap.add_argument("--preset", default="pt-v22",
+                    help="the preset to write (default pt-v22); its arm file, Rust block, record and known answer")
+    ap.add_argument("--arm", help="the arm to write the preset from")
     ap.add_argument("--graded", action="store_true",
                     help="the arm is the graded one; without it the arm is a stand-in")
     ap.add_argument("--no-build", action="store_true",
@@ -589,6 +613,9 @@ def main() -> int:
     ap.add_argument("--check", action="store_true",
                     help="write nothing; exit 1 on any difference")
     args = ap.parse_args()
+    configure(args.preset)
+    if args.default and NAME != "pt-v22":
+        ap.error("--default edits pt-v22's own text (the owner's 2026-10-28 ruling); it takes no other --preset")
     if args.check:
         return check()
     if args.after_build:
@@ -611,13 +638,13 @@ def main() -> int:
     ARM_FILE.parent.mkdir(exist_ok=True)
     ARM_FILE.write_text(arm.text(), encoding="utf-8")
     write_rust(arm, prefix)
-    print(f"wrote {ARM_FILE.relative_to(ROOT)} and ModelParams::pt_v22 "
+    print(f"wrote {ARM_FILE.relative_to(ROOT)} and ModelParams::{FN} "
           f"({arm.label}, {arm.status}, {len(arm.values)} dials, digest {prefix})")
     if args.no_build:
         return 0
     build()
     # A fresh interpreter: this one has the old engine loaded.
-    rc = subprocess.run([sys.executable, __file__, "--after-build"], cwd=ROOT).returncode
+    rc = subprocess.run([sys.executable, __file__, "--preset", NAME, "--after-build"], cwd=ROOT).returncode
     if rc != 0 or not args.default:
         return rc
     return make_default(args.version)
