@@ -72,7 +72,7 @@ def period_rate(root, rates):
 
 def test_the_switch_is_off_on_every_shipped_preset_and_silent_in_the_digest():
     for name in tf.preset_names():
-        if name == "pt-v22":
+        if name in ("pt-v22", "pt-v23"):
             continue  # pt-v22 ships its arm's values, which tests/test_validation.py holds
         assert tf.ModelParams.from_preset(name).futures_rates_listed == 0.0, name
     assert "futures_rates_listed" in set(tf.ModelParams.digest_silent_at_zero())

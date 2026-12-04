@@ -21,7 +21,7 @@ libm.
   consumed levels, not because a slippage coefficient said so.
 - **Ground truth.** The simulator knows the fair value it computed and the
   macro regime it is in, so both are readable. No real dataset has labels.
-- **Named, frozen model presets.** Coefficients ship as twenty-one presets,
+- **Named, frozen model presets.** Coefficients ship as twenty-two presets,
   `pt-v1` through `pt-v22` with no `pt-v17`, all selectable and all
   bit-reproducing. `pt-v22` is the default (`params::DEFAULT_PRESET_NAME`). A
   modified coefficient set fingerprints as `custom-XXXXXXXX` and can never

@@ -445,6 +445,38 @@ def test_pt_v22_record_refuses_to_load_while_a_slot_is_empty():
     assert "pt-v22" not in records.available()
 
 
+def _arm_tool_for(name: str):
+    """A fresh copy of the tool pointed at preset `name`, so `configure()` leaves
+    the shared one (pt-v22's) as it is."""
+    import importlib.util  # noqa: PLC0415
+
+    spec = importlib.util.spec_from_file_location(f"arm_preset_{name.replace('-', '_')}",
+                                                  ROOT / "tools" / "presets" / "arm_preset.py")
+    tool = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(ROOT / "tools" / "presets"))
+    spec.loader.exec_module(tool)
+    tool.configure(name)
+    return tool
+
+
+RECORD23 = ROOT / "python" / "tradefloor" / "presets" / "pt-v23.json"
+
+
+def test_pt_v23_is_the_arm_its_file_names():
+    """pt-v23 as pt-v22: the arm file, the Rust block, the build and the record's
+    identity are one vector. The tests that read a switch as off on every
+    shipped preset leave pt-v23 out, as they leave pt-v22, because this holds
+    every value it ships. It is a stand-in until its grade has run."""
+    tool = _arm_tool_for("pt-v23")
+    arm = tool.committed_arm()
+    assert arm.base == "pt-v20" and arm.status in tool.STATUSES
+    assert tool.rust_arm() == arm.values
+    assert tool.preset_is_arm(arm) == []
+    record = json.loads(RECORD23.read_text())
+    assert {k: record.get(k) for k in tool.identity(arm)} == tool.identity(arm)
+    assert record["arm"]["status"] == arm.status
+
+
 def test_pt_v22_is_the_arm_its_file_names():
     """The arm file, the Rust block written from it, the build and the
     record's identity are one vector, and the arm says what it is."""

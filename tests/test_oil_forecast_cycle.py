@@ -56,7 +56,8 @@ def test_it_moves_no_price_and_no_economy_and_only_the_forecasts_oil():
 
 
 def test_the_path_law_is_off_on_every_shipped_preset_and_silent_in_the_digest():
-    for name in tf.preset_names():
+    # pt-v23 ships the law; its values are its arm's, which tests/test_validation.py holds.
+    for name in (p for p in tf.preset_names() if p != "pt-v23"):
         assert tf.ModelParams.from_preset(name).oil_forecast_path_law == 0.0, name
     assert "oil_forecast_path_law" in set(tf.ModelParams.digest_silent_at_zero())
     assert model(oil_forecast_path_law=0.0).fingerprint == "pt-v21"
@@ -114,7 +115,8 @@ START_FIXES = ("oil_path_law_zero_return", "oil_path_law_belief_start")
 
 @pytest.mark.parametrize("name", START_FIXES)
 def test_a_start_fix_is_off_on_every_shipped_preset_and_silent_in_the_digest(name):
-    for preset in tf.preset_names():
+    # pt-v23 ships both fixes with the law; its arm test holds its values.
+    for preset in (p for p in tf.preset_names() if p != "pt-v23"):
         assert getattr(tf.ModelParams.from_preset(preset), name) == 0.0, preset
     assert name in set(tf.ModelParams.digest_silent_at_zero())
     assert model(**{name: 0.0}).fingerprint == "pt-v21"

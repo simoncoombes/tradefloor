@@ -46,7 +46,7 @@ def day(engine):
 
 def test_off_on_every_shipped_preset_silent_in_the_digest_and_refused_without_futures():
     for name in tf.preset_names():
-        if name == "pt-v22":
+        if name in ("pt-v22", "pt-v23"):
             continue  # pt-v22 ships its arm's values, which tests/test_validation.py holds
         assert tf.ModelParams.from_preset(name).futures_impact_memory == 0.0, name
     assert "futures_impact_memory" in set(tf.ModelParams.digest_silent_at_zero())
@@ -211,7 +211,7 @@ HALF_LIFE = 780.0
 
 def test_half_life_off_on_every_preset_silent_and_refused_without_the_memory():
     for name in tf.preset_names():
-        if name == "pt-v22":
+        if name in ("pt-v22", "pt-v23"):
             continue  # pt-v22 ships its arm's values, which tests/test_validation.py holds
         assert tf.ModelParams.from_preset(name).futures_impact_memory_half_life == 0.0, name
     assert "futures_impact_memory_half_life" in set(tf.ModelParams.digest_silent_at_zero())
