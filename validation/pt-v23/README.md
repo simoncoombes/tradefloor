@@ -91,6 +91,27 @@ histories. It passed everything but the class test against v21, on one row.
 - **The final check, again.** R2 read 5.9707 against pt-v22's 5.9700: no move. No row counted against v21,
   the other checks passed, and that candidate is pt-v23.
 
+## The final check by row
+
+`verdict-pt-v23.json` is the final check's record, row by row. It gives each graded row's reading, its standard error, its band
+and the chance that it passes on a fresh draw of histories. The check ran 270 held-out histories of 21 years on the engine at
+16f03e2c. pt-v23 passes 190 of 190 graded rows. One row, the multi-agent module's code-path check, fails as read
+and passes on review, and the record keeps both. The chance that every graded row passes together is 0.911.
+These are the graded rows least likely to pass:
+
+| row | pt-v23 | band or rule | chance of passing |
+|---|---|---|---|
+| RF5 | 1.214 | 0 to 2 | 0.961 |
+| B9 | 16.54 / 1.36 | annual within 20% of 17.4; start-up 2/3x to 1.5x | 0.984 |
+| D1 | in | every band in | 0.990 |
+| S1a | 0.82 | in 45% to 100% | 0.994 |
+| S2 | +68.4 | in +25% to +80% | 0.995 |
+| H1-100y | H1 pass |  | 0.996 |
+| SF2:lc | -2.396 / 81/216 |  | 0.996 |
+| D2 | 0.387 / 146.5 | drawdown in 0.237 to 0.441 and sessions in 63 to 252 | 0.997 |
+
+This is the check before the exam grade, and the preset record's own grade slots stay empty until that grade has run.
+
 ## Real values that no longer reproduce
 Three bond-equity rows have registered real values that we can't reproduce from the public data with the registered method. The
 registered values stay for this registration, and the gap is stated here.
