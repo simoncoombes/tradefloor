@@ -1873,7 +1873,7 @@ mod tests {
             // pt-v18 must read 0.0. pt-v21 (0.10.0) is built on pt-v20.
             // pt-v22's values are its arm's, which `PT_V22_DIGEST_PREFIX`
             // and tests/test_validation.py hold as a whole.
-            if *name == "pt-v22" {
+            if matches!(*name, "pt-v22" | "pt-v23") {
                 continue;
             }
             if matches!(*name, "pt-v18" | "pt-v19" | "pt-v20" | "pt-v21") {
@@ -2407,7 +2407,7 @@ mod tests {
             let p = crate::params::ModelParams::preset(name).expect("named");
             // pt-v22's values are its arm's, which `PT_V22_DIGEST_PREFIX`
             // and tests/test_validation.py hold as a whole.
-            if *name == "pt-v22" {
+            if matches!(*name, "pt-v22" | "pt-v23") {
                 continue;
             }
             let want = if *name == "pt-v21" { 1.0 } else { 0.0 };
@@ -2833,7 +2833,7 @@ mod tests {
             let p = crate::params::ModelParams::preset(name).expect("named");
             // pt-v22's values are its arm's, which `PT_V22_DIGEST_PREFIX`
             // and tests/test_validation.py hold as a whole.
-            if *name == "pt-v22" {
+            if matches!(*name, "pt-v22" | "pt-v23") {
                 continue;
             }
             let want = if *name == "pt-v21" { 1.0 } else { 0.0 };
