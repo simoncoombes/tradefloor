@@ -243,13 +243,16 @@ pub const TEN_YEAR_RESPONSE_PER_FUNDS_SURPRISE: f64 = 0.32;
 pub const TARGET_INDEX_RATE_DURATION: f64 =
     EQUITY_RESPONSE_PER_FUNDS_SURPRISE / TEN_YEAR_RESPONSE_PER_FUNDS_SURPRISE;
 /// Share of a real discount-rate move that reaches `k - g_L`:
-/// [`TARGET_INDEX_RATE_DURATION`] less the index's leverage duration (3.73:
+/// [`TARGET_INDEX_RATE_DURATION`] less the index's leverage duration (3.10:
 /// the reference's 2026-12-01 leverage channel, indebted companies' interest
 /// bills repricing to the market's yield as their debt rolls, at its sector
 /// medians' D&A: from 2026-12-05 the depreciation on the plant its opening
-/// balance sheets carry (a REIT's ~19% of revenue, Damodaran's 19.2%), where
-/// it was a stock backed out of a capex rate (3.28, a REIT's 2.5%) and before
-/// that 5% of revenue (3.40)), over the
+/// balance sheets carry plus the amortisation of their acquired intangibles
+/// (a REIT's ~19% of revenue), each sector at its own debt maturity (a REIT's
+/// laddered ~6.5 years), a REIT at its EBITDA margin (net margin 19%) and a
+/// rate-regulated utility bearing a coupon gap
+/// only until its next rate case passes it on (3.73 before those, 3.28 on a
+/// stock backed out of a capex rate, 3.40 on 5% of revenue)), over the
 /// growth-fade multiple's own duration averaged over the reference's twelve
 /// sectors at the neutral spread (22.55; [`growth_fade_duration`]), the rest
 /// absorbed by the equity premium. The sector tables are the host's, so the
@@ -259,7 +262,7 @@ pub const TARGET_INDEX_RATE_DURATION: f64 =
 /// `debtRepricingAdjustment`, a multiplier on the earnings capitalised that
 /// reads each company's debt, coupon and rating yield) is not in this crate:
 /// PORT BEFORE CUTOVER in the reference's drift ledger (`leverage-channel`).
-pub const RATE_PASS_THROUGH: f64 = 0.38881208477909074;
+pub const RATE_PASS_THROUGH: f64 = 0.41676444838924687;
 /// The reference's inflation target, percent.
 pub const INFLATION_TARGET: f64 = 2.0;
 
