@@ -154,7 +154,7 @@
       "file": "market-tick-open-session.json",
       "kind": "market.tick",
       "bytes": 407733,
-      "sha256": "8c9629ec2526493bdda23cbf42891df9a36426bb923bab9bfd2c9d1a0d7f1d3f",
+      "sha256": "4237aa08b8a4b4dd5ac2863d5cbd664feaddeb8c0e82bb10ca03c0f08d030947",
       "assertions": null
     },
     {
