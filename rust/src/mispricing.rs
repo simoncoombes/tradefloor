@@ -81,8 +81,23 @@ pub const MISPRICING_CAP: f64 = 0.9;
 /// Bound on any single day's total shock input (news + flow + events).
 pub const DAILY_SHOCK_CAP: f64 = 0.15;
 
-/// Crowd valuation gain per day on `s`. Subtracts from the effective φ.
-pub const CROWD_VALUATION_GAIN: f64 = 0.006;
+/// Crowd valuation gain per day on `s` in the reference implementation:
+/// retired, zero.
+///
+/// The reference's crowd leaned on `s` itself (net-buying below fair value),
+/// which no participant can observe, and on top of the reversion φ already
+/// carries (the decay of `s` is the market's arbitrage, slow because
+/// arbitrage is limited: Shleifer & Vishny 1997). Measured on the reference
+/// it took `s`'s dominant root from 0.9842 to 0.9758 (half-life ~43 -> ~28
+/// trading days) and let a strategy on `s` earn a Sharpe ratio of ~7. The
+/// reference dropped it (margin-call `edge-stage1`); [`crowd_lean`] and
+/// [`crowd_adjusted_root_moduli`] follow it. The published presets keep
+/// their dial at [`PT_V1_CROWD_VALUATION_GAIN`], so none of them changes.
+pub const CROWD_VALUATION_GAIN: f64 = 0.0;
+
+/// The crowd valuation gain every published preset carries (pt-v1 and all
+/// that inherit it): the reference's value before it was retired.
+pub const PT_V1_CROWD_VALUATION_GAIN: f64 = 0.006;
 
 /// Crowd herding gain per day on yesterday's Δs. Adds to the effective θ.
 pub const CROWD_MOMENTUM_GAIN: f64 = 0.02;
@@ -164,21 +179,23 @@ pub fn apply_mispricing(fair_value: f64, s: f64) -> f64 {
     )
 }
 
-/// The crowd's net flow lean for one day, in log-price terms.
+/// The crowd's net flow lean for one day, in log-price terms, as the
+/// reference computes it: herding on yesterday's re-rating, bounded. `s` is
+/// not read (the valuation lean is retired, [`CROWD_VALUATION_GAIN`]); it is
+/// not even multiplied by the zero gain, so an infinite `s` gives a finite
+/// lean, as in the reference.
 ///
-/// The crowd net-buys what trades below fair value and net-sells what trades
-/// above it (the restoring force), and chases yesterday's re-rating a little
-/// (herding, deliberately much smaller).
-///
-/// * `s` — current log-mispricing.
+/// * `_s` — current log-mispricing; not read.
 /// * `momentum` — previous day's change in `s`.
-pub fn crowd_lean(s: f64, momentum: f64) -> f64 {
-    crowd_lean_with(&crate::params::PT_V1, s, momentum)
+pub fn crowd_lean(_s: f64, momentum: f64) -> f64 {
+    clamp(CROWD_MOMENTUM_GAIN * momentum, -CROWD_LEAN_CAP, CROWD_LEAN_CAP)
 }
 
-/// [`crowd_lean`] under explicit model parameters (the runtime seam).
-/// At [`crate::params::PT_V1`] this is the shipped
-/// arithmetic bit for bit: same values, same operations, same order.
+/// The crowd lean under explicit model parameters (the runtime seam): the
+/// valuation lean at `params.crowd_valuation_gain` plus herding. At
+/// [`crate::params::PT_V1`] this is the shipped arithmetic bit for bit, the
+/// reference's before it retired the valuation lean: same values, same
+/// operations, same order.
 pub fn crowd_lean_with(params: &crate::params::ModelParams, s: f64, momentum: f64) -> f64 {
     // The unary minus binds to the GAIN, so `s = -0` gives `+0` here
     // rather than `-0`. Rust's precedence matches JavaScript's.
@@ -186,10 +203,10 @@ pub fn crowd_lean_with(params: &crate::params::ModelParams, s: f64, momentum: f6
     clamp(lean, -params.crowd_lean_cap, params.crowd_lean_cap)
 }
 
-/// AR(2) characteristic-root moduli with the crowd folded in.
+/// AR(2) characteristic-root moduli with the reference's crowd folded in.
 ///
-/// In the linear (unsaturated) region the valuation lean lowers φ and the
-/// momentum lean raises θ. Stationary iff both moduli are < 1 — the
+/// In the linear (unsaturated) region the momentum lean raises θ; the
+/// retired valuation lean ([`CROWD_VALUATION_GAIN`], zero) leaves φ. Stationary iff both moduli are < 1 — the
 /// checkable inequality the design demands of every gain living inside the
 /// `s`-dynamics.
 pub fn crowd_adjusted_root_moduli() -> (f64, f64) {
@@ -443,10 +460,21 @@ mod tests {
     // ── crowdLean ─────────────────────────────────────────────────────────
 
     #[test]
-    fn the_crowd_leans_against_mispricing() {
-        assert!(crowd_lean(0.5, 0.0) < 0.0, "overvalued should draw selling");
+    fn the_reference_crowd_does_not_read_the_mispricing() {
+        for m in [-0.02, 0.0, 0.015] {
+            assert_eq!(crowd_lean(0.5, m).to_bits(), crowd_lean(-0.5, m).to_bits());
+            assert_eq!(crowd_lean(0.5, m).to_bits(), crowd_lean(0.0, m).to_bits());
+        }
+        assert!(crowd_lean(f64::INFINITY, 0.0).is_finite());
+    }
+
+    #[test]
+    fn the_published_presets_crowd_leans_against_mispricing() {
+        let p = &crate::params::PT_V1;
+        assert_eq!(p.crowd_valuation_gain, PT_V1_CROWD_VALUATION_GAIN);
+        assert!(crowd_lean_with(p, 0.5, 0.0) < 0.0, "overvalued should draw selling");
         assert!(
-            crowd_lean(-0.5, 0.0) > 0.0,
+            crowd_lean_with(p, -0.5, 0.0) > 0.0,
             "undervalued should draw buying"
         );
     }
@@ -500,8 +528,10 @@ mod tests {
         // ≪ valuation lean", and 2× dominance is asserted so a future retune
         // cannot quietly invert the hierarchy — which would turn the crowd
         // from a restoring force into an amplifier.
-        let valuation = crowd_lean(-0.10, 0.0).abs();
-        let momentum = crowd_lean(0.0, 0.015).abs();
+        // The published presets' crowd (the reference no longer has one).
+        let p = &crate::params::PT_V1;
+        let valuation = crowd_lean_with(p, -0.10, 0.0).abs();
+        let momentum = crowd_lean_with(p, 0.0, 0.015).abs();
         assert!(
             valuation >= momentum * 2.0,
             "valuation lean {valuation} should be at least twice the momentum lean {momentum}"
@@ -525,14 +555,17 @@ mod tests {
 
     #[test]
     fn a_negative_zero_s_yields_positive_zero() {
-        // `-CROWD_VALUATION_GAIN * -0` is `+0`, because the unary minus binds
-        // to the constant. The vectors pin this.
+        // Presets: `-gain * -0` is `+0`, because the unary minus binds to the
+        // gain. Reference: `s` is not read, and `gain * +0` is `+0`.
+        assert_eq!(crowd_lean_with(&crate::params::PT_V1, -0.0, 0.0).to_bits(), 0.0f64.to_bits());
         assert_eq!(crowd_lean(-0.0, 0.0).to_bits(), 0.0f64.to_bits());
     }
 
     #[test]
     fn opposing_infinities_yield_a_nan_that_the_clamp_passes_through() {
-        assert!(crowd_lean(f64::INFINITY, f64::INFINITY).is_nan());
+        assert!(crowd_lean_with(&crate::params::PT_V1, f64::INFINITY, f64::INFINITY).is_nan());
+        // The reference reads only the momentum: an infinite one saturates.
+        assert_eq!(crowd_lean(f64::INFINITY, f64::INFINITY), CROWD_LEAN_CAP);
     }
 
     // ── applyMispricing ───────────────────────────────────────────────────

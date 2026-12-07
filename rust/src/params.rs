@@ -9782,7 +9782,7 @@ impl ModelParams {
             s_phi_tick: tick::S_PHI_TICK,
             momentum_theta: mispricing::MOMENTUM_THETA,
             mispricing_cap: mispricing::MISPRICING_CAP,
-            crowd_valuation_gain: mispricing::CROWD_VALUATION_GAIN,
+            crowd_valuation_gain: mispricing::PT_V1_CROWD_VALUATION_GAIN,
             crowd_momentum_gain: mispricing::CROWD_MOMENTUM_GAIN,
             crowd_lean_cap: mispricing::CROWD_LEAN_CAP,
             price_breaker_fraction: tick::PRICE_BREAKER_FRACTION,

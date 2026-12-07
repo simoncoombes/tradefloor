@@ -3,15 +3,15 @@
   "meta": {
     "generator": "scripts/rust-port/generate-goldens.ts",
     "generatedFrom": "TypeScript (the parity contract — never regenerate from Rust)",
-    "gitCommit": "9060a8f13b43cab822a0e713e385db6290483c18",
+    "gitCommit": "999a84b28edfbd6d28fd1a8858ec7217687af23e",
     "sourceFiles": [
       {
         "path": "src/lib/engine/prng.ts",
-        "sha256": "ef3f868245def98d51d382e75dc1c7a3ab1d4545d74cd6d3078700007c96e2b4"
+        "sha256": "cf05e480af8a2d481e29442490fb81e4c5bf6cda507f626876a8ccd4d14ab27f"
       },
       {
         "path": "src/lib/engine/mispricing.ts",
-        "sha256": "513108f9455908fb09e4f8f36d4c3dd25e009a94bfcecb41d0a363dbcb636a24"
+        "sha256": "90f6028c04501850811a72d6834f7f44554d210a77e9dc4a6607f791ada2c350"
       }
     ],
     "sourceModule": "src/lib/engine/mispricing.ts",
@@ -1118,118 +1118,118 @@
     },
     {
       "input": {
-        "phi": { "dec": "0.9825140203528961", "bits": "3FEF70C13E28DE8E" },
+        "phi": { "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" },
         "theta": { "dec": "-1", "bits": "BFF0000000000000" }
       },
-      "discriminant": { "dec": "4.000305759484219", "bits": "40100050272BF0CE" },
+      "discriminant": { "dec": "4.000131927728454", "bits": "4010002295851DD8" },
       "branch": "real",
       "output": [
-        { "dec": "0.9912952293816216", "bits": "3FEFB8B0C5DBFF0B" },
-        { "dec": "1.0087812090287254", "bits": "3FF023F7C3D9903E" }
+        { "dec": "0.9942735010065311", "bits": "3FEFD116A9434778" },
+        { "dec": "1.005759480653635", "bits": "3FF0179740D0C9F6" }
       ]
     },
     {
       "input": {
-        "phi": { "dec": "0.9825140203528961", "bits": "3FEF70C13E28DE8E" },
+        "phi": { "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" },
         "theta": { "dec": "-0.5", "bits": "BFE0000000000000" }
       },
-      "discriminant": { "dec": "2.232819779837115", "bits": "4001DCD09DE21940" },
+      "discriminant": { "dec": "2.23864594808135", "bits": "4001E8BF34F2A893" },
       "branch": "real",
       "output": [
-        { "dec": "0.9883881532559471", "bits": "3FEFA0E0313F9EC0" },
-        { "dec": "0.5058741329030509", "bits": "3FE0301EF316C032" }
+        { "dec": "0.9923622748420147", "bits": "3FEFC16E87876136" },
+        { "dec": "0.5038482544891185", "bits": "3FE01F865FE5ADAA" }
       ]
     },
     {
       "input": {
-        "phi": { "dec": "0.9825140203528961", "bits": "3FEF70C13E28DE8E" },
+        "phi": { "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" },
         "theta": { "dec": "-0.25", "bits": "BFD0000000000000" }
       },
-      "discriminant": { "dec": "1.5365767900135632", "bits": "3FF895D18B4E6A24" },
+      "discriminant": { "dec": "1.545402958257798", "bits": "3FF8B9F873CDBE09" },
       "branch": "real",
       "output": [
-        { "dec": "0.9860506835092684", "bits": "3FEF8DBA29BBDD38" },
-        { "dec": "0.25353666315637224", "bits": "3FD039F1D725FD54" }
+        { "dec": "0.99082819641697", "bits": "3FEFB4DD557218FD" },
+        { "dec": "0.2523141760640738", "bits": "3FD025EA5BA0CAE2" }
       ]
     },
     {
       "input": {
-        "phi": { "dec": "0.9825140203528961", "bits": "3FEF70C13E28DE8E" },
+        "phi": { "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" },
         "theta": { "dec": "0", "bits": "0000000000000000" }
       },
-      "discriminant": { "dec": "0.9653338001900112", "bits": "3FEEE403B5B1438F" },
+      "discriminant": { "dec": "0.977159968434246", "bits": "3FEF44E4FB6C55D8" },
       "branch": "real",
       "output": [
-        { "dec": "0.9825140203528961", "bits": "3FEF70C13E28DE8E" },
+        { "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" },
         { "dec": "0", "bits": "0000000000000000" }
       ]
     },
     {
       "input": {
-        "phi": { "dec": "0.9825140203528961", "bits": "3FEF70C13E28DE8E" },
+        "phi": { "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" },
         "theta": { "dec": "1e-8", "bits": "3E45798EE2308C3A" }
       },
-      "discriminant": { "dec": "0.9653337798402919", "bits": "3FEEE403AAC46B76" },
+      "discriminant": { "dec": "0.9771599482045266", "bits": "3FEF44E4F08FFBDE" },
       "branch": "real",
       "output": [
-        { "dec": "0.9825140201749244", "bits": "3FEF70C13E1068BB" },
-        { "dec": "1.0177971798697172e-8", "bits": "3E45DB6630000000" }
+        { "dec": "0.9885140202367018", "bits": "3FEFA1E82791BB52" },
+        { "dec": "1.0116194437692627e-8", "bits": "3E45B96FCC000000" }
       ]
     },
     {
       "input": {
-        "phi": { "dec": "0.9825140203528961", "bits": "3FEF70C13E28DE8E" },
+        "phi": { "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" },
         "theta": { "dec": "0.01", "bits": "3F847AE147AE147B" }
       },
-      "discriminant": { "dec": "0.9450840805970692", "bits": "3FEE3E20F8444EF9" },
+      "discriminant": { "dec": "0.9570302488413039", "bits": "3FEE9FFDE681CBEB" },
       "branch": "real",
       "output": [
-        { "dec": "0.9823341852724068", "bits": "3FEF6F4819EF9BFE" },
-        { "dec": "0.010179835080489363", "bits": "3F84D92A55FEB880" }
+        { "dec": "0.9883966244077287", "bits": "3FEFA0F1F529DB0E" },
+        { "dec": "0.010117395945167473", "bits": "3F84B86DE5A43400" }
       ]
     },
     {
       "input": {
-        "phi": { "dec": "0.9825140203528961", "bits": "3FEF70C13E28DE8E" },
+        "phi": { "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" },
         "theta": { "dec": "0.25", "bits": "3FD0000000000000" }
       },
-      "discriminant": { "dec": "0.5190908103664593", "bits": "3FE09C6454C5B2D6" },
+      "discriminant": { "dec": "0.5339169786106941", "bits": "3FE115D90F3D2F9E" },
       "branch": "real",
       "output": [
-        { "dec": "0.9764967950303907", "bits": "3FEF3F7634E9BD2E" },
-        { "dec": "0.2560172253225055", "bits": "3FD06296127E42C0" }
+        { "dec": "0.9846051245176521", "bits": "3FEF81E29B28DFD6" },
+        { "dec": "0.253908895835244", "bits": "3FD0400B18F1A76C" }
       ]
     },
     {
       "input": {
-        "phi": { "dec": "0.9825140203528961", "bits": "3FEF70C13E28DE8E" },
+        "phi": { "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" },
         "theta": { "dec": "0.27", "bits": "3FD147AE147AE148" }
       },
-      "discriminant": { "dec": "0.48879137118057514", "bits": "3FDF485B9A726780" },
+      "discriminant": { "dec": "0.5038575394248099", "bits": "3FE01F99D8B585DA" },
       "branch": "real",
       "output": [
-        { "dec": "0.9758250905200969", "bits": "3FEF39F58A4CCD42" },
-        { "dec": "0.2766889298327992", "bits": "3FD1B5457C3303DF" }
+        { "dec": "0.9841716264663418", "bits": "3FEF7E557EAA5EC0" },
+        { "dec": "0.2743423938865544", "bits": "3FD18ED366698AE1" }
       ]
     },
     {
       "input": {
-        "phi": { "dec": "0.9825140203528961", "bits": "3FEF70C13E28DE8E" },
+        "phi": { "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" },
         "theta": { "dec": "0.5", "bits": "3FE0000000000000" }
       },
-      "discriminant": { "dec": "0.19784782054290728", "bits": "3FC95313CF688870" },
+      "discriminant": { "dec": "0.21567398878714217", "bits": "3FCB9B348C382590" },
       "branch": "real",
       "output": [
-        { "dec": "0.9636574488804373", "bits": "3FEED648256F9FE8" },
-        { "dec": "0.5188565714724589", "bits": "3FE09A7918B93EA6" }
+        { "dec": "0.9764605786175586", "bits": "3FEF3F2A415FDC60" },
+        { "dec": "0.5120534417353375", "bits": "3FE062BDE641D72C" }
       ]
     },
     {
       "input": {
-        "phi": { "dec": "0.9825140203528961", "bits": "3FEF70C13E28DE8E" },
+        "phi": { "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" },
         "theta": { "dec": "0.9", "bits": "3FECCCCCCCCCCCCD" }
       },
-      "discriminant": { "dec": "-0.05614096317477513", "bits": "BFACBE82219A6B40" },
+      "discriminant": { "dec": "-0.033514794930541214", "bits": "BFA128D9E8515100" },
       "branch": "complex",
       "output": [
         { "dec": "0.9486832980505138", "bits": "3FEE5B9D136C6D96" },
@@ -1238,10 +1238,10 @@
     },
     {
       "input": {
-        "phi": { "dec": "0.9825140203528961", "bits": "3FEF70C13E28DE8E" },
+        "phi": { "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" },
         "theta": { "dec": "0.999", "bits": "3FEFF7CED916872B" }
       },
-      "discriminant": { "dec": "-0.06960218714490285", "bits": "BFB1D172ED847640" },
+      "discriminant": { "dec": "-0.04578801890066719", "bits": "BFA77186F77438C0" },
       "branch": "complex",
       "output": [
         { "dec": "0.999499874937461", "bits": "3FEFFBE72966CCAD" },
@@ -1250,10 +1250,10 @@
     },
     {
       "input": {
-        "phi": { "dec": "0.9825140203528961", "bits": "3FEF70C13E28DE8E" },
+        "phi": { "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" },
         "theta": { "dec": "1", "bits": "3FF0000000000000" }
       },
-      "discriminant": { "dec": "-0.06963815910419635", "bits": "BFB1D3CE6FE7FAA0" },
+      "discriminant": { "dec": "-0.04581199085996168", "bits": "BFA774AB55043100" },
       "branch": "complex",
       "output": [
         { "dec": "1", "bits": "3FF0000000000000" },
@@ -1262,14 +1262,14 @@
     },
     {
       "input": {
-        "phi": { "dec": "0.9825140203528961", "bits": "3FEF70C13E28DE8E" },
+        "phi": { "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" },
         "theta": { "dec": "1.5", "bits": "3FF8000000000000" }
       },
-      "discriminant": { "dec": "0.16287586124870046", "bits": "3FC4D91DC0AF7D00" },
+      "discriminant": { "dec": "0.19270202949293402", "bits": "3FC8AA75C945C1E0" },
       "branch": "real",
       "output": [
-        { "dec": "1.4430464185015015", "bits": "3FF716B7D7612E9B" },
-        { "dec": "1.0394676018513949", "bits": "3FF0A1A8C7B340AD" }
+        { "dec": "1.4637462066605427", "bits": "3FF76B8124740475" },
+        { "dec": "1.0247678136923535", "bits": "3FF06572EF5CD551" }
       ]
     },
     {
@@ -2374,12 +2374,12 @@
   },
   "crowdAdjusted": {
     "input": {
-      "phi": { "dec": "0.9825140203528961", "bits": "3FEF70C13E28DE8E" },
+      "phi": { "dec": "0.9885140203528962", "bits": "3FEFA1E827A1B38C" },
       "theta": { "dec": "0.27", "bits": "3FD147AE147AE148" }
     },
     "output": [
-      { "dec": "0.9758250905200969", "bits": "3FEF39F58A4CCD42" },
-      { "dec": "0.2766889298327992", "bits": "3FD1B5457C3303DF" }
+      { "dec": "0.9841716264663418", "bits": "3FEF7E557EAA5EC0" },
+      { "dec": "0.2743423938865544", "bits": "3FD18ED366698AE1" }
     ]
   }
 }
