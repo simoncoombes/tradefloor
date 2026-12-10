@@ -715,6 +715,9 @@ const SNAPSHOT_OPTIONAL_KEYS: &[&str] = &[
     // The spread a `pin_macro(corporate_spread=...)` holds through tonight's
     // close, carried exactly while `macro_pins_today` marks it.
     "pinned_corporate_spread",
+    // The reseeds the engine's future was drawn under (`fork(reseed=k)`),
+    // only on a reseeded engine.
+    "reseeds",
 ];
 
 const CENTRAL_BANK_KEYS: &[&str] = &[
@@ -922,6 +925,24 @@ fn read_int<T: TryFrom<i64>>(d: &SnapshotMap, at: &str, key: &str, kind: &str) -
     T::try_from(i).map_err(|_| {
         SnapshotError::value(format!("snapshot field {at}{key} must be {kind}, got {i}"))
     })
+}
+
+/// The reseed marks: a list of `[root, from_day, from_session, from_meeting]`.
+fn read_reseeds(d: &SnapshotMap) -> Result<Vec<crate::engine::ReseedMark>> {
+    let kind = "a list of [root, from_day, from_session, from_meeting]";
+    read_items(d, "", "reseeds", kind)?
+        .iter()
+        .map(|item| {
+            let bad = || wrong_item("", "reseeds", kind, item);
+            let xs = item.items().filter(|xs| xs.len() == 4).ok_or_else(bad)?;
+            Ok(crate::engine::ReseedMark {
+                root: xs[0].unsigned().ok_or_else(bad)?,
+                from_day: xs[1].integer().ok_or_else(bad)?,
+                from_session: xs[2].integer().ok_or_else(bad)?,
+                from_meeting: xs[3].integer().ok_or_else(bad)?,
+            })
+        })
+        .collect()
 }
 
 /// A whole number from 0 to `u64::MAX`, such as a 64-bit key.
@@ -2099,6 +2120,13 @@ impl Engine {
         }
         if self.elapsed_days() != usual {
             out.put("elapsed_days", V::Int(self.elapsed_days()));
+        }
+        // The reseeds, only on a reseeded engine: each mark's root and its
+        // three thresholds (day, session, meeting), in order.
+        if !self.reseeds().is_empty() {
+            out.put("reseeds", V::List(self.reseeds().iter().map(|m| V::List(vec![
+                V::from_u64(m.root), V::Int(m.from_day), V::Int(m.from_session), V::Int(m.from_meeting),
+            ])).collect()));
         }
         // The ticks the day has run, the tick the book stamps a fill with.
         // The one field the state hash does not cover.
@@ -3363,6 +3391,10 @@ impl Engine {
         }
         inner.set_day_label(label);
         inner.set_elapsed_days(elapsed);
+        inner.set_reseeds(match snapshot.get("reseeds") {
+            Some(_) => read_reseeds(snapshot)?,
+            None => Vec::new(),
+        });
         inner.set_session_ticks(read_int(snapshot, "", "session_tick", "a whole number")?);
         // The fair-value inputs. Absent means they had not moved, so the
         // figures each company was built with go back.

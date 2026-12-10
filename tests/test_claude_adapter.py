@@ -143,10 +143,24 @@ def test_the_brief_and_the_payload_travel_as_two_blocks_of_one_user_turn():
     assert "tool_choice" not in request and "tools" not in request
 
 
+def _http():
+    """The HTTP library the installed SDK's client is built on: `httpx2`
+    from anthropic 2.0, `httpx` before it. The mock transport has to be that
+    library's, or the SDK ignores it and the request leaves the process; the
+    anthropic<1.0 CI lane runs these tests on the older one."""
+    import importlib
+    anthropic = pytest.importorskip("anthropic")
+    for base in anthropic.DefaultHttpxClient.__mro__:
+        root = base.__module__.split(".")[0]
+        if root in ("httpx", "httpx2"):
+            return importlib.import_module(root)
+    pytest.fail(f"anthropic {anthropic.__version__}'s DefaultHttpxClient is built on neither httpx nor httpx2")
+
+
 def _sdk_client(handler):
     """A real SDK client whose HTTP requests are answered by `handler`."""
     anthropic = pytest.importorskip("anthropic")
-    httpx = pytest.importorskip("httpx2")
+    httpx = _http()
     # Not a credential: the transport never leaves the process.
     return anthropic.Anthropic(
         api_key="offline", max_retries=0,
@@ -165,7 +179,7 @@ def _message(text, *, stop_reason="end_turn"):
 @needs_sdk
 def test_the_sdk_builds_the_request_this_module_means():
     """The JSON body the SDK would send, read at the HTTP layer."""
-    import httpx2
+    httpx2 = _http()
 
     bodies = []
 
@@ -200,7 +214,7 @@ def test_the_sdk_builds_the_request_this_module_means():
                                         ("max_tokens", "max_tokens")])
 def test_a_refusal_or_a_cut_off_answer_is_a_decision_error(stop, match):
     """Neither is a considered hold, so neither may score as one."""
-    import httpx2
+    httpx2 = _http()
 
     def handler(request):
         return httpx2.Response(200, json=_message("{", stop_reason=stop))
@@ -213,7 +227,7 @@ def test_a_refusal_or_a_cut_off_answer_is_a_decision_error(stop, match):
 
 @needs_sdk
 def test_an_api_error_is_a_framework_error_not_a_decision_error():
-    import httpx2
+    httpx2 = _http()
 
     def handler(request):
         return httpx2.Response(529, json={
@@ -292,3 +306,25 @@ def write_fixture() -> None:  # pragma: no cover - run by hand
     contract.make_world(agent).run(days=2)
     FIXTURE.parent.mkdir(exist_ok=True)
     recorder.save(FIXTURE)
+
+
+def test_the_output_schema_types_every_enum():
+    """The request's schema states a type on every enum. JSON Schema allows an
+    untyped enum, but anthropic's transform_schema before 1.0 refuses one, and
+    the finrobot extra pins anthropic<1.0: installed beside the claude extra,
+    every live decision failed. The decision schema itself is unchanged."""
+    from tradefloor.integrations.claude import _typed_enums
+    from tradefloor.integrations.common import decision_schema
+
+    def untyped(x):
+        if isinstance(x, dict):
+            here = "enum" in x and not any(k in x for k in ("type", "anyOf", "oneOf", "allOf", "$ref"))
+            return here or any(untyped(v) for v in x.values())
+        return isinstance(x, list) and any(untyped(v) for v in x)
+
+    raw = decision_schema()
+    assert untyped(raw), "the decision schema has an untyped enum; if that changed, this test's premise did"
+    fixed = _typed_enums(dict(raw))
+    assert not untyped(fixed)
+    assert decision_schema() == raw                   # the shared schema is not mutated
+    assert fixed["properties"]["actions"]["items"]["properties"]["side"]["type"] == "string"

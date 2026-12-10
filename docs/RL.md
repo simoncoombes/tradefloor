@@ -145,8 +145,9 @@ is scored on markets it never met.
 ### Training pools
 
 pt-v22 plays 504 sessions of market history when it builds an engine, which
-takes seconds over 8 names on a busy machine
-(`examples/rl-gymnasium/throughput.py` times it on yours). Over 120-step episodes that is most of
+takes 2.5 s over 8 names on an idle Graviton4 core, against 0.2 ms for a pooled reset
+(`examples/rl-gymnasium/throughput.py` times it on yours; the example README's
+"Throughput" table has the step and vector-env rates). Over 120-step episodes that is most of
 the training time. A pool of training markets pays that cost once per market:
 
 ```python
@@ -188,8 +189,13 @@ scores = rl.compare(
 print(scores.table())
 ```
 
-Score on an env of its own, built without a `seeds` pool; `rl` refuses a
-pooled one, where a held-out seed would run a pool market. A policy is any
+Score on an env of its own. `rl` refuses an env with a `seeds` pool unless
+the pool is exactly the scored seeds: a seed outside the pool would run a
+pool market, and a larger pool is most likely the training pool. A pool of
+exactly the scored seeds runs each seed's own market, bit for bit as a
+fresh build, and scoring several policies builds each market once
+(`gym.make(..., seeds=HELD_OUT_SEEDS[:100])`). The env keeps every market
+it built until it is closed, about 42 KB per market over 8 names. A policy is any
 object with `act(observation)` and an optional `reset()`, or a plain
 function. `rl.from_sb3` keeps a recurrent model's state across
 an episode and applies a copy of a `VecNormalize`'s statistics, leaving
@@ -203,6 +209,12 @@ with an exact two-sided sign test.
 `examples/rl-gymnasium/quickstart.py` trains PPO on `Portfolio-v0` over a
 pool of 32 markets and scores it this way, and `examples/rl-ppo/` is a
 study of PPO on `TradingEnv` with its results.
+`examples/rl-gymnasium/README.md` has a five-run PPO study on
+`Portfolio-v0` and its follow-up, both negative results: every trained run
+won fewer markets than equal weight on markets it hadn't met. Neither a turnover penalty
+(0.0005 or 0.002) nor five times the training steps changed that, on 200
+further markets under a rule fixed before any run. A penalty does cut
+trading, from about 40-54 to 7-16 times net worth an episode.
 
 ### Checking a policy while it trains
 
@@ -257,7 +269,10 @@ on; the rest of the current day runs as it would have, and the replaced
 path's holds and ramps still open end at that open. Two copies with the
 same scenario and the same actions run the same future: the engine's
 draws are copied with it, so differences between branches come from the
-scenario or the actions.
+scenario or the actions. To draw a different random future from the same
+state instead, fork the engine with a reseed (`Engine.fork(count,
+reseed=k)`, docs/API.md, "Reseeded forks"); the env's own `fork` doesn't
+pass a reseed through yet.
 
 **Stress tests.** `rl.stress_test` runs a policy to a step, forks, and
 finishes the episode in each branch with a copy of the policy, recurrent

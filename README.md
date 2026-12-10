@@ -56,6 +56,8 @@ scores["mine"].impact_bps            # what its own footprint cost
 scores["mine"].strategy_fingerprint  # sha256, cite this
 scores["mine"].errors                # each step that raised or was refused
 scores["mine"].sharpe                # annualised, from the daily closes
+scores["mine"].sortino               # the same over the downside deviation
+scores["mine"].expected_shortfall_pct  # mean loss on the worst 5% of days
 scores["mine"].time_in_market        # share of steps holding a position
 ```
 
@@ -151,6 +153,8 @@ publishes its results on [tradefloor.dev](https://tradefloor.dev). Its
 - A result depends on its seed and its preset, so publish both with the
   version. The default preset is `pt-v22`, and
   [docs/REPRODUCIBILITY.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/REPRODUCIBILITY.md) says what replays exactly.
+  `Scorecard.to_record()` writes both in a `provenance` field that also
+  labels the result synthetic.
 
 ## Contributing
 
@@ -170,13 +174,13 @@ several presets, and results depend on the preset.
 [CITATION.cff](https://github.com/simoncoombes/tradefloor/blob/main/CITATION.cff)
 carries the same details, and GitHub's "Cite this repository" button reads
 it. In the text, say which model you used, for example:
-"tradefloor 0.12.0, preset pt-v22, specified in its docs/MODEL.md".
+"tradefloor 0.13.0, preset pt-v22, specified in its docs/MODEL.md".
 
 ```bibtex
 @software{tradefloor,
   author  = {Coombes, Simon},
   title   = {tradefloor: a deterministic market simulator with a limit order book},
-  version = {0.12.0},
+  version = {0.13.0},
   year    = {2026},
   url     = {https://github.com/simoncoombes/tradefloor},
   note    = {Model preset pt-v22}

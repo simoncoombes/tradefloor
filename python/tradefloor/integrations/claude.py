@@ -161,12 +161,38 @@ def output_schema() -> dict[str, Any]:
             "transform_schema, which this adapter uses to send the decision "
             "schema as the output format. Upgrade the SDK: "
             'pip install --upgrade anthropic')
-    schema = dict(decision_schema())
+    schema = _typed_enums(dict(decision_schema()))
     # Keywords that describe the document rather than constrain it. The API
     # takes the schema object itself, not a standalone JSON Schema file.
     schema.pop("$schema", None)
     schema.pop("title", None)
     return transform(schema)
+
+
+def _typed_enums(node: Any) -> Any:
+    """``node`` with ``"type": "string"`` on every enum of strings that has
+    no type of its own.
+
+    JSON Schema allows an ``enum`` without a ``type``, and the decision
+    schema's ``side`` and ``order_type`` are written that way. The SDK's
+    ``transform_schema`` refuses such a node before 1.0 ("Schema must have a
+    'type', 'anyOf', 'oneOf', or 'allOf' field"), and the ``finrobot`` extra
+    pins ``anthropic<1.0``, so installing it beside ``claude`` resolves
+    0.125.0 and every live Claude decision failed. The type the enum's values
+    already imply is stated, which every SDK accepts. The decision schema
+    itself, and every replay key, are unchanged: this is the request's copy.
+    """
+    if isinstance(node, list):
+        return [_typed_enums(v) for v in node]
+    if not isinstance(node, dict):
+        return node
+    out = {k: _typed_enums(v) for k, v in node.items()}
+    values = out.get("enum")
+    if (isinstance(values, list) and values
+            and all(isinstance(v, str) for v in values)
+            and not any(k in out for k in ("type", "anyOf", "oneOf", "allOf", "$ref"))):
+        out["type"] = "string"
+    return out
 
 
 def payload_of(request: dict[str, Any]) -> dict[str, Any]:

@@ -249,6 +249,20 @@ jobs:
           # lines, about seventy tests to a line.
           python -m pytest -q -rf -n auto --dist worksteal \
             --durations=0 --durations-min=1 $FILES
+      - name: The Claude adapter on anthropic<1.0
+        # One batch, one interpreter: the job above runs the newest anthropic,
+        # but the finrobot extra pins anthropic<1.0, so a user with both the
+        # claude and finrobot extras resolves 0.x. On 0.125.0 the SDK refused
+        # the decision schema's untyped enums and every live decision failed,
+        # and nothing here ran the adapter on 0.x to see it. Last in the job,
+        # because it downgrades the SDK the steps above used.
+        if: matrix.batch == 'a-f' && matrix.interpreter == '3.11'
+        shell: bash
+        run: |
+          cd "${{ github.workspace }}"
+          python -m pip install "anthropic>=0.40,<1.0"
+          python -c "import anthropic; print('anthropic', anthropic.__version__)"
+          python -m pytest -q -rf tests/test_claude_adapter.py
 
   versions:
     name: python ${{ matrix.python }}

@@ -565,6 +565,9 @@ def state_hash(snapshot: dict[str, Any]) -> str:
          "policy_anticipation_priced",
          # and the spread a spread pin holds tonight, only with its mark.
          "pinned_corporate_spread",
+         # The reseeds the engine's future was drawn under, only on a
+         # reseeded engine (`Engine.fork(reseed=k)`).
+         "reseeds",
          # Today's priced VIX move, only while a pin has made one.
          "pinned_vix_jump",
          # Today's conditional move and the draws' mean
@@ -1553,6 +1556,22 @@ def state_hash(snapshot: dict[str, Any]) -> str:
         _u32(buf, len(values))
         for value in values:
             _f64(buf, value)
+    # The reseeds, on a reseeded engine: each mark's root and its three
+    # thresholds, LENGTH-PREFIXED as the engine writes them.
+    if "reseeds" in snapshot:
+        marks = snapshot["reseeds"]
+        if not isinstance(marks, (list, tuple)) or not all(
+                isinstance(m, (list, tuple)) and len(m) == 4 for m in marks):
+            raise ValidationError(
+                "this snapshot's reseeds are not the marks the state hash "
+                "covers: a list of [root, from_day, from_session, from_meeting].")
+        _text(buf, "reseeds")
+        _u32(buf, len(marks))
+        for root, from_day, from_session, from_meeting in marks:
+            _u64(buf, int(root))
+            _i64(buf, int(from_day))
+            _i64(buf, int(from_session))
+            _i64(buf, int(from_meeting))
     # The population, last, on an engine built with one: its fingerprint,
     # the roster its state follows and every number of its state.
     if "population" in snapshot:

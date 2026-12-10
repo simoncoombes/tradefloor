@@ -23,6 +23,15 @@
 # -3.71%, -15.32% and -12.00% for a clean 200bp move; IGCORP's extra is the
 # corporate yield it catches up to on the day). By day 120 they stood -3.17%,
 # -14.54% and -12.92% below the unshocked world, and the median equity -3.88%.
+#
+# For stocks this is rate_shock, bit for bit, on pt-v22. A stock's discount
+# rate is the corporate yield, or the policy rate where there is none
+# (rust/src/fair_value.rs, discount_rate), and no Treasury yield enters a
+# valuation. Both scenarios move the policy rate and the corporate yield by
+# the same 200bp, so the 2-year and 10-year legs here reach the Treasury
+# indices and nothing a stock reads. Pick this one for a bond book, and
+# either one for equities. tests/test_curve_shock_equity.py pins it, and
+# docs/REALISM.md lists it among the limits.
 
 version: 1
 

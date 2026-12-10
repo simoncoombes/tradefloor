@@ -425,6 +425,9 @@ PERTURBATIONS = [
     # rule as without it, so no valuation reads a different rate and no
     # economy draw moves. Was (0.0, True).
     ("fed_liftoff_rule", 0.0, False),
+    # Waits on a meeting at the zero bound with unemployment between target
+    # plus the dial and target plus 1.0, which this short probe doesn't reach.
+    ("fed_liftoff_gap", -0.21, False),
     # LIVE on this probe since the fifth composition, and the reason it read
     # inert is the reason it moves now. The US table changes phase durations
     # only, and under the old default the burn-in restored the opening

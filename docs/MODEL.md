@@ -3723,7 +3723,17 @@ against -0.0), R7b (-1.00 against -0.98), AO2 to AO4 (22.9 bp, 18 of 30,
 ### Cash and borrowing
 
 An agent's portfolio pays no commission and no fee to borrow shares for a
-short. Once a day, before the close, `Portfolio.accrue` books
+short unless it is given a fee schedule. `Portfolio(commission_bps=...,
+borrow_bps=...)`, and the same keywords on `tf.evaluate`, `tf.rank`,
+`World`, the gym `TradingEnv`, `marl.MarketEnv` and the MCP scoring tools, charge a commission in basis points of every fill's notional
+(price times quantity times the contract's multiplier) and a stock-borrow
+fee in basis points a year of the short stock positions' value at the
+mark, one trading day (1/252) at a time before the close. Both are taken
+from cash and totalled in `Portfolio.fees`, and both are 0 by default, so a
+run without them is the run it always was. Exercise, delivery and expiry
+settlement are not trades and pay no commission. A scorecard from a run
+with fees carries `fee_schedule` and `fees`, and its repr names the
+schedule. Once a day, before the close, `Portfolio.accrue` books
 `cash * r_p / 252` at the policy rate $r^{p}$ the market publishes that
 day. A negative balance, which is borrowing, is charged it by default in
 `tf.evaluate`, `tf.rank` and `World` (`margin_interest=True`). The policy
@@ -5136,7 +5146,7 @@ against the same seed with no scenario (box ptv20g6):
 
 - `recession`, to 2008's path, as [The packaged recession](#the-packaged-recession) sets it out: contraction on day 50 held to March 2009, then trough, recovery on the NBER trough date and the model's own cycle; growth held at -2% to day 364; the VIX times 3 for 60 sessions; credit 150 bp wider, then easing along Baa to 2011; earnings cut to 0.65 by day 301, held to day 490 and restored by day 932. The index falls 28.1% by session 63 and 39.3% by session 120 (30.4% and 44.7% on pt-v20 before its graded arm, box ptv20g3). It wins back 49% of its fall within 252 sessions of the low (row S1a, 2009: 62%) and rises 54.6% in those sessions (row S2, 2009: 69%), and every seed is out of contraction within 24 months (S1b).
 - `liquidity_crisis`, to March 2020's speed: book depth times 0.4 and the VIX times 3.5 for 25 sessions, credit +50 bp, earnings times 0.85. The index falls 19.8% in 21 sessions and 14.0% by 63, then recovers (10.0% and 14.8% before the graded arm).
-- `curve_shock` is new: the policy rate, both Treasury yields and the corporate yield up 200 bp on day 50. On `Universe.random(20, seed=101, bonds=True)` the 10-year index falls 15.4% on the day and the median stock 3.9% by day 120, measured before the graded arm.
+- `curve_shock` is new: the policy rate, both Treasury yields and the corporate yield up 200 bp on day 50. On `Universe.random(20, seed=101, bonds=True)` the 10-year index falls 15.4% on the day and the median stock 3.9% by day 120, measured before the graded arm. For stocks it is `rate_shock`, bit for bit, on pt-v22. A stock's discount rate is the corporate yield, or the policy rate without one, and both scenarios move those the same way. The extra 2-year and 10-year legs reach only the Treasury indices (`tests/test_curve_shock_equity.py`; the limits table in docs/REALISM.md).
 
 `geopolitical_conflict`, `oil_price_spike`, `policy_regime_shift` and
 `rate_shock` record effect sizes measured before pt-v20. `recession_2008`

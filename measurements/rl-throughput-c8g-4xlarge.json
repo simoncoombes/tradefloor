@@ -1,0 +1,430 @@
+{
+ "machine": "Linux aarch64",
+ "cpu": "0xd4f",
+ "cpus": 16,
+ "python": "3.12.16",
+ "tradefloor_source": {
+  "version": "0.12.0",
+  "file": "/home/ec2-user/out/venv/lib/python3.12/site-packages/tradefloor/__init__.py",
+  "installed": "from an index (a release)"
+ },
+ "results": [
+  {
+   "env_id": "Tradefloor/Trading-v0",
+   "kwargs": {},
+   "tradefloor": "0.12.0",
+   "machine": "Linux aarch64",
+   "cpus": 16,
+   "load_before": "0.4 0.1 0.0",
+   "new_market_seeds": [
+    4294967296,
+    4294967297,
+    4294967298,
+    4294967299,
+    4294967300
+   ],
+   "reset_new_market_s": 2.5303012319999993,
+   "reset_new_market_range_s": [
+    2.524647539,
+    2.6875691529999983
+   ],
+   "reset_pooled_s": 0.00021496600000148192,
+   "reset_pooled_range_s": [
+    0.00019084699999893928,
+    0.0003146769999986532
+   ],
+   "step_s": 0.0016459074866669236,
+   "vector": [
+    {
+     "mode": "sync",
+     "envs": 1,
+     "steps_per_env": 2000,
+     "steps_per_s": 581.1022903370132,
+     "steps_per_s_range": [
+      578.1932079530542,
+      583.5659568508929
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "sync",
+     "envs": 2,
+     "steps_per_env": 1000,
+     "steps_per_s": 587.5002412900212,
+     "steps_per_s_range": [
+      585.151730370321,
+      588.0308857612931
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "sync",
+     "envs": 4,
+     "steps_per_env": 500,
+     "steps_per_s": 582.2177098577164,
+     "steps_per_s_range": [
+      571.6531968357358,
+      595.2323840188026
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "sync",
+     "envs": 8,
+     "steps_per_env": 250,
+     "steps_per_s": 590.5920128088736,
+     "steps_per_s_range": [
+      587.042933603916,
+      591.9279769124307
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "sync",
+     "envs": 16,
+     "steps_per_env": 125,
+     "steps_per_s": 608.2773687866919,
+     "steps_per_s_range": [
+      602.7029819016025,
+      609.2418368979402
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "async",
+     "envs": 1,
+     "steps_per_env": 2000,
+     "steps_per_s": 549.3821820075119,
+     "steps_per_s_range": [
+      548.628910435059,
+      554.0788919057818
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "async",
+     "envs": 2,
+     "steps_per_env": 1000,
+     "steps_per_s": 1082.1634012497798,
+     "steps_per_s_range": [
+      1080.6423905057973,
+      1091.2285641420717
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "async",
+     "envs": 4,
+     "steps_per_env": 500,
+     "steps_per_s": 2110.281001831695,
+     "steps_per_s_range": [
+      2110.229848176482,
+      2119.8228712045643
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "async",
+     "envs": 8,
+     "steps_per_env": 250,
+     "steps_per_s": 4033.5114456695214,
+     "steps_per_s_range": [
+      4007.627187819839,
+      4036.9214249900283
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "async",
+     "envs": 16,
+     "steps_per_env": 125,
+     "steps_per_s": 6572.314757000164,
+     "steps_per_s_range": [
+      6472.90102186729,
+      6664.954017865758
+     ],
+     "reps": 3
+    }
+   ],
+   "load_after": "1.4 0.5 0.2"
+  },
+  {
+   "env_id": "Tradefloor/Portfolio-v0",
+   "kwargs": {},
+   "tradefloor": "0.12.0",
+   "machine": "Linux aarch64",
+   "cpus": 16,
+   "load_before": "1.4 0.5 0.2",
+   "new_market_seeds": [
+    4294967301,
+    4294967302,
+    4294967303,
+    4294967304,
+    4294967305
+   ],
+   "reset_new_market_s": 2.5329041230000087,
+   "reset_new_market_range_s": [
+    2.521283609000008,
+    3.383593133000005
+   ],
+   "reset_pooled_s": 0.00020175099999164559,
+   "reset_pooled_range_s": [
+    0.0001865950000023986,
+    0.00027678600000058395
+   ],
+   "step_s": 0.0015991458166661231,
+   "vector": [
+    {
+     "mode": "sync",
+     "envs": 1,
+     "steps_per_env": 2000,
+     "steps_per_s": 591.626795243405,
+     "steps_per_s_range": [
+      591.1206805549474,
+      591.7997235210534
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "sync",
+     "envs": 2,
+     "steps_per_env": 1000,
+     "steps_per_s": 604.8163726869434,
+     "steps_per_s_range": [
+      604.5507533778523,
+      605.4577765212489
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "sync",
+     "envs": 4,
+     "steps_per_env": 500,
+     "steps_per_s": 617.6136501302782,
+     "steps_per_s_range": [
+      616.6489550235808,
+      621.64411678846
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "sync",
+     "envs": 8,
+     "steps_per_env": 250,
+     "steps_per_s": 630.6752510750961,
+     "steps_per_s_range": [
+      629.5120551967801,
+      633.1544120958298
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "sync",
+     "envs": 16,
+     "steps_per_env": 125,
+     "steps_per_s": 637.3233855607981,
+     "steps_per_s_range": [
+      633.6294582019793,
+      637.6956899912483
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "async",
+     "envs": 1,
+     "steps_per_env": 2000,
+     "steps_per_s": 570.0116782539103,
+     "steps_per_s_range": [
+      561.9611899076691,
+      572.9506508465872
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "async",
+     "envs": 2,
+     "steps_per_env": 1000,
+     "steps_per_s": 1111.0024717344138,
+     "steps_per_s_range": [
+      1080.9189449921694,
+      1120.8636253336424
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "async",
+     "envs": 4,
+     "steps_per_env": 500,
+     "steps_per_s": 2189.522142069283,
+     "steps_per_s_range": [
+      2186.997916194454,
+      2193.8288771771117
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "async",
+     "envs": 8,
+     "steps_per_env": 250,
+     "steps_per_s": 4167.9593766338285,
+     "steps_per_s_range": [
+      4136.244681820737,
+      4192.746115271297
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "async",
+     "envs": 16,
+     "steps_per_env": 125,
+     "steps_per_s": 6590.8356315522215,
+     "steps_per_s_range": [
+      6554.157389202316,
+      6691.1426658036835
+     ],
+     "reps": 3
+    }
+   ],
+   "load_after": "1.7 0.7 0.3"
+  },
+  {
+   "env_id": "Tradefloor/SingleName-v0",
+   "kwargs": {},
+   "tradefloor": "0.12.0",
+   "machine": "Linux aarch64",
+   "cpus": 16,
+   "load_before": "1.7 0.7 0.3",
+   "new_market_seeds": [
+    4294967306,
+    4294967307,
+    4294967308,
+    4294967309,
+    4294967310
+   ],
+   "reset_new_market_s": 1.7477249179999887,
+   "reset_new_market_range_s": [
+    1.7443919359999995,
+    1.748969690999985
+   ],
+   "reset_pooled_s": 0.00021048299998938091,
+   "reset_pooled_range_s": [
+    0.00017788100001325802,
+    0.00030879199999844786
+   ],
+   "step_s": 0.0008620417366665833,
+   "vector": [
+    {
+     "mode": "sync",
+     "envs": 1,
+     "steps_per_env": 2000,
+     "steps_per_s": 1122.2143718027637,
+     "steps_per_s_range": [
+      1120.446709195402,
+      1122.455779154057
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "sync",
+     "envs": 2,
+     "steps_per_env": 1000,
+     "steps_per_s": 1132.869424210414,
+     "steps_per_s_range": [
+      1132.7415446714215,
+      1134.5037541149027
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "sync",
+     "envs": 4,
+     "steps_per_env": 500,
+     "steps_per_s": 1142.530075016267,
+     "steps_per_s_range": [
+      1139.268038399692,
+      1142.7700990382154
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "sync",
+     "envs": 8,
+     "steps_per_env": 250,
+     "steps_per_s": 1147.8581496090994,
+     "steps_per_s_range": [
+      1146.6050619616417,
+      1149.6907826736524
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "sync",
+     "envs": 16,
+     "steps_per_env": 125,
+     "steps_per_s": 1163.1113505680883,
+     "steps_per_s_range": [
+      1160.708088413987,
+      1165.699404369038
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "async",
+     "envs": 1,
+     "steps_per_env": 2000,
+     "steps_per_s": 1010.5365579923459,
+     "steps_per_s_range": [
+      1010.30626861689,
+      1016.6184343318026
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "async",
+     "envs": 2,
+     "steps_per_env": 1000,
+     "steps_per_s": 1972.7118303659215,
+     "steps_per_s_range": [
+      1971.3233018631004,
+      1979.2887423924822
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "async",
+     "envs": 4,
+     "steps_per_env": 500,
+     "steps_per_s": 3834.611238619103,
+     "steps_per_s_range": [
+      3776.255616132454,
+      3843.783074672126
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "async",
+     "envs": 8,
+     "steps_per_env": 250,
+     "steps_per_s": 7219.445637467288,
+     "steps_per_s_range": [
+      7168.314926898985,
+      7222.077112637523
+     ],
+     "reps": 3
+    },
+    {
+     "mode": "async",
+     "envs": 16,
+     "steps_per_env": 125,
+     "steps_per_s": 10947.052021289082,
+     "steps_per_s_range": [
+      10916.973599198462,
+      10948.67480771132
+     ],
+     "reps": 3
+    }
+   ],
+   "load_after": "1.3 0.8 0.3"
+  }
+ ]
+}

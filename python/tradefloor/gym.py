@@ -209,6 +209,8 @@ class TradingEnv(_Base):
         render_mode: str | None = None,
         margin_interest: bool = False,
         scenarios: Any = None,
+        commission_bps: float = 0.0,
+        borrow_bps: float = 0.0,
     ) -> None:
         _require(_np, "numpy")
 
@@ -262,6 +264,14 @@ class TradingEnv(_Base):
         #: charged it, so its episodes stay as they were; on for every
         #: registered id.
         self.margin_interest = bool(margin_interest)
+        #: The portfolio's fee schedule (`Portfolio`): a commission in basis
+        #: points of each fill's notional, and a stock-borrow fee in basis
+        #: points a year on shorts, charged before each close. Both 0 by
+        #: default, and on every registered id, so an episode is the one it
+        #: always was. Checked here, before any market is built.
+        Portfolio(commission_bps=commission_bps, borrow_bps=borrow_bps)
+        self.commission_bps = float(commission_bps)
+        self.borrow_bps = float(borrow_bps)
         #: The training markets, or None for a new market every episode.
         self.seeds = (None if seeds is None
                       else tuple(check_seed(int(s)) for s in seeds))
@@ -450,7 +460,9 @@ class TradingEnv(_Base):
 
         engine = self._build(episode_seed)
         portfolio = Portfolio(cash=self.starting_cash,
-                              max_leverage=self.max_leverage)
+                              max_leverage=self.max_leverage,
+                              commission_bps=self.commission_bps,
+                              borrow_bps=self.borrow_bps)
         self._engine, self._portfolio = engine, portfolio
         # Built once per episode, so `env.engine` is one object for the
         # episode and a new one after the next reset, as it always was.
@@ -499,8 +511,11 @@ class TradingEnv(_Base):
         if self._step % self.steps_per_day == 0:
             if self.margin_interest:
                 # Before the close, as the harness books it: the day's
-                # interest at the rate the day traded under.
+                # interest at the rate the day traded under (and the
+                # borrow fee, which `accrue` charges after it).
                 portfolio.accrue(engine)
+            elif self.borrow_bps:
+                portfolio.borrow_fee(engine)
             engine.close_market()
             # Variation margin and a margin call at the close; nothing without futures.
             portfolio.settle_close(engine)

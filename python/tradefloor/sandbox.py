@@ -868,7 +868,9 @@ def _portfolio_state(portfolio: Any) -> tuple:
             portfolio.margin_interest, portfolio.owner,
             len(portfolio.fills), positions, flow, portfolio._in_book,
             portfolio.dividends, len(portfolio.distributions),
-            portfolio.reinvest_dividends)
+            portfolio.reinvest_dividends,
+            getattr(portfolio, "commission_bps", 0.0), getattr(portfolio, "borrow_bps", 0.0),
+            tuple(sorted(getattr(portfolio, "fees", {}).items())))
 
 
 class TamperGuard:
