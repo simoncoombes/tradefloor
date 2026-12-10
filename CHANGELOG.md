@@ -3,7 +3,7 @@
 Trading costs: `Portfolio(commission_bps=, borrow_bps=)` charges a
 commission on fills and a borrow fee on shorts. The same arguments work on
 `tf.evaluate`, `tf.rank`, `World`, the gym env, `MarketEnv` and the MCP
-scoring tools. Both default to 0.
+scoring tools, and both default to 0.
 
 Results you can check: `record=` on `tf.evaluate` and `tf.rank` writes a
 scored manifest, and `ScoredManifest.reproduce()` re-runs it and stops at
