@@ -27,7 +27,8 @@ MOMENTUM = {"signal": {"kind": "momentum", "lookback_days": 1.0},
 #: before the run tools took a population, less `pretium_version`, which
 #: 0.10.0 dropped (#237).
 ISOLATED_PROVENANCE = {
-    "tradefloor_version", "model_preset",
+    # "kind" (always "synthetic") since the result-provenance label (P0-6).
+    "kind", "tradefloor_version", "model_preset",
     "model_fingerprint", "spec_version", "seed", "universe",
     "universe_fingerprint", "days", "steps_per_day",
 }

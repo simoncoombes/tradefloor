@@ -49,6 +49,7 @@ scorecard records all three. See :mod:`tradefloor.sandbox`.
 
 from __future__ import annotations
 
+import contextvars
 import math
 import statistics
 import struct
@@ -533,6 +534,15 @@ class Scorecard:
     read it: the share of steps that ended holding any position, and the
     mean multiple over the steps with a finite one.
 
+    The tail figures are read-only properties too, read off the same daily
+    returns and likewise not in :meth:`as_dict`, so no known answer moves:
+    ``sortino`` (as Sharpe, over the downside deviation),
+    ``expected_shortfall_pct`` (the mean loss on the worst 5% of days),
+    ``win_rate`` (the share of days that gained) and ``profit_factor`` (the
+    days' gains over their losses, in money). Win rate and profit factor are
+    by day, not by trade, and ignore how much risk a day took: report them
+    beside the return and the drawdown, never alone.
+
     Shares an agent did not order, handed over or taken by a single-name
     option's exercise or assignment, are holdings like any
     other: valued at the price in the equity curve and counted in the
@@ -563,7 +573,7 @@ class Scorecard:
                  "max_drawdown_pct", "ruined", "leverage_refusals",
                  "explanation_baseline", "partial_fills", "history_days",
                  "margin_interest", "exposure_curve", "dividends",
-                 "population_fingerprint")
+                 "population_fingerprint", "fee_schedule", "fees")
 
     #: Slots :meth:`as_dict` leaves out. ``exposure_curve`` is the input of
     #: two read-only properties and is read off the fills and the prices,
@@ -587,6 +597,8 @@ class Scorecard:
         exposure_curve: list[float] | None = None,
         dividends: float = 0.0,
         population_fingerprint: str = "",
+        fee_schedule: dict[str, float] | None = None,
+        fees: dict[str, float] | None = None,
     ) -> None:
         self.name = name
         self.pnl = pnl
@@ -665,6 +677,12 @@ class Scorecard:
         #: a levered score from such a run is not comparable to one that
         #: paid for its leverage.
         self.margin_interest = bool(margin_interest)
+        #: The fee schedule the run paid, ``commission_bps`` and
+        #: ``borrow_bps``, or {} for a run without fees (the default).
+        self.fee_schedule = dict(fee_schedule or {})
+        #: The fees paid, ``commission`` and ``borrow``, in cash; {} for a
+        #: run without a fee schedule. Already in ``pnl``.
+        self.fees = dict(fees or {})
         #: Gross exposure as a multiple of net worth after each step's
         #: session, in step order; infinite where net worth was at or below
         #: zero. Read by `time_in_market` and `avg_gross_exposure`.
@@ -708,6 +726,70 @@ class Scorecard:
             return None
         return statistics.fmean(daily) / sd * math.sqrt(252)
 
+    #: The share of days :attr:`expected_shortfall_pct` averages: the worst
+    #: 5%, at least one day.
+    SHORTFALL_TAIL = 0.05
+
+    @property
+    def sortino(self) -> float | None:
+        """Annualised Sortino ratio of the daily returns: their mean over
+        their downside deviation, times the square root of 252, with no
+        risk-free rate subtracted (as :attr:`sharpe`). The downside deviation
+        is the root mean square of ``min(r, 0)`` over every day, the form
+        ``tf.rl``'s episode score uses. None with fewer than two days, once
+        net worth went to zero, or with no losing day."""
+        daily = self._daily_returns()
+        if daily is None or len(daily) < 2:
+            return None
+        downside = math.sqrt(statistics.fmean(min(r, 0.0) ** 2 for r in daily))
+        if downside == 0.0:
+            return None
+        return statistics.fmean(daily) / downside * math.sqrt(252)
+
+    @property
+    def expected_shortfall_pct(self) -> float | None:
+        """The 5% expected shortfall of the daily returns, in percent, as a
+        loss: the mean of the worst ``ceil(0.05 x days)`` daily returns (at
+        least one), negated, so 2.0 means those days lost 2% on average and
+        a negative figure means even the worst days gained. Over a short
+        run it is the worst day or two, so read it with the run's length.
+        None with fewer than two days or once net worth went to zero."""
+        daily = self._daily_returns()
+        if daily is None or len(daily) < 2:
+            return None
+        k = max(1, math.ceil(self.SHORTFALL_TAIL * len(daily)))
+        return -statistics.fmean(sorted(daily)[:k]) * 100.0
+
+    @property
+    def win_rate(self) -> float | None:
+        """The share of days that gained, among the days net worth moved:
+        from 0 to 1, by day and not by trade (the card holds no round
+        trips). Weak evidence on its own, since it ignores how much each day
+        won or lost: read it beside :attr:`profit_factor`. None with no day
+        that moved, or once net worth went to zero."""
+        daily = self._daily_returns()
+        if daily is None:
+            return None
+        moved = [r for r in daily if r != 0.0]
+        if not moved:
+            return None
+        return sum(1 for r in moved if r > 0.0) / len(moved)
+
+    @property
+    def profit_factor(self) -> float | None:
+        """The day-on-day gains in net worth over the losses, both in money,
+        by day and not by trade: above 1 when the winning days made more
+        than the losing days lost. None with no losing day (the ratio has
+        no finite value), or once net worth went to zero."""
+        worth = [self.final_net_worth - self.pnl, *self.equity_curve]
+        if any(w <= 0 for w in worth):
+            return None
+        moves = [b - a for a, b in zip(worth, worth[1:])]
+        lost = -ordered_sum(m for m in moves if m < 0.0)
+        if lost == 0.0:
+            return None
+        return ordered_sum(m for m in moves if m > 0.0) / lost
+
     @property
     def time_in_market(self) -> float | None:
         """The share of steps that ended with any position open, from 0
@@ -744,12 +826,48 @@ class Scorecard:
         # properties and stay out with their input, so a traded known
         # answer hashes what it always did.
         # `dividends` likewise only when the model paid any, and
-        # `population_fingerprint` only on a populated run.
+        # `population_fingerprint` only on a populated run, and
+        # `fee_schedule` and `fees` only on a run that set a fee.
         return {slot: getattr(self, slot) for slot in self.__slots__
                 if (slot != "history_days" or self.history_days)
                 and (slot != "dividends" or self.dividends)
                 and (slot != "population_fingerprint" or self.population_fingerprint)
+                and (slot not in ("fee_schedule", "fees") or self.fee_schedule)
                 and slot not in self._NOT_IN_DICT}
+
+    @property
+    def provenance(self) -> dict[str, Any]:
+        """Where this result came from: :func:`tradefloor.result_provenance.label`.
+
+        Always ``kind: "synthetic"``, with the version, the preset (None for a
+        custom model), the fingerprints, the mode and the seed. A card with
+        trades carries the execution caveat. Not in :meth:`as_dict`, which is
+        what known answers hash; :meth:`to_record` adds it for export.
+        """
+        from . import result_provenance
+
+        return result_provenance.label(
+            model_fingerprint=self.model_fingerprint,
+            universe_fingerprint=self.universe_fingerprint,
+            seeds=[] if self.seed is None or self.seed < 0 else [self.seed],
+            population_fingerprint=self.population_fingerprint or "",
+            execution=bool(self.trades))
+
+    def to_record(self, verdict: Any = None) -> dict[str, Any]:
+        """:meth:`as_dict` plus ``provenance``, for anything written out.
+
+        ``verdict`` is an :func:`tradefloor.envelope.check` result for the
+        question this run answers. It is carried in ``provenance["envelope"]``
+        with its reasons verbatim; without one the envelope reads unchecked.
+        """
+        record = self.as_dict()
+        prov = self.provenance
+        if verdict is not None:
+            from . import result_provenance
+
+            prov["envelope"] = result_provenance.envelope_field(verdict)
+        record["provenance"] = prov
+        return record
 
     def __repr__(self) -> str:
         flags = "".join(
@@ -762,6 +880,9 @@ class Scorecard:
                                           not self.margin_interest)) if on)
         if self.history_days:
             flags += f", history_days={self.history_days}"
+        if self.fee_schedule:
+            flags += (f", fees={self.fee_schedule['commission_bps']:g}bp"
+                      f"+{self.fee_schedule['borrow_bps']:g}bp/yr borrow")
         # Counts, so an agent that failed on every step does not print like
         # one that chose to hold cash. The lines are in `errors` and
         # `partial_fills`.
@@ -889,6 +1010,9 @@ def evaluate(
     margin_interest: bool = True,
     reinvest_dividends: bool = True,
     population: Any = None,
+    record: Any = None,
+    commission_bps: float = 0.0,
+    borrow_bps: float = 0.0,
 ) -> dict[str, Scorecard]:
     """Run every agent against an identical market and score them.
 
@@ -971,6 +1095,15 @@ def evaluate(
     credited as cash. Nothing changes on a model without dividends. See
     :meth:`Portfolio.collect_dividends`.
 
+    ``commission_bps`` and ``borrow_bps`` are each portfolio's fee schedule
+    (:class:`Portfolio`): a commission in basis points of every fill's
+    notional, and a stock-borrow fee in basis points a year of the short
+    positions' value. Both are 0 by default, and at 0 the run and its card
+    are what they always were. A card from a run with fees carries
+    ``fee_schedule`` and ``fees`` (the cash paid, already in ``pnl``), and
+    its repr says so: a score that paid fees is not comparable to one that
+    didn't.
+
     One exception does end the run.
     :class:`~tradefloor.integrations.common.ReplayMiss` means a recording
     has no answer for this input, usually because the seed, the roster or
@@ -1008,6 +1141,10 @@ def evaluate(
     isolated run.
 
     Returns a scorecard per agent, keyed by name.
+    
+    ``record`` is a path: the call, everything it read and every scorecard it returned are written there as a
+    :class:`tradefloor.ScoredManifest`, which :meth:`~tradefloor.ScoredManifest.reproduce` re-runs and checks field by field
+    (docs/SCORED-MANIFEST.md). The return value is the same with or without it.
     """
     from .spec import StrategySpec
     from .population import check as _check_population
@@ -1036,7 +1173,8 @@ def evaluate(
     # zero), run before the untraded market rather than after it: that run
     # costs as much as one agent's, and a bad argument should not wait for it.
     Portfolio(cash=cash, max_leverage=max_leverage, cash_interest=cash_interest,
-              margin_interest=margin_interest)
+              margin_interest=margin_interest, commission_bps=commission_bps,
+              borrow_bps=borrow_bps)
     results: dict[str, Scorecard] = {}
 
     # The baseline market: the same seed with nobody trading. Every agent's
@@ -1062,8 +1200,14 @@ def evaluate(
                              ticks_per_step, hour, minute, day_of_week,
                              scenario, model, engine=template.fork(1)[0])
 
+    # record=: every hand-written agent runs inside a recording wrapper that passes each call through unchanged
+    # (tradefloor.recorded), so the scored manifest can replay its decisions with no agent code.
+    recorders: dict[str, Any] = {}
     for name, entry in agents.items():
         agent = entry.build() if isinstance(entry, StrategySpec) else entry
+        if record is not None and not isinstance(entry, StrategySpec):
+            from .recorded import _Recording
+            agent = recorders[name] = _Recording(agent)
         # Built agents carry their spec (build() attaches it), so the
         # fingerprint flows whether the caller passed the spec or the agent
         # it built. A hand-written agent has none, and its card says so.
@@ -1080,8 +1224,18 @@ def evaluate(
             engine=template.fork(1)[0], history=warmed._copy(),
             margin_interest=margin_interest,
             reinvest_dividends=bool(reinvest_dividends),
+            commission_bps=float(commission_bps), borrow_bps=float(borrow_bps),
         )
         _warn_if_every_step_failed(results[name], days * steps_per_day)
+    if record is not None:
+        from .scored import ScoredManifest
+        ScoredManifest.of_evaluate(agents, results, dict(
+            seed=seed, universe=universe, macro=macro, days=days, steps_per_day=steps_per_day, ticks_per_step=ticks_per_step,
+            cash=cash, max_leverage=max_leverage, start=start, scenario=scenario, model=model, cash_interest=cash_interest,
+            trusted_agents=trusted_agents, history_days=history_days, margin_interest=margin_interest,
+            reinvest_dividends=reinvest_dividends, population=population,
+            commission_bps=float(commission_bps), borrow_bps=float(borrow_bps)),
+            decisions={n: (r.header(), r.events) for n, r in recorders.items()}).write(record)
     return results
 
 
@@ -1250,6 +1404,14 @@ def _is_replay_miss(exc: BaseException) -> bool:
     return isinstance(exc, ReplayMiss)
 
 
+#: An opt-in observer of :func:`_evaluate_one`, for the run report's replay tier (tradefloor.report): None, the default, and the
+#: harness runs as it always has. When set, it is called after each day's close as ``observer("close", name, day, engine)``, and
+#: once at the end as ``observer("end", name, {...})`` with the fills, the roster, the untraded baseline's and the run's final
+#: prices and the impact. It is called outside the agent's guard and after the agent's step, and it only reads, so nothing it does
+#: can reach an agent or a card. Private: a context variable, not an argument, so no public signature changes.
+_OBSERVER: contextvars.ContextVar[Any] = contextvars.ContextVar("tradefloor_harness_observer", default=None)
+
+
 def _evaluate_one(name, agent, seed, universe, macro, days, steps_per_day,
                   ticks_per_step, cash, max_leverage, hour, minute,
                   day_of_week, baseline, scenario=None,
@@ -1257,14 +1419,17 @@ def _evaluate_one(name, agent, seed, universe, macro, days, steps_per_day,
                   model=None, cash_interest=False,
                   trusted=False, *, engine=None,
                   history: History | None = None,
-                  margin_interest=True, reinvest_dividends=True) -> Scorecard:
+                  margin_interest=True, reinvest_dividends=True,
+                  commission_bps=0.0, borrow_bps=0.0) -> Scorecard:
+    observer = _OBSERVER.get()
     if engine is None:
         engine = Engine(seed=seed, universe=universe, macro_state=macro,
                         model=model)
     portfolio = Portfolio(cash=cash, max_leverage=max_leverage,
                           cash_interest=cash_interest,
                           margin_interest=margin_interest,
-                          reinvest_dividends=reinvest_dividends)
+                          reinvest_dividends=reinvest_dividends,
+                          commission_bps=commission_bps, borrow_bps=borrow_bps)
     if history is None:
         history = History()
     tickers = engine.tickers
@@ -1444,6 +1609,8 @@ def _evaluate_one(name, agent, seed, universe, macro, days, steps_per_day,
         # Marked after the close, which on pt-v20 re-marks every name, so
         # the last value is the final net worth below.
         equity_curve.append(portfolio.net_worth(engine))
+        if observer is not None:
+            observer("close", name, day, engine)
         # Asked after the close, so the scored day is the whole day: a jump
         # at the close moves prices today, and until 0.8.5 the scorer read
         # the attribution before it, so `jump` could never be the answer.
@@ -1475,6 +1642,9 @@ def _evaluate_one(name, agent, seed, universe, macro, days, steps_per_day,
     # name it barely touched does not dominate a small move in the one it
     # traded all day.
     impact_bps = _impact_bps(portfolio, tickers, baseline, actual_prices)
+    if observer is not None:
+        observer("end", name, {"fills": [dict(f) for f in portfolio.fills], "tickers": list(tickers),
+                               "baseline": list(baseline), "actual": list(actual_prices), "impact_bps": impact_bps})
 
     accuracy = (
         sum(1 for claimed, actual in explanations if claimed == actual)
@@ -1528,6 +1698,11 @@ def _evaluate_one(name, agent, seed, universe, macro, days, steps_per_day,
         exposure_curve=exposure_curve,
         dividends=portfolio.dividends,
         population_fingerprint=engine.population_fingerprint or "",
+        fee_schedule=({"commission_bps": portfolio.commission_bps,
+                       "borrow_bps": portfolio.borrow_bps}
+                      if portfolio.commission_bps or portfolio.borrow_bps else None),
+        fees=(dict(portfolio.fees)
+              if portfolio.commission_bps or portfolio.borrow_bps else None),
     )
 
 

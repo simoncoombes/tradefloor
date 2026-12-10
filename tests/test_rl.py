@@ -147,9 +147,28 @@ def test_from_sb3_applies_a_copy_of_the_normalisers_statistics():
     assert np.allclose(seen[0], (obs - Stats.mean) / 2.0)
 
 
-def test_scoring_refuses_an_env_with_a_training_pool():
-    with pytest.raises(ValidationError, match="pool"):
+def test_scoring_refuses_a_pool_that_is_not_the_scored_seeds():
+    with pytest.raises(ValidationError, match="outside it"):
         rl.evaluate_policy(lambda obs: np.zeros(3), make(seeds=[1]), SEEDS[:1])
+    with pytest.raises(ValidationError, match="outside it"):
+        rl.evaluate_policy(lambda obs: np.zeros(3), make(seeds=SEEDS[:1]), SEEDS[:2])
+    # A training pool that happens to contain the scored seeds is refused too.
+    with pytest.raises(ValidationError, match="beyond the scored"):
+        rl.evaluate_policy(lambda obs: np.zeros(3), make(seeds=range(8)), [0, 1])
+
+
+@pytest.mark.parametrize("model", ["pt-v20", "pt-v22"])
+def test_a_pool_of_exactly_the_scored_seeds_scores_as_fresh_builds(model):
+    pooled = make(seeds=SEEDS, model=model)
+    fresh = make(model=model)
+    policies = {"equal weight": rl.equal_weight(fresh),
+                "random": rl.random_actions(fresh, seed=3)}
+    a = rl.compare(policies, pooled, SEEDS).to_dict()
+    policies = {"equal weight": rl.equal_weight(fresh),
+                "random": rl.random_actions(fresh, seed=3)}
+    b = rl.compare(policies, fresh, SEEDS).to_dict()
+    for name in ("equal weight", "random"):
+        assert a["results"][name]["episodes"] == b["results"][name]["episodes"]
 
 
 def test_scoring_leaves_the_envs_draws_where_they_were():
@@ -180,6 +199,32 @@ def test_the_throughput_script_measures_every_row():
     assert len(result["vector"]) == 4
     assert all(row["steps_per_s"] > 0 for row in result["vector"])
     assert "reset, pooled" in module.render(result)
+
+
+def test_the_throughput_script_times_each_id_and_names_the_package():
+    """Every id, repeated vector rows with their range, and where tradefloor came from."""
+    import importlib.util
+    import json
+    import pathlib
+
+    path = (pathlib.Path(__file__).resolve().parent.parent
+            / "examples" / "rl-gymnasium" / "throughput.py")
+    spec = importlib.util.spec_from_file_location("rl_throughput", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    res = module.measure_ids(("Tradefloor/Trading-v0", "Tradefloor/Portfolio-v0"), resets=1, steps=4,
+                             envs=(1, 2), modes=("sync",), reps=2, names=2, model="pt-v20", days=1)
+    assert [r["env_id"] for r in res["results"]] == ["Tradefloor/Trading-v0", "Tradefloor/Portfolio-v0"]
+    for r in res["results"]:
+        assert [row["envs"] for row in r["vector"]] == [1, 2]
+        for row in r["vector"]:
+            lo, hi = row["steps_per_s_range"]
+            assert row["reps"] == 2 and 0 < lo <= row["steps_per_s"] <= hi
+    assert res["tradefloor_source"]["version"] and res["tradefloor_source"]["installed"]
+    # each id's new-market resets are held-out seeds no other id met (a built market is reused within a process)
+    a, b = (set(r["new_market_seeds"]) for r in res["results"])
+    assert a and b and not a & b
+    json.dumps(res)                                   # the --json record is plain JSON
 
 
 # -- Stable-Baselines3, when installed ----------------------------------------
@@ -419,3 +464,33 @@ def test_the_validation_callback_refuses_a_bad_env_when_built():
     with pytest.raises(ValidationError, match="trains on"):
         model.learn(total_timesteps=16,
                     callback=rl.validation_callback(shared, rl.VALIDATION_SEEDS[:1]))
+
+
+def test_the_ppo_study_trains_saves_without_pickle_and_scores(tmp_path):
+    _sb3()
+    pytest.importorskip("safetensors")
+    import importlib.util
+    import pathlib
+
+    path = (pathlib.Path(__file__).resolve().parent.parent
+            / "examples" / "rl-gymnasium" / "study.py")
+    spec = importlib.util.spec_from_file_location("rl_study", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    small = {"names": 3, "days": 1, "model": "pt-v20"}
+    for seed in (0, 1):
+        run = module.train(seed, timesteps=32, train_seeds=range(2), out=tmp_path,
+                           env_kwargs=small, ppo_kwargs={"n_steps": 32, "batch_size": 16})
+        assert sorted(p.name for p in run.iterdir()) == [
+            "policy.safetensors", "train.json", "vecnormalize.json"]
+    result = module.score(eval_count=2, out=tmp_path, env_kwargs=small, write=False)
+    names = set(result["comparison"]["results"])
+    assert names == {"cash", "equal weight", "random", "PPO seed 0", "PPO seed 1"}
+    assert set(result["vs_equal_weight"]) >= {"PPO seed 0", "PPO seed 1"}
+    # Loading twice gives the same policy: the weights and statistics round-trip.
+    import gymnasium as gym
+    env = gym.make("Tradefloor/Portfolio-v0", **small)
+    obs, _ = env.reset(seed=5)
+    a, _ = module.load(tmp_path / "ppo-seed0", env)
+    b, _ = module.load(tmp_path / "ppo-seed0", env)
+    assert a.act(obs).tobytes() == b.act(obs).tobytes()

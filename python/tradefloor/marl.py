@@ -89,7 +89,8 @@ class MarketEnv(_Base):
                  cash: float = 1_000_000.0, max_leverage: float | None = 2.0,
                  margin_interest: bool = True, model: Any = DEFAULT_MODEL,
                  start: tuple[int, int, int] = (9, 30, 3),
-                 render_mode: str | None = None) -> None:
+                 render_mode: str | None = None,
+                 commission_bps: float = 0.0, borrow_bps: float = 0.0) -> None:
         _require(_np, "numpy")
         from .gym import _gym
         _require(_gym, "gymnasium")
@@ -114,6 +115,12 @@ class MarketEnv(_Base):
         self.starting_cash = float(cash)
         self.max_leverage = max_leverage
         self.margin_interest = bool(margin_interest)
+        #: Every account's fee schedule (`Portfolio`): a commission in basis
+        #: points of each fill's notional and a stock-borrow fee in basis
+        #: points a year on shorts. Both 0 by default. Checked here.
+        Portfolio(commission_bps=commission_bps, borrow_bps=borrow_bps)
+        self.commission_bps = float(commission_bps)
+        self.borrow_bps = float(borrow_bps)
         self.model = model
         self.start = start
         self.render_mode = render_mode
@@ -167,7 +174,9 @@ class MarketEnv(_Base):
         self.agents = list(self.possible_agents)
         self._books = {a: Portfolio(cash=self.starting_cash,
                                     max_leverage=self.max_leverage, owner=a,
-                                    margin_interest=self.margin_interest)
+                                    margin_interest=self.margin_interest,
+                                    commission_bps=self.commission_bps,
+                                    borrow_bps=self.borrow_bps)
                        for a in self.agents}
         self._step = 0
         open_day(engine)
@@ -238,7 +247,10 @@ class MarketEnv(_Base):
             books = [self._books[a] for a in self.possible_agents]
             if self.margin_interest:
                 for book in books:
-                    book.accrue(engine)
+                    book.accrue(engine)       # the borrow fee too, after the interest
+            elif self.borrow_bps:
+                for book in books:
+                    book.borrow_fee(engine)
             engine.close_market()
             for book in books:
                 book.settle_close(engine)

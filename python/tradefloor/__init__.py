@@ -27,6 +27,7 @@ from .sandbox import HiddenState, MarketView, PortfolioView, SandboxError
 from .replay import replay
 from . import edgar
 from . import envelope
+from . import result_provenance
 from .records import preset_record, available as preset_records
 from . import atlas
 from . import baselines
@@ -53,6 +54,7 @@ from . import explain
 from .explain import Explanation, Node
 from . import manifest
 from .manifest import DayLedger, RunManifest, Verification
+from .scored import ReproductionError, ScoredManifest
 from . import spec
 from .spec import SPEC_VERSION, StrategySpec
 from .scenario import Scenario, run_scenario
@@ -155,7 +157,7 @@ def _is_star_import(frame: Any) -> bool:
 __version__ = _core.__version__
 __all__ = [
     "atlas",
-    "envelope",
+    "envelope", "result_provenance",
     "preset_record",
     "preset_records",
     "ArrowStream", "Engine", "EngineBatch", "FairValue", "Fill", "GameRng", "Instrument", "Macro",
@@ -182,7 +184,7 @@ __all__ = [
     "explain", "Explanation", "Node",
     "Intervention", "Firing", "ScenarioValidationError", "interventions",
     "TARGETS", "UNSUPPORTED_TARGETS", "yaml_subset",
-    "manifest", "RunManifest", "DayLedger", "Verification",
+    "manifest", "RunManifest", "DayLedger", "Verification", "ScoredManifest", "ReproductionError",
     "fingerprint", "BATTERY_VERSION", "Battery", "Cell", "Fingerprint",
     "FingerprintComparison", "battery", "commit", "reveal", "sealed_battery",
     "fair_value",

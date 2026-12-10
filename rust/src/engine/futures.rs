@@ -1764,7 +1764,7 @@ impl Engine {
             if night.is_some() {
                 return Err(off("the night's path (night_bridge)", "night_session_steps"));
             }
-            self.futures = FuturesState::new(self.root_seed);
+            self.futures = FuturesState::new(self.futures_seed());
             return Ok(());
         }
         let (Some(words), Some(rng)) = (words, rng) else {
@@ -1775,7 +1775,7 @@ impl Engine {
         if night.is_some() && self.night_steps() == 0 {
             return Err(off("the night's path (night_bridge)", "night_session_steps"));
         }
-        let mut state = FuturesState::new(self.root_seed);
+        let mut state = FuturesState::new(self.futures_seed());
         state.set_words(words)?;
         state.rng = GameRng::restore(rng);
         state.book = book.unwrap_or_default();

@@ -509,7 +509,7 @@ class Ranking:
     __slots__ = ("records", "seeds", "unmeasurable", "universe_fingerprint",
                  "oracle", "reference_pnls", "model_fingerprint",
                  "capture_withheld", "tampered", "benchmark",
-                 "benchmark_note", "oracle_entered")
+                 "benchmark_note", "oracle_entered", "fee_schedule")
 
     def __init__(self, records: dict[str, AgentRecord], seeds: list[int],
                  unmeasurable: list[int], universe_fingerprint: str,
@@ -519,8 +519,14 @@ class Ranking:
                  tampered: dict[str, list[int]] | None = None,
                  benchmark: str | None = "buy_and_hold",
                  benchmark_note: str | None = None,
-                 oracle_entered: bool = True) -> None:
+                 oracle_entered: bool = True,
+                 fee_schedule: dict[str, float] | None = None) -> None:
         self.records = records
+        #: The fee schedule every evaluation paid (``commission_bps`` and
+        #: ``borrow_bps``), or {} for a ranking without fees, the default.
+        #: In :meth:`as_dict` only when set, so a ranking without fees is
+        #: the dict it always was.
+        self.fee_schedule = dict(fee_schedule or {})
         self.seeds = seeds
         #: What the reference earned on each seed, parallel to ``seeds``. This
         #: is the denominator, and it varies several-fold across seeds --
@@ -653,6 +659,7 @@ class Ranking:
                 "agents": {n: r.as_dict() for n, r in self.records.items()},
                 **({"tampered": {n: list(s) for n, s in self.tampered.items()}}
                    if self.tampered else {}),
+                **({"fee_schedule": dict(self.fee_schedule)} if self.fee_schedule else {}),
             }
         return {
             "seeds": list(self.seeds),
@@ -664,6 +671,7 @@ class Ranking:
             "agents": {n: r.as_dict() for n, r in self.records.items()},
             **({"tampered": {n: list(s) for n, s in self.tampered.items()}}
                if self.tampered else {}),
+            **({"fee_schedule": dict(self.fee_schedule)} if self.fee_schedule else {}),
         }
 
     def report(self) -> str:
@@ -998,6 +1006,9 @@ def rank(
     benchmark: str = "buy_and_hold",
     history_days: int = 0,
     margin_interest: bool = True,
+    record: Any = None,
+    commission_bps: float = 0.0,
+    borrow_bps: float = 0.0,
 ) -> Ranking:
     """Score agents on many seeds and rank them on the aggregate.
 
@@ -1048,13 +1059,24 @@ def rank(
     ``margin_interest=False`` lets it borrow for free, as rank did before
     0.8.5, and every scorecard under the ranking says so.
 
+    ``commission_bps`` and ``borrow_bps`` are the fee schedule every
+    :func:`tradefloor.evaluate` runs with (:class:`Portfolio`): a commission
+    on every fill's notional and a stock-borrow fee a year on shorts, both
+    in basis points. Both are 0 by default, and at 0 the ranking is what it
+    always was. With either set, every scorecard carries the schedule and
+    the fees paid, and so does :meth:`Ranking.as_dict` (``fee_schedule``).
+
     ```python
     ranking = tf.rank(lambda: reference_agents(seed=3), seeds=range(12),
                       universe=u, days=10)
     print(ranking.report())
     ranking.separation("momentum", "mean_reversion")
     ```
+    ``record`` is a path: the call, everything it read and ``Ranking.as_dict()`` are written there as a
+    :class:`tradefloor.ScoredManifest` (docs/SCORED-MANIFEST.md). A mapping of :class:`tradefloor.StrategySpec` is carried; a
+    ``make_agents`` factory is recorded by name, and reproducing needs it passed.
     """
+    record_path = record    # the record= argument: the body below reuses the name `record` for each AgentRecord
     from . import _checks
     from .baselines import capture_ratio, capture_withheld
     from .harness import evaluate
@@ -1063,6 +1085,11 @@ def rank(
     factory = _factory_or_refuse(make_agents)
     history_days = _checks.history_days(history_days)
     margin_interest = _checks.flag("margin_interest", margin_interest)
+    from .portfolio import Portfolio
+    # The fee rates' own checks, before any market runs.
+    Portfolio(commission_bps=commission_bps, borrow_bps=borrow_bps)
+    fees = ({"commission_bps": float(commission_bps), "borrow_bps": float(borrow_bps)}
+            if commission_bps or borrow_bps else {})
     seed_list = [check_seed(s) for s in _checks.seeds(seeds)]
     if not seed_list:
         raise ValidationError("no seeds given")
@@ -1080,7 +1107,7 @@ def rank(
         ticks_per_step=ticks_per_step, cash=cash, max_leverage=max_leverage,
         start=start, scenario=scenario, model=model,
         trusted_agents=trusted_agents, history_days=history_days,
-        margin_interest=margin_interest,
+        margin_interest=margin_interest, **fees,
     )
 
     # The first seed's agents are built here, before any worker starts, and
@@ -1201,6 +1228,15 @@ def rank(
     # Read off a scorecard rather than recomputed here, so the recorded
     # name is the one the evaluations actually ran under.
     model_fingerprint = next(iter(results[0][1].values())).model_fingerprint
-    return Ranking(records, seed_list, unmeasurable, fingerprint_of(roster),
-                   oracle, reference_pnls, model_fingerprint, withheld,
-                   tampered, benchmark_label, benchmark_note, oracle_entered)
+    ranking = Ranking(records, seed_list, unmeasurable, fingerprint_of(roster),
+                      oracle, reference_pnls, model_fingerprint, withheld,
+                      tampered, benchmark_label, benchmark_note, oracle_entered,
+                      fee_schedule=fees)
+    if record_path is not None:
+        from .scored import ScoredManifest
+        ScoredManifest.of_rank(make_agents, ranking, dict(
+            seeds=seed_list, universe=universe, macro=macro, days=days, steps_per_day=steps_per_day,
+            ticks_per_step=ticks_per_step, cash=cash, max_leverage=max_leverage, start=start, scenario=scenario,
+            oracle=oracle, workers=workers, model=model, trusted_agents=trusted_agents, benchmark=benchmark,
+            history_days=history_days, margin_interest=margin_interest, **fees)).write(record_path)
+    return ranking

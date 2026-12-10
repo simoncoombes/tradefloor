@@ -56,6 +56,8 @@ scores["mine"].impact_bps            # what its own footprint cost
 scores["mine"].strategy_fingerprint  # sha256, cite this
 scores["mine"].errors                # each step that raised or was refused
 scores["mine"].sharpe                # annualised, from the daily closes
+scores["mine"].sortino               # the same over the downside deviation
+scores["mine"].expected_shortfall_pct  # mean loss on the worst 5% of days
 scores["mine"].time_in_market        # share of steps holding a position
 ```
 
@@ -151,6 +153,8 @@ publishes its results on [tradefloor.dev](https://tradefloor.dev). Its
 - A result depends on its seed and its preset, so publish both with the
   version. The default preset is `pt-v22`, and
   [docs/REPRODUCIBILITY.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/REPRODUCIBILITY.md) says what replays exactly.
+  `Scorecard.to_record()` writes both in a `provenance` field that also
+  labels the result synthetic.
 
 ## Contributing
 

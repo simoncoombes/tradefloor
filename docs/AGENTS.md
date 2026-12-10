@@ -106,7 +106,9 @@ The framework adapters can send all four: an LLM's action with a
 to be checked at each step: at six steps a day an emulated stop filled a
 median 26.5 bp past its level, 9 bp at 5-minute steps, and 540 bp at the 90th
 percentile in the packaged recession. A trade costs the spread and its impact
-on the book. There are no commissions and no borrow fee on a short. Uninvested
+on the book. By default there are no commissions and no borrow fee on a short;
+`commission_bps=` and `borrow_bps=` on `tf.evaluate`, `tf.rank` and `World` set
+a fee schedule (docs/MODEL.md, "Cash and borrowing"). Uninvested
 cash earns nothing by default. A negative cash balance pays the policy rate
 before each close in `tf.evaluate`, `tf.rank` and `World`, which is below a
 broker's margin rate, so leverage up to the default `max_leverage=2.0` costs

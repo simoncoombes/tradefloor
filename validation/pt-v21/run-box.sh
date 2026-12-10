@@ -18,7 +18,10 @@
 #
 # Then compare WORKDIR/grade/criteria-c1-reg18.txt with
 # programme/results/ptv21/criteria-c1-reg18.txt here. The header lines name
-# the paths each run read, so they differ; the table should not.
+# the paths each run read, so they differ; the table should not. To compare
+# the verdict itself, run validation/compare_verdict.py on
+# programme/results/ptv21/verdict-pt-v21-c1.json and
+# WORKDIR/grade/verdict-pt-v21-c1.json (validation/REPLICATE.md, step 3).
 #
 # STAGE_ONLY=1 stops after step 1. The jobs ask for 90 workers in places, as
 # the boxes had 96 cores (an AWS c8g.24xlarge); the certification box took

@@ -388,6 +388,9 @@ def _provenance(preset: str | None = None, population: Any = None,
     """
     name = tf.model_preset()["name"] if preset is None else preset
     return {
+        # Always "synthetic": a result here is from the simulator, never a
+        # backtest, paper or live run (tf.result_provenance.KINDS).
+        "kind": "synthetic",
         "tradefloor_version": tf.__version__,
         "model_preset": name,
         "model_fingerprint": _preset_fingerprint(name),
@@ -749,7 +752,8 @@ def _caveats(*, days: int, n_seeds: int, signals: set[str],
              sector_concentrated: bool = False,
              macro_regime: bool = False,
              preset: str | None = None,
-             population: Any = None) -> list[str]:
+             population: Any = None,
+             execution: bool = False) -> list[str]:
     """The caveats this particular call earns.
 
     Computed, not selected from a list of stock warnings. Each branch below
@@ -771,6 +775,10 @@ def _caveats(*, days: int, n_seeds: int, signals: set[str],
         out.append(_preset_caveat(preset))
     if population is not None:
         out.append(_population_caveat(population))
+    # Rows that report trading cost (impact, turnover, partial fills) rest on
+    # structure not calibrated below 65 minutes (tf.result_provenance).
+    if execution:
+        out.append(tf.result_provenance.EXECUTION_CAVEAT)
 
     # The envelope decides the horizon question, so the answer cannot drift
     # from what the envelope page says.
@@ -1183,7 +1191,18 @@ def _scorecard_row(s: Any) -> dict[str, Any]:
         # dividends pays none and its rows are the rows they were.
         **({"dividends": round(s.dividends, 2)}
            if getattr(s, "dividends", 0.0) else {}),
+        # Only on a run with a fee schedule: what this entrant paid.
+        **({"fees": {k: round(v, 2) for k, v in s.fees.items()}}
+           if getattr(s, "fee_schedule", None) else {}),
     }
+
+
+def _fee_kwargs(commission_bps: float, borrow_bps: float) -> dict[str, float]:
+    """The fee keywords for `evaluate` and `rank`, or none at the default,
+    so a call without fees is the call it always was."""
+    if not (commission_bps or borrow_bps):
+        return {}
+    return {"commission_bps": float(commission_bps), "borrow_bps": float(borrow_bps)}
 
 
 # -- scenario timing -------------------------------------------------------
@@ -1363,6 +1382,13 @@ CashArg = Annotated[float, Field(description=(
 LeverageArg = Annotated[float | None, Field(description=(
     "Cap on gross exposure as a multiple of net worth. null removes the "
     "cap, and the result then warns that trading size alone can win."))]
+CommissionArg = Annotated[float, Field(ge=0, description=(
+    "Commission in basis points of every fill's traded notional, paid from "
+    "cash. 0, the default, charges nothing; a score that paid fees is not "
+    "comparable to one that didn't, and each row then says what it paid."))]
+BorrowArg = Annotated[float, Field(ge=0, description=(
+    "Stock-borrow fee in basis points a year on short positions' value, "
+    "charged a trading day at a time. 0, the default, charges nothing."))]
 BaselinesArg = Annotated[bool, Field(description=(
     f"Add the baseline agents ({', '.join(_baseline_names())}) to the same "
     f"market. On by default, because a return means little without "
@@ -1954,6 +1980,8 @@ def evaluate_strategies(
     include_baselines: BaselinesArg = True,
     preset: PresetArg = None,
     population: PopulationArg = None,
+    commission_bps: CommissionArg = 0.0,
+    borrow_bps: BorrowArg = 0.0,
 ) -> dict[str, Any]:
     """Run strategies on one market beside the baselines, and score each one.
 
@@ -2001,6 +2029,8 @@ def evaluate_strategies(
             trusted_agents=False, model=preset,
             # Omitted in isolated mode, so that call is the call it was.
             **({} if pop is None else {"population": pop}),
+            # Likewise the fee schedule: omitted at the default.
+            **_fee_kwargs(commission_bps, borrow_bps),
         )
     except tf.ValidationError as exc:
         return _fail(str(exc))
@@ -2012,6 +2042,8 @@ def evaluate_strategies(
         "ok": True,
         "scores": rows,
         "ranking_note": "Sorted by return on this ONE market draw.",
+        **({"fee_schedule": _fee_kwargs(commission_bps, borrow_bps)}
+           if commission_bps or borrow_bps else {}),
     }
     withheld = baselines.capture_withheld(scores)
     if include_baselines and withheld is not None:
@@ -2041,6 +2073,8 @@ def evaluate_strategies(
         days=days, n_seeds=1, signals=_signals_in(specs),
         max_leverage=max_leverage, universe_size=len(roster),
         sector_concentrated=concentrated, preset=preset, population=pop,
+        # The rows report impact and turnover: the execution caveat.
+        execution=any(s.trades for s in scores.values()),
     )
     result["provenance"] = _provenance(
         preset, pop,
@@ -2081,6 +2115,8 @@ def rank_strategies(
     max_leverage: LeverageArg = 2.0,
     preset: PresetArg = None,
     population: RankPopulationArg = None,
+    commission_bps: CommissionArg = 0.0,
+    borrow_bps: BorrowArg = 0.0,
 ) -> dict[str, Any]:
     """Score strategies across many seeds and rank them with paired tests.
 
@@ -2135,6 +2171,7 @@ def rank_strategies(
             make_agents, seeds=seeds, universe=roster, days=days,
             steps_per_day=steps_per_day, max_leverage=max_leverage,
             trusted_agents=False, model=preset,
+            **_fee_kwargs(commission_bps, borrow_bps),
         )
     except tf.ValidationError as exc:
         return _fail(str(exc))
@@ -2181,6 +2218,7 @@ def rank_strategies(
         "ok": True,
         "records": records,
         "seeds": list(ranking.seeds),
+        **({"fee_schedule": dict(ranking.fee_schedule)} if ranking.fee_schedule else {}),
         "paired_sign_tests": tests,
         "unmeasurable": list(ranking.unmeasurable),
         "report": ranking.report(),
@@ -2249,6 +2287,7 @@ def _ranking_against_buy_and_hold(ranking: Any, specs: dict[str, Any],
         "ok": True,
         "records": records,
         "seeds": list(ranking.seeds),
+        **({"fee_schedule": dict(ranking.fee_schedule)} if ranking.fee_schedule else {}),
         "paired_sign_tests": tests,
         "capture_withheld": ranking.capture_withheld,
         "report": ranking.report(),
