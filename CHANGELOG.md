@@ -1,12 +1,28 @@
-## Unreleased
+## 0.13.0
 
-`tradefloor.rl` scores on an env whose seeds pool is exactly the scored
-seeds, so several policies share one build of each market. No preset or
-known-answer digest moves. Every exported result now carries a `provenance`
-field that labels it synthetic and names its preset and seeds.
+Trading costs: `Portfolio(commission_bps=, borrow_bps=)` charges a
+commission on fills and a borrow fee on shorts. The same arguments work on
+`tf.evaluate`, `tf.rank`, `World`, the gym env, `MarketEnv` and the MCP
+scoring tools, and both default to 0.
+
+Results you can check: `record=` on `tf.evaluate` and `tf.rank` writes a
+scored manifest, and `ScoredManifest.reproduce()` re-runs it and stops at
+the first field that differs. A hand-written agent's decisions are
+recorded and replay without its code. `tradefloor report MANIFEST` writes
+a static HTML report. Every exported result carries a provenance label.
+
+Also new: `Engine.fork(count, reseed=k)` for different random futures from
+one state, four tail figures on `Scorecard`, and a kit for re-running a
+grade in `validation/REPLICATE.md`. The Claude adapter now works with
+anthropic below 1.0.
+
+No preset or known-answer digest moves. A run on 0.12.0 replays here bit
+for bit.
 
 <!-- release-note-ends -->
 
+- The Claude adapter's live request now gives the decision schema's string enums (`side`, `order_type`) `"type": "string"`. anthropic before 1.0 refused an enum with no type, and the `finrobot` extra pins `anthropic<1.0`, so with the `claude` and `finrobot` extras installed together every live Claude decision failed. The shared decision schema, the replay keys and the instructions digest are unchanged: only the request's copy is typed. The suite now runs `tests/test_claude_adapter.py` on anthropic below 1.0 as well.
+- `fed_liftoff_gap` is a new switch, 0.0 on every preset and left out of the model's digest, so no preset or known-answer digest moves. The lift-off rule raises the policy rate from the zero bound once unemployment is not more than 1.0 point over target. While the rate is at or under the bound, a nonzero `fed_liftoff_gap` (settable in [-3, 3]) replaces that 1.0; above the bound it changes nothing.
 - The run report's replay tier: `ScoredManifest.report()` re-runs the manifest with a read-only harness observer and, once `reproduce()` has matched every recorded field, adds each agent's exposure, transaction costs (per name, totalling the card's `impact_bps`) and price attribution (the twelve factors and each close's dominant driver). A manifest that can't replay gets the file tier with the reason; `replay=False` / `--no-replay` give the file tier alone. The observer is a private context variable, unset in every other run, so no known-answer digest moves.
 - `tf.evaluate(..., record=path)` now records each hand-written agent's decisions: every step's observation digest and what `act()` returned or raised, its refusal lines and its `explain()` answers, losslessly tagged (`tradefloor.recorded`). `ScoredManifest.reproduce()` replays them with no agent code, refusing at the step where the market diverges, so the manifest is `complete`. The recording wrapper passes every call through, so a run with `record=` gives the cards it gives without it, and no known-answer digest moves. A manifest of StrategySpecs alone is unchanged. See docs/SCORED-MANIFEST.md, "Amended 12-01".
 - `validation/REPLICATE.md` is a guide for a first outside re-run of a grade (pt-v21's): a one-second check with no install, the full re-run with `run-box.sh`, measured times and disk on a laptop, and how to report the result. `validation/compare_verdict.py` (standard library) compares a re-run's verdict with the published one. A verdict file records the paths and date of its run, so it can't match byte for byte. The script hashes the decision instead (what was graded, and each row's pass or fail), which must match exactly, and matches the values to a relative 1e-9. The page publishes pt-v20's and pt-v21's decision digests, and a test holds them to the committed verdicts.
