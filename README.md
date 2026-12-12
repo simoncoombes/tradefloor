@@ -183,6 +183,7 @@ it. In the text, say which model you used, for example:
   version = {0.13.0},
   year    = {2026},
   url     = {https://github.com/simoncoombes/tradefloor},
+  doi     = {10.5281/zenodo.23091410},
   note    = {Model preset pt-v22}
 }
 ```
