@@ -72,9 +72,9 @@ from .facts import (CERTIFIED_HORIZON_DAYS, REAL_MARKETS, SEED_SD,
 
 #: The preset these measurements describe.
 #:
-#: pt-v21, the default from 0.10.0. CERTIFIED, MEASURED_504,
+#: pt-v22, the default from 0.11.0. CERTIFIED, MEASURED_504,
 #: CERTIFIED_LEVEL and CERTIFIED_CRISIS are written from
-#: `presets/pt-v21.json` by `tools/presets/envelope_tables.py`; the typed
+#: `presets/pt-v22.json` by `tools/presets/envelope_tables.py`; the typed
 #: constants below (DECAY_252, DECAY_SLOPE, MEMORY_VALID_TO_LAG, the
 #: structural rows, ROSTER_MEASUREMENT) and the GAPS prose were measured on
 #: pt-v21 on 2026-10-05.
@@ -84,13 +84,13 @@ PRESET = "pt-v22"
 #: Not a soft preference, and not a band count either. What holds the
 #: horizon here is that `CERTIFIED` was MEASURED here, on thirty seeds and
 #: two held-out axes. The 504-day table beside it (`MEASURED_504`) is
-#: measured and not certified. At this default, pt-v21, one row is
+#: measured and not certified. At this default, pt-v22, one row is
 #: outside it on the 2015-2025 decade bands (`BANDS_504`):
-#: `excess_kurtosis`, 6.6373 against a floor of 7.1 (pt-v19:
-#: `sector_excess_corr`, 0.0906 against a floor of 0.11). On the ruled
+#: `excess_kurtosis`, 6.8414 against a floor of 7.1 (pt-v21: 6.6373;
+#: pt-v19: `sector_excess_corr`, 0.0906 against a floor of 0.11). On the ruled
 #: bands `score` grades with by default, no row is out at 504 days.
 #: `corr_persistence_acf1` was unreadable there until 2026-10-06 and reads
-#: 0.3411 against -0.38 to 0.88.
+#: 0.3458 against -0.38 to 0.88 (pt-v21: 0.3411).
 #:
 #: The old reason -- that the thinnest 504-day row cleared its ceiling by
 #: only 0.11 -- no longer applies: `annualised_vol_pct` read 33.89 under
@@ -711,8 +711,8 @@ MEASURED_504: dict[str, float | None] = {
 
 #: |return| autocorrelation at the certified horizon, against real markets.
 #:
-#: MEASURED 2026-10-05 on pt-v21, the default from 0.10.0, on the 0.10.0
-#: engine, with the same `decay.py` and protocol as the pt-v20 run below:
+#: MEASURED 2026-10-05 on pt-v21, the default from 0.10.0 to 0.10.2, on the
+#: 0.10.0 engine, with the same `decay.py` and protocol as the pt-v20 run below:
 #: the roster held at `Universe.random(40, seed=111)`, seeds 101 to 130, 252
 #: days, each lag the median across names and then across seeds. pt-v20 ran
 #: beside it on the same build and reproduces its curve below to four
@@ -930,8 +930,8 @@ ROSTER_SHAPES: dict[str, dict[str, int]] = {
 #: `check` accepts a concentrated roster only for a question on the preset
 #: named here. The preset is `check`'s `preset` argument, `PRESET` when it
 #: is not passed, so a new default loses the grant until it is measured
-#: again. The default was pt-v20 from 0.8.5 and is pt-v21 from 0.10.0, and
-#: the mixes are pt-v19's, so
+#: again. The default was pt-v20 from 0.8.5 and pt-v21 from 0.10.0, and is
+#: pt-v22 from 0.11.0. The mixes are pt-v19's, so
 #: a caller whose run names pt-v19 keeps the grant and every other caller
 #: is refused. The same run on pt-v20 is kept as
 #: `measurements/roster-shapes-pt-v20.json` and grants nothing: two mixes
@@ -1358,7 +1358,8 @@ GAPS: tuple[Gap, ...] = (
             "names pt-v19 as its preset (`preset=\"pt-v19\"`), the horizon "
             "is 504 days or less, and every named statistic is a shape row "
             "that mix held at that horizon (`ROSTER_SHAPE_ROWS`). The "
-            "default has been pt-v21 since 0.10.0. The same run on pt-v21 "
+            "default has been pt-v22 since 0.11.0 and was pt-v21 from 0.10.0 "
+            "to 0.10.2. The same run on pt-v21 "
             "(measurements/roster-shapes-pt-v21.json) held every shape row "
             "the bands could grade at 252 days for all four mixes, but at "
             "504 days the technology-heavy and all-technology mixes read "
@@ -1389,8 +1390,8 @@ GAPS: tuple[Gap, ...] = (
         ),
         forbids=(
             "citing the certification for a concentrated roster on a level "
-            "or crisis row, past 504 days, on any preset but pt-v19 (pt-v20 "
-            "and the default, pt-v21, included), or for a sector mix other "
+            "or crisis row, past 504 days, on any preset but pt-v19 (pt-v20, "
+            "pt-v21 and the default, pt-v22, included), or for a sector mix other "
             "than the "
             "four measured"
         ),
@@ -2117,8 +2118,8 @@ def check(
     `preset` names the preset the question's run uses, and defaults to
     `PRESET`, the shipped default this module describes. It decides one
     thing: the roster mixes were measured on pt-v19 only, so a concentrated
-    roster is refused on any other preset, pt-v20 and the default, pt-v21,
-    included.
+    roster is refused on any other preset, pt-v20, pt-v21 and the default,
+    pt-v22, included.
     Every other table here describes `PRESET` whatever is passed, and a
     verdict on another preset says so in a warning. An unknown name raises.
 

@@ -55,7 +55,7 @@ the nudge reaches every name's volatility two closes later.
 finds it is not a rounding error. It reaches b through names a
 never touched, so ``matrix[a][b]`` is non-zero even when nothing a traded
 is anything b traded or held, and it grows with the horizon because the
-reaction has to cross two closes. On pt-v20 and pt-v21, the default, part
+reaction has to cross two closes. On pt-v20, pt-v21 and pt-v22, the default, part
 of it arrives at the first close: the close's macro step reads the session's
 index return (the VIX, the 10-year's flight to quality, the corporate
 yield that follows it) and ``macro_publication_repricing`` re-marks every
@@ -81,7 +81,7 @@ and answers as though it did not, and there is no such arm.
 None of the three is the order book. On every preset through pt-v19 agents
 in a cohort take no levels from each other, because
 :meth:`Portfolio.execute` reads the ladder and removes nothing. Under a
-model with ``book_shared`` on, as pt-v20 and pt-v21 (the default) have it,
+model with ``book_shared`` on, as pt-v20, pt-v21 and pt-v22 (the default) have it,
 they do, and an agent later in a step's arrival order meets the book an
 earlier one left. That order is label order at ``book_arrival_shuffle``
 0.0, so ``levels`` then runs mostly from the earlier label to the later
