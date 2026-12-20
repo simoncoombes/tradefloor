@@ -1,0 +1,113 @@
+# Repository traffic, kept past GitHub's 14 days.
+#
+# GitHub reports views, clones, referrers and popular paths for the last 14
+# days only, and drops each day as it ages out. This workflow fetches all
+# four once a day and folds them into JSON on the `traffic-data` branch,
+# where the history keeps growing. `tools/ci/traffic.py` does the merge and
+# its docstring describes the files.
+#
+# The traffic endpoints need the Administration (read) repository
+# permission. GITHUB_TOKEN cannot be granted it, so the fetch uses a
+# fine-grained personal access token held in the TRAFFIC_TOKEN secret,
+# scoped to this repository with Administration: read and nothing else.
+# Without that secret the job fails at its first step and names it.
+#
+# The data lives on its own branch so that a daily commit touches neither
+# `main` nor `dev`. A push made with GITHUB_TOKEN starts no workflow, so the
+# determinism gate and the suite never run for it.
+#
+# A scheduled workflow runs from the default branch only, so the schedule
+# starts once this file is on `main`.
+
+name: traffic
+
+on:
+  schedule:
+    # 05:41 UTC, ahead of the morning in the Americas. GitHub can start a
+    # scheduled run late under load, and a late run loses nothing, because
+    # every fetch covers the whole 14 days.
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+
+# The token every job gets. `contents: write` is for the one push to
+# `traffic-data`. Both protected branches refuse a direct push, and the job
+# pushes to no other ref.
+permissions:
+  contents: write
+
+concurrency:
+  group: traffic
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    name: archive traffic
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BRANCH: traffic-data
+    steps:
+      - name: Check the token secret
+        env:
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+        shell: bash
+        run: |
+          if [ -z "$TRAFFIC_TOKEN" ]; then
+            echo "::error title=TRAFFIC_TOKEN missing::Add a repository secret named TRAFFIC_TOKEN holding a fine-grained token with Administration: read on this repository."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Fetch the four traffic reports
+        env:
+          GH_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/raw"
+          base="repos/$GITHUB_REPOSITORY/traffic"
+          fetch() {
+            if ! gh api -H "Accept: application/vnd.github+json" \
+                 "$base/$2" > "$RUNNER_TEMP/raw/$1.json"; then
+              echo "::error title=Traffic fetch failed::GET $base/$2 was refused. The TRAFFIC_TOKEN secret needs Administration: read on $GITHUB_REPOSITORY and must not have expired."
+              exit 1
+            fi
+          }
+          fetch views "views?per=day"
+          fetch clones "clones?per=day"
+          fetch referrers "popular/referrers"
+          fetch paths "popular/paths"
+
+      - name: Check out the data branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            git fetch --depth 1 origin "$BRANCH:refs/remotes/origin/$BRANCH"
+            git worktree add -B "$BRANCH" "$RUNNER_TEMP/data" "origin/$BRANCH"
+          else
+            # The first run starts the branch with no history from `main`.
+            git worktree add --orphan -b "$BRANCH" "$RUNNER_TEMP/data"
+          fi
+
+      - name: Merge the fetch into the history
+        shell: bash
+        run: python3 tools/ci/traffic.py "$RUNNER_TEMP/raw" "$RUNNER_TEMP/data"
+
+      - name: Commit and push
+        shell: bash
+        working-directory: ${{ runner.temp }}/data
+        run: |
+          set -euo pipefail
+          git add -A traffic
+          if git diff --cached --quiet; then
+            echo "no change since the last run"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898237+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Traffic for $(date -u +%Y-%m-%d)"
+          git push origin "HEAD:refs/heads/$BRANCH"
