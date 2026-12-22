@@ -1,5 +1,7 @@
 # tradefloor
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-simoncoombes-tradefloor-fc3ba646/badge.svg)](https://www.tensorblock.co/mcp/servers/github-simoncoombes-tradefloor-fc3ba646)
+
 tradefloor is a reproducible evaluation environment for financial AI agents.
 It is a deterministic market simulator with a Rust core and a Python API.
 
