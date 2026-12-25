@@ -201,7 +201,7 @@ DECISION_SCHEMA_VERSION = "3"
 #:
 #: Version 2 (0.10.0) adds two keys to each asset, `dividend` on a model
 #: that pays dividends and `next_earnings_in_sessions` on one that runs the
-#: earnings calendar. pt-v21, the default from 0.10.0, does both. On every
+#: earnings calendar. pt-v21, the default from 0.10.0 to 0.10.2, does both. On every
 #: other model the payload is version 1's to the byte, so a version-1
 #: recording still replays there (`REPLAYABLE_SCHEMA_VERSIONS`).
 #:

@@ -1,13 +1,11 @@
 # Citation metadata for tradefloor, in Citation File Format 1.2.0.
 # https://citation-file-format.github.io/
 #
-# NO DOI YET. A DOI is deliberately absent rather than invented. `.zenodo.json`
-# beside this file is ready for Zenodo's GitHub integration, which mints one
-# DOI per GitHub release and one concept DOI for the project as a whole. The
-# owner switches that integration on (RELEASING.md, "DOI (Zenodo)"). When the
-# first DOI exists, add the concept DOI here as `doi:`, and keep
-# `.zenodo.json` and this file saying the same thing: Zenodo reads
-# `.zenodo.json` first.
+# `doi:` is the concept DOI. It stands for every version and resolves to the
+# newest. Zenodo's GitHub integration (RELEASING.md "DOI (Zenodo)") also
+# mints a version DOI for each GitHub release and shows it on that release's
+# Zenodo record. No version DOI is written here. Zenodo reads `.zenodo.json`
+# beside this file first: keep the two saying the same thing.
 #
 # `version:` tracks the `version` field in pyproject.toml, and
 # `date-released:` is the day that version was tagged. Both move together at
@@ -41,6 +39,7 @@ date-released: "2026-12-09"
 license:
   - MIT
   - Apache-2.0
+doi: 10.5281/zenodo.23091410
 repository-code: "https://github.com/simoncoombes/tradefloor"
 url: "https://tradefloor.dev/"
 keywords:

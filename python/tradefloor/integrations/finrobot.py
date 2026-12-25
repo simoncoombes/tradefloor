@@ -82,7 +82,7 @@ There are two separate claims here, one about ``fair_value`` and one about
 ``fair_value`` reconstructs exactly. It is a pure function of six inputs,
 four supplied and two observable. On pt-v19 and every preset before it,
 that public function is the engine's anchor. From pt-v20 on, including
-pt-v21 (the default since 0.10.0), it is not, because the engine's fair
+pt-v22 (the default since 0.11.0), it is not, because the engine's fair
 value carries a level of its own: the part of each name's opening premium
 the published fundamentals do not explain, news that moves value for good,
 and an earnings cycle. The published fundamentals are then a noisy read of

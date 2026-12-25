@@ -171,7 +171,7 @@ BASELINE = "pt-v1"
 #: OUT_OF_SCOPE and three left POST_BASELINE for entries below, and
 #: `market_vol_vix_excursion` went the other way, back to pt-v1's 0.0.
 #:
-#: pt-v21, the default from 0.10.0, joined on 2026-10-05 with an entry for
+#: pt-v21, the default from 0.10.0 to 0.10.2, joined on 2026-10-05 with an entry for
 #: each of the dials it moves off pt-v1.
 #:
 #: pt-v22 joined on 2026-10-27, before its grade, with an entry for each of
@@ -4944,7 +4944,7 @@ DIAL_PROVENANCE: dict[str, dict[str, Any]] = {
             "priced under 5 times earnings",
     },
 
-    # pt-v21, the default from 0.10.0. Each dial below was out of scope
+    # pt-v21, the default from 0.10.0 to 0.10.2. Each dial below was out of scope
     # (inert at its pt-v1 value on every earlier preset) until pt-v21
     # moved it; `inert_through_pt_v20` keeps the reason it was.
     "book_arrival_shuffle": {

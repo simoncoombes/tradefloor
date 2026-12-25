@@ -17,23 +17,26 @@ band is the same defect as an unreproducible figure, one level up.
 
 ## The headline
 
-**At 252 days pt-v21, the default preset from 0.10.0, holds all fourteen shape
+**At 252 days pt-v22, the default preset from 0.11.0, holds all fourteen shape
 statistics in band on the ruled bands `envelope.score` grades with, and all
-fourteen at 504 days.** `corr_persistence_acf1` reads 0.3411 at 504 days
+fourteen at 504 days.** `corr_persistence_acf1` reads 0.3458 at 504 days
 against a ruled band of -0.38 to 0.88; that row was unreadable at 504 until
 2026-10-06, when its two-year band was carried into the ruled table. The
 one-year table's four index rows are in as well, so it is 19 of 19 on the
 ruled bands. Two of them are read over the 360 seeds of `LEVEL_POOL`, as
-the long-run grade reads its D1: `index_tail_dn3_pct` at 0.983 percent of
-days against a ruled band of 0.64 to 2.34, and `index_drift_pct` at 7.00
+the long-run grade reads its D1: `index_tail_dn3_pct` at 1.245 percent of
+days against a ruled band of 0.64 to 2.34, and `index_drift_pct` at 7.33
 against 1.1 to 10.3. On the 2015-2025 decade bands of `REAL_MARKETS` every
-shape row is in at 252 days, and at 504 days `excess_kurtosis` is out, 6.64
+shape row is in at 252 days, and at 504 days `excess_kurtosis` is out, 6.84
 against a floor of 7.1.
 The structural row `vix_ar1_debiased` is a gap: 0.956 against the tape's
 0.930, refused at 252 days and on held-out seeds.
-The committed record `python/tradefloor/presets/pt-v21.json` is what says so
+The committed record `python/tradefloor/presets/pt-v22.json` is what says so
 and `tests/test_preset_records.py` holds `envelope.CERTIFIED` and
-`MEASURED_504` to it. From 0.8.5 to 0.9.1 this headline named pt-v20. It
+`MEASURED_504` to it. From 0.10.0 through 0.13.0 this headline named
+pt-v21, the default from 0.10.0 to 0.10.2, which reads 0.3411, 0.983 and
+7.00 in the same places and 6.64 for `excess_kurtosis` at 504 days. From
+0.8.5 to 0.9.1 it named pt-v20. It
 named pt-v19 until 0.8.5, whose
 `sector_excess_corr` was out on the decade bands at both horizons, 0.0904
 at 252 days and 0.0906 at 504. It named pt-v16's record and read "all
