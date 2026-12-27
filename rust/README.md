@@ -1,8 +1,8 @@
 # tradefloor
 
-The Rust core of [tradefloor](https://github.com/simoncoombes/tradefloor), a
-reproducible evaluation environment for financial AI agents. The crate is a
-deterministic market simulator with a real limit order book.
+The Rust core of [tradefloor](https://github.com/simoncoombes/tradefloor), an
+open-source market simulator for testing AI trading agents. The crate is a
+deterministic simulator with a real limit order book.
 
 A seed and a starting state run forward into prices, an order book with
 depth, fills, volume, macro state and a full order log. The same seed

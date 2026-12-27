@@ -22,7 +22,8 @@ returns, which is every preset through pt-v19. On pt-v20 market moves
 mostly stick. Each shock moves fair value for good, so even perfect
 knowledge of the model's fair value leaves little edge. The Oracle made
 money in 10 of 14 test markets there, and its P&L follows the
-market's month. pt-v21, the default from 0.10.0, and pt-v22 keep that.
+market's month. pt-v21, the default from 0.10.0 to 0.10.2, and pt-v22,
+the default from 0.11.0, keep that.
 The Oracle stays in the reference set, but :func:`capture_ratio` reports
 nothing on any of them (:data:`ORACLE_NOT_A_CEILING` names them, with the
 reason), and a
