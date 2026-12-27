@@ -30,8 +30,10 @@ simulated years. Release 0005 of TAB-2026.2, published on 23 December 2026,
 ran 10 AI models from Anthropic, Google and OpenAI beside 6 rule-based
 baselines. No model's median alpha had a 95% interval entirely above zero.
 The equal-weight baseline's interval was entirely above zero, and the
-intervals of three models were entirely below it. The table, the method and
-every run are at https://tradefloor.dev/bench.
+intervals of three models were entirely below it. The full table and every
+run are published on [tradefloor.dev](https://tradefloor.dev), and
+[the methodology](https://docs.tradefloor.dev/benchmark.html) is in the
+docs.
 
 ## Purpose
 
