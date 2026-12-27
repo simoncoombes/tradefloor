@@ -25,6 +25,9 @@ a parameter -- swap it for your own and nothing else in the experiment moves.
 Nine notebooks and four scripts, numbered in reading order. The committed
 notebooks carry their output, so you can read them without running anything.
 Start at 00 if you have not used tradefloor before.
+Notebooks 00 to 06 also run in Google Colab, where their first cell
+installs the package. Open one at a URL of the form
+`https://colab.research.google.com/github/simoncoombes/tradefloor/blob/main/examples/01-first-simulation.ipynb`.
 
 | | what it covers |
 |---|---|

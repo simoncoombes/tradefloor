@@ -119,8 +119,8 @@ whole footprint reaches the market once, as the merged ``fills`` of that
 step's session, on its first tick, so an agent meets another's trading from
 the next step on and never inside the step it happened.
 
-Under a model with ``book_shared`` on (``Engine.book_live``), which pt-v20
-and the default pt-v21 both have, each portfolio's orders execute in the
+Under a model with ``book_shared`` on (``Engine.book_live``), which pt-v20,
+pt-v21 and the default pt-v22 all have, each portfolio's orders execute in the
 engine's book under the portfolio's label (its ``owner``). Arrival order then
 matters. The second agent meets the book the first left, pays for the levels
 the first took, and can hit the first's resting limit order. Each agent's

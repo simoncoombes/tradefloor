@@ -4,8 +4,8 @@ build-backend = "maturin"
 
 [project]
 name = "tradefloor"
-version = "0.13.0"
-description = "A reproducible evaluation environment for financial AI agents."
+version = "0.13.1"
+description = "An open-source market simulator for testing AI trading agents."
 readme = "README.md"
 requires-python = ">=3.11"
 # Dual-licensed, the Rust-ecosystem norm. See LICENSE-APACHE and LICENSE-MIT
@@ -20,7 +20,7 @@ license = "MIT OR Apache-2.0"
 # 0.1.0 published five wheels and no source distribution.
 license-files = ["LICENSE-APACHE", "LICENSE-MIT", "NOTICE"]
 authors = [{ name = "Simon Coombes" }]
-keywords = ["simulation", "finance", "market", "orderbook", "deterministic", "backtesting"]
+keywords = ["simulation", "finance", "market", "orderbook", "deterministic", "backtesting", "trading", "llm", "ai-agents", "benchmark", "reinforcement-learning"]
 # The Python versions are the ones CI runs: 3.11 in every job, 3.12 and 3.13
 # in the `versions` job of .github/workflows/suite.yml. tests/test_packaging.py
 # checks the two lists agree. The operating systems are the ones release.yml

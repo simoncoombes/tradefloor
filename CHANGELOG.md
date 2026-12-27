@@ -1,3 +1,28 @@
+## 0.13.1
+
+This release changes documentation, docstrings and package metadata, and
+no code path. No preset or known-answer digest moves, and a run on 0.13.0
+replays here bit for bit.
+
+The package now describes itself as an open-source market simulator for
+testing AI trading agents, on PyPI, crates.io, the MCP Registry, the MCP
+bundle and the citation files. The PyPI and crates.io keywords add trading
+and backtesting terms. The README opens with what the simulator does for an
+AI trading agent, states the result of Tradefloor Bench release 0005, and
+links notebook 01 in Google Colab. Notebooks 00 to 06 install the package in
+their first cell when it is missing, so they run in Colab.
+
+Text that still called pt-v21 the default now names pt-v22, and
+CITATION.cff carries the Zenodo concept DOI. Three links in the Rust docs are
+written so that older and newer rustdoc both accept them.
+
+<!-- release-note-ends -->
+
+- The one-line summary in `pyproject.toml` and `rust/Cargo.toml` reads "An open-source market simulator for testing AI trading agents." `CITATION.cff`, `.zenodo.json`, `rust/README.md`, `server.json` and `mcpb/manifest.json` carry the same phrase, which `tools/release/metadata.py` checks. The earlier phrase, "reproducible evaluation environment for financial AI agents", stays in the longer descriptions as a second clause. crates.io allows five keywords, so `market` and `deterministic` gave way to `trading` and `backtesting` there.
+- The Colab guard in notebooks 00 to 06 runs `%pip install -q tradefloor` only when `import tradefloor` fails. Where the package is importable, as in CI and any local install, it prints nothing, so each cell's committed output is unchanged. Notebooks 09 and 12 read files from the repository and have no guard.
+- `envelope.py`, `facts.py`, twelve other modules and `docs/SUPPORT.md` named pt-v21 as the default, which it has not been since 0.11.0. Each sentence names pt-v22 now, or dates pt-v21 as the default from 0.10.0 to 0.10.2. Figures quoted for the default are pt-v22's record values.
+- Rust 1.101's rustdoc reports three explicit link targets as redundant (`PT_V1` and `settable_names` in `params.rs`, `LiveCurve` in `rates.rs`). Dropping the targets breaks the links on older versions, so the full path is the link text now.
+
 ## 0.13.0
 
 Trading costs: `Portfolio(commission_bps=, borrow_bps=)` charges a

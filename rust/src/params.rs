@@ -8,7 +8,7 @@
 //! market factor's variance process — is carried here as a plain `f64`, and
 //! the engine reads the field where it used to read the `pub const`. The
 //! constants themselves REMAIN, as the definition of the shipped preset:
-//! [`PT_V1`](crate::params::PT_V1) is built from them, so every existing test asserting a constant
+//! [`crate::params::PT_V1`] is built from them, so every existing test asserting a constant
 //! still guards the preset, and a build whose constants moved fingerprints
 //! differently by construction.
 //!
@@ -35,7 +35,7 @@
 //! keeps every preset comparable under common random numbers and replayable
 //! against order logs.
 //!
-//! 1. **Settable** — the live dynamics numbers ([`settable_names`](crate::params::settable_names)): the searched
+//! 1. **Settable** — the live dynamics numbers ([`crate::params::settable_names`]): the searched
 //!    surface (both variance processes, the factor sigmas and their scale,
 //!    the mispricing dynamics) plus the guards that live in the threaded
 //!    chain (the mispricing cap, the crowd lean cap, the price breaker and

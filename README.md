@@ -1,7 +1,11 @@
 # tradefloor
 
-tradefloor is a reproducible evaluation environment for financial AI agents.
-It is a deterministic market simulator with a Rust core and a Python API.
+tradefloor is an open-source market simulator for testing AI trading agents.
+Each market is generated from a seed, so a language model meets prices that
+no training set holds, and its orders fill against a limit order book and
+move the price. A seed replays the same market on Linux, macOS and Windows,
+and a running market forks into branches that each test one change. The
+engine is written in Rust and has a Python API.
 
 [![determinism](https://github.com/simoncoombes/tradefloor/actions/workflows/determinism.yml/badge.svg)](https://github.com/simoncoombes/tradefloor/actions/workflows/determinism.yml)
 [![PyPI](https://img.shields.io/pypi/v/tradefloor.svg)](https://pypi.org/project/tradefloor/)
@@ -9,6 +13,7 @@ It is a deterministic market simulator with a Rust core and a Python API.
 [![crates.io](https://img.shields.io/crates/v/tradefloor.svg)](https://crates.io/crates/tradefloor)
 [![license: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/simoncoombes/tradefloor/blob/main/examples/01-first-simulation.ipynb)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/simoncoombes/tradefloor/main/examples/fork-futures/figure/fork-futures-dark.svg">
@@ -17,6 +22,18 @@ It is a deterministic market simulator with a Rust core and a Python API.
 
 The figure is engine output on one seed, drawn by
 [`examples/fork-futures/fork_futures.py`](https://github.com/simoncoombes/tradefloor/blob/main/examples/fork-futures/fork_futures.py).
+
+## Benchmark results
+
+Tradefloor Bench gives each entrant $1,000,000 to trade through the same 50
+simulated years. Release 0005 of TAB-2026.2, published on 23 December 2026,
+ran 10 AI models from Anthropic, Google and OpenAI beside 6 rule-based
+baselines. No model's median alpha had a 95% interval entirely above zero.
+The equal-weight baseline's interval was entirely above zero, and the
+intervals of three models were entirely below it. The full table and every
+run are published on [tradefloor.dev](https://tradefloor.dev), and
+[the methodology](https://docs.tradefloor.dev/benchmark.html) is in the
+docs.
 
 ## Purpose
 
@@ -42,6 +59,10 @@ Optional extras add the MCP server (`tradefloor[mcp]`), Arrow output
 extra per agent framework.
 
 ## A first run
+
+The same steps run in a browser in
+[notebook 01 on Google Colab](https://colab.research.google.com/github/simoncoombes/tradefloor/blob/main/examples/01-first-simulation.ipynb),
+which installs the package in its first cell.
 
 ```python
 import tradefloor as tf
@@ -174,15 +195,16 @@ several presets, and results depend on the preset.
 [CITATION.cff](https://github.com/simoncoombes/tradefloor/blob/main/CITATION.cff)
 carries the same details, and GitHub's "Cite this repository" button reads
 it. In the text, say which model you used, for example:
-"tradefloor 0.13.0, preset pt-v22, specified in its docs/MODEL.md".
+"tradefloor 0.13.1, preset pt-v22, specified in its docs/MODEL.md".
 
 ```bibtex
 @software{tradefloor,
   author  = {Coombes, Simon},
   title   = {tradefloor: a deterministic market simulator with a limit order book},
-  version = {0.13.0},
+  version = {0.13.1},
   year    = {2026},
   url     = {https://github.com/simoncoombes/tradefloor},
+  doi     = {10.5281/zenodo.23091410},
   note    = {Model preset pt-v22}
 }
 ```

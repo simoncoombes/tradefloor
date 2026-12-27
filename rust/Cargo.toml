@@ -1,9 +1,9 @@
 [package]
 name = "tradefloor"
-version = "0.13.0"
+version = "0.13.1"
 edition = "2021"
 rust-version = "1.83"
-description = "A reproducible evaluation environment for financial AI agents."
+description = "An open-source market simulator for testing AI trading agents."
 # Dual-licensed, the Rust-ecosystem norm (serde, tokio, rand): a downstream
 # user picks whichever term suits their own policy. This replaced an earlier
 # plan to license under Apache-2.0 alone. LICENSE-APACHE and LICENSE-MIT
@@ -12,7 +12,7 @@ description = "A reproducible evaluation environment for financial AI agents."
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/simoncoombes/tradefloor"
 homepage = "https://tradefloor.dev"
-keywords = ["simulation", "finance", "market", "orderbook", "deterministic"]
+keywords = ["simulation", "finance", "trading", "orderbook", "backtesting"]
 categories = ["simulation", "science"]
 readme = "README.md"
 # The golden vectors are 140 MB of parity fixtures. They are the test

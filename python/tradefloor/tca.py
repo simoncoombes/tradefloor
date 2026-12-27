@@ -325,7 +325,7 @@ class Execution:
         see that channel, because its final prices come before the first
         repriced variance target.
 
-        On pt-v20 and pt-v21, the default from 0.10.0, a faster form of it
+        On pt-v20, pt-v21 and pt-v22, the default from 0.11.0, a faster form of it
         arrives at the first close. The close's macro step reads the
         session's index return (the VIX, the 10-year's flight to quality,
         the corporate yield that follows it), and
@@ -338,8 +338,8 @@ class Execution:
         ``test_tca.py`` asserts.
 
         When the untouched names must be byte-exact, pin VIX in both
-        worlds, via ``scenario=Scenario().hold(vix=15.0)``, and on pt-v20
-        and pt-v21, the default from 0.10.0, pin the corporate bond yield
+        worlds, via ``scenario=Scenario().hold(vix=15.0)``, and on pt-v20,
+        pt-v21 and pt-v22, the default from 0.11.0, pin the corporate bond yield
         too. Its flight to quality moves the 10-year with the session's
         index return, and the corporate yield follows the 10-year every
         session (``flight_to_quality_day``, ``corporate_yield_daily``). A
