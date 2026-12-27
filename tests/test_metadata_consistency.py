@@ -383,7 +383,7 @@ def test_a_stale_count_or_description_is_reported(tmp_path):
 
         page = tmp_path / "rust" / "README.md"
         text = page.read_text(encoding="utf-8")
-        page.write_text(text.replace("evaluation environment", "sandbox"),
+        page.write_text(text.replace("market simulator", "sandbox"),
                         encoding="utf-8")
         assert md.purpose_drift() == [
             f"rust/README.md: does not say {md.purpose()!r}"]
