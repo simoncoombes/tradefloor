@@ -42,7 +42,7 @@ prints each one beside the value its source gives it:
 | `README.md` | the BibTeX entry (version, year, preset) and the example of citing a run in the text |
 | `.zenodo.json` | the preset the description names |
 | `mcpb/manifest.json`, `mcpb/pyproject.toml` | the MCP bundle for Claude Desktop and Smithery: its version and its `tradefloor[mcp]==` pin. Publish it to Smithery after the tag (`mcpb/README.md`) |
-| `server.json` | the MCP Registry listing: its version, the PyPI package's, and the `tradefloor[mcp]==` pin `uvx --with` installs; `release.yml` publishes it after PyPI |
+| `server.json` | the MCP Registry listing: its version, the PyPI package's, and the `tradefloor[mcp]==` pin `uvx --with` installs; `release.yml` publishes it after PyPI. Its `remotes` entry is the hosted server's address, which a release does not change |
 
 The documentation site prints the version on pages that live in its own
 repository, which `bump.py` cannot reach, so step 5 bumps them there.

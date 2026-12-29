@@ -39,3 +39,10 @@ def test_the_entry_launches_the_mcp_subcommand(monkeypatch):
     monkeypatch.setattr(cli, "mcp_main", lambda: called.append(True))
     assert cli.main(["mcp"]) == 0
     assert called == [True]
+
+
+def test_the_entry_lists_the_hosted_server():
+    """The hosted app serves the same markets without an install. Clients
+    sign in to it over OAuth, so the entry names no header and no key."""
+    assert SERVER["remotes"] == [{"type": "streamable-http",
+                                  "url": "https://app.tradefloor.dev/mcp"}]
