@@ -98,7 +98,7 @@ pyo3 = { version = "0.22", features = ["abi3-py311"], optional = true }
 #
 # `ffi` gives the C Data Interface, which is how a record batch reaches polars,
 # pandas, pyarrow and duckdb without this crate depending on any of them.
-arrow = { version = "53", default-features = false, features = ["ffi"], optional = true }
+arrow = { version = "60", default-features = false, features = ["ffi"], optional = true }
 
 # The browser binding. Optional for the same reason as pyo3: a `cargo test`
 # or a Python wheel build must not drag in wasm-bindgen, and the wasm build
