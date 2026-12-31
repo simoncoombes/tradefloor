@@ -9,6 +9,12 @@
   },
   "websiteUrl": "https://docs.tradefloor.dev/mcp-local.html",
   "version": "0.13.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.tradefloor.dev/mcp"
+    }
+  ],
   "packages": [
     {
       "registryType": "pypi",
