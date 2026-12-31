@@ -61,11 +61,10 @@ extra per agent framework.
 ## Hosted app
 
 The same engine runs at [app.tradefloor.dev](https://app.tradefloor.dev), with
-nothing to install. Claude, Cursor and other MCP clients connect to
-`https://app.tradefloor.dev/mcp` and sign in with an email address, and other
-agents and bots can use the HTTP API. The app is in beta, with limited free
-plans. The [setup guide](https://tradefloor.dev/trading-simulator-mcp.html) has
-the steps for Claude, Cursor and Grok Build, and the
+nothing to install. In Claude, add a custom connector with the address
+`https://app.tradefloor.dev/mcp` and sign in with your email address. Cursor
+and other MCP clients take the same address, and other agents and bots can use
+the HTTP API. The app is in beta, with limited free plans, and the
 [hosted docs](https://docs.tradefloor.dev/hosted.html) list the API and the
 limits.
 
