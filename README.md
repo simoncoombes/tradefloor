@@ -210,13 +210,13 @@ several presets, and results depend on the preset.
 [CITATION.cff](https://github.com/simoncoombes/tradefloor/blob/main/CITATION.cff)
 carries the same details, and GitHub's "Cite this repository" button reads
 it. In the text, say which model you used, for example:
-"tradefloor 0.13.1, preset pt-v22, specified in its docs/MODEL.md".
+"tradefloor 0.13.2, preset pt-v22, specified in its docs/MODEL.md".
 
 ```bibtex
 @software{tradefloor,
   author  = {Coombes, Simon},
   title   = {tradefloor: a deterministic market simulator with a limit order book},
-  version = {0.13.1},
+  version = {0.13.2},
   year    = {2026},
   url     = {https://github.com/simoncoombes/tradefloor},
   doi     = {10.5281/zenodo.23091410},

@@ -1,6 +1,6 @@
 [package]
 name = "tradefloor"
-version = "0.13.1"
+version = "0.13.2"
 edition = "2021"
 rust-version = "1.83"
 description = "An open-source market simulator for testing AI trading agents."
