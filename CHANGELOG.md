@@ -1,3 +1,23 @@
+## 0.13.2
+
+This release updates the README and the MCP Registry entry, and changes no
+code path. No preset or known-answer digest moves, and a run on 0.13.1
+replays here bit for bit.
+
+The README has a section on the hosted app at app.tradefloor.dev, which needs
+no install. It gives the address that Claude, Cursor and other MCP clients
+connect to, and links the hosted docs for the HTTP API and the limits. The
+README also asks readers who find the package useful to star the repository,
+and to say in GitHub Discussions what they are testing with it.
+
+The MCP Registry entry now lists the hosted server beside the PyPI package,
+so a client that reads the registry can connect to either one.
+
+<!-- release-note-ends -->
+
+- `server.json` has a `remotes` entry for `https://app.tradefloor.dev/mcp`, and `tests/test_mcp_registry.py` checks it. The registry has carried the same address since 2026-12-29, in an entry numbered 0.13.2-1 that installs the 0.13.1 package. A version with a suffix sorts below the plain one, so 0.13.2 replaces it as the latest.
+- The suite's nightly job installs `safetensors` by name. The PPO study test in `tests/test_rl.py` saves its weights with it, and stable-baselines3 does not install it.
+
 ## 0.13.1
 
 This release changes documentation, docstrings and package metadata, and
