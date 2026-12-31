@@ -58,6 +58,17 @@ Optional extras add the MCP server (`tradefloor[mcp]`), Arrow output
 (`tradefloor[arrow]`), the Gymnasium environment (`tradefloor[rl]`) and one
 extra per agent framework.
 
+## Hosted app
+
+The same engine runs at [app.tradefloor.dev](https://app.tradefloor.dev), with
+nothing to install. Claude, Cursor and other MCP clients connect to
+`https://app.tradefloor.dev/mcp` and sign in with an email address, and other
+agents and bots can use the HTTP API. The app is in beta, with limited free
+plans. The [setup guide](https://tradefloor.dev/trading-simulator-mcp.html) has
+the steps for Claude, Cursor and Grok Build, and the
+[hosted docs](https://docs.tradefloor.dev/hosted.html) list the API and the
+limits.
+
 ## A first run
 
 The same steps run in a browser in
@@ -85,6 +96,11 @@ scores["mine"].time_in_market        # share of steps holding a position
 That result comes from one random market, so it says as much about the seed
 as about the strategy. `tf.rank` compares strategies across many seeds with a
 paired sign test ([docs/AGENTS.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/AGENTS.md)).
+
+If tradefloor is useful to you, please star
+[the repository](https://github.com/simoncoombes/tradefloor), which helps other
+people find it. A line or two on what you are testing with it is welcome in
+[GitHub Discussions](https://github.com/simoncoombes/tradefloor/discussions).
 
 ## Forking a market
 
