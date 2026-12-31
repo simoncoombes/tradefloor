@@ -46,3 +46,11 @@ def test_the_entry_lists_the_hosted_server():
     sign in to it over OAuth, so the entry names no header and no key."""
     assert SERVER["remotes"] == [{"type": "streamable-http",
                                   "url": "https://app.tradefloor.dev/mcp"}]
+
+
+def test_the_entry_has_a_square_icon():
+    """Directories that read the registry show it beside the name. It is the
+    file the MCP bundle packs, served by the product site."""
+    assert SERVER["icons"] == [{"src": "https://tradefloor.dev/icon-512.png",
+                                "mimeType": "image/png",
+                                "sizes": ["512x512"]}]
