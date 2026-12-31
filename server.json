@@ -8,6 +8,13 @@
     "source": "github"
   },
   "websiteUrl": "https://docs.tradefloor.dev/mcp-local.html",
+  "icons": [
+    {
+      "src": "https://tradefloor.dev/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "version": "0.13.2",
   "remotes": [
     {
