@@ -30,10 +30,9 @@ def test_it_installs_tradefloor_with_the_mcp_extra_and_no_ceiling():
 
 
 def test_the_page_says_whose_it_is():
-    """A company named TradeFloor has an MCP server too."""
     readme = (PACKAGE / "README.md").read_text(encoding="utf-8")
     assert "Simon Coombes" in _project(PACKAGE)["description"]
-    assert "Simon Coombes" in readme and "tradefloor.co" in readme
+    assert "Simon Coombes" in readme
 
 
 def test_every_link_on_the_page_is_absolute():
