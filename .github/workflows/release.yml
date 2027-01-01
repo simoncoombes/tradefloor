@@ -32,6 +32,10 @@ on:
         description: "Build and verify one Linux target, publish nothing"
         type: boolean
         default: true
+      publish_mcp_package:
+        description: "Publish the tradefloor-mcp-server package (shims/pypi-tradefloor-mcp-server) to PyPI"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -271,6 +275,36 @@ jobs:
           # this set, a re-run after a fix uploads only what is missing
           # instead of failing on the files that already exist.
           skip-existing: true
+
+  # The package that makes `uvx tradefloor-mcp-server` work. It has its own version
+  # and rarely changes, so it is published by hand from the Actions page and
+  # a tag leaves it alone. PyPI needs a Trusted Publisher for it naming this
+  # workflow and the `pypi` environment, as it does for tradefloor.
+  publish_mcp_package:
+    name: publish tradefloor-mcp-server to PyPI
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_mcp_package
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write        # Trusted Publishing; no API token exists
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Build it, and start the server from the wheel as uvx would
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip uv
+          uv build shims/pypi-tradefloor-mcp-server --out-dir mcp-dist
+          python tools/ci/mcp_start.py \
+            uvx --from "$(ls "$PWD"/mcp-dist/*.whl)" tradefloor-mcp-server
+          ls -la mcp-dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: mcp-dist
 
   publish_crate:
     name: publish to crates.io
