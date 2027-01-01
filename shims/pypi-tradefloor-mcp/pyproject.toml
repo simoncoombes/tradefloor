@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tradefloor-mcp"
+# Its own number, apart from tradefloor's: the dependency has a floor and no
+# ceiling, so a tradefloor release reaches this package without a new one.
+version = "0.1.0"
+description = "Starts the MCP server for tradefloor, Simon Coombes's open-source market simulator for testing AI trading agents. Unrelated to the company at tradefloor.co."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT OR Apache-2.0"
+authors = [{ name = "Simon Coombes" }]
+keywords = ["mcp", "model-context-protocol", "tradefloor", "market", "simulation", "trading", "ai-agents"]
+# 0.13.2 is the release this was tested against.
+dependencies = ["tradefloor[mcp]>=0.13.2"]
+
+[project.urls]
+Homepage = "https://tradefloor.dev"
+Repository = "https://github.com/simoncoombes/tradefloor"
+Documentation = "https://docs.tradefloor.dev/mcp-local.html"
+Issues = "https://github.com/simoncoombes/tradefloor/issues"
+
+[project.scripts]
+# The target tradefloor's own `tradefloor-mcp` script has. uvx runs a script
+# only when the package it was asked for declares one, so it is repeated here.
+tradefloor-mcp = "tradefloor.__main__:mcp_main"
+
+[tool.setuptools]
+# The package is its metadata and the script above. It holds no module.
+packages = []
+py-modules = []

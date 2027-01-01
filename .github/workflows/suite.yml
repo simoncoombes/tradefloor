@@ -425,6 +425,36 @@ jobs:
           print("two days on", tf.version(), tf.model_preset()["name"], digest[:16])
           PY
 
+  mcp-package:
+    name: uvx tradefloor-mcp starts the server
+    needs: wheel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v8
+        with:
+          name: suite-wheel
+          path: dist
+      - name: Build the package and start the server three ways
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip uv
+          uv build --wheel shims/pypi-tradefloor-mcp --out-dir mcp-dist
+          SHIM=$(ls "$PWD"/mcp-dist/*.whl)
+          WHEEL=$(ls "$PWD"/dist/*.whl)
+          # As a user gets it: everything but the package itself from PyPI.
+          python tools/ci/mcp_start.py uvx --from "$SHIM" tradefloor-mcp
+          # On the wheel this commit builds, which is the next release.
+          python tools/ci/mcp_start.py uvx --from "$SHIM" --with "$WHEEL" \
+            tradefloor-mcp
+          # The command the package's page gives for a fixed version.
+          python tools/ci/mcp_start.py uvx --from "tradefloor[mcp]==0.13.2" \
+            tradefloor-mcp
+
   known-answers:
     name: a moved known answer carries a bump and a note
     runs-on: ubuntu-latest
@@ -449,7 +479,7 @@ jobs:
 
   complete:
     name: the suite is green
-    needs: [batch, versions, rust, msrv, examples, install, known-answers]
+    needs: [batch, versions, rust, msrv, examples, install, mcp-package, known-answers]
     runs-on: ubuntu-latest
     steps:
       - name: Report
@@ -461,4 +491,4 @@ jobs:
           # on main and dev is what actually closes the hole; the trigger
           # above only makes it run.
           echo "every batch, every python version, the crate, the examples, a clean"
-          echo "install and the known-answer history passed"
+          echo "install, the tradefloor-mcp package and the known-answer history passed"

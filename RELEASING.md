@@ -546,8 +546,21 @@ Publishing uses **Trusted Publishing**. No API token exists anywhere; GitHub
 mints a short-lived OIDC token for the `pypi` environment and PyPI exchanges
 it. There is nothing to rotate and nothing to leak.
 
-A `workflow_dispatch` sets `publish=false` and cannot upload. Only a tag
-publishes, because that is the direction a mistake is recoverable in.
+A `workflow_dispatch` sets `publish=false` and cannot upload tradefloor. Only
+a tag publishes it, because that is the direction a mistake is recoverable in.
+
+## The tradefloor-mcp package
+
+`shims/pypi-tradefloor-mcp` is a second PyPI package, holding one script, so
+that `uvx tradefloor-mcp` starts the MCP server. It requires
+`tradefloor[mcp]` with no upper limit, so a tradefloor release reaches it
+without a new version. Publish it again only when its script, its dependency
+or its page changes:
+
+1. Raise `version` in its `pyproject.toml` and merge that.
+2. On the Actions page, run the `release` workflow with
+   `publish_mcp_package` ticked. The job starts the server from the built
+   wheel before it uploads anything.
 
 ## Publishing the crate
 
