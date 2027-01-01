@@ -8,7 +8,14 @@
     "source": "github"
   },
   "websiteUrl": "https://docs.tradefloor.dev/mcp-local.html",
-  "version": "0.13.2",
+  "icons": [
+    {
+      "src": "https://tradefloor.dev/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "version": "0.13.3",
   "remotes": [
     {
       "type": "streamable-http",
@@ -20,13 +27,13 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "tradefloor",
-      "version": "0.13.2",
+      "version": "0.13.3",
       "runtimeHint": "uvx",
       "runtimeArguments": [
         {
           "type": "named",
           "name": "--with",
-          "value": "tradefloor[mcp]==0.13.2",
+          "value": "tradefloor[mcp]==0.13.3",
           "description": "Install the MCP extra at the same version."
         }
       ],

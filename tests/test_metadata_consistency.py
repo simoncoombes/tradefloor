@@ -402,3 +402,10 @@ def test_the_security_policy_names_the_current_release_line():
     releases. The line is the version's first two parts."""
     drift = md.support_drift()
     assert not drift, drift
+
+
+def test_the_crate_page_shows_a_dependency_line_that_takes_this_release():
+    """`tradefloor = "0.10"` stayed on the crate page through 0.13.2, and
+    Cargo resolves it to 0.10.x and nothing newer."""
+    drift = md.crate_line_drift()
+    assert not drift, drift

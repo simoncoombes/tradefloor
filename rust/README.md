@@ -26,19 +26,27 @@ libm.
   bit-reproducing. `pt-v22` is the default (`params::DEFAULT_PRESET_NAME`). A
   modified coefficient set fingerprints as `custom-XXXXXXXX` and can never
   present as a shipped one.
+- **Futures and options.** `pt-v22` lists futures on the roster's index, the
+  policy rate and oil, and American options on every company.
+  `Engine::contracts` names them, `Engine::quote` reads a future and
+  `Engine::chain` and `Engine::option_quote` read the options. Presets before
+  it list none.
 - **A published realism envelope.** A one-year realism table of 19 statistics
   graded against real-market bands (19 in band for `pt-v22`), and a long-run
-  check: 190 gated rows for `pt-v22`, all met, and the 40 registered rows of
-  `pt-v21` and `pt-v20`, all met by both, with the
-  misses named as gaps rather than omitted.
-  See <https://docs.tradefloor.dev/how-its-measured.html>.
+  check of 190 gated rows over 21 years, all met by `pt-v22`.
+  <https://docs.tradefloor.dev/how-its-measured.html> has both tables and the
+  known gaps.
 
 ## Using it
 
-A trading day is three calls: `open_market`, `run_session` for the ticks,
-then `close_day`, which settles the day and steps the economy. This runs
-five days of a 20-name market, with 390 one-minute ticks a day as the
-Python package does:
+```sh
+cargo add tradefloor
+```
+
+A trading day is four calls: `set_current_day` with the day's number,
+`open_market`, `run_session` for the ticks, then `close_day`, which settles
+the day and steps the economy. This runs five days of a 20-name market, with
+390 one-minute ticks a day as the Python package does:
 
 ```rust
 use tradefloor::economy::{create_initial_central_bank_state, create_initial_economy_state};
@@ -63,11 +71,12 @@ let mut engine = Engine::new(
 
 let opening = engine.prices();
 let mut buffer = SessionBuffer::new();
-for day in 1..=5 {
+for day in 0..5 {
+    engine.set_current_day(day);
     engine.open_market();
     let bell = GameTime::new(9, 30, 3);
     engine.run_session(&SessionRequest::new(bell, 390), &mut buffer);
-    engine.close_day(day);
+    engine.close_day(day + 1);
 }
 assert_ne!(engine.prices(), opening);
 ```
@@ -93,13 +102,31 @@ engine's `params()` to learn which channels are outside the fitted flow.
 `tradefloor::flow::CalibratedFlow::of` states that flow for any preset.
 
 The Rust API is the engine itself and is low level: it takes tick requests
-and day advances and hands back state. Most users want the Python package,
-which wraps this crate and adds universes, scenarios, checkpoints, an
-Arrow bar reader, strategy evaluation and the realism panel:
+and day advances and hands back state.
+
+## The Python package and the hosted app
+
+Most users want the [Python package](https://pypi.org/project/tradefloor/),
+which wraps this crate:
 
 ```sh
 pip install tradefloor
 ```
+
+It adds strategy evaluation over many seeds, forked worlds, packaged
+scenarios, Gymnasium environments, adapters for LLM agent frameworks, Arrow
+tables and a local MCP server.
+
+The same engine runs at [app.tradefloor.dev](https://app.tradefloor.dev), with
+nothing to install. Claude and other MCP clients connect to
+`https://app.tradefloor.dev/mcp`, and there is an HTTP API. The app is in
+beta, and the [hosted docs](https://docs.tradefloor.dev/hosted.html) list the
+API and the limits.
+
+Tradefloor Bench runs AI models and rule-based baselines through the same
+simulated markets on this engine. The results are on
+[tradefloor.dev](https://tradefloor.dev), and the
+[methodology](https://docs.tradefloor.dev/benchmark.html) is in the docs.
 
 Documentation, including the realism envelope and what the simulator is not
 suitable for, is at <https://docs.tradefloor.dev/>.
@@ -110,30 +137,27 @@ A host that owns the economy (a game, a trading desk simulator, anything
 that feeds the engine its own macro state and news) needs these things from
 this crate that the example above does not show.
 [docs/EMBEDDING.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/EMBEDDING.md)
-has the measurements behind each one, and how much news and how many
-shocks of your own the model can take.
+has the measurements behind each one, taken on `pt-v21`, and how much news
+and how many shocks of your own the model can take.
 
 **Choose your opening.** `Engine::new` and `Engine::with_params` run the
-preset's own opening over the economy you pass: on `pt-v21` that is 755
-days of the macro step before day 1, a draw of the business cycle's phase,
-and 504 sessions of market prehistory that set the volatility state. That
-is right for the library's default economy, which would otherwise open
-every run in expansion at age zero, and wrong for yours: on `pt-v20` an
-economy passed in at a VIX of 45 in a contraction opens at 22.28 in an
-expansion. Build
-with `Engine::with_params_keeping_opening` to keep exactly what you pass,
-and check `engine.opening_settled()` once after construction if you want a
+preset's own opening over the economy you pass. On `pt-v22`, as on `pt-v21`,
+that is 755 days of the macro step before the first session, a draw of the
+business cycle's phase, and 504 sessions of market prehistory that set the
+volatility state. Use it for a market that starts on the library's default
+economy, and read the settled economy back with `engine.economy()`. It
+overwrites an economy of your own: on `pt-v20`, one passed in at a VIX of 45
+in a contraction opened at 22.28 in an expansion. Build with
+`Engine::with_params_keeping_opening` to keep exactly what you pass, and
+check `engine.opening_settled()` once after construction if you want a
 refactor that swaps the constructor to fail loudly. A kept opening runs no
-prehistory, so its volatility state starts at the constructor's baseline
-and its first quarter runs hot. A host whose new market starts on the
-default economy should take the library's opening and read the economy
-back. The burn-in arrived with `pt-v18` in 0.7.0; presets before it have
-none.
+prehistory, so its volatility state starts at the constructor's baseline and
+its first quarter runs hot. Presets before `pt-v18` have no burn-in.
 
 **Number your days and tick the session.** Call
 `engine.set_current_day(day)` with the trading day, counted from zero,
-before each `open_market`. Nothing else advances the day, and pt-v21's
-earnings and dividend calendars and its buyback yield read it. Tick only
+before each `open_market`. Nothing else advances the day, and from `pt-v21`
+the earnings and dividend calendars and the buyback yield read it. Tick only
 the 390 minutes from 09:30 and step the economy once a session, which
 `close_day` does; ticks outside the session add noise the preset was not
 fitted with, and weekend macro steps run the macro calendar fast. A host
@@ -157,26 +181,22 @@ the engine gains a slot and under-sizes the buffer. A test pins every
 value, and a change to one is a breaking change with its own CHANGELOG
 line.
 
-**Measure a day change from `prior_closes`.** On a preset without an
-overnight move (`pt-v20` and earlier) each stock's `previous_close` is
-reset at `open_market` to the day's opening price, after the close
-re-marks prices to newly published macro data, so it measures open to now.
-On `pt-v21` it is reset to the price the night started from, after that
-re-mark and before the overnight move. Either way it is the anchor the
-engine reads the day's return from, and not the previous session's last
-print. For a
-close-to-close change use `engine.prior_closes()`, the previous session's
-last print, and `engine.last_closes()` for the session just closed. On
-`pt-v20` the two anchors differ on every name every day, by a median of
-0.12 per cent. Neither is part of the trajectory; a host that saves an
-engine between days carries them with `restore_closes`.
+**Measure a day change from `prior_closes`.** For a close-to-close change
+use `engine.prior_closes()`, the previous session's last print, and
+`engine.last_closes()` for the session just closed. Each stock's
+`previous_close` is the anchor the engine reads the day's return from, and it
+is not that last print, because the close re-marks prices to newly published
+macro data. From `pt-v21` it is the price the night started from, after the
+re-mark and before the overnight move. On earlier presets it is the day's
+opening price. Neither array of closes is part of the trajectory, and a host
+that saves an engine between days carries them with `restore_closes`.
 
 **Read the crisis line from the engine.** The VIX level above which the
 crisis behaviour runs is a preset coefficient, 30.88325108 from `pt-v13` on
 and 25.5 before. Read it with `engine.crisis_vix_threshold()` rather than
 copying it, and `engine.vix_above_crisis_threshold()` applies the same
 strict test the engine's gates use. It is settable like any coefficient:
-`ModelParams::preset("pt-v20")?.with_override("crisis_vix_threshold", x)`.
+`ModelParams::preset("pt-v22")?.with_override("crisis_vix_threshold", x)`.
 The dollar's safe-haven bid has its own threshold,
 `usd_crisis_vix_threshold`, 25.5 on every preset.
 
@@ -186,50 +206,24 @@ The crate takes the Python package's version number and, from 0.10.0,
 follows [Cargo's semver rules](https://doc.rust-lang.org/cargo/reference/semver.html)
 for its public API. While the version is 0.x, a minor release (0.10 to
 0.11) may break the API and a patch release (0.10.0 to 0.10.1) does not.
-So `tradefloor = "0.10"` takes every patch release safely. The release
-workflow runs `cargo semver-checks` against the newest published crate and
-refuses to publish a patch release that breaks the API. Every break in a
+So `tradefloor = "0.13"` takes every patch release of 0.13 safely. The
+release workflow runs `cargo semver-checks` against the newest published
+crate and refuses to publish a patch release that breaks the API. Every break in a
 minor release is listed in the CHANGELOG, and so is every change to a
 state width or to what a constructor does with its arguments, which the
 compiler cannot catch for you.
 
 Releases before 0.10.0 did not follow this. 0.8.5 broke code written for
-0.8.1 in a patch release; the CHANGELOG lists every change under "The Rust
-crate since 0.8.1", and `tradefloor = "=0.8.1"` stays on the old API.
+0.8.1, and `tradefloor = "=0.8.1"` stays on the old API.
 
-From 0.10.0 every public struct with public fields is
-`#[non_exhaustive]`, so adding a field to one breaks no build, and so is
-every public enum except `Side`, so adding a variant breaks none either. Outside this
-crate you build one with its constructor or `Default`, then set or read
-fields on the value. The next section lists the constructors.
+## Building structs and matching enums
 
-## Upgrading to 0.10.0
-
-The breaking changes in 0.10.0 are in how a host builds the crate's structs
-and matches on its enums. No existing function, field or variant changed,
-and a struct built the new way holds what the old literal held. The structs
-a host fills in, such as `TickRequest`, `TickCompany`,
-`EconomyState` and `RngState`, are now `#[non_exhaustive]`. Outside the
-crate a struct literal no longer compiles, `..Default::default()` included,
-and a pattern that destructures one needs a trailing `..`. Code that reads
-or assigns fields is unchanged.
-
-A tick request written as a literal on 0.9.1:
-
-```rust,compile_fail,E0639
-# use tradefloor::engine::TickRequest;
-# use tradefloor::market::GameTime;
-let request = TickRequest {
-    time: GameTime { hour: 9, minute: 30, day_of_week: 3 },
-    volatility_multiplier: 0.9,
-    news: &[],
-    news_impact_queue: &[],
-    order_volumes: &[],
-};
-```
-
-is built from its constructor on 0.10.0, which fills in a quiet tick, and
-the fields you need are set on the value:
+Every public struct with public fields is `#[non_exhaustive]`, so a release
+can add a field without breaking your build. Outside this crate a struct
+literal does not compile, `..Default::default()` included, and a pattern that
+destructures one needs a trailing `..`. Build one with its constructor or
+`Default`, then set or read fields on the value. `TickRequest::new` gives a
+quiet tick, and the host sets the fields it needs:
 
 ```rust
 # use tradefloor::engine::TickRequest;
@@ -289,30 +283,8 @@ have no constructor because a host never builds one.
 
 Every public enum except `order_book::Side` is `#[non_exhaustive]` as well,
 so a release can add a variant. Outside the crate a `match` on one needs a
-wildcard arm. `Side` has two variants and keeps them, so a match on it stays
-as it is. The enums are `economy::CyclePhase`, `ForwardGuidance`,
-`ShockKind` and `central_bank::Decision`, `market::MarketStatus`,
-`AvgVolumePolicy` and `SettleDrawPolicy`, `engine::PriceField` and
-`StopCondition`, `agent_book::RestMode` and `Liquidity`, `rates::CurvePoint`,
-`rng::DrawKind` and `Site`, and `types::Difficulty`.
-
-This match on `ShockKind`, written for 0.9.1 with no wildcard arm, no longer
-compiles:
-
-```rust,compile_fail,E0004
-# use tradefloor::economy::ShockKind;
-fn name(kind: ShockKind) -> &'static str {
-    match kind {
-        ShockKind::OilShock => "oilShock",
-        ShockKind::Pandemic => "pandemic",
-        ShockKind::War => "war",
-        ShockKind::Other => "other",
-    }
-}
-```
-
-takes a wildcard arm on 0.10.0, which decides what a variant from a later
-release means to the host:
+wildcard arm, which decides what a variant from a later release means to the
+host:
 
 ```rust
 # use tradefloor::economy::ShockKind;
@@ -327,9 +299,12 @@ fn name(kind: ShockKind) -> Option<&'static str> {
 }
 ```
 
-The random streams no longer need their fields named. `to_words` writes a
-stream as `RNG_STREAM_WIDTH` numbers and the engine's ten as
-`ENGINE_RNG_STATE_WIDTH`, and `from_words` reads them back:
+## Saving the random streams
+
+A host that keeps the whole engine uses `snapshot`. One that packs its own
+arrays saves the random streams with `to_words`, which writes a stream as
+`RNG_STREAM_WIDTH` numbers and the engine's ten as `ENGINE_RNG_STATE_WIDTH`,
+and `from_words` reads them back:
 
 ```rust
 # use tradefloor::engine::{Engine, EngineRngState};
