@@ -122,7 +122,7 @@ ASCII_PROSE = (
     "docs/API.md",
     "docs/MCP.md",
     # The PyPI page of the package that starts the MCP server.
-    "shims/pypi-tradefloor-mcp/README.md",
+    "shims/pypi-tradefloor-mcp-server/README.md",
 )
 
 #: The five characters `CONTENT.md` names, plus four the writing standard at

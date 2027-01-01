@@ -549,10 +549,10 @@ it. There is nothing to rotate and nothing to leak.
 A `workflow_dispatch` sets `publish=false` and cannot upload tradefloor. Only
 a tag publishes it, because that is the direction a mistake is recoverable in.
 
-## The tradefloor-mcp package
+## The tradefloor-mcp-server package
 
-`shims/pypi-tradefloor-mcp` is a second PyPI package, holding one script, so
-that `uvx tradefloor-mcp` starts the MCP server. It requires
+`shims/pypi-tradefloor-mcp-server` is a second PyPI package, holding one
+script, so that `uvx tradefloor-mcp-server` starts the MCP server. It requires
 `tradefloor[mcp]` with no upper limit, so a tradefloor release reaches it
 without a new version. Publish it again only when its script, its dependency
 or its page changes:

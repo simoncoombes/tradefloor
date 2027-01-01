@@ -1,7 +1,7 @@
-"""The `tradefloor-mcp` package on PyPI starts this project's server.
+"""The `tradefloor-mcp-server` package on PyPI starts this project's server.
 
-It is metadata and one script, kept in `shims/pypi-tradefloor-mcp`, so that
-`uvx tradefloor-mcp` finds a package of that name. Its script repeats the
+It is metadata and one script, kept in `shims/pypi-tradefloor-mcp-server`, so
+that `uvx tradefloor-mcp-server` starts the server. Its script repeats the
 target of tradefloor's own `tradefloor-mcp`, and a rename of that function
 would leave the published package pointing at nothing.
 """
@@ -10,7 +10,7 @@ import re
 import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "shims" / "pypi-tradefloor-mcp"
+PACKAGE = ROOT / "shims" / "pypi-tradefloor-mcp-server"
 
 
 def _project(folder: pathlib.Path) -> dict:
@@ -18,9 +18,10 @@ def _project(folder: pathlib.Path) -> dict:
         (folder / "pyproject.toml").read_text(encoding="utf-8"))["project"]
 
 
-def test_the_script_is_the_one_tradefloor_declares():
+def test_the_script_runs_what_tradefloor_declares():
     ours = _project(ROOT)["scripts"]["tradefloor-mcp"]
-    assert _project(PACKAGE)["scripts"] == {"tradefloor-mcp": ours}
+    package = _project(PACKAGE)
+    assert package["scripts"] == {package["name"]: ours}
 
 
 def test_it_installs_tradefloor_with_the_mcp_extra_and_no_ceiling():
@@ -29,13 +30,10 @@ def test_it_installs_tradefloor_with_the_mcp_extra_and_no_ceiling():
 
 
 def test_the_page_says_whose_it_is():
-    """Another project tells its users to run `uvx tradefloor-mcp`, so some
-    who land here want that one."""
-    project = _project(PACKAGE)
+    """A company named TradeFloor has an MCP server too."""
     readme = (PACKAGE / "README.md").read_text(encoding="utf-8")
-    for text in (project["description"], readme):
-        assert "Simon Coombes" in text and "tradefloor.co" in text
-    assert "https://github.com/cheetah-trade/tradefloor-mcp" in readme
+    assert "Simon Coombes" in _project(PACKAGE)["description"]
+    assert "Simon Coombes" in readme and "tradefloor.co" in readme
 
 
 def test_every_link_on_the_page_is_absolute():

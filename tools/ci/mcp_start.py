@@ -1,6 +1,6 @@
 """Start an MCP server over stdio and use it as a client would.
 
-    python tools/ci/mcp_start.py uvx --from dist/x.whl tradefloor-mcp
+    python tools/ci/mcp_start.py uvx --from dist/x.whl tradefloor-mcp-server
 
 The arguments are the command that starts the server. The script sends the
 handshake, lists the tools, opens a small market and exits 1 if any of them
