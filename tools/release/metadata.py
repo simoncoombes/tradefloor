@@ -381,6 +381,24 @@ def support_drift() -> list[str]:
     return []
 
 
+#: The dependency line the crate page shows, as `tradefloor = "0.13"`.
+#: Checked, never rewritten, like the line above. It said "0.10" through
+#: 0.13.2, and Cargo reads that as 0.10.x alone.
+CRATE_LINE = Location(
+    "rust/README.md", r'`tradefloor = "(\d+\.\d+)"`',
+    "the crate page's example of a dependency line")
+
+
+def crate_line_drift() -> list[str]:
+    """The crate page's dependency line, if it is another release's."""
+    want = ".".join(package_version().split(".")[:2])
+    found = CRATE_LINE.values()
+    if found != [want]:
+        return [f"{CRATE_LINE.path}: {CRATE_LINE.reader}: names "
+                f"{found or 'no line'}, the version is on {want}.x"]
+    return []
+
+
 def expected() -> list[tuple[Location, str]]:
     """Every copy paired with the value its source gives it."""
     version, year, preset = (package_version(), release_date()[:4],
@@ -434,7 +452,8 @@ def main() -> int:
     print(f"description       {description()}")
     for fact, want in counts().items():
         print(f"{fact:<22}{want}")
-    problems = purpose_drift() + count_drift() + support_drift()
+    problems = (purpose_drift() + count_drift() + support_drift()
+                + crate_line_drift())
     for line in problems:
         print(f"  FAIL  {line}")
     return 1 if drift() or problems else 0

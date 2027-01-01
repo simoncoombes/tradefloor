@@ -160,6 +160,7 @@ DOCS_PAGES = {
     "how-prices-are-made.html", "default-model.html", "how-its-measured.html",
     "release-notes.html", "support.html", "cite.html", "quickstart.html",
     "guide-scenario.html", "guide-rl.html", "benchmark.html",
+    "futures.html", "options.html", "margin.html",
 }
 
 #: What the marketing site may be linked for besides its home page: files,
@@ -401,4 +402,11 @@ def test_the_security_policy_names_the_current_release_line():
     """SECURITY.md's table called 0.9.x the latest line through four later
     releases. The line is the version's first two parts."""
     drift = md.support_drift()
+    assert not drift, drift
+
+
+def test_the_crate_page_shows_a_dependency_line_that_takes_this_release():
+    """`tradefloor = "0.10"` stayed on the crate page through 0.13.2, and
+    Cargo resolves it to 0.10.x and nothing newer."""
+    drift = md.crate_line_drift()
     assert not drift, drift

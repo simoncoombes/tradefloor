@@ -77,7 +77,7 @@ def test_every_public_struct_with_public_fields_is_non_exhaustive() -> None:
         "these public structs can be built as literals outside the crate, so "
         "adding a field to one breaks every host that does. Mark each "
         "#[non_exhaustive] and give it a constructor or Default (rust/README.md, "
-        "\"Upgrading to 0.10.0\"):\n  " + "\n  ".join(found)
+        "\"Building structs and matching enums\"):\n  " + "\n  ".join(found)
     )
 
 
