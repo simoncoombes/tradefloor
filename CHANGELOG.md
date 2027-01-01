@@ -1,3 +1,31 @@
+## 0.13.3
+
+This release updates the crate page, the MCP setup and the package metadata,
+and changes no code path. No preset or known-answer digest moves, and a run
+on 0.13.2 replays here bit for bit.
+
+The MCP server has a one-line setup. With uv installed,
+`claude mcp add tradefloor -- uvx tradefloor-mcp-server` adds it to Claude
+Code, and other MCP clients take the same command. `tradefloor-mcp-server` is
+a small PyPI package that installs `tradefloor[mcp]` and starts its server.
+The `tradefloor-mcp` command from `pip install "tradefloor[mcp]"` works as
+before.
+
+The crate page on crates.io is brought up to date. Its dependency line read
+`tradefloor = "0.10"`, which Cargo resolves to 0.10.x and nothing newer, and
+it now names 0.13. The page describes pt-v22's opening, futures and options,
+and its example numbers the trading days, which the earnings and dividend
+calendars read.
+
+On PyPI the package gains the keywords gymnasium, mcp and synthetic-data. The
+MCP Registry entry has an icon.
+
+<!-- release-note-ends -->
+
+- `shims/pypi-tradefloor-mcp-server` holds the new package. It has its own version and no upper limit on tradefloor, so a tradefloor release reaches it without a new one. The suite starts the server from it three ways, and the `release` workflow publishes it on request.
+- `rust/README.md`'s "Upgrading to 0.10.0" is now "Building structs and matching enums" and "Saving the random streams". The constructor table and the word order are unchanged. `tools/release/metadata.py` checks the page's dependency line against the release line.
+- `README.md` and `docs/MCP.md` name the Cursor editor as Grok Build (formerly Cursor), its name since 2026-11-30. Its configuration files keep their `.cursor` paths.
+
 ## 0.13.2
 
 This release updates the README and the MCP Registry entry, and changes no

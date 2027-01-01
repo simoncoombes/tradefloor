@@ -162,7 +162,7 @@ termination.
 | [examples/README.md](https://github.com/simoncoombes/tradefloor/blob/main/examples/README.md) | the thirteen numbered examples, the studies and the starter projects |
 | [examples/integrations/](https://github.com/simoncoombes/tradefloor/tree/main/examples/integrations) | adapters for a plain callable, the OpenAI Agents SDK, the Anthropic SDK, PydanticAI, LangGraph and FinRobot, each run offline with no API key |
 | [docs/RL.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/RL.md) | the Gymnasium environments, their spaces and rewards, training pools, vector envs and scoring a trained policy |
-| [docs/MCP.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/MCP.md) | the MCP server: `pip install "tradefloor[mcp]"`, then `claude mcp add tradefloor -- tradefloor-mcp`, with entries for Claude Desktop, Grok Build (formerly Cursor) and VS Code |
+| [docs/MCP.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/MCP.md) | the MCP server: with [uv](https://docs.astral.sh/uv/) installed, `claude mcp add tradefloor -- uvx tradefloor-mcp-server` adds it to Claude Code, and there are entries for Claude Desktop, Grok Build (formerly Cursor) and VS Code |
 | [`tradefloor ci compare`](https://github.com/simoncoombes/tradefloor/blob/main/python/tradefloor/ci.py) | a baseline and a candidate agent on the same seeds for a pull request, with a [reusable workflow](https://github.com/simoncoombes/tradefloor/blob/main/.github/workflows/evaluate.yml) |
 | [docs/API.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/API.md) | the package contents, price attribution with `engine.truth()`, forks and scenarios |
 | [docs/REALISM.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/REALISM.md) | the realism results and every measured limit |
@@ -210,14 +210,14 @@ several presets, and results depend on the preset.
 [CITATION.cff](https://github.com/simoncoombes/tradefloor/blob/main/CITATION.cff)
 carries the same details, and GitHub's "Cite this repository" button reads
 it. In the text, say which model you used, for example:
-"tradefloor 0.13.2, preset pt-v22, specified in its docs/MODEL.md".
+"tradefloor 0.13.3, preset pt-v22, specified in its docs/MODEL.md".
 
 ```bibtex
 @software{tradefloor,
   author  = {Coombes, Simon},
   title   = {tradefloor: a deterministic market simulator with a limit order book},
-  version = {0.13.2},
-  year    = {2026},
+  version = {0.13.3},
+  year    = {2027},
   url     = {https://github.com/simoncoombes/tradefloor},
   doi     = {10.5281/zenodo.23091410},
   note    = {Model preset pt-v22}
