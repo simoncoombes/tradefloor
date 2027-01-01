@@ -46,7 +46,4 @@ uvx --with "tradefloor==0.13.2" tradefloor-mcp-server
 - [Source code](https://github.com/simoncoombes/tradefloor)
 - [Bug reports](https://github.com/simoncoombes/tradefloor/issues)
 
-The company TradeFloor, at tradefloor.co, is a separate business with an MCP
-server of its own.
-
 Licensed under MIT or Apache-2.0, at your option.

@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "tradefloor-mcp-server"
 # Its own number, apart from tradefloor's: the dependency has a floor and no
 # ceiling, so a tradefloor release reaches this package without a new one.
-version = "0.1.0"
+version = "0.1.1"
 description = "Starts the MCP server for tradefloor, Simon Coombes's open-source market simulator for testing AI trading agents."
 readme = "README.md"
 requires-python = ">=3.11"
