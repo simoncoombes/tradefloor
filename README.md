@@ -55,7 +55,7 @@ pip install tradefloor
 There are wheels for Linux, macOS and Windows on CPython 3.11+, and no
 dependencies. The same engine is a Rust crate (`cargo add tradefloor`).
 Optional extras add the MCP server (`tradefloor[mcp]`), Arrow output
-(`tradefloor[arrow]`), the Gymnasium environments (`tradefloor[rl]`) and one
+(`tradefloor[arrow]`), the Gymnasium environment (`tradefloor[rl]`) and one
 extra per agent framework.
 
 ## Hosted app
@@ -64,9 +64,9 @@ The same engine runs at [app.tradefloor.dev](https://app.tradefloor.dev), with
 nothing to install. In Claude, add a custom connector with the address
 `https://app.tradefloor.dev/mcp` and sign in with your email address. Grok
 Build (formerly Cursor) and other MCP clients take the same address, and other
-agents and bots can use the HTTP API. The app is in beta, with limited free plans, and the
-[hosted docs](https://docs.tradefloor.dev/hosted.html) list the API and the
-limits.
+agents and bots can use the HTTP API. The app is in beta, with limited free
+plans, and the [hosted docs](https://docs.tradefloor.dev/hosted.html) list the
+API and the limits.
 
 ## A first run
 
@@ -95,8 +95,6 @@ scores["mine"].time_in_market        # share of steps holding a position
 That result comes from one random market, so it says as much about the seed
 as about the strategy. `tf.rank` compares strategies across many seeds with a
 paired sign test ([docs/AGENTS.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/AGENTS.md)).
-Trading is free of commission by default, and `commission_bps=` and
-`borrow_bps=` on either call charge for fills and short positions.
 
 If tradefloor is useful to you, please star
 [the repository](https://github.com/simoncoombes/tradefloor), which helps other
@@ -131,34 +129,6 @@ print(tf.compare(control, shock, agreement=same).render())
 
 `tf.agree` runs nine checks that two branches hold the same state, and
 [docs/API.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/API.md) shows the printed comparison, the scenarios and the rate-shock demo.
-
-## Futures and options
-
-The default preset lists contracts beside the stocks: futures on the roster's
-index, the policy rate and oil, and American options on every company. An
-agent trades one by its symbol, and the account is margined at each close.
-This prints the front future of each kind and the implied volatility at each
-expiry of one company's options:
-
-```python
-import tradefloor as tf
-
-engine = tf.Engine(seed=7, universe=tf.Universe.random(20, seed=11))
-engine.run_days(1)                     # most contracts list at the first close
-
-for c in engine.contracts():
-    if c["kind"] == "future" and c["front"]:
-        print(c["symbol"], engine.quote(c["symbol"])["price"])
-
-name = engine.name_option_roots()[0]
-for e in engine.option_expiries(name):
-    print(name, e["expiry"], e["forward"], e["atm_iv"])
-```
-
-`engine.chain(name, expiry)` lists an expiry's options with their quotes and
-Greeks. The docs cover [futures](https://docs.tradefloor.dev/futures.html),
-[options](https://docs.tradefloor.dev/options.html) and
-[margin](https://docs.tradefloor.dev/margin.html).
 
 ## Reinforcement learning
 
@@ -203,6 +173,10 @@ termination.
 | [docs/EMBEDDING.md](https://github.com/simoncoombes/tradefloor/blob/main/docs/EMBEDDING.md) | driving the Rust engine from a game or another host, and how much flow of its own the model takes |
 
 <!-- mcp-name: io.github.simoncoombes/tradefloor -->
+
+Tradefloor Bench, a benchmark for financial AI agents built on this engine,
+publishes its results on [tradefloor.dev](https://tradefloor.dev). Its
+[methodology](https://docs.tradefloor.dev/benchmark.html) is in the docs.
 
 ## Limits
 

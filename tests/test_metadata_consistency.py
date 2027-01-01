@@ -160,7 +160,6 @@ DOCS_PAGES = {
     "how-prices-are-made.html", "default-model.html", "how-its-measured.html",
     "release-notes.html", "support.html", "cite.html", "quickstart.html",
     "guide-scenario.html", "guide-rl.html", "benchmark.html",
-    "futures.html", "options.html", "margin.html",
 }
 
 #: What the marketing site may be linked for besides its home page: files,
